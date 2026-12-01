@@ -145,11 +145,13 @@ public final class PipeClient {
                 pose.popPose();
             }
             if (!t.cargo.isEmpty()) {
-                // What it carries, held at its nose: the model's half length, plus the item's half width (a block
-                // drawn FIXED fills about half its scale). Raise the second number to push the item further out.
+                // What it carries, held at its nose, turned sideways: a flat item lies along the fish and faces out
+                // through the side of the pipe, so it reads from beside the pipe instead of from its ends.
+                // Push it out by the model's half length plus the item's half length along the fish: a flat item
+                // drawn FIXED spans its whole scale, a block about half. Raise those numbers to push it further out.
+                boolean flat = !mc.getItemRenderer().getModel(t.cargo, level, null, 0).isGui3d();
                 pose.pushPose();
-                pose.translate(length * 0.5F + CARGO * 0.25F, 0, 0);
-                pose.mulPose(Axis.YP.rotationDegrees(90));
+                pose.translate(length * 0.5F + CARGO * (flat ? 0.45F : 0.25F), 0, 0);
                 pose.scale(CARGO, CARGO, CARGO);
                 mc.getItemRenderer().renderStatic(t.cargo, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, level, 0);
                 pose.popPose();

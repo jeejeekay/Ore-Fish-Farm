@@ -122,12 +122,16 @@ public class TankBlock extends BaseEntityBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof TankBlockEntity be) {
-            // Its own fish drop. If it was running the aquarium, the shared food, upgrades and output pass to a
-            // neighbour that was part of it (the rebuild then hands them to the new controller); else they drop.
-            // A newborn hasn't been scooped into a bucket yet: it comes out as a plain (dead) fish.
+            // Its own fish drop (in their buckets). If it was running the aquarium, the shared food, upgrades and output
+            // pass to a neighbour that was part of it (the rebuild then hands them to the new controller); else they drop.
+            // A newborn hasn't been scooped into a bucket yet: it swims to the nearest free fish slot in the rest of the
+            // aquarium, and only if there is none does it come out as a plain (dead) fish.
             for (int i = 0; i < TankBlockEntity.FISH; i++) {
                 ItemStack f = be.fish.getStackInSlot(i);
-                drop(level, pos, IGoByJake.orefishfarm.data.FishGenes.isNewborn(f) ? FishData.display(f) : f);
+                if (f.isEmpty()) continue;
+                if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(f)) {
+                    if (!rehome(level, pos, be, f)) drop(level, pos, FishData.display(f));
+                } else drop(level, pos, f);
             }
             TankBlockEntity heir = null;
             for (Direction d : Direction.values()) {
@@ -149,6 +153,25 @@ public class TankBlock extends BaseEntityBlock {
             }
         }
         super.onRemove(state, level, pos, newState, moving);
+    }
+
+    /** Puts a fish into the nearest empty fish slot of another block of the same aquarium; false if there is none. */
+    private static boolean rehome(Level level, BlockPos pos, TankBlockEntity be, ItemStack fish) {
+        TankBlockEntity c = be.controllerBE();
+        if (c == null) return false;
+        List<BlockPos> others = new java.util.ArrayList<>(c.members());
+        others.remove(pos);
+        others.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(pos)));
+        for (BlockPos p : others) {
+            if (!(level.getBlockEntity(p) instanceof TankBlockEntity n)) continue;
+            for (int s = 0; s < TankBlockEntity.FISH; s++) {
+                if (n.fish.getStackInSlot(s).isEmpty() && n.canHoldFish(s, fish)) {
+                    n.fish.setStackInSlot(s, fish.copy());
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static void drop(Level level, BlockPos pos, ItemStack s) {
