@@ -148,10 +148,11 @@ public final class PipeClient {
                 // What it carries, held at its nose, turned sideways: a flat item lies along the fish and faces out
                 // through the side of the pipe, so it reads from beside the pipe instead of from its ends.
                 // Push it out by the model's half length plus the item's half length along the fish: a flat item
-                // drawn FIXED spans its whole scale, a block about half. Raise those numbers to push it further out.
+                // drawn FIXED spans its whole scale, a block about half. pipes.cargoNudge in the config moves it along
+                // (2.29.0: -0.06 by default; the measured model lengths put it a little ahead of the nose).
                 boolean flat = !mc.getItemRenderer().getModel(t.cargo, level, null, 0).isGui3d();
                 pose.pushPose();
-                pose.translate(length * 0.5F + CARGO * (flat ? 0.45F : 0.25F), 0, 0);
+                pose.translate(length * 0.5F + CARGO * (flat ? 0.45F : 0.25F) + IGoByJake.orefishfarm.Config.CARGO_NUDGE.get().floatValue(), 0, 0);
                 pose.scale(CARGO, CARGO, CARGO);
                 mc.getItemRenderer().renderStatic(t.cargo, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, level, 0);
                 pose.popPose();

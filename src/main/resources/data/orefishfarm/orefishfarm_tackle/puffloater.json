@@ -8,12 +8,12 @@
     },
     {
       "fish": "orefishfarm:cuprum_eel",
-      "chance": 0.03,
+      "chance": 0.06,
       "liquid": "water"
     },
     {
       "fish": "orefishfarm:ferrofin",
-      "chance": 0.02,
+      "chance": 0.03,
       "liquid": "water"
     }
   ]
