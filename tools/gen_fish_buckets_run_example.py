@@ -4,8 +4,8 @@ from gen_fish_buckets import side, shrink, bucket
 from PIL import Image
 OFF = '/home/claude/ore-fish-farm/src/main/resources/assets/orefishfarm'
 REF = '/mnt/user-data/uploads/Quicreate/_vanilla_ref'
-QTEX = {'quicreate:item/fish/furry_trout': '/tmp/bk/qm/furry_trout.png', 'quicreate:item/fish/glass_eel': f'{REF}/quicreate_glass_eel_fish.png'}
-QMOD = {'quicreate:fish/furry_trout': '/tmp/bk/qm/furry_trout.json', 'quicreate:fish/furry_trout_tail': '/tmp/bk/qm/furry_trout_tail.json'}
+QTEX = {'quicreate:item/fish/fur_bearing_trout': '/tmp/bk/qm/fur_bearing_trout.png', 'quicreate:item/fish/glass_eel': f'{REF}/quicreate_glass_eel_fish.png'}
+QMOD = {'quicreate:fish/fur_bearing_trout': '/tmp/bk/qm/fur_bearing_trout.json', 'quicreate:fish/fur_bearing_trout_tail': '/tmp/bk/qm/fur_bearing_trout_tail.json'}
 def resolve(kind, rid):
     ns, path = rid.split(':')
     if kind == 'model':
@@ -13,9 +13,9 @@ def resolve(kind, rid):
         return f'{OFF}/models/{path}.json'
     if rid in QTEX: return QTEX[rid]
     return f'{OFF}/textures/{path}.png'
-FISH = [('orefishfarm', 'obsidian_fish', 'water'), ('orefishfarm', 'ferrofin', 'water'), ('orefishfarm', 'gilded_carp', 'water'),
-        ('orefishfarm', 'zincray', 'water'), ('orefishfarm', 'cuprum_eel', 'water'), ('orefishfarm', 'brass_bream', 'water'),
-        ('quicreate', 'furry_trout', 'water'), ('quicreate', 'glass_eel', 'water')]
+FISH = [('orefishfarm', 'obsidmarlin', 'water'), ('orefishfarm', 'ironpaima', 'water'), ('orefishfarm', 'dorado', 'water'),
+        ('orefishfarm', 'sturginc', 'water'), ('orefishfarm', 'cuprum_eel', 'water'), ('orefishfarm', 'brasszino', 'water'),
+        ('quicreate', 'fur_bearing_trout', 'water'), ('quicreate', 'glass_eel', 'water')]
 os.makedirs('/tmp/bk/out', exist_ok=True)
 sheet = Image.new('RGBA', (len(FISH) * 136, 136), (58, 86, 128, 255))
 for i, (ns, name, hab) in enumerate(FISH):

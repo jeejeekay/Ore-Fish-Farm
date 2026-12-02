@@ -1,7 +1,0 @@
-{
-  "parent": "orefishfarm:fish_category/stonefish",
-  "textures": {
-    "t": "orefishfarm:item/fish/stone_fish",
-    "particle": "orefishfarm:item/fish/stone_fish"
-  }
-}

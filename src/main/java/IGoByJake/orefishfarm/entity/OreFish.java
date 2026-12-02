@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * A living ore fish. Each fish item has a matching mob with the same id (orefishfarm:ferrofin, ...). It swims
+ * A living ore fish. Each fish item has a matching mob with the same id (orefishfarm:ironpaima, ...). It swims
  * like a cod; scooping it with a water bucket gives you a Fish Bucket, ready for a tank.
  */
 public class OreFish extends AbstractFish {

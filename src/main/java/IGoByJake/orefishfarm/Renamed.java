@@ -4,26 +4,62 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.registries.MissingMappingsEvent;
 
+import java.util.Map;
 import java.util.Set;
 
 /**
- * Fish and their products that moved here from Quicreate (2.20.0). Old worlds keep working: items saved as
- * {@code quicreate:<id>} load as {@code orefishfarm:<id>} (missing mappings), and species names saved inside fish
- * buckets and data fish are read through {@link #fix}.
+ * Old ids that still load. Two moves:
+ * <ul>
+ *   <li>Fish and products that moved here from Quicreate (2.20.0): {@code quicreate:<id>} loads as
+ *       {@code orefishfarm:<id>}.</li>
+ *   <li>Fish ids renamed to match their names (2.30.0): {@code obsidian_fish} is now {@code obsidmarlin},
+ *       {@code ferrofin} {@code ironpaima}, {@code gilded_carp} {@code dorado}, {@code zincray} {@code sturginc},
+ *       {@code brass_bream} {@code brasszino}, {@code furry_trout} {@code fur_bearing_trout}, {@code stone_fish}
+ *       {@code stonefish} (and their mobs and spawn eggs).</li>
+ * </ul>
+ * Saved items and mobs remap through missing mappings; species names saved inside fish buckets and data fish are
+ * read through {@link #fix}.
  */
 @Mod.EventBusSubscriber(modid = OreFishFarm.MODID)
 public final class Renamed {
     static final Set<String> FROM_QUICREATE = Set.of("glass_eel", "glass_tooth", "furry_trout", "stone_fish", "pebbled_scale",
             "mudskipper", "mud_blob", "sandshark", "sandy_teeth", "red_lampfish");
 
+    /** Old fish id paths (2.29.0 and before) to the new ones. */
+    static final Map<String, String> RENAMED = Map.of(
+            "obsidian_fish", "obsidmarlin",
+            "ferrofin", "ironpaima",
+            "gilded_carp", "dorado",
+            "zincray", "sturginc",
+            "brass_bream", "brasszino",
+            "furry_trout", "fur_bearing_trout",
+            "stone_fish", "stonefish");
+
     private Renamed() {}
+
+    /** The new path for an old one (also the spawn eggs: {@code <old>_spawn_egg}), or the path unchanged. */
+    static String path(String p) {
+        String n = RENAMED.get(p);
+        if (n != null) return n;
+        if (p.endsWith("_spawn_egg")) {
+            n = RENAMED.get(p.substring(0, p.length() - "_spawn_egg".length()));
+            if (n != null) return n + "_spawn_egg";
+        }
+        return p;
+    }
 
     /** The id a saved name stands for now. */
     public static ResourceLocation fix(ResourceLocation id) {
-        if (id != null && id.getNamespace().equals("quicreate") && FROM_QUICREATE.contains(id.getPath()))
-            return new ResourceLocation(OreFishFarm.MODID, id.getPath());
+        if (id == null) return null;
+        if (id.getNamespace().equals("quicreate") && FROM_QUICREATE.contains(id.getPath()))
+            return new ResourceLocation(OreFishFarm.MODID, path(id.getPath()));
+        if (id.getNamespace().equals(OreFishFarm.MODID)) {
+            String p = path(id.getPath());
+            if (!p.equals(id.getPath())) return new ResourceLocation(OreFishFarm.MODID, p);
+        }
         return id;
     }
 
@@ -34,9 +70,16 @@ public final class Renamed {
 
     @SubscribeEvent
     public static void onMissing(MissingMappingsEvent event) {
-        for (var m : event.getMappings(ForgeRegistries.Keys.ITEMS, "quicreate")) {
+        remap(event, ForgeRegistries.Keys.ITEMS, ForgeRegistries.ITEMS, "quicreate");
+        remap(event, ForgeRegistries.Keys.ITEMS, ForgeRegistries.ITEMS, OreFishFarm.MODID);
+        remap(event, ForgeRegistries.Keys.ENTITY_TYPES, ForgeRegistries.ENTITY_TYPES, OreFishFarm.MODID);
+    }
+
+    private static <T> void remap(MissingMappingsEvent event, net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> key,
+                                  IForgeRegistry<T> registry, String namespace) {
+        for (var m : event.getMappings(key, namespace)) {
             ResourceLocation to = fix(m.getKey());
-            if (!to.equals(m.getKey()) && ForgeRegistries.ITEMS.containsKey(to)) m.remap(ForgeRegistries.ITEMS.getValue(to));
+            if (!to.equals(m.getKey()) && registry.containsKey(to)) m.remap(registry.getValue(to));
         }
     }
 }

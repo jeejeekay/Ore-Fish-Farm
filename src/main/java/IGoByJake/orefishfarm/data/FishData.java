@@ -33,7 +33,7 @@ import java.util.Map;
  *
  * <pre>
  * data/&lt;ns&gt;/orefishfarm_fish/&lt;name&gt;.json
- *   { "fish": "orefishfarm:ferrofin",
+ *   { "fish": "orefishfarm:ironpaima",
  *     "product": { "item": "orefishfarm:iron_scale", "count": 1 },   (optional: a fish can make nothing)
  *     "products": [ { "item": "orefishfarm:brass_scale", "count": 1, "weight": 6 },     optional: a weighted list;
  *                   { "item": "...", "weight": 2, "food": "orefishfarm:brine_flakes" },   only while the aquarium eats
@@ -62,9 +62,9 @@ import java.util.Map;
  *                               until the coat grows back after "regrow" ticks.
  *
  * data/&lt;ns&gt;/orefishfarm_breeding/&lt;name&gt;.json
- *   { "parents": ["orefishfarm:cuprum_eel", "orefishfarm:zincray"],
+ *   { "parents": ["orefishfarm:cuprum_eel", "orefishfarm:sturginc"],
  *     "traits": ["orefishfarm:hot_blooded"],   optional: genes (traits) the baby must inherit
- *     "result": "orefishfarm:brass_bream",
+ *     "result": "orefishfarm:brasszino",
  *     "chance": 0.1 }   optional: chance the result is born on a try (default: the config's hybridChance)
  *   A recipe: any baby of these two that inherited all the traits becomes the result (with no traits, every baby
  *   does). The two are then a valid pair whatever their breeding groups. Where several recipes fit, the one with

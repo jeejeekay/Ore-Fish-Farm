@@ -31,7 +31,7 @@ import java.util.Map;
  * raises the chance of certain fish in certain liquids and dimensions; there is one slot, so nothing stacks.
  * <p>What a piece does is data: {@code data/<ns>/orefishfarm_tackle/<name>.json}
  * <pre>{ "item": "orefishfarm:squid_spinner",
- *   "bonuses": [ { "fish": "orefishfarm:ferrofin", "chance": 0.06, "liquid": "water", "dimension": "minecraft:overworld" } ] }</pre>
+ *   "bonuses": [ { "fish": "orefishfarm:ironpaima", "chance": 0.06, "liquid": "water", "dimension": "minecraft:overworld" } ] }</pre>
  * {@code liquid} (water, lava or void) and {@code dimension} are optional. Bonuses are tried in order; the first
  * that rolls replaces the catch (the {@code orefishfarm:tackle} loot modifier).
  * <p>Any item in {@code #orefishfarm:tackle} can be clipped on. The piece is kept on the rod in the rod's NBT

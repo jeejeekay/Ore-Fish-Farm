@@ -66,16 +66,16 @@ public final class Registry {
     }
 
     // Fish
-    public static final RegistryObject<Item> OBSIDIAN_FISH = fish("obsidian_fish");
-    public static final RegistryObject<Item> FERROFIN = fish("ferrofin");
-    public static final RegistryObject<Item> GILDED_CARP = fish("gilded_carp");
-    public static final RegistryObject<Item> ZINCRAY = fish("zincray");
+    public static final RegistryObject<Item> OBSIDMARLIN = fish("obsidmarlin");
+    public static final RegistryObject<Item> IRONPAIMA = fish("ironpaima");
+    public static final RegistryObject<Item> DORADO = fish("dorado");
+    public static final RegistryObject<Item> STURGINC = fish("sturginc");
     public static final RegistryObject<Item> CUPRUM_EEL = fish("cuprum_eel");
-    public static final RegistryObject<Item> BRASS_BREAM = fish("brass_bream");
+    public static final RegistryObject<Item> BRASSZINO = fish("brasszino");
     // Fish without a mob of their own (drawn by the shared data fish), moved here from Quicreate in 2.20.0
     public static final RegistryObject<Item> GLASS_EEL = fish("glass_eel");
-    public static final RegistryObject<Item> FURRY_TROUT = fish("furry_trout");
-    public static final RegistryObject<Item> STONE_FISH = fish("stone_fish");
+    public static final RegistryObject<Item> FUR_BEARING_TROUT = fish("fur_bearing_trout");
+    public static final RegistryObject<Item> STONEFISH = fish("stonefish");
     public static final RegistryObject<Item> MUDSKIPPER = fish("mudskipper");
     public static final RegistryObject<Item> SANDSHARK = fish("sandshark");
     public static final RegistryObject<Item> RED_LAMPFISH = fish("red_lampfish");
@@ -87,18 +87,18 @@ public final class Registry {
                 .sized(0.5F, 0.35F).clientTrackingRange(4).build(name));
     }
 
-    public static final RegistryObject<EntityType<OreFish>> OBSIDIAN_FISH_MOB = fishMob("obsidian_fish");
-    public static final RegistryObject<EntityType<OreFish>> FERROFIN_MOB = fishMob("ferrofin");
-    public static final RegistryObject<EntityType<OreFish>> GILDED_CARP_MOB = fishMob("gilded_carp");
-    public static final RegistryObject<EntityType<OreFish>> ZINCRAY_MOB = fishMob("zincray");
+    public static final RegistryObject<EntityType<OreFish>> OBSIDMARLIN_MOB = fishMob("obsidmarlin");
+    public static final RegistryObject<EntityType<OreFish>> IRONPAIMA_MOB = fishMob("ironpaima");
+    public static final RegistryObject<EntityType<OreFish>> DORADO_MOB = fishMob("dorado");
+    public static final RegistryObject<EntityType<OreFish>> STURGINC_MOB = fishMob("sturginc");
     public static final RegistryObject<EntityType<OreFish>> CUPRUM_EEL_MOB = fishMob("cuprum_eel");
-    public static final RegistryObject<EntityType<OreFish>> BRASS_BREAM_MOB = fishMob("brass_bream");
+    public static final RegistryObject<EntityType<OreFish>> BRASSZINO_MOB = fishMob("brasszino");
     /** One mob for every fish species without its own (data-pack and other mods' fish). */
     public static final RegistryObject<EntityType<IGoByJake.orefishfarm.entity.DataFish>> DATA_FISH_MOB = ENTITIES.register("data_fish",
             () -> EntityType.Builder.<IGoByJake.orefishfarm.entity.DataFish>of(IGoByJake.orefishfarm.entity.DataFish::new, MobCategory.WATER_AMBIENT)
                     .sized(0.5F, 0.35F).clientTrackingRange(4).build("data_fish"));
     public static final List<RegistryObject<EntityType<OreFish>>> FISH_MOBS =
-            List.of(OBSIDIAN_FISH_MOB, FERROFIN_MOB, GILDED_CARP_MOB, ZINCRAY_MOB, CUPRUM_EEL_MOB, BRASS_BREAM_MOB);
+            List.of(OBSIDMARLIN_MOB, IRONPAIMA_MOB, DORADO_MOB, STURGINC_MOB, CUPRUM_EEL_MOB, BRASSZINO_MOB);
 
     // What they make
     public static final RegistryObject<Item> OBSIDIAN_SCALE = item("obsidian_scale");
@@ -160,12 +160,12 @@ public final class Registry {
     }
 
     static {
-        egg("obsidian_fish", OBSIDIAN_FISH_MOB, 0x2E1F4F, 0xB67CFF);
-        egg("ferrofin", FERROFIN_MOB, 0xB4B4B4, 0x6F6F6F);
-        egg("gilded_carp", GILDED_CARP_MOB, 0xF2C230, 0xE5532A);
-        egg("zincray", ZINCRAY_MOB, 0x9AA9B5, 0xEEF5FA);
+        egg("obsidmarlin", OBSIDMARLIN_MOB, 0x2E1F4F, 0xB67CFF);
+        egg("ironpaima", IRONPAIMA_MOB, 0xB4B4B4, 0x6F6F6F);
+        egg("dorado", DORADO_MOB, 0xF2C230, 0xE5532A);
+        egg("sturginc", STURGINC_MOB, 0x9AA9B5, 0xEEF5FA);
         egg("cuprum_eel", CUPRUM_EEL_MOB, 0xD4683F, 0x4FB59A);
-        egg("brass_bream", BRASS_BREAM_MOB, 0xD9A944, 0x8A6A1F);
+        egg("brasszino", BRASSZINO_MOB, 0xD9A944, 0x8A6A1F);
     }
 
     // Tanks
@@ -213,7 +213,7 @@ public final class Registry {
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.orefishfarm"))
-            .icon(() -> new ItemStack(FERROFIN.get()))
+            .icon(() -> new ItemStack(IRONPAIMA.get()))
             .displayItems((params, out) -> {
                 // Every stack once: the tab throws on a repeat (same item and tag).
                 java.util.Set<String> seen = new java.util.HashSet<>();

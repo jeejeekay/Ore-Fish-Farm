@@ -2,7 +2,7 @@
   "item": "orefishfarm:shell_sinker",
   "bonuses": [
     {
-      "fish": "orefishfarm:stone_fish",
+      "fish": "orefishfarm:stonefish",
       "chance": 0.09,
       "liquid": "water"
     },
@@ -12,7 +12,7 @@
       "liquid": "water"
     },
     {
-      "fish": "orefishfarm:zincray",
+      "fish": "orefishfarm:sturginc",
       "chance": 0.03,
       "liquid": "water"
     }

@@ -26,7 +26,7 @@ import java.util.List;
  * Works anywhere a recipe reads a normal ingredient (crafting, Create, other mods). Every field but "type" is optional:
  * <pre>
  * { "type": "orefishfarm:fish",
- *   "species": "orefishfarm:ferrofin"  or  "#orefishfarm:ore_fish",   (any fish when left out)
+ *   "species": "orefishfarm:ironpaima"  or  "#orefishfarm:ore_fish",   (any fish when left out)
  *   "genes": ["orefishfarm:mutagenic"],      the fish must have all of these
  *   "none_of": ["somemod:gene"],             and none of these
  *   "habitat": "orefishfarm:heated" }        and live in this habitat

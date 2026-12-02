@@ -5,8 +5,8 @@
   32
  ],
  "textures": {
-  "t": "orefishfarm:item/fish/stone_fish",
-  "particle": "orefishfarm:item/fish/stone_fish"
+  "t": "orefishfarm:item/fish/stonefish",
+  "particle": "orefishfarm:item/fish/stonefish"
  },
  "elements": [
   {

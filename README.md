@@ -3,7 +3,7 @@
 Forge 1.20.1. Ore fish you keep in tanks.
 
 - **Fish Tank**: one fish + fish food. One piece of food feeds one fish for 4 minutes. Every 20 seconds of eating is a bite, and each bite rolls the fish's product chance (scales, teeth). One output slot: pipe it out.
-- **Rarity tiers** (chance per bite): common 90% (Obsidian Fish), uncommon 75% (Ferrofin, Zincray, Cuprum Eel), rare 60% (Gilded Carp, Brass Bream). Rarer tiers for new fish: epic 45%, legendary 25%, mythic 10%.
+- **Rarity tiers** (chance per bite): common 90% (Obsidmarlin), uncommon 75% (Ironpaima, Sturginc, Cuprum Eel), rare 60% (Dorado, Brasszino). Rarer tiers for new fish: epic 45%, legendary 25%, mythic 10%.
 - **Breeding** (switch in the tank screen): pairs sometimes breed on a bite. Same fish -> a baby (breed_chance); different fish -> a crossbreed if a breeding file pairs them (and their genes match it). A baby takes a free fish slot, shows `*` until you hover it, and only comes out when you click it holding its habitat's bucket (water bucket, lava bucket, or an empty bucket for void fish). No free slot, no baby.
 - **Stats** (each 0-1, shown as bars once a fish is in a bucket): Yield (product chance), Hunger (how fast it eats; the tank eats at all its fish's combined rate), Charge (FE). 0.5 is normal; 0 = half, 1 = 1.5x. Babies take each stat from a parent, nudged a little.
 - **Genes** (at most 3, just names): only breeding files and recipes read them. A baby starts with its species' genes, then gets the parents' in turn (A1, B1, A2, B2, A3, B3) at 50% each until it has 3.

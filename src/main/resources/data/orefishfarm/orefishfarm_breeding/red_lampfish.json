@@ -1,7 +1,7 @@
 {
   "parents": [
     "orefishfarm:glass_eel",
-    "orefishfarm:ferrofin"
+    "orefishfarm:ironpaima"
   ],
   "traits": [
     "orefishfarm:charged"

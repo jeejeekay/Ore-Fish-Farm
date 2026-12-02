@@ -1,0 +1,10 @@
+{
+  "parents": [
+    "orefishfarm:cuprum_eel",
+    "orefishfarm:sturginc"
+  ],
+  "traits": [
+    "orefishfarm:hot_blooded"
+  ],
+  "result": "orefishfarm:brasszino"
+}
