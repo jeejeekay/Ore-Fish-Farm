@@ -512,6 +512,7 @@ public final class FishData {
         loaded = true;
         // JEI may already have built its lists before this arrived (on a server): give it the tank pages now.
         if (net.minecraftforge.fml.ModList.get().isLoaded("jei")) IGoByJake.orefishfarm.compat.jei.OreFishJei.lateRecipes();
+        if (net.minecraftforge.fml.ModList.get().isLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.rei.OreFishRei.lateRecipes();
     }
 
     /** The fish a stack is or carries: a plain fish item, a Fish Bucket, or another mod's fish bucket. */

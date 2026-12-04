@@ -77,13 +77,13 @@ public final class ClientSetup {
                 return FishData.habitat(t.habitat()).color();
             }
             return WATER;
-        }, Registry.FISH_TANK.get(), Registry.BREEDING_TANK.get(), Registry.POWER_TANK.get());
+        }, Registry.FISH_TANK.get());
         event.register((state, level, pos, tint) -> tint == 0 ? WATER : -1, Registry.PIPE_TANK.get());
     }
 
     @SubscribeEvent
     public static void onItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tint) -> tint == 0 ? WATER : -1,
-                Registry.FISH_TANK.get(), Registry.BREEDING_TANK.get(), Registry.POWER_TANK.get(), Registry.PIPE_TANK.get());
+                Registry.FISH_TANK.get(), Registry.PIPE_TANK.get());
     }
 }

@@ -3,6 +3,8 @@ package IGoByJake.orefishfarm.compat.jei;
 import IGoByJake.orefishfarm.OreFishFarm;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.data.FishData;
+import IGoByJake.orefishfarm.compat.RecipeText;
+import IGoByJake.orefishfarm.compat.TankRecipes;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.RecipeType;
@@ -26,7 +28,7 @@ public class OreFishJei implements IModPlugin {
     public static final RecipeType<TankRecipes.Product> PRODUCT = RecipeType.create(OreFishFarm.MODID, "fish_tank", TankRecipes.Product.class);
     public static final RecipeType<TankRecipes.Breeding> BREEDING = RecipeType.create(OreFishFarm.MODID, "breeding_tank", TankRecipes.Breeding.class);
     public static final RecipeType<TankRecipes.Power> POWER = RecipeType.create(OreFishFarm.MODID, "power_tank", TankRecipes.Power.class);
-    public static final RecipeType<TackleCategory.Page> TACKLE = RecipeType.create(OreFishFarm.MODID, "tackle", TackleCategory.Page.class);
+    public static final RecipeType<RecipeText.TacklePage> TACKLE = RecipeType.create(OreFishFarm.MODID, "tackle", RecipeText.TacklePage.class);
     private static boolean tackleAdded;
 
     private static IJeiRuntime runtime;
@@ -45,16 +47,7 @@ public class OreFishJei implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration reg) {
-        info(reg, Registry.FISH_TANK.get(), "fish_tank");
-        info(reg, Registry.DYNAMO_COIL.get(), "dynamo_coil");
-        info(reg, Registry.BRINE_FLAKES.get(), "habitat_food");
-        info(reg, Registry.EMBER_PELLETS.get(), "habitat_food");
-        info(reg, Registry.VOID_FLAKES.get(), "habitat_food");
-        info(reg, Registry.FISH_BONE.get(), "fish_bone");
-        info(reg, Registry.LAVA_ROD.get(), "lava_rod");
-        info(reg, Registry.FISH_BUCKET.get(), "fish_bucket");
-        info(reg, Registry.VOID_ROD.get(), "void_rod");
-        info(reg, IGoByJake.orefishfarm.voidliquid.VoidLiquid.BUCKET.get(), "void_bucket");
+        RecipeText.infoPages().forEach((item, key) -> info(reg, item, key));
         added = FishData.loaded();
         if (!added) return;
         reg.addRecipes(PRODUCT, TankRecipes.products());
@@ -104,10 +97,7 @@ public class OreFishJei implements IModPlugin {
         var pages = TackleCategory.pages();
         runtime.getRecipeManager().addRecipes(TACKLE, pages);
         // An info page on each fish that needs tackle: "Needs the Squid Spinner on the rod: Water · 6%".
-        java.util.Map<net.minecraft.world.item.Item, List<net.minecraft.network.chat.FormattedText>> lines = new java.util.LinkedHashMap<>();
-        for (TackleCategory.Page p : pages)
-            lines.computeIfAbsent(p.bonus().fish(), k -> new ArrayList<>(List.of(net.minecraft.network.chat.Component.translatable("jei.orefishfarm.info.fishing"))))
-                    .add(net.minecraft.network.chat.Component.translatable("jei.orefishfarm.info.needs_tackle", p.tackle().getHoverName(), TackleCategory.where(p.bonus())));
+        var lines = RecipeText.tackleInfo(pages);
         List<mezz.jei.api.recipe.vanilla.IJeiIngredientInfoRecipe> infos = new ArrayList<>();
         var im = runtime.getIngredientManager();
         lines.forEach((fish, text) -> im.createTypedIngredient(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, new ItemStack(fish))

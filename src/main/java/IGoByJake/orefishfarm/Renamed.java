@@ -20,6 +20,7 @@ import java.util.Set;
  *       {@code brass_bream} {@code brasszino}, {@code furry_trout} {@code fur_bearing_trout}, {@code stone_fish}
  *       {@code stonefish} (and their mobs and spawn eggs).</li>
  * </ul>
+ * Also the test builds' old Breeding and Power Tanks (blocks and items) load as Fish Tanks.
  * Saved items and mobs remap through missing mappings; species names saved inside fish buckets and data fish are
  * read through {@link #fix}.
  */
@@ -37,6 +38,9 @@ public final class Renamed {
             "brass_bream", "brasszino",
             "furry_trout", "fur_bearing_trout",
             "stone_fish", "stonefish");
+
+    /** Pre-1.0 test-build Breeding and Power Tanks (blocks and items): now plain Fish Tanks. */
+    static final Set<String> OLD_TANKS = Set.of("breeding_tank", "power_tank");
 
     private Renamed() {}
 
@@ -73,6 +77,10 @@ public final class Renamed {
         remap(event, ForgeRegistries.Keys.ITEMS, ForgeRegistries.ITEMS, "quicreate");
         remap(event, ForgeRegistries.Keys.ITEMS, ForgeRegistries.ITEMS, OreFishFarm.MODID);
         remap(event, ForgeRegistries.Keys.ENTITY_TYPES, ForgeRegistries.ENTITY_TYPES, OreFishFarm.MODID);
+        for (var m : event.getMappings(ForgeRegistries.Keys.ITEMS, OreFishFarm.MODID))
+            if (OLD_TANKS.contains(m.getKey().getPath())) m.remap(Registry.FISH_TANK.get().asItem());
+        for (var m : event.getMappings(ForgeRegistries.Keys.BLOCKS, OreFishFarm.MODID))
+            if (OLD_TANKS.contains(m.getKey().getPath())) m.remap(Registry.FISH_TANK.get());
     }
 
     private static <T> void remap(MissingMappingsEvent event, net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> key,

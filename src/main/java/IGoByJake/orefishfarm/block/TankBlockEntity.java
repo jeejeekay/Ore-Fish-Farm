@@ -338,15 +338,6 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         return role() == TankRole.POWER ? (int) Math.min(Integer.MAX_VALUE, (long) Config.ENERGY_CAPACITY.get() * members().size()) : 0;
     }
 
-    /** Called by a legacy 1.x tank turning into this block. */
-    public void acceptLegacy(List<ItemStack> fishes, ItemStack food, ItemStack output, boolean lattice, int fe) {
-        for (int i = 0; i < Math.min(FISH, fishes.size()); i++) this.fish.setStackInSlot(i, FishData.wrapLegacy(fishes.get(i)));
-        if (!food.isEmpty()) drop(merge(FOOD_START, foodEnd(), food));
-        if (!output.isEmpty()) drop(merge(OUTPUT_START, outputEnd(), output));
-        this.energy = fe;
-        setChanged();
-    }
-
     private void drop(ItemStack s) {
         if (!s.isEmpty() && this.level != null) Containers.dropItemStack(this.level, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 1, this.worldPosition.getZ() + 0.5, s);
     }

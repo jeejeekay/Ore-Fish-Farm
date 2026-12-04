@@ -18,6 +18,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import java.util.List;
+import IGoByJake.orefishfarm.compat.RecipeText;
+import IGoByJake.orefishfarm.compat.TankRecipes;
 
 /**
  * Layout shared by the three pages: fish slot(s) on the left, the food that runs the tank under them, an arrow,
@@ -61,34 +63,12 @@ public final class TankCategories {
             g.drawString(font, c, cx - font.width(c) / 2, y, 0xFF404040, false);
         }
 
-        protected static String pct(float chance) {
-            float p = chance * 100;
-            return p >= 10 || p == Math.round(p) ? String.valueOf(Math.round(p)) : String.format("%.1f", p);
-        }
+        protected static String pct(float chance) { return RecipeText.pct(chance); }
     }
 
     // ---- Fish Tank: fish (+ food) -> product, every growth timer
     static class ProductCategory extends Base<TankRecipes.Product> {
-        /** "Needs gene: ..." and "Fed: ..." where the entry asks for them. */
-        static List<Component> dropNotes(TankRecipes.Product r) {
-            List<Component> out = new java.util.ArrayList<>();
-            var d = r.drop();
-            if (!d.traits().isEmpty()) {
-                net.minecraft.network.chat.MutableComponent c = Component.translatable("jei.orefishfarm.needs_genes");
-                for (int i = 0; i < d.traits().size(); i++) {
-                    var gene = d.traits().get(i);
-                    c.append(i == 0 ? " " : ", ").append(IGoByJake.orefishfarm.data.FishGenes.geneName(gene).copy()
-                            .withStyle(st -> st.withColor(IGoByJake.orefishfarm.data.FishGenes.color(gene))));
-                }
-                out.add(c);
-            }
-            if (d.food() != null) {
-                Component food = d.food().startsWith("#") ? Component.literal(d.food())
-                        : new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(d.food()))).getHoverName();
-                out.add(Component.translatable("jei.orefishfarm.needs_food", food));
-            }
-            return out;
-        }
+        static List<Component> dropNotes(TankRecipes.Product r) { return RecipeText.dropNotes(r); }
 
         ProductCategory(IGuiHelper gui) { super(gui, Registry.FISH_TANK.get()); }
 
@@ -107,8 +87,7 @@ public final class TankCategories {
         @Override
         public void draw(TankRecipes.Product r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
             this.arrow.draw(g, 54, 8);
-            String secs = new java.text.DecimalFormat("0.#").format(r.growthTicks() / 20.0);
-            centred(g, Component.translatable("jei.orefishfarm.per_food", secs), W / 2, 30);
+            centred(g, RecipeText.growth(r), W / 2, 30);
             if (r.drop() != null) { // the first condition on the page; all of them in the tooltip
                 List<Component> notes = dropNotes(r);
                 if (!notes.isEmpty()) centred(g, notes.get(0), W / 2, 42);
@@ -137,17 +116,8 @@ public final class TankCategories {
         public void draw(TankRecipes.Breeding r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
             g.drawString(net.minecraft.client.Minecraft.getInstance().font, "+", 27, 12, 0xFF404040, false);
             this.arrow.draw(g, 58, 8);
-            centred(g, Component.translatable(r.hybrid() ? "jei.orefishfarm.hybrid" : r.results().size() > 1 ? "jei.orefishfarm.mixed" : "jei.orefishfarm.baby", pct(r.chance())), W / 2, 30);
-            if (!r.genes().isEmpty()) {
-                // the genes the baby must inherit, each in its gene colour
-                net.minecraft.network.chat.MutableComponent needs = Component.translatable("jei.orefishfarm.needs_genes");
-                for (int i = 0; i < r.genes().size(); i++) {
-                    var gene = r.genes().get(i);
-                    needs.append(i == 0 ? " " : ", ").append(IGoByJake.orefishfarm.data.FishGenes.geneName(gene).copy()
-                            .withStyle(s -> s.withColor(IGoByJake.orefishfarm.data.FishGenes.color(gene))));
-                }
-                centred(g, needs, W / 2, 42);
-            }
+            centred(g, RecipeText.breedLine(r), W / 2, 30);
+            if (!r.genes().isEmpty()) centred(g, RecipeText.genes(r.genes()), W / 2, 42); // the genes the baby must inherit
         }
     }
 

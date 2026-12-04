@@ -14,8 +14,6 @@
   "item.orefishfarm.copper_tooth": "Copper Tooth",
   "item.orefishfarm.fish_food": "Fish Food",
   "block.orefishfarm.fish_tank": "Fish Tank",
-  "block.orefishfarm.breeding_tank": "Breeding Tank (old)",
-  "block.orefishfarm.power_tank": "Power Tank (old)",
   "tooltip.orefishfarm.power_fish": "Power fish: makes FE in a power tank",
   "tooltip.orefishfarm.hybrid_fish": "Hybrid: only from breeding",
   "gui.orefishfarm.food_left": "Food left: %s%%",

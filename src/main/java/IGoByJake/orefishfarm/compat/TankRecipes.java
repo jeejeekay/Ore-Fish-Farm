@@ -1,4 +1,4 @@
-package IGoByJake.orefishfarm.compat.jei;
+package IGoByJake.orefishfarm.compat;
 
 import IGoByJake.orefishfarm.data.FishData;
 import net.minecraft.world.item.ItemStack;
@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** The JEI entries, read from FishData (numbers already include the config). */
+/** The recipe-viewer (JEI and REI) entries, read from FishData (numbers already include the config). */
 public final class TankRecipes {
     private TankRecipes() {}
 

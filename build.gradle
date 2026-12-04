@@ -114,6 +114,8 @@ repositories {
     // JEI (optional: the tank pages only load when JEI is installed)
     maven { url = "https://maven.blamejared.com/" }
     maven { url = "https://modmaven.dev" }
+    maven { url = "https://maven.shedaniel.me/" }      // REI (optional compat, compile only)
+    maven { url = "https://maven.architectury.dev/" }
 }
 
 dependencies {
@@ -122,6 +124,10 @@ dependencies {
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.20.0.130")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.20.0.130")
     runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.20.0.130")
+    // REI: compile against it only; players who use REI get the pages from compat/rei.
+    compileOnly(fg.deobf("me.shedaniel:RoughlyEnoughItems-forge:12.1.785")) { transitive = false }
+    compileOnly(fg.deobf("dev.architectury:architectury-forge:9.2.14")) { transitive = false }
+    compileOnly("me.shedaniel.cloth:basic-math:0.6.1") { transitive = false }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

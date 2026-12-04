@@ -140,6 +140,7 @@ public final class Tackle {
         bonuses = s.data();
         loaded = true;
         if (net.minecraftforge.fml.ModList.get().isLoaded("jei")) IGoByJake.orefishfarm.compat.jei.OreFishJei.lateTackle();
+        if (net.minecraftforge.fml.ModList.get().isLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.rei.OreFishRei.lateTackle();
     }
 
     public static List<Bonus> bonusesOf(ItemStack tackle) {
