@@ -15,7 +15,7 @@ import java.util.Set;
  * <ul>
  *   <li>Fish and products that moved here from Quicreate (2.20.0): {@code quicreate:<id>} loads as
  *       {@code orefishfarm:<id>}.</li>
- *   <li>Fish ids renamed to match their names (2.30.0): {@code obsidian_fish} is now {@code obsidmarlin},
+ *   <li>Fish ids renamed to match their names (before the 1.0.0 release): {@code obsidian_fish} is now {@code obsidmarlin},
  *       {@code ferrofin} {@code ironpaima}, {@code gilded_carp} {@code dorado}, {@code zincray} {@code sturginc},
  *       {@code brass_bream} {@code brasszino}, {@code furry_trout} {@code fur_bearing_trout}, {@code stone_fish}
  *       {@code stonefish} (and their mobs and spawn eggs).</li>
@@ -28,7 +28,7 @@ public final class Renamed {
     static final Set<String> FROM_QUICREATE = Set.of("glass_eel", "glass_tooth", "furry_trout", "stone_fish", "pebbled_scale",
             "mudskipper", "mud_blob", "sandshark", "sandy_teeth", "red_lampfish");
 
-    /** Old fish id paths (2.29.0 and before) to the new ones. */
+    /** Old fish id paths (test builds before 1.0.0) to the new ones. */
     static final Map<String, String> RENAMED = Map.of(
             "obsidian_fish", "obsidmarlin",
             "ferrofin", "ironpaima",

@@ -11,7 +11,7 @@ Forge 1.20.1. Ore fish you keep in tanks.
 - Hoppers, pipes and funnels: fish and food go in, only the output comes out.
 
 ## Adding fish with a datapack
-- `data/<ns>/orefishfarm_fish/<name>.json`: `{"fish": id, "product": {"item": id, "count": n}, "product_chance": 0.75, "breed_chance": 0.08, "power": 0}`
+- `data/<ns>/orefishfarm_fish/<name>.json`: `{"fish": id, "product": {"item": id, "count": n}, "breed_time": 180, "power": 0}` (a fish drops its product every growth timer while it eats: 20 seconds, or set per fish in the config's `[growth]` section)
 - `data/<ns>/orefishfarm_breeding/<name>.json`: `{"parents": [a, {"species": b, "genes": ["orefishfarm:mutagenic"]}], "requires": [gene...], "result": {"item": id}, "chance": 0.04}` (a parent can be an id or an object that also needs genes; `requires`: genes either parent must have)
 - **Genes:** a gene is an item tag in a `genes/` folder: `data/<ns>/tags/items/genes/<gene>.json` lists the species born with it (`orefishfarm:genes/mutagenic` ships empty). Optional colour: `data/<ns>/orefishfarm_gene/<gene>.json` `{"color": "#C040C0"}`; name: lang key `gene.<ns>.<gene>`.
 - **Recipe ingredient** `{"type": "orefishfarm:fish", "species": id or "#tag", "genes": [...], "none_of": [...], "habitat": id}` (all optional): a live fish with those genes, in any recipe.

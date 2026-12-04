@@ -52,10 +52,10 @@ import java.util.Set;
  *
  * <p>Food: one timer for the whole aquarium. A piece of food lasts its ticks divided by how hungry the eating fish
  * are together (each fish's Hunger stat, 1 for an average fish), so the aquarium eats at their combined rate.
- * While food is being eaten a second timer counts bites: every {@code biteTicks} every eating fish rolls once, so N
- * fish use food and make scales exactly like N separate tanks, and how long food lasts never changes how often they
- * roll. Power fish in a power tank make FE every tick food is burning. Yield and Charge scale each fish's product
- * chance and FE.
+ * While food is being eaten each fish runs its own growth timer (config [growth], 20 seconds unless set for that
+ * fish) and drops its product each time it runs out, so N fish make products exactly like N separate tanks, and how
+ * long food lasts never changes how often they drop. Power fish in a power tank make FE every tick food is burning.
+ * Yield and Charge scale each fish's products and FE. Breeding counts down on the aquarium's bite ({@link #BITE}).
  *
  * <p>Breeding (while switched on): pairs sometimes breed on a bite. A baby needs a free fish slot; it swims in the
  * tank as a newborn and only comes out when scooped with its habitat's bucket (see FishGenes).
@@ -464,12 +464,12 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
                 this.energyPart = fe - rate;
                 this.energy = (int) Math.min(energyCapacity(), (long) this.energy + rate);
             }
-            // Each fish sheds on its own timer (a bite, give or take the jitter), started at a random point.
+            // Each fish drops on its own growth timer (give or take the jitter), started at a random point.
             if (!power) for (FishRef f : eaters) {
                 int[] t = f.be.shedTimer;
-                if (t[f.slot] < 0) t[f.slot] = 1 + this.level.random.nextInt(biteLength());
+                if (t[f.slot] < 0) t[f.slot] = 1 + this.level.random.nextInt(growthLength(f));
                 if (--t[f.slot] <= 0) {
-                    t[f.slot] = biteLength();
+                    t[f.slot] = growthLength(f);
                     shed(f);
                 }
             }
@@ -597,13 +597,13 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     /**
-     * One fish sheds: Yield above 1x makes more (the product chance x the Yield factor is how many products on
-     * average: 2.25 = two, plus a 25% chance of a third). If the output is full, the rest is wasted.
+     * One fish drops: its Yield factor is how many products (2.25 = two, plus a 25% chance of a third; 0.75 = a 75%
+     * chance of one). If the output is full, the rest is wasted.
      */
     private void shed(FishRef f) {
         FishData.Fish d = FishData.fish(f.stack());
         if (d == null || !d.makesProduct()) return;
-        double expected = FishData.productChance(d) * FishGenes.factor(f.stack(), FishGenes.YIELD);
+        double expected = FishGenes.factor(f.stack(), FishGenes.YIELD);
         int count = (int) Math.floor(expected) + (this.level.random.nextDouble() < expected - Math.floor(expected) ? 1 : 0);
         for (int k = 0; k < count; k++) {
             if (!addOutput(FishData.productFor(d, this.level.random, f.stack(), this.burnItem)).isEmpty()) return;
@@ -614,10 +614,23 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     final int[] shedTimer = new int[FISH];
     { java.util.Arrays.fill(this.shedTimer, -1); }
 
-    /** One bite's length: biteTicks, give or take up to biteJitterTicks. */
+    /** Ticks between breeding checks (breeding timers count down by this much at a time). */
+    static final int BITE = 400;
+
+    /** One bite's length: {@link #BITE}, give or take up to the timer jitter. */
     private int biteLength() {
-        int j = Config.BITE_JITTER.get();
-        return Math.max(1, Config.BITE_TICKS.get() + (j <= 0 || this.level == null ? 0 : this.level.random.nextInt(2 * j + 1) - j));
+        return jitter(BITE);
+    }
+
+    /** One growth timer for this fish: its growth ticks, give or take up to the timer jitter. */
+    private int growthLength(FishRef f) {
+        FishData.Fish d = FishData.fish(f.stack());
+        return jitter(d == null ? Config.GROWTH_TICKS.get() : FishData.growthTicks(d));
+    }
+
+    private int jitter(int ticks) {
+        int j = Config.TIMER_JITTER.get();
+        return Math.max(1, ticks + (j <= 0 || this.level == null ? 0 : this.level.random.nextInt(2 * j + 1) - j));
     }
 
     /** Ticks left on each fish slot's breeding timer (-1 = not started; not saved, so it restarts on a reload). */

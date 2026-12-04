@@ -44,7 +44,8 @@ import java.util.Map;
  *                               Pair it with "products" entries that need those genes (see barkacuda.json).
  *     "product_tag": "orefishfarm:bark_scales",   optional: shed a random item of this tag instead (product = the count
  *                                                 and what shows when the tag is empty)
- *     "product_chance": 0.75,   chance per bite (every biteTicks of eating) in a Fish Tank
+ *                               A fish in a Fish Tank drops its product every growth timer while it eats (config
+ *                               [growth]: 20 seconds unless set for that fish), times its Yield stat.
  *     "breed_time": 180,        seconds of eating between this fish's breeding tries (optional; config default 180).
  *                               0 = never breeds, except where a breeding recipe names it.
  *     "power": 30,              FE/tick while eating in a power tank (optional; 0 = not a power fish)
@@ -221,11 +222,11 @@ public final class FishData {
         return fish.isEmpty() ? null : shears.get(fish.getItem());
     }
 
-    public record Fish(Item item, ItemStack product, float productChance, float breedTime, int power, ResourceLocation habitat, @Nullable Item bucket, float heat) {
+    public record Fish(Item item, ItemStack product, int growthTicks, float breedTime, int power, ResourceLocation habitat, @Nullable Item bucket, float heat) {
         /** A power fish: a "power" in its file, or in #orefishfarm:power_fish (then {@link #TAG_POWER} FE/t). */
         public boolean makesPower() { return this.power > 0 || new ItemStack(this.item).is(IGoByJake.orefishfarm.FishItem.POWER_FISH); }
         public boolean makesHeat() { return this.heat > 0; }
-        public boolean makesProduct() { return !this.product.isEmpty() && this.productChance > 0; }
+        public boolean makesProduct() { return !this.product.isEmpty(); }
     }
 
     /** FE/t for a fish that is only in #orefishfarm:power_fish, with no "power" in its file. */
@@ -274,9 +275,9 @@ public final class FishData {
         return fromDisk ? (int) Math.round(base * Config.POWER.get()) : base;
     }
 
-    /** Chances after the config multipliers (synced copies already have them applied). */
-    public static float productChance(Fish f) {
-        return fromDisk ? (float) Math.min(1, f.productChance() * Config.PRODUCT_CHANCE.get()) : f.productChance();
+    /** Ticks between this fish's drops in a Fish Tank: config [growth] (synced copies carry the server's number). */
+    public static int growthTicks(Fish f) {
+        return fromDisk || f.growthTicks() <= 0 ? Config.growthTicks(f.item()) : f.growthTicks();
     }
 
     /** Ticks of eating between this fish's breeding tries (0 = it never tries). */
@@ -360,7 +361,7 @@ public final class FishData {
         for (Fish f : fish.values()) {
             buf.writeResourceLocation(ForgeRegistries.ITEMS.getKey(f.item()));
             buf.writeItem(f.product());
-            buf.writeFloat(productChance(f));
+            buf.writeVarInt(growthTicks(f));
             buf.writeFloat(f.breedTime());
             buf.writeVarInt(powerPerTick(f));
             buf.writeResourceLocation(f.habitat());
@@ -435,7 +436,8 @@ public final class FishData {
         for (int i = 0; i < n; i++) {
             Item item = ForgeRegistries.ITEMS.getValue(buf.readResourceLocation());
             ItemStack product = buf.readItem();
-            float pc = buf.readFloat(), bc = buf.readFloat();
+            int gt = buf.readVarInt();
+            float bc = buf.readFloat();
             int pw = buf.readVarInt();
             ResourceLocation hab = buf.readResourceLocation();
             Item bucket = buf.readBoolean() ? ForgeRegistries.ITEMS.getValue(buf.readResourceLocation()) : null;
@@ -452,7 +454,7 @@ public final class FishData {
                 dl.add(new Drop(di, w, food.isEmpty() ? null : food, readIds(buf)));
             }
             if (item != null && !dl.isEmpty()) dropsIn.put(item, dl);
-            Fish fish = new Fish(item, product, pc, bc, pw, hab, bucket, heat);
+            Fish fish = new Fish(item, product, gt, bc, pw, hab, bucket, heat);
             if (item != null) {
                 f.put(item, fish);
                 if (size != 1F) sc.put(item, size);
@@ -525,7 +527,7 @@ public final class FishData {
         Item own = speciesOfBucket(stack.getItem());
         if (own != null) {
             Fish o = byItem(own);
-            if (o != null) return o.bucket() != null ? o : new Fish(o.item(), o.product(), o.productChance(), o.breedTime(), o.power(), o.habitat(), stack.getItem(), o.heat());
+            if (o != null) return o.bucket() != null ? o : new Fish(o.item(), o.product(), o.growthTicks(), o.breedTime(), o.power(), o.habitat(), stack.getItem(), o.heat());
         }
         // Any other mob bucket (cod, axolotl, another mod's fish): a plain water fish with no product.
         if (stack.getItem() instanceof net.minecraft.world.item.MobBucketItem) {
@@ -737,7 +739,7 @@ public final class FishData {
                 }
                 ResourceLocation hab = o.has("habitat") ? new ResourceLocation(GsonHelper.getAsString(o, "habitat")) : WATER;
                 Item bucket = o.has("bucket") ? item(GsonHelper.getAsString(o, "bucket")) : null;
-                out.put(f, new Fish(f, product, GsonHelper.getAsFloat(o, "product_chance", 0.75F),
+                out.put(f, new Fish(f, product, 0,
                         breedTime(o), GsonHelper.getAsInt(o, "power", 0), hab, bucket,
                         GsonHelper.getAsFloat(o, "heat", 0F)));
                 if (o.has("scale")) scaleOut.put(f, Mth.clamp(GsonHelper.getAsFloat(o, "scale"), 0.25F, 4F));

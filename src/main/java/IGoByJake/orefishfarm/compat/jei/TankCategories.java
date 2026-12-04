@@ -67,13 +67,12 @@ public final class TankCategories {
         }
     }
 
-    // ---- Fish Tank: fish (+ food) -> product, X% per bite
+    // ---- Fish Tank: fish (+ food) -> product, every growth timer
     static class ProductCategory extends Base<TankRecipes.Product> {
-        /** "2 in 13 drops", then "Needs gene: ..." and "Fed: ..." where the entry asks for them. */
+        /** "Needs gene: ..." and "Fed: ..." where the entry asks for them. */
         static List<Component> dropNotes(TankRecipes.Product r) {
             List<Component> out = new java.util.ArrayList<>();
             var d = r.drop();
-            out.add(Component.translatable("jei.orefishfarm.drop_weight", d.weight(), r.totalWeight()));
             if (!d.traits().isEmpty()) {
                 net.minecraft.network.chat.MutableComponent c = Component.translatable("jei.orefishfarm.needs_genes");
                 for (int i = 0; i < d.traits().size(); i++) {
@@ -102,17 +101,17 @@ public final class TankCategories {
             // fish -> product, centred across the page
             b.addSlot(RecipeIngredientRole.INPUT, 28, 8).setBackground(this.slot, -1, -1).addItemStack(r.fish());
             var out = b.addSlot(RecipeIngredientRole.OUTPUT, 86, 8).setBackground(this.slot, -1, -1).addItemStacks(r.product());
-            if (r.drop() != null) out.addTooltipCallback((view, tips) -> tips.addAll(dropNotes(r)));
+            if (r.drop() != null && !dropNotes(r).isEmpty()) out.addTooltipCallback((view, tips) -> tips.addAll(dropNotes(r)));
         }
 
         @Override
         public void draw(TankRecipes.Product r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
             this.arrow.draw(g, 54, 8);
-            String secs = new java.text.DecimalFormat("0.#").format(IGoByJake.orefishfarm.Config.BITE_TICKS.get() / 20.0);
-            centred(g, Component.translatable("jei.orefishfarm.per_food", pct(r.chance()), secs), W / 2, 30);
-            if (r.drop() != null) { // the most important condition on the page; all of them in the tooltip
+            String secs = new java.text.DecimalFormat("0.#").format(r.growthTicks() / 20.0);
+            centred(g, Component.translatable("jei.orefishfarm.per_food", secs), W / 2, 30);
+            if (r.drop() != null) { // the first condition on the page; all of them in the tooltip
                 List<Component> notes = dropNotes(r);
-                centred(g, notes.size() > 1 ? notes.get(1) : notes.get(0), W / 2, 42);
+                if (!notes.isEmpty()) centred(g, notes.get(0), W / 2, 42);
             }
         }
     }

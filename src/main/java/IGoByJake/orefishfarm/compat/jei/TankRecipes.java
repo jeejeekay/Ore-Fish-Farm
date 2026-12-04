@@ -8,13 +8,13 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** The JEI entries, read from FishData (chances already include the config multipliers). */
+/** The JEI entries, read from FishData (numbers already include the config). */
 public final class TankRecipes {
     private TankRecipes() {}
 
-    /** drop / totalWeight: one entry of a fish's weighted "products" list (null for a plain product). */
-    public record Product(ItemStack fish, List<ItemStack> product, float chance, List<ItemStack> foods,
-                          @javax.annotation.Nullable FishData.Drop drop, int totalWeight) {}
+    /** drop: one entry of a fish's weighted "products" list (null for a plain product). growthTicks: ticks between drops. */
+    public record Product(ItemStack fish, List<ItemStack> product, int growthTicks, List<ItemStack> foods,
+                          @javax.annotation.Nullable FishData.Drop drop) {}
 
     /**
      * One breeding pair and what it can make. results: the baby species (one for a same-species pair, either parent's
@@ -37,15 +37,12 @@ public final class TankRecipes {
         for (FishData.Fish f : sorted()) {
             List<FishData.Drop> drops = FishData.drops(f);
             if (!drops.isEmpty()) { // one page per entry of a weighted list
-                for (FishData.Drop d : drops) {
-                    // Out of the entries a fish with exactly this entry's genes could also get.
-                    int total = drops.stream().filter(o -> d.traits().containsAll(o.traits())).mapToInt(FishData.Drop::weight).sum();
-                    out.add(new Product(FishData.bucketOf(f), List.of(d.item().copy()), FishData.productChance(f), foods, d, total));
-                }
+                for (FishData.Drop d : drops)
+                    out.add(new Product(FishData.bucketOf(f), List.of(d.item().copy()), FishData.growthTicks(f), foods, d));
                 // What it sheds when no entry is met (its product tag, or product), if no entry is always met.
                 if (f.makesProduct() && drops.stream().noneMatch(d -> d.traits().isEmpty() && d.food() == null))
-                    out.add(new Product(FishData.bucketOf(f), FishData.productChoices(f), FishData.productChance(f), foods, null, 0));
-            } else if (f.makesProduct()) out.add(new Product(FishData.bucketOf(f), FishData.productChoices(f), FishData.productChance(f), foods, null, 0));
+                    out.add(new Product(FishData.bucketOf(f), FishData.productChoices(f), FishData.growthTicks(f), foods, null));
+            } else if (f.makesProduct()) out.add(new Product(FishData.bucketOf(f), FishData.productChoices(f), FishData.growthTicks(f), foods, null));
         }
         return out;
     }
