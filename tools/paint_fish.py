@@ -253,20 +253,28 @@ def cuprum_eel():
     return 'cuprum_eel', 'cuprum_eel', paint
 
 
-# Glass Eel: clear glass - pale aqua, a white highlight along the top, a faint spine (keeps its own transparency)
+# Glass Eel: a slim, wavy eel of clear glass (its own shape, laid out like the Cuprum Eel's) - pale aqua, a white
+# highlight along the top, a faint spine, a dark dot eye; the body is a little see-through and the fins more so
 def glass_eel():
     glass = hexes('#4f8792', '#6aaab6', '#8cc8d0', '#b3e1e6', '#d7f0f2', '#f2fbfc')
     n1 = noise(71)
-    eye = (14.5, 9.5)
+    eye = (13.8, 8.08)
     def paint(p, n, e, face, s, t):
-        h = side_height(p, n, e); soft = (n1(*p, sc=1.2) - 0.5) * 0.15
-        if e['to'][0] >= 14.9 and is_eye(p, n, eye): return Sharp((28, 44, 52))
-        thin = e['from'][2] == e['to'][2]                                    # fins and tail
-        if thin: return pick(glass, 0.6 + soft + 0.2 * t)
-        tone = 0.45 + 0.4 * h + soft
-        if n[1] > 0: tone = 0.95
-        if n[2] != 0 and abs(p[1] - (e['from'][1] + e['to'][1]) / 2) < 0.28: tone = 0.25 + soft   # the spine
+        part = e['part']; h = side_height(p, n, e); soft = (n1(*p, sc=1.2) - 0.5) * 0.12
+        if part == 'head' and is_eye(p, n, eye, r=0.21): return Sharp((24, 38, 46))
+        if e['from'][2] == e['to'][2] or part.startswith('pectoral'):    # fins and tail fin
+            return pick(glass, 0.7 + soft + 0.15 * t)
+        tone = 0.4 + 0.45 * h + soft
+        if n[1] > 0: tone = 0.98
+        if n[1] < 0: tone = 0.55 + soft
+        if part in ('head', 'snout', 'jaw'): tone -= 0.08                # a touch more colour in the head
+        if n[2] != 0 and part.startswith(('body', 'tail_body')) and abs(h - 0.5) < 0.2: tone = 0.2 + soft   # the spine
         return pick(glass, tone)
+    def alpha(p, n, e):
+        if e['from'][2] == e['to'][2] or e['part'].startswith('pectoral'): return 130
+        return 225 if e['part'] in ('head', 'snout', 'jaw') else 200
+    paint.alpha = alpha
+    paint.fresh = True   # new UV layout: no mask from the old texture
     return 'glass_eel', 'glass_eel', paint
 
 
@@ -428,10 +436,16 @@ def eye_of(shape, old):
 
 if __name__ == '__main__':
     shape, tex, paint = FISH[sys.argv[1]]()
-    old = Image.open(f'{TEX}/{sys.argv[3] if len(sys.argv) > 3 else tex}.png').convert('RGBA')  # transparency mask
+    fresh = getattr(paint, 'fresh', False)   # a new shape/UV layout: paint every texel, transparency from paint.alpha
+    old = None if fresh else Image.open(f'{TEX}/{sys.argv[3] if len(sys.argv) > 3 else tex}.png').convert('RGBA')  # transparency mask
     out = sys.argv[2] if len(sys.argv) > 2 else f'{TEX}/{tex}.png'
     img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
     for px, py, p, n, e, face, s, t in fishtex.texels(shape):
-        if 0 <= px < 32 and 0 <= py < 32 and old.getpixel((px, py))[3]:
+        if not (0 <= px < 32 and 0 <= py < 32): continue
+        if fresh:
+            c = paint(p, n, e, face, s, t)
+            a = 255 if isinstance(c, Sharp) else (paint.alpha(p, n, e) if hasattr(paint, 'alpha') else 255)
+            img.putpixel((px, py), soft(paint, p, n, e, face, s, t) + (a,))
+        elif old.getpixel((px, py))[3]:
             img.putpixel((px, py), soft(paint, p, n, e, face, s, t) + (old.getpixel((px, py))[3],))
     img.save(out)
