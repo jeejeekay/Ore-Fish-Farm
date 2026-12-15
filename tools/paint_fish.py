@@ -75,11 +75,12 @@ def ironpaima():
             return pick(rust, 0.3 + soft + 0.2 * (1 - t)) if xn < 0.22 else pick(iron, 0.25 + soft + 0.2 * (1 - t))
         if 'fin' in part:
             return pick(iron, 0.25 + soft)
-        if part == 'head':
-            if is_eye(p, n, eye): return Sharp((22, 22, 24))
+        if part in ('head', 'mid'):                         # mid: the deep gill section behind the head
+            if part == 'head' and is_eye(p, n, eye): return Sharp((22, 22, 24))
             tone = 0.35 + 0.6 * (1 - h) + soft             # darker crown, pale throat
             if n[1] > 0: tone = 0.3 + soft
-            if n[0] > 0: tone = 0.5 + soft                 # snout
+            if part == 'head' and n[0] > 0: tone = 0.5 + soft   # snout
+            if part == 'mid' and n[2] != 0 and p[0] < 10.25 and n[1] == 0: tone -= 0.18   # gill cover edge
             return pick(iron, tone)
         # body: big painted scales, iron grey fading to rust toward the tail, pale belly
         tone = 0.3 + 0.65 * (1 - h) + soft
@@ -97,6 +98,10 @@ def ironpaima():
         if n[1] >= 0 and rust_amt > (0.55 if not edge else 0.85):
             return pick(rust, tone * 0.8 + 0.1)
         return pick(iron, tone)
+    def alpha(p, n, e):   # the tail narrows where it joins the body: its two corners there are see-through
+        return 0 if e['part'] == 'tail' and p[0] > 1.2 and (p[1] > 8.4 or p[1] < 6.5) else 255
+    paint.alpha = alpha
+    paint.fresh = True    # head and mid have their own texture spots now (they shared texels in the drawn texture)
     return 'ironpaima', 'ironpaima', paint
 
 
