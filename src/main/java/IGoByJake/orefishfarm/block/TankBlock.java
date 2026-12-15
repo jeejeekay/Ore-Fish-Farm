@@ -37,8 +37,8 @@ import java.util.List;
 
 /**
  * The one Fish Tank block. Kits change it in place: a habitat kit (water bucket, Heating Coil, Void Lens, or any
- * item a habitat file names) changes what it is filled with; a Dynamo Coil makes it a power tank (sneak-use with
- * an empty hand takes the coil back out). Tanks of the same habitat and role that touch join into one aquarium,
+ * item a habitat file names) changes what it is filled with; a Charge Harvester (id dynamo_coil) makes it a power tank
+ * (sneak-use with an empty hand takes it back out). Tanks of the same habitat and role that touch join into one aquarium,
  * up to 8x8x8; the six connection properties hide the glass and frame between joined blocks. Inside corners and
  * steps (where an aquarium turns inward, sideways or upward) get extra pieces from the block entity's model data
  * ({@link TankBlockEntity#extras}), so they don't multiply the block states.
