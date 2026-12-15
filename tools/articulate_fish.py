@@ -7,7 +7,7 @@ from the front's back edge, salmon-style (see client/FishRender). Run from the r
 - power (eels): power.json is left whole (other mods' fish use it); power_front / power_rear are new.
 Every box gets all six faces (joint faces show while the body swings)."""
 import json, os
-D = 'src/main/resources/assets/orefishfarm/models/fish_category/'
+D = 'forge/src/main/resources/assets/orefishfarm/models/fish_category/'
 def load(n): return json.load(open(D + n + '.json'))
 def save(n, m): json.dump(m, open(D + n + '.json', 'w'), indent=1)
 def f(uv): return {'texture': '#t', 'uv': uv}

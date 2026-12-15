@@ -9,7 +9,7 @@ import java.util.Set;
 /**
  * Offline check for {@link SwimPaths} (no Minecraft needed):
  * <pre>
- *   javac -d /tmp/sp src/main/java/IGoByJake/orefishfarm/client/SwimPaths.java tools/SwimPathsCheck.java
+ *   javac -d /tmp/sp forge/src/main/java/IGoByJake/orefishfarm/client/SwimPaths.java tools/SwimPathsCheck.java
  *   java -cp /tmp/sp IGoByJake.orefishfarm.client.SwimPathsCheck
  * </pre>
  * For named layouts and random aquariums, every swim style and several fish sizes, it samples each fish's loop

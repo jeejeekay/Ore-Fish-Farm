@@ -13,7 +13,7 @@ from PIL import Image
 sys.path.insert(0, 'tools')
 import fishtex
 
-TEX = 'src/main/resources/assets/orefishfarm/textures/item/fish'
+TEX = 'forge/src/main/resources/assets/orefishfarm/textures/item/fish'
 
 
 def hexes(*h): return [tuple(int(x[i:i + 2], 16) for i in (1, 3, 5)) for x in h]

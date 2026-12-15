@@ -2,7 +2,7 @@ import sys, os
 sys.path.insert(0, '/home/claude/ore-fish-farm/tools')
 from gen_fish_buckets import side, shrink, bucket
 from PIL import Image
-OFF = '/home/claude/ore-fish-farm/src/main/resources/assets/orefishfarm'
+OFF = '/home/claude/ore-fish-farm/forge/src/main/resources/assets/orefishfarm'
 REF = '/mnt/user-data/uploads/Quicreate/_vanilla_ref'
 QTEX = {'quicreate:item/fish/fur_bearing_trout': '/tmp/bk/qm/fur_bearing_trout.png', 'quicreate:item/fish/glass_eel': f'{REF}/quicreate_glass_eel_fish.png'}
 QMOD = {'quicreate:fish/fur_bearing_trout': '/tmp/bk/qm/fur_bearing_trout.json', 'quicreate:fish/fur_bearing_trout_tail': '/tmp/bk/qm/fur_bearing_trout_tail.json'}

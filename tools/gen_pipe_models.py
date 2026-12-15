@@ -33,7 +33,7 @@ Run from the repo root: python tools/gen_pipe_models.py
 import json, os, glob
 from PIL import Image
 
-ROOT = 'src/main/resources/assets/orefishfarm'
+ROOT = 'forge/src/main/resources/assets/orefishfarm'
 MD = ROOT + '/models/block/pipe'
 TX = ROOT + '/textures/block'
 os.makedirs(MD, exist_ok=True)

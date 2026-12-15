@@ -5,7 +5,7 @@ import java.util.*;
 
 /**
  * Checks TankGeometry on test aquariums. Compile and run from the repo root:
- *   javac -d /tmp/tg src/main/java/IGoByJake/orefishfarm/block/TankGeometry.java tools/TankGeometryCheck.java
+ *   javac -d /tmp/tg forge/src/main/java/IGoByJake/orefishfarm/block/TankGeometry.java tools/TankGeometryCheck.java
  *   java -cp /tmp/tg TankGeometryCheck
  * Checks, in world space over the whole aquarium:
  *   pairs     every glass face with water in front of it has the water's face on the same plane, facing back
