@@ -1,4 +1,4 @@
-"""The Sturginc (sturgeon shape) and Dorada (mahi-mahi shape). Run: python tools/fish_shapes.py <assets/orefishfarm> <preview dir>"""
+"""The Sturgzinc (sturgeon shape) and Dorada (mahi-mahi shape). Run: python tools/fish_shapes.py <assets/orefishfarm> <preview dir>"""
 import math, random, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from gen_fish_shape import build, side_view, sprite
@@ -18,7 +18,7 @@ def inside(poly, x, y):
         if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
     return c
 
-# ---------------------------------------------------------------- Sturginc: a sturgeon in zinc
+# ---------------------------------------------------------------- Sturgzinc: a sturgeon in zinc
 st_body = [
     dict(name='body_front', role='body', **{'from': [8, 6.2, 6.9], 'to': [12, 9.2, 9.1]}, faces=ALL),
     dict(name='body_rear', role='body', **{'from': [3.6, 6.6, 7.2], 'to': [8, 8.8, 8.8]}, faces=['north', 'south', 'up', 'down', 'west']),
@@ -101,8 +101,8 @@ def dd_paint(role, f, x, y, z):
     return c
 
 for shape, fish, body, tail, paint, credit in (
-        ('sturgeon', 'sturginc', st_body, st_tail, st_paint, 'sturgeon (long, bony scutes, shovel snout, upturned tail)'),
-        ('mahi', 'dorada', dd_body, dd_tail, dd_paint, 'mahi-mahi (big square head, tapering body, full-length dorsal fin, forked tail)')):
+        ('sturgzinc', 'sturgzinc', st_body, st_tail, st_paint, 'sturgeon (long, bony scutes, shovel snout, upturned tail)'),
+        ('dorado', 'dorado', dd_body, dd_tail, dd_paint, 'mahi-mahi (big square head, tapering body, full-length dorsal fin, forked tail)')):
     cred = (f"Jake's Ore Fish Farm: shared '{shape}' fish model, a {credit}; side view, head toward +x. A fish uses it with its own "
             f"texture: {{\"parent\": \"orefishfarm:fish_category/{shape}\", \"textures\": {{\"t\": ..., \"particle\": ...}}}}")
     tex = build(shape, body, tail, paint, cred, f'{A}/models/fish_category', f'{A}/textures/item/fish/{fish}.png', f'orefishfarm:item/fish/{fish}')

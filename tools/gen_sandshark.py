@@ -1,4 +1,4 @@
-"""The 'shark' shared shape (replaces the old 'ray'; Quicreate's Sandshark): a nurse shark. Broad flat head with
+"""The 'sandshark' shared shape (replaces the old 'ray'; Quicreate's Sandshark): a nurse shark. Broad flat head with
 barbels and small eyes, stocky body, big flat pectorals, two dorsal fins set far back, a long upper tail lobe.
 Articulated: shark_front (head, front body, pectorals) holds still, shark (rear body and fins) swings.
 Sandy tan with pale speckles, cream belly.
@@ -78,19 +78,19 @@ def paint(role, f, x, y, z):
     if f in SIDES and t > 0.35 and any((x - sx) ** 2 + (y - sy) ** 2 < 0.035 for sx, sy in SPECKS): c = SPECK
     return c
 
-cred = ("Jake's Ore Fish Farm: shared 'shark' fish model (nurse shark: broad flat head, barbels, two rear dorsals, long "
+cred = ("Jake's Ore Fish Farm: shared 'sandshark' fish model (nurse shark: broad flat head, barbels, two rear dorsals, long "
         "upper tail lobe); side view, head toward +x. Articulated: shark_front holds still, shark swings. A fish uses "
         "it with its own texture via fish/<fish>.json (parent shark), <fish>_front.json (parent shark_front) and "
         "<fish>_tail.json (parent shark_tail).")
 os.makedirs(f'{QC}/textures/item/fish', exist_ok=True)
 D = f'{OFF}/models/fish_category'
-tex = build('shark', body, tail, paint, cred, D, f'{QC}/textures/item/fish/sandshark.png', 'quicreate:item/fish/sandshark')
-m = json.load(open(f'{D}/shark.json'))
+tex = build('sandshark', body, tail, paint, cred, D, f'{QC}/textures/item/fish/sandshark.png', 'quicreate:item/fish/sandshark')
+m = json.load(open(f'{D}/sandshark.json'))
 front = {k: v for k, v in m.items() if k != 'elements'}
 front['elements'] = [e for e in m['elements'] if e['name'] in FRONT]
 m['elements'] = [e for e in m['elements'] if e['name'] not in FRONT]
-json.dump(front, open(f'{D}/shark_front.json', 'w'), indent=1)
-json.dump(m, open(f'{D}/shark.json', 'w'), indent=1)
+json.dump(front, open(f'{D}/sandshark_front.json', 'w'), indent=1)
+json.dump(m, open(f'{D}/sandshark.json', 'w'), indent=1)
 side = side_view(body, tail, paint)
 side.save(f'{PREV}/sandshark_side.png')
 sp = sprite(side); sp.save(f'{QC}/textures/item/sandshark.png')

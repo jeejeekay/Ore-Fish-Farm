@@ -1,7 +1,7 @@
 {
- "parent": "orefishfarm:fish_category/mahi",
+ "parent": "orefishfarm:fish_category/dorado",
  "textures": {
-  "t": "orefishfarm:item/fish/dorada",
-  "particle": "orefishfarm:item/fish/dorada"
+  "t": "orefishfarm:item/fish/dorado",
+  "particle": "orefishfarm:item/fish/dorado"
  }
 }

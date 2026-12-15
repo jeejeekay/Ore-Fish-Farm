@@ -1,4 +1,4 @@
-"""The 'moray' shared shape (Ore Fish Farm's Cuprum Eel): a moray eel, long and thick, small head with an open
+"""The 'cuprum_eel' shared shape (Ore Fish Farm's Cuprum Eel): a moray eel, long and thick, small head with an open
 toothy mouth and a raised snout, one long fin running along the back into the tail and along the belly behind the
 middle. Copper with a darker reticulated pattern and verdigris speckles, in the newer generated style.
 Articulated: moray_front (head and fore body) holds still, moray (the rest) swings, moray_tail wags.
@@ -68,19 +68,19 @@ def paint(role, f, x, y, z):
     if f == 'up': c = mix(c, COPPER_D, 0.35)
     return c
 
-cred = ("Jake's Ore Fish Farm: shared 'moray' fish model (moray eel: thick body, toothy jaw, one long fin along the "
+cred = ("Jake's Ore Fish Farm: shared 'cuprum_eel' fish model (moray eel: thick body, toothy jaw, one long fin along the "
         "back); side view, head toward +x. Articulated: moray_front holds still, moray swings, moray_tail wags. "
         "A fish uses it via fish/<fish>.json (parent moray), <fish>_front.json and <fish>_tail.json.")
 D = f'{OFF}/models/fish_category'
-tex = build('moray', body, tail, paint, cred, D, f'{OFF}/textures/item/fish/cuprum_eel_moray.png', 'orefishfarm:item/fish/cuprum_eel_moray')
-m = json.load(open(f'{D}/moray.json'))
+tex = build('cuprum_eel', body, tail, paint, cred, D, f'{OFF}/textures/item/fish/cuprum_eel.png', 'orefishfarm:item/fish/cuprum_eel')
+m = json.load(open(f'{D}/cuprum_eel.json'))
 front = {k: v for k, v in m.items() if k != 'elements'}
 front['elements'] = [e for e in m['elements'] if e['name'] in FRONT]
 m['elements'] = [e for e in m['elements'] if e['name'] not in FRONT]
-json.dump(front, open(f'{D}/moray_front.json', 'w'), indent=1)
-json.dump(m, open(f'{D}/moray.json', 'w'), indent=1)
+json.dump(front, open(f'{D}/cuprum_eel_front.json', 'w'), indent=1)
+json.dump(m, open(f'{D}/cuprum_eel.json', 'w'), indent=1)
 side = side_view(body, tail, paint)
 side.save(f'{PREV}/moray_side.png')
-sp = sprite(side); sp.save(f'{OFF}/textures/item/cuprum_eel_moray.png')
+sp = sprite(side); sp.save(f'{OFF}/textures/item/cuprum_eel.png')
 sp.resize((256, 256), Image.NEAREST).save(f'{PREV}/moray_sprite.png')
 print('moray ok')

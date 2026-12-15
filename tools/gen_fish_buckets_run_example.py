@@ -14,18 +14,18 @@ def resolve(kind, rid):
     if rid in QTEX: return QTEX[rid]
     return f'{OFF}/textures/{path}.png'
 FISH = [('orefishfarm', 'obsidmarlin', 'water'), ('orefishfarm', 'ironpaima', 'water'), ('orefishfarm', 'dorado', 'water'),
-        ('orefishfarm', 'sturginc', 'water'), ('orefishfarm', 'cuprum_eel', 'water'), ('orefishfarm', 'brasszino', 'water'),
+        ('orefishfarm', 'sturgzinc', 'water'), ('orefishfarm', 'cuprum_eel', 'water'), ('orefishfarm', 'brasszino', 'water'),
         ('quicreate', 'fur_bearing_trout', 'water'), ('quicreate', 'glass_eel', 'water')]
 os.makedirs('/tmp/bk/out', exist_ok=True)
 sheet = Image.new('RGBA', (len(FISH) * 136, 136), (58, 86, 128, 255))
 for i, (ns, name, hab) in enumerate(FISH):
     if ns == 'quicreate' and name == 'glass_eel':
-        paths = [f'{OFF}/models/fish_category/power.json', f'{OFF}/models/fish_category/power_tail.json']
+        paths = [f'{OFF}/models/fish_category/glass_eel.json', f'{OFF}/models/fish_category/glass_eel_tail.json']
         import json
         # glass eel = power shape with its own texture
         tmp = '/tmp/bk/qm/glass_eel.json'; tmpt = '/tmp/bk/qm/glass_eel_tail.json'
-        json.dump({'parent': 'orefishfarm:fish_category/power', 'textures': {'t': 'quicreate:item/fish/glass_eel'}}, open(tmp, 'w'))
-        json.dump({'parent': 'orefishfarm:fish_category/power_tail', 'textures': {'t': 'quicreate:item/fish/glass_eel'}}, open(tmpt, 'w'))
+        json.dump({'parent': 'orefishfarm:fish_category/glass_eel', 'textures': {'t': 'quicreate:item/fish/glass_eel'}}, open(tmp, 'w'))
+        json.dump({'parent': 'orefishfarm:fish_category/glass_eel_tail', 'textures': {'t': 'quicreate:item/fish/glass_eel'}}, open(tmpt, 'w'))
         paths = [tmp, tmpt]
     elif ns == 'quicreate':
         paths = [QMOD[f'quicreate:fish/{name}'], QMOD.get(f'quicreate:fish/{name}_tail')]

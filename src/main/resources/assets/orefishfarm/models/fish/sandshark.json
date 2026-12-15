@@ -1,5 +1,5 @@
 {
-  "parent": "orefishfarm:fish_category/shark",
+  "parent": "orefishfarm:fish_category/sandshark",
   "textures": {
     "t": "orefishfarm:item/fish/sandshark",
     "particle": "orefishfarm:item/fish/sandshark"

@@ -1,5 +1,5 @@
 """ALTERNATIVE look, not in use (Jake kept the first texture and only had its head restyled): the Ironpaima painted
-in the same style as the Sturginc and Dorada (shading from a dark back to a pale belly,
+in the same style as the Sturgzinc and Dorada (shading from a dark back to a pale belly,
 sheen, a white-ringed eye), on the 'paima' shape (boxes unchanged from tools/gen_paima_model.py). Iron greys, with
 the arapaima's red creeping in toward the tail as rust, and red-edged scales on the rear half.
 Run: python tools/gen_ironpaima.py <assets/orefishfarm> <preview dir>"""
@@ -61,13 +61,13 @@ def paint(role, f, x, y, z):
         if f == 'up': return (96, 102, 110)
         t = (y - 6.2) / 1.55
         return mix((176, 180, 186), (108, 114, 122), t)
-    # body: dark back to pale belly like the Sturginc, iron sheen, rust and red-edged scales toward the tail
+    # body: dark back to pale belly like the Sturgzinc, iron sheen, rust and red-edged scales toward the tail
     if f == 'up': return mix(BACK, RUST_D, r * 0.7)
     if f == 'down': return mix(BELLY, (214, 176, 156), r * 0.6)
     if f in ('east', 'west'): return mix(SIDE, RUST, r * 0.5)
     t = (y - 6.0) / 2.9
     c = mix(BELLY, SIDE, t * 2.2) if t < 0.5 else mix(SIDE, BACK, (t - 0.5) * 2)
-    # scales as flecks on the texture's own pixels (like the Sturginc): iron sheen at the front, rusty scale
+    # scales as flecks on the texture's own pixels (like the Sturgzinc): iron sheen at the front, rusty scale
     # edges building toward the tail
     ix, iy = int(x * 2), int(y * 2)
     c = mix(c, RUST, r * 0.55)
@@ -75,10 +75,10 @@ def paint(role, f, x, y, z):
     elif f in SIDES and 0.3 < t < 0.85 and (ix + 2 * iy) % 5 == 0: c = mix(c, (236, 238, 242), 0.5 * (1 - r))
     return c
 
-cred = ("Jake's Ore Fish Farm: shared 'paima_painted' fish model (the paima shape with the shape tool's UV layout), an arapaima (long rectangular body, low dorsal ridge on the rear back, "
+cred = ("Jake's Ore Fish Farm: shared 'ironpaima' fish model (the paima shape with the shape tool's UV layout), an arapaima (long rectangular body, low dorsal ridge on the rear back, "
         "small head, two belly fins, rounded tail; shape from Jake's drawing); side view, head toward +x. A fish uses it with its "
         "own texture: {\"parent\": \"orefishfarm:fish_category/paima\", \"textures\": {\"t\": ..., \"particle\": ...}}")
-tex = build('paima_painted', body, tail, paint, cred, f'{A}/models/fish_category', f'{A}/textures/item/fish/ironpaima_painted.png', 'orefishfarm:item/fish/ironpaima_painted')
+tex = build('ironpaima', body, tail, paint, cred, f'{A}/models/fish_category', f'{A}/textures/item/fish/ironpaima_painted.png', 'orefishfarm:item/fish/ironpaima_painted')
 side = side_view(body, tail, paint)
 side.save(f'{PREV}/ironpaima_side.png')
 sp = sprite(side)  # preview only: the item sprite in use is the first one

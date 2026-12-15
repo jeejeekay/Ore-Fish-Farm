@@ -13,8 +13,13 @@ from PIL import Image
 SHAPES = 'src/main/fishmodels/fish_category'
 
 
+def path_of(shape):
+    """'barkacuda' -> fish_category/barkacuda.json; 'fish/fur_bearing_trout' -> src/main/fishmodels/fish/..."""
+    return f'src/main/fishmodels/{shape}.json' if '/' in shape else f'{SHAPES}/{shape}.json'
+
+
 def load(shape):
-    m = json.load(open(f'{SHAPES}/{shape}.json'))
+    m = json.load(open(path_of(shape)))
     names = {}
     for g in m.get('groups', []):
         if isinstance(g, dict):

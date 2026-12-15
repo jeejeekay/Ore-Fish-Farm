@@ -27,18 +27,18 @@ p['elements'] = els
 save('paima', p)
 
 # ---- sturgeon
-s = load('sturgeon')
+s = load('sturgzinc')
 front_names = {'body_front', 'head', 'snout', 'pectoral', 'barbels', 'scute2', 'scute3', 'scute4'}
 for e in s['elements']:
     if e.get('name') == 'body_rear': e['faces']['east'] = dict(e['faces']['west'])
     if e.get('name') == 'head' and 'west' not in e['faces']: e['faces']['west'] = dict(e['faces']['east'])
 fr = [e for e in s['elements'] if e.get('name') in front_names]
 s['elements'] = [e for e in s['elements'] if e.get('name') not in front_names]
-save('sturgeon_front', {'credit': CREDIT % 'sturgeon front', 'texture_size': s.get('texture_size', [32, 32]), 'elements': fr})
-save('sturgeon', s)
+save('sturgzinc_front', {'credit': CREDIT % 'sturgeon front', 'texture_size': s.get('texture_size', [32, 32]), 'elements': fr})
+save('sturgzinc', s)
 
 # ---- mahi
-m = load('mahi')
+m = load('dorado')
 rear, front = [], []
 for e in m['elements']:
     n = e.get('name')
@@ -58,14 +58,14 @@ for e in m['elements']:
     if n == 'body_mid': e['faces']['east'] = dict(e['faces']['west'])
     if n == 'head' and 'west' not in e['faces']: e['faces']['west'] = dict(e['faces']['east'])
     (front if n in ('head', 'body_front', 'pectoral') else rear).append(e)
-save('mahi_front', {'credit': CREDIT % 'mahi front', 'texture_size': m.get('texture_size', [32, 32]), 'elements': front})
+save('dorado_front', {'credit': CREDIT % 'mahi front', 'texture_size': m.get('texture_size', [32, 32]), 'elements': front})
 m['elements'] = rear
-save('mahi', m)
+save('dorado', m)
 
 # ---- power (eel): new split copies; power.json stays whole
-w = load('power')
+w = load('glass_eel')
 pf = [e for e in w['elements'] if e['from'][0] >= 9]
 pr = [e for e in w['elements'] if e['from'][0] < 9]
-save('power_front', {'credit': CREDIT % 'eel front', 'texture_size': w.get('texture_size', [32, 32]), 'elements': pf})
+save('glass_eel_front', {'credit': CREDIT % 'eel front', 'texture_size': w.get('texture_size', [32, 32]), 'elements': pf})
 save('power_rear', {'credit': CREDIT % 'eel rear (fish using it need a <fish>_front with parent power_front)', 'texture_size': w.get('texture_size', [32, 32]), 'elements': pr})
 print('done')

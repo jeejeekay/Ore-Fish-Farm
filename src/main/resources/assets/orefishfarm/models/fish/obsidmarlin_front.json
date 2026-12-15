@@ -1,5 +1,5 @@
 {
- "parent": "orefishfarm:fish_category/marlin_front",
+ "parent": "orefishfarm:fish_category/obsidmarlin_front",
  "textures": {
   "t": "orefishfarm:item/fish/obsidmarlin",
   "particle": "orefishfarm:item/fish/obsidmarlin"

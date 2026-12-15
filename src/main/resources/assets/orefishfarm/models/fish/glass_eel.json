@@ -1,5 +1,5 @@
 {
-  "parent": "orefishfarm:fish_category/power",
+  "parent": "orefishfarm:fish_category/glass_eel",
   "textures": {
     "t": "orefishfarm:item/fish/glass_eel",
     "particle": "orefishfarm:item/fish/glass_eel"

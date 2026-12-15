@@ -5,8 +5,8 @@
   32
  ],
  "textures": {
-  "t": "orefishfarm:item/fish/sturginc",
-  "particle": "orefishfarm:item/fish/sturginc"
+  "t": "orefishfarm:item/fish/sturgzinc",
+  "particle": "orefishfarm:item/fish/sturgzinc"
  },
  "elements": [
   {

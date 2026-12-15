@@ -1,5 +1,5 @@
 {
-  "parent": "orefishfarm:fish_category/lampfish_tail",
+  "parent": "orefishfarm:fish_category/red_lampfish_tail",
   "textures": {
     "t": "orefishfarm:item/fish/red_lampfish",
     "particle": "orefishfarm:item/fish/red_lampfish"

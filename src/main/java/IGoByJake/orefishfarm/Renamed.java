@@ -16,7 +16,7 @@ import java.util.Set;
  *   <li>Fish and products that moved here from Quicreate (2.20.0): {@code quicreate:<id>} loads as
  *       {@code orefishfarm:<id>}.</li>
  *   <li>Fish ids renamed to match their names (before the 1.0.0 release): {@code obsidian_fish} is now {@code obsidmarlin},
- *       {@code ferrofin} {@code ironpaima}, {@code gilded_carp} {@code dorado}, {@code zincray} {@code sturginc},
+ *       {@code ferrofin} {@code ironpaima}, {@code gilded_carp} {@code dorado}, {@code zincray} and later {@code sturginc} {@code sturgzinc},
  *       {@code brass_bream} {@code brasszino}, {@code furry_trout} {@code fur_bearing_trout}, {@code stone_fish}
  *       {@code stonefish} (and their mobs and spawn eggs).</li>
  * </ul>
@@ -34,7 +34,8 @@ public final class Renamed {
             "obsidian_fish", "obsidmarlin",
             "ferrofin", "ironpaima",
             "gilded_carp", "dorado",
-            "zincray", "sturginc",
+            "zincray", "sturgzinc",
+            "sturginc", "sturgzinc",
             "brass_bream", "brasszino",
             "furry_trout", "fur_bearing_trout",
             "stone_fish", "stonefish");

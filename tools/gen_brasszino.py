@@ -1,4 +1,4 @@
-"""The 'salminus' shared shape (Ore Fish Farm's Brasszino): a golden dorado. Long and deep-chested like a salmon,
+"""The 'brasszino' shared shape (Ore Fish Farm's Brasszino): a golden dorado. Long and deep-chested like a salmon,
 a big bony head with a strong underslung jaw, gold with rows of small dark dots along the scale rows, an olive back,
 and an orange-red forked tail with a black stripe through it. Articulated: salminus_front holds still, salminus swings.
 Run: python tools/gen_brasszino.py <orefishfarm assets> <preview dir>"""
@@ -72,16 +72,16 @@ def paint(role, f, x, y, z):
         if abs(row - round(row)) < 0.22 and int((x + round(row) * 0.3) * 2.2) % 2 == 0: return DOT
     return c
 
-cred = ("Jake's Ore Fish Farm: shared 'salminus' fish model (golden dorado: deep body, big jaw, dotted scale rows, "
+cred = ("Jake's Ore Fish Farm: shared 'brasszino' fish model (golden dorado: deep body, big jaw, dotted scale rows, "
         "red forked tail); side view, head toward +x. Articulated: salminus_front holds still, salminus swings.")
 D = f'{OFF}/models/fish_category'
-tex = build('salminus', body, tail, paint, cred, D, f'{OFF}/textures/item/fish/brasszino.png', 'orefishfarm:item/fish/brasszino')
-m = json.load(open(f'{D}/salminus.json'))
+tex = build('brasszino', body, tail, paint, cred, D, f'{OFF}/textures/item/fish/brasszino.png', 'orefishfarm:item/fish/brasszino')
+m = json.load(open(f'{D}/brasszino.json'))
 front = {k: v for k, v in m.items() if k != 'elements'}
 front['elements'] = [e for e in m['elements'] if e['name'] in FRONT]
 m['elements'] = [e for e in m['elements'] if e['name'] not in FRONT]
-json.dump(front, open(f'{D}/salminus_front.json', 'w'), indent=1)
-json.dump(m, open(f'{D}/salminus.json', 'w'), indent=1)
+json.dump(front, open(f'{D}/brasszino_front.json', 'w'), indent=1)
+json.dump(m, open(f'{D}/brasszino.json', 'w'), indent=1)
 side = side_view(body, tail, paint)
 side.save(f'{PREV}/brasszino_side.png')
 sp = sprite(side); sp.save(f'{OFF}/textures/item/brasszino.png')

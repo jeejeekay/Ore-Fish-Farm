@@ -5,8 +5,8 @@
   32
  ],
  "textures": {
-  "t": "orefishfarm:item/fish/cuprum_eel_moray",
-  "particle": "orefishfarm:item/fish/cuprum_eel_moray"
+  "t": "orefishfarm:item/fish/cuprum_eel",
+  "particle": "orefishfarm:item/fish/cuprum_eel"
  },
  "elements": [
   {

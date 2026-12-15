@@ -68,7 +68,7 @@ public final class FishRender {
         joints = null;
     }
 
-    /** Model id ("orefishfarm:fish_category/sturgeon") -> {body joint x, tail joint x} in blocks; NaN = not set. */
+    /** Model id ("orefishfarm:fish_category/sturgzinc") -> {body joint x, tail joint x} in blocks; NaN = not set. */
     private static Map<String, float[]> joints;
 
     private static Map<String, float[]> joints() {

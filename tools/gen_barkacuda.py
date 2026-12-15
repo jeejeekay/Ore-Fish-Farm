@@ -1,4 +1,4 @@
-"""The 'barracuda' shared shape (Ore Fish Farm's Barkacuda): a long, slim barracuda. A pointed head with a jutting
+"""The 'barkacuda' shared shape (Ore Fish Farm's Barkacuda): a long, slim barracuda. A pointed head with a jutting
 lower jaw, a small spiny front dorsal and a matching rear dorsal and anal fin set far back, a slim stalk and a forked
 tail. Bark: a patchwork of dark tree barks (dark oak, spruce, mangrove, jungle, cherry) with darker grain lines,
 a paler belly and a yellow eye. Also writes the eight bark scale sprites.
@@ -73,16 +73,16 @@ def paint(role, f, x, y, z):
         if x > 13.0 and abs(y - 6.75) < 0.08: return GRAIN
     return c
 
-cred = ("Jake's Ore Fish Farm: shared 'barracuda' fish model (long slim body, jutting jaw, two small dorsals, forked "
+cred = ("Jake's Ore Fish Farm: shared 'barkacuda' fish model (long slim body, jutting jaw, two small dorsals, forked "
         "tail); side view, head toward +x. Articulated: barracuda_front holds still, barracuda swings, barracuda_tail wags.")
 D = f'{OFF}/models/fish_category'
-build('barracuda', body, tail, paint, cred, D, f'{OFF}/textures/item/fish/barkacuda.png', 'orefishfarm:item/fish/barkacuda')
-m = json.load(open(f'{D}/barracuda.json'))
+build('barkacuda', body, tail, paint, cred, D, f'{OFF}/textures/item/fish/barkacuda.png', 'orefishfarm:item/fish/barkacuda')
+m = json.load(open(f'{D}/barkacuda.json'))
 front = {k: v for k, v in m.items() if k != 'elements'}
 front['elements'] = [e for e in m['elements'] if e['name'] in FRONT]
 m['elements'] = [e for e in m['elements'] if e['name'] not in FRONT]
-json.dump(front, open(f'{D}/barracuda_front.json', 'w'), indent=1)
-json.dump(m, open(f'{D}/barracuda.json', 'w'), indent=1)
+json.dump(front, open(f'{D}/barkacuda_front.json', 'w'), indent=1)
+json.dump(m, open(f'{D}/barkacuda.json', 'w'), indent=1)
 side = side_view(body, tail, paint)
 side.save(f'{PREV}/barkacuda_side.png')
 sprite(side).save(f'{OFF}/textures/item/barkacuda.png')

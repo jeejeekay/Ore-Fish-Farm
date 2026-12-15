@@ -1,0 +1,7 @@
+{
+ "parent": "orefishfarm:fish_category/sturgzinc_front",
+ "textures": {
+  "t": "orefishfarm:item/fish/sturgzinc",
+  "particle": "orefishfarm:item/fish/sturgzinc"
+ }
+}

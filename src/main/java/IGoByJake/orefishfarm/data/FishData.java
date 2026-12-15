@@ -63,7 +63,7 @@ import java.util.Map;
  *                               until the coat grows back after "regrow" ticks.
  *
  * data/&lt;ns&gt;/orefishfarm_breeding/&lt;name&gt;.json
- *   { "parents": ["orefishfarm:cuprum_eel", "orefishfarm:sturginc"],
+ *   { "parents": ["orefishfarm:cuprum_eel", "orefishfarm:sturgzinc"],
  *     "traits": ["orefishfarm:hot_blooded"],   optional: genes (traits) the baby must inherit
  *     "result": "orefishfarm:brasszino",
  *     "chance": 0.1 }   optional: chance the result is born on a try (default: the config's hybridChance)

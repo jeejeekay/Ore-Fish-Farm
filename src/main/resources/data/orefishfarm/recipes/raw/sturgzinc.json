@@ -11,7 +11,7 @@
       "type": "forge:partial_nbt",
       "item": "orefishfarm:fish_bucket",
       "nbt": {
-        "Fish": "orefishfarm:sturginc"
+        "Fish": "orefishfarm:sturgzinc"
       }
     }
   ],

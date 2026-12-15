@@ -1,4 +1,4 @@
-"""The 'lampfish' shared shape (Quicreate's Red Lampfish, a hybrid): a lanternfish. Big blunt head with a huge eye and
+"""The 'red_lampfish' shared shape (Quicreate's Red Lampfish, a hybrid): a lanternfish. Big blunt head with a huge eye and
 a wide jaw, slim body, a small spiny dorsal and an adipose fin, a forked tail. The body is part see-through, and rows of
 photophores (a belly row and a broken band along the side) glow: they are separate thin strips just outside the body,
 marked emissive with Forge's element "forge_data" (block and sky light 15), so they light up in the dark.
@@ -83,20 +83,20 @@ def paint(role, f, x, y, z):
     if role == 'head' and f == 'east' and y < 6.3: return (120, 30, 34, A_BODY)
     return c + (A_BODY,)
 
-cred = ("Jake's Ore Fish Farm: shared 'lampfish' fish model (lanternfish: big eye, wide jaw, glowing photophore strips "
+cred = ("Jake's Ore Fish Farm: shared 'red_lampfish' fish model (lanternfish: big eye, wide jaw, glowing photophore strips "
         "marked emissive with forge_data); side view, head toward +x. Articulated: lampfish_front holds still, lampfish swings. "
         "A fish uses it via fish/<fish>.json (parent lampfish), <fish>_front.json (parent lampfish_front) and <fish>_tail.json.")
 os.makedirs(f'{QC}/textures/item/fish', exist_ok=True)
 D = f'{OFF}/models/fish_category'
-tex = build('lampfish', body, tail, paint, cred, D, f'{QC}/textures/item/fish/red_lampfish.png', 'quicreate:item/fish/red_lampfish')
-m = json.load(open(f'{D}/lampfish.json'))
+tex = build('red_lampfish', body, tail, paint, cred, D, f'{QC}/textures/item/fish/red_lampfish.png', 'quicreate:item/fish/red_lampfish')
+m = json.load(open(f'{D}/red_lampfish.json'))
 for e in m['elements']:
     if e['name'].startswith('glow'): e['forge_data'] = {'block_light': 15, 'sky_light': 15}
 front = {k: v for k, v in m.items() if k != 'elements'}
 front['elements'] = [e for e in m['elements'] if e['name'] in FRONT]
 m['elements'] = [e for e in m['elements'] if e['name'] not in FRONT]
-json.dump(front, open(f'{D}/lampfish_front.json', 'w'), indent=1)
-json.dump(m, open(f'{D}/lampfish.json', 'w'), indent=1)
+json.dump(front, open(f'{D}/red_lampfish_front.json', 'w'), indent=1)
+json.dump(m, open(f'{D}/red_lampfish.json', 'w'), indent=1)
 side = side_view(body, tail, paint)
 side.save(f'{PREV}/lampfish_side.png')
 sp = sprite(side); sp.save(f'{QC}/textures/item/red_lampfish.png')

@@ -8,7 +8,7 @@
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": {
-    "item": "orefishfarm:sturginc"
+    "item": "orefishfarm:sturgzinc"
   },
   "result": "create:raw_zinc",
   "experience": 0.2,

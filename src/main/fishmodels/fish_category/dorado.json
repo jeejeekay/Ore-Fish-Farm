@@ -5,8 +5,8 @@
   32
  ],
  "textures": {
-  "t": "orefishfarm:item/fish/dorada",
-  "particle": "orefishfarm:item/fish/dorada"
+  "t": "orefishfarm:item/fish/dorado",
+  "particle": "orefishfarm:item/fish/dorado"
  },
  "elements": [
   {

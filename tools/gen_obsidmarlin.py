@@ -1,4 +1,4 @@
-"""The 'marlin' shared shape (Ore Fish Farm's Obsidmarlin, formerly the Obsidian Fish): a marlin. A long spear bill,
+"""The 'obsidmarlin' shared shape (Ore Fish Farm's Obsidmarlin, formerly the Obsidian Fish): a marlin. A long spear bill,
 a tall pointed sail of a dorsal, long narrow pectorals, a slim tail stalk and a tall crescent tail. Obsidian: glassy
 black-purple with lilac glints, pale purple vertical bars down the sides, a lighter belly.
 Articulated: marlin_front holds still, marlin swings, marlin_tail wags.
@@ -69,16 +69,16 @@ def paint(role, f, x, y, z):
     if f in SIDES and any((x - gx) ** 2 + (y - gy) ** 2 < 0.02 for gx, gy in GLINTS): c = LILAC  # obsidian glints
     return c
 
-cred = ("Jake's Ore Fish Farm: shared 'marlin' fish model (spear bill, tall sail, crescent tail); side view, head toward "
+cred = ("Jake's Ore Fish Farm: shared 'obsidmarlin' fish model (spear bill, tall sail, crescent tail); side view, head toward "
         "+x. Articulated: marlin_front holds still, marlin swings, marlin_tail wags.")
 D = f'{OFF}/models/fish_category'
-tex = build('marlin', body, tail, paint, cred, D, f'{OFF}/textures/item/fish/obsidmarlin.png', 'orefishfarm:item/fish/obsidmarlin')
-m = json.load(open(f'{D}/marlin.json'))
+tex = build('obsidmarlin', body, tail, paint, cred, D, f'{OFF}/textures/item/fish/obsidmarlin.png', 'orefishfarm:item/fish/obsidmarlin')
+m = json.load(open(f'{D}/obsidmarlin.json'))
 front = {k: v for k, v in m.items() if k != 'elements'}
 front['elements'] = [e for e in m['elements'] if e['name'] in FRONT]
 m['elements'] = [e for e in m['elements'] if e['name'] not in FRONT]
-json.dump(front, open(f'{D}/marlin_front.json', 'w'), indent=1)
-json.dump(m, open(f'{D}/marlin.json', 'w'), indent=1)
+json.dump(front, open(f'{D}/obsidmarlin_front.json', 'w'), indent=1)
+json.dump(m, open(f'{D}/obsidmarlin.json', 'w'), indent=1)
 side = side_view(body, tail, paint)
 side.save(f'{PREV}/obsidmarlin_side.png')
 sp = sprite(side); sp.save(f'{OFF}/textures/item/obsidmarlin.png')

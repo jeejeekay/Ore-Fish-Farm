@@ -1,5 +1,5 @@
 {
-  "parent": "orefishfarm:fish_category/barracuda",
+  "parent": "orefishfarm:fish_category/barkacuda",
   "textures": {
     "t": "orefishfarm:item/fish/barkacuda",
     "particle": "orefishfarm:item/fish/barkacuda"
