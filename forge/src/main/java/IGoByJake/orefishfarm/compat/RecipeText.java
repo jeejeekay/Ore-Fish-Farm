@@ -70,11 +70,11 @@ public final class RecipeText {
         return out;
     }
 
-    /** The rods that fish in this liquid (any rod for no liquid). */
+    /** What fishes in this liquid: the lava or void tackle for those, a plain rod for water or no liquid. */
     public static List<ItemStack> rods(String liquid) {
         List<ItemStack> out = new ArrayList<>();
         if ("lava".equals(liquid) || "void".equals(liquid)) {
-            var tag = "lava".equals(liquid) ? OreFishingHook.LAVA_RODS : OreFishingHook.VOID_RODS;
+            var tag = "lava".equals(liquid) ? IGoByJake.orefishfarm.tackle.Tackle.LAVA_TACKLE : IGoByJake.orefishfarm.tackle.Tackle.VOID_TACKLE;
             BuiltInRegistries.ITEM.getTagOrEmpty(tag).forEach(h -> out.add(new ItemStack(h.value())));
         }
         if (out.isEmpty()) out.add(new ItemStack(Items.FISHING_ROD));
@@ -105,9 +105,9 @@ public final class RecipeText {
         m.put(IGoByJake.orefishfarm.Registry.EMBER_PELLETS.get(), "habitat_food");
         m.put(IGoByJake.orefishfarm.Registry.VOID_FLAKES.get(), "habitat_food");
         m.put(IGoByJake.orefishfarm.Registry.FISH_BONE.get(), "fish_bone");
-        m.put(IGoByJake.orefishfarm.Registry.LAVA_ROD.get(), "lava_rod");
+        m.put(IGoByJake.orefishfarm.Registry.OBSIDIAN_SINKER.get(), "obsidian_sinker");
         m.put(IGoByJake.orefishfarm.Registry.FISH_BUCKET.get(), "fish_bucket");
-        m.put(IGoByJake.orefishfarm.Registry.VOID_ROD.get(), "void_rod");
+        m.put(IGoByJake.orefishfarm.Registry.CHORUS_FLOAT.get(), "chorus_float");
         m.put(IGoByJake.orefishfarm.voidliquid.VoidLiquid.BUCKET.get(), "void_bucket");
         return m;
     }

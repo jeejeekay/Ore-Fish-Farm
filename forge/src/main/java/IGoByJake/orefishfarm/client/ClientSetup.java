@@ -25,15 +25,6 @@ public final class ClientSetup {
         event.enqueueWork(() -> {
             MenuScreens.register(Registry.AQUARIUM_MENU.get(), AquariumScreen::new);
             MenuScreens.register(Registry.PIPE_MENU.get(), PipeScreen::new);
-            // Vanilla's "cast" switch for the rods, so the line leaves the rod while fishing.
-            for (var rod : java.util.List.of(Registry.LAVA_ROD, Registry.VOID_ROD)) {
-                net.minecraft.client.renderer.item.ItemProperties.register(rod.get(), new net.minecraft.resources.ResourceLocation("cast"), (stack, level, entity, seed) -> {
-                    if (!(entity instanceof net.minecraft.world.entity.player.Player player) || player.fishing == null) return 0.0F;
-                    boolean main = entity.getMainHandItem() == stack;
-                    boolean off = entity.getOffhandItem() == stack && !(entity.getMainHandItem().getItem() instanceof net.minecraft.world.item.FishingRodItem);
-                    return main || off ? 1.0F : 0.0F;
-                });
-            }
         });
     }
 

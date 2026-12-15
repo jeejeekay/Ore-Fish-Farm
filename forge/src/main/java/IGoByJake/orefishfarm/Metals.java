@@ -19,7 +19,7 @@ import java.util.stream.Stream;
  * the fish that shed them only exist when the metal does:
  * <ul>
  *   <li>{@link #ZINC}: the Sturgzinc and its zinc scale (and spawn egg);</li>
- *   <li>{@link #BRASS}: the Brasszino and its brass scale (and spawn egg).</li>
+ *   <li>{@link #BRASS}: the Sea Brass (id brasszino) and its brass scale (and spawn egg).</li>
  * </ul>
  * A metal counts as there when some other mod's files have an ingot for it, in tag form (an entry naming an installed
  * mod in {@code forge:ingots/<metal>}, {@code c:ingots/<metal>} or {@code c:<metal>_ingots}) or in item form (a

@@ -13,7 +13,11 @@ import java.util.List;
 /** A tackle piece: wears out by one for every fish caught while it's on a rod. */
 public class TackleItem extends Item {
     public TackleItem(int durability) {
-        super(new Item.Properties().durability(durability));
+        this(new Item.Properties().durability(durability));
+    }
+
+    public TackleItem(Item.Properties props) {
+        super(props);
     }
 
     /** A piece in the main hand and a rod with no tackle in the off hand: right-click clips it on. */

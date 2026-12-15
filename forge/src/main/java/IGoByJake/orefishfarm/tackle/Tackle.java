@@ -36,12 +36,17 @@ import java.util.Map;
  * that rolls replaces the catch (the {@code orefishfarm:tackle} loot modifier).
  * <p>Any item in {@code #orefishfarm:tackle} can be clipped on. The piece is kept on the rod in the rod's NBT
  * ({@link #KEY}), with its own damage. Items in {@code #orefishfarm:custom_bobber} change the cast bobber's look to
- * {@code <ns>:textures/entity/bobber/<path>.png}.
+ * {@code <ns>:textures/entity/bobber/<path>.png}. A piece in {@code #orefishfarm:lava_tackle} or
+ * {@code #orefishfarm:void_tackle} makes its rod fish lava or the void instead of water (see FishingEvents).
  */
 public final class Tackle {
     public static final String KEY = "OreFishTackle";
     public static final TagKey<Item> TACKLE = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "tackle"));
     public static final TagKey<Item> CUSTOM_BOBBER = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "custom_bobber"));
+    /** Tackle that makes its rod fish lava, and only lava (the Obsidian Sinker). */
+    public static final TagKey<Item> LAVA_TACKLE = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "lava_tackle"));
+    /** Tackle that makes its rod fish the void, and only the void (the Chorus Float). */
+    public static final TagKey<Item> VOID_TACKLE = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "void_tackle"));
     private static final Logger LOG = LogUtils.getLogger();
 
     public record Bonus(Item fish, float chance, @Nullable String liquid, @Nullable ResourceLocation dimension) {

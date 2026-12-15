@@ -210,27 +210,50 @@ def barkacuda():
 
 # Brasszino: a golden dorado (salminus) in brass - dashed scale rows, orange-red fins, dark tail stripe
 def brasszino():
+    """Sea Brass: a gilt-head sea bream of brass (deep flat body, gold band across the forehead, dark gill patch)."""
     brass = hexes('#4f3a12', '#6e5219', '#8f6c22', '#b08a2c', '#cfa83a', '#e3c252', '#f0d77a', '#f8e9a8')
-    fin = hexes('#7a2410', '#a3361a', '#c94a22', '#e2672f', '#f08a48')
+    bronze = hexes('#4a2c12', '#64401a', '#7f5522', '#9c6a2c', '#b98238', '#d09a4c')
+    gilt = Sharp((255, 226, 92))
     n1, n2 = noise(51), noise(52)
-    eye = (13.43, 7.59)
+    eye = (12.85, 8.45)
     def paint(p, n, e, face, s, t):
         part = e['part']; h = side_height(p, n, e)
-        soft = (n1(*p, sc=1.3) - 0.5) * 0.2 + (n2(*p, sc=0.45) - 0.5) * 0.08
+        soft = (n1(*p, sc=1.3) - 0.5) * 0.18 + (n2(*p, sc=0.45) - 0.5) * 0.07
         if part == 'tail':
-            if abs(t - 0.5) < 0.09 and s < 0.85: return pick(brass, 0.05)   # the dark stripe through the tail
-            return pick(fin, 0.45 + soft + 0.3 * abs(t - 0.5))
-        if part in ('dorsal', 'pelvic', 'anal', 'adipose') or part.startswith('pectoral'):
-            return pick(fin, 0.5 + soft + 0.2 * (1 - t))
+            edge = p[0] < 0.5 or p[1] > 10.5 or p[1] < 4.9
+            return pick(bronze, 0.55 + soft - (0.25 if edge else 0) + 0.15 * (p[0] / 2.5))
+        if part in ('dorsal', 'dorsal_front'):                            # spiny: darker spine streaks
+            tone = 0.6 + soft - 0.25 * min(1.0, (p[1] - e['from'][1]) / 1.4)
+            return pick(bronze, tone - (0.2 if int(p[0] * 2) % 2 == 0 else 0))
+        if part in ('anal', 'pelvic'):
+            return pick(bronze, 0.6 + soft - 0.3 * min(1.0, (e['to'][1] - p[1]) / 1.0))
+        if part.startswith('pectoral'):
+            return pick(bronze, 0.75 + soft - 0.3 * (11.2 - p[0]) / 1.6)
         if part == 'head' and is_eye(p, n, eye): return Sharp((16, 12, 8))
-        tone = 0.25 + 0.7 * (1 - h) + soft
-        if n[1] > 0: tone = 0.22 + soft
-        if n[1] < 0: tone = 0.92 + soft * 0.4
-        if n[2] != 0 and 0.15 < h < 0.85 and part not in ('head', 'jaw'):
-            row = (p[1] * 1.7) % 1 < 0.38
-            dash = (p[0] * 1.9 + (0.5 if int(p[1] * 1.7) % 2 else 0)) % 1 < 0.45
-            if row and dash: return Sharp(pick(brass, max(0.0, tone - 0.45)))  # salminus' dark dash rows
+        if part == 'head' and 12.35 < p[0] < 13.4 and (n[1] > 0 or (n[2] != 0 and p[1] > 8.85)):
+            return gilt                                                   # the gilded band between the eyes
+        if part == 'head' and n[2] != 0 and p[0] < 12.1 and 7.5 < p[1] < 8.9:
+            return Sharp(brass[1])                                        # dark gill patch
+        if part == 'snout' and n[2] != 0 and 6.2 < p[1] < 6.7 and p[0] > 13.9:
+            return Sharp(brass[0])                                        # mouth line
+        tone = 0.2 + 0.72 * (1 - h) + soft
+        if n[1] > 0: tone = 0.18 + soft
+        if n[1] < 0: tone = 0.9 + soft * 0.4
+        if part in ('head', 'snout'): tone += 0.08
+        if n[2] != 0 and part.startswith('body') and 0.12 < h < 0.9 and (p[1] * 1.45) % 1 < 0.22:
+            tone -= 0.14                                                  # faint lines along the sides
         return pick(brass, tone)
+    def alpha(p, n, e):
+        part = e['part']
+        if part == 'tail':   # deeply forked, pointed tips
+            if abs(p[1] - 7.7) < (2.1 - p[0]) * 1.25: return 0
+            if p[0] > 1.6 and abs(p[1] - 7.7) > 2.2 + (2.5 - p[0]) * 1.4: return 0
+        if part == 'dorsal' and p[1] > 9.95 + (p[0] - 4.2) / 4.8 * 1.05: return 0          # one outline, highest over the front of the body
+        if part == 'dorsal_front' and p[1] > 11.0 - (p[0] - 9.0) / 2.2 * 0.6: return 0
+        if part == 'anal' and p[1] < 5.45 - (p[0] - 4.0) / 3.2 * 0.95: return 0
+        return 255
+    paint.alpha = alpha
+    paint.fresh = True   # new shape and UV layout (2026-12-15: sea bream, was a golden dorado)
     return 'brasszino', 'brasszino', paint
 
 

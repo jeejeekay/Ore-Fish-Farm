@@ -4,6 +4,8 @@
     "orefishfarm:squid_spinner",
     "orefishfarm:shell_sinker",
     "orefishfarm:puffloater",
-    "orefishfarm:skim_pickle"
+    "orefishfarm:skim_pickle",
+    "orefishfarm:obsidian_sinker",
+    "orefishfarm:chorus_float"
   ]
 }

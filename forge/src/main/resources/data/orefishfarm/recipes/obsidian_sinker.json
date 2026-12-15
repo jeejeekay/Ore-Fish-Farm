@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "OBO"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "O": {
+      "item": "orefishfarm:obsidian_scale"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "result": {
+    "item": "orefishfarm:obsidian_sinker"
+  }
+}

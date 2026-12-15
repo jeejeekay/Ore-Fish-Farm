@@ -42,12 +42,13 @@ import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import java.util.List;
 
 /**
- * The bobber cast by any rod in {@code #orefishfarm:lava_rods} or {@code #orefishfarm:void_rods} (FishingEvents
- * swaps it in for the vanilla bobber). It flies like a normal bobber, then:
+ * The bobber cast by a rod with lava or void tackle on it ({@code #orefishfarm:lava_tackle} /
+ * {@code #orefishfarm:void_tackle}; FishingEvents swaps it in for the vanilla bobber). It flies like a normal bobber, then:
  * <ul>
- *   <li>lands in water: turns back into a vanilla bobber, so water fishing is untouched;</li>
- *   <li>lands in lava (lava rods): floats and fishes the lava table;</li>
- *   <li>drops off an edge over the open void (void rods, in a dimension type tagged
+ *   <li>lands in water: reels itself in with an action-bar note (that tackle only fishes its own environment; a bobber
+ *       left floating would also start Salvage Fishing's water dive);</li>
+ *   <li>lands in lava (lava tackle): floats and fishes the lava table;</li>
+ *   <li>drops off an edge over the open void (void tackle, in a dimension type tagged
  *       {@code #orefishfarm:void_fishing}): stops a few blocks down, hovers and fishes the void table.</li>
  * </ul>
  * What it catches depends on the liquid and the dimension: {@code orefishfarm:gameplay/lava_fishing/<dim ns>/<dim path>}
@@ -56,8 +57,6 @@ import java.util.List;
  * counts. Catches go straight to the player, since nothing could be pulled out of lava or the void.
  */
 public class OreFishingHook extends FishingHook {
-    public static final TagKey<net.minecraft.world.item.Item> LAVA_RODS = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "lava_rods"));
-    public static final TagKey<net.minecraft.world.item.Item> VOID_RODS = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "void_rods"));
     public static final TagKey<DimensionType> VOID_FISHING = TagKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(OreFishFarm.MODID, "void_fishing"));
     public static final ResourceLocation LAVA_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/lava_fishing");
     public static final ResourceLocation VOID_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/void_fishing");
@@ -143,7 +142,10 @@ public class OreFishingHook extends FishingHook {
 
         if (mode == FLYING && !this.level().isClientSide) {
             if (fluid.is(FluidTags.WATER)) {
-                handToVanilla(player);
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                        this.lavaOk ? "tooltip.orefishfarm.lava_tackle" : "tooltip.orefishfarm.void_tackle")
+                        .withStyle(net.minecraft.ChatFormatting.GOLD), true);
+                this.discard();
                 return;
             }
             if (this.lavaOk && fluid.is(FluidTags.LAVA)) {
@@ -193,16 +195,6 @@ public class OreFishingHook extends FishingHook {
         return top <= this.level().getMinBuildHeight();
     }
 
-    /** Water: carry on as a plain vanilla bobber, with the same Luck and Lure. */
-    private void handToVanilla(Player player) {
-        Vec3 pos = this.position(), speed = this.getDeltaMovement();
-        this.discard();
-        FishingHook v = new FishingHook(player, this.level(), this.luck, this.lure);
-        v.getPersistentData().putBoolean(VANILLA_TAG, true);
-        v.moveTo(pos.x, pos.y, pos.z, this.getYRot(), this.getXRot());
-        v.setDeltaMovement(speed);
-        this.level().addFreshEntity(v);
-    }
 
     private boolean biting() {
         return this.entityData.get(BITING);
@@ -260,7 +252,7 @@ public class OreFishingHook extends FishingHook {
         if (this.level().isClientSide || player == null || shouldStop(player)) return 0;
         int damage = 0;
         byte mode = mode();
-        if (this.nibble > 0 && mode != FLYING) {
+        if (this.nibble > 0 && (mode == LAVA || mode == VOID)) {
             ServerLevel level = (ServerLevel) this.level();
             LootParams params = new LootParams.Builder(level)
                     .withParameter(LootContextParams.ORIGIN, this.position())

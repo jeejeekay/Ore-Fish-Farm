@@ -40,6 +40,11 @@ public final class TooltipEvents {
 
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
+        // Lava/void tackle: only fishes there (any item in the tags, so packs can add their own)
+        if (event.getItemStack().is(IGoByJake.orefishfarm.tackle.Tackle.LAVA_TACKLE))
+            event.getToolTip().add(Component.translatable("tooltip.orefishfarm.lava_tackle").withStyle(ChatFormatting.GOLD));
+        if (event.getItemStack().is(IGoByJake.orefishfarm.tackle.Tackle.VOID_TACKLE))
+            event.getToolTip().add(Component.translatable("tooltip.orefishfarm.void_tackle").withStyle(ChatFormatting.LIGHT_PURPLE));
         FishData.Fish fish = FishData.loaded() ? FishData.fish(event.getItemStack()) : null;
         if (fish != null && fish.makesPower()) {
             event.getToolTip().add(Component.literal("⚡ ").withStyle(ChatFormatting.YELLOW)

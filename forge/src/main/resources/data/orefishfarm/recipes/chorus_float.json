@@ -1,22 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " P ",
-    "PRP",
-    " E "
+    " S ",
+    "PEP"
   ],
   "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
     "P": {
       "item": "minecraft:popped_chorus_fruit"
     },
-    "R": {
-      "item": "minecraft:fishing_rod"
-    },
     "E": {
-      "item": "minecraft:ender_eye"
+      "item": "minecraft:ender_pearl"
     }
   },
   "result": {
-    "item": "orefishfarm:void_rod"
+    "item": "orefishfarm:chorus_float"
   }
 }

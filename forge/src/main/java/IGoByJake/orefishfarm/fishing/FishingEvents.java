@@ -8,9 +8,9 @@ import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 
 /**
- * Makes the rod tags work for any rod: when a vanilla bobber is cast from a rod in {@code #orefishfarm:lava_rods}
- * or {@code #orefishfarm:void_rods}, it is swapped for an {@link OreFishingHook}. Any mod's rod can be added to
- * the tags; the Lava Rod and Void Rod are just plain rods that are in them.
+ * Lava and void fishing come from tackle: when a vanilla bobber is cast from any rod whose tackle piece is in
+ * {@code #orefishfarm:lava_tackle} or {@code #orefishfarm:void_tackle}, it is swapped for an {@link OreFishingHook},
+ * which fishes only that environment (not water). Any mod's tackle can be added to the tags.
  */
 public final class FishingEvents {
     private FishingEvents() {}
@@ -22,7 +22,8 @@ public final class FishingEvents {
         Player player = hook.getPlayerOwner();
         if (player == null) return;
         ItemStack rod = rodOf(player);
-        boolean lava = rod.is(OreFishingHook.LAVA_RODS), voidOk = rod.is(OreFishingHook.VOID_RODS);
+        ItemStack piece = IGoByJake.orefishfarm.tackle.Tackle.get(rod);
+        boolean lava = piece.is(IGoByJake.orefishfarm.tackle.Tackle.LAVA_TACKLE), voidOk = piece.is(IGoByJake.orefishfarm.tackle.Tackle.VOID_TACKLE);
         if (!lava && !voidOk) return;
         event.setCanceled(true);
         int lure = EnchantmentHelper.getFishingSpeedBonus(rod);

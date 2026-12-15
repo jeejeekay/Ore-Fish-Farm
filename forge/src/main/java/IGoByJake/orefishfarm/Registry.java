@@ -96,7 +96,7 @@ public final class Registry {
     public static final RegistryObject<EntityType<IGoByJake.orefishfarm.entity.DataFish>> DATA_FISH_MOB = ENTITIES.register("data_fish",
             () -> EntityType.Builder.<IGoByJake.orefishfarm.entity.DataFish>of(IGoByJake.orefishfarm.entity.DataFish::new, MobCategory.WATER_AMBIENT)
                     .sized(0.5F, 0.35F).clientTrackingRange(4).build("data_fish"));
-    /** The fish with mobs of their own that are registered (the Sturgzinc and Brasszino only with their metal). */
+    /** The fish with mobs of their own that are registered (the Sturgzinc and Sea Brass only with their metal). */
     public static final List<RegistryObject<EntityType<OreFish>>> FISH_MOBS = java.util.stream.Stream.of(
             OBSIDMARLIN_MOB, IRONPAIMA_MOB, DORADO_MOB, STURGZINC_MOB, CUPRUM_EEL_MOB, BRASSZINO_MOB).filter(java.util.Objects::nonNull).toList();
 
@@ -120,11 +120,7 @@ public final class Registry {
     public static final RegistryObject<Item> VOID_FLAKES = item("void_flakes");
     public static final RegistryObject<Item> FISH_BONE = item("fish_bone");
 
-    // Rods: plain fishing rods; the item tags #orefishfarm:lava_rods / #orefishfarm:void_rods give them their fluid.
-    public static final RegistryObject<Item> LAVA_ROD = tabbed("lava_rod",
-            () -> new IGoByJake.orefishfarm.fishing.RodItem(new Item.Properties().durability(128).fireResistant(), "item.orefishfarm.lava_rod.desc"));
-    public static final RegistryObject<Item> VOID_ROD = tabbed("void_rod",
-            () -> new IGoByJake.orefishfarm.fishing.RodItem(new Item.Properties().durability(128), "item.orefishfarm.void_rod.desc"));
+    // The bobber any rod casts with lava or void tackle on it (see fishing/FishingEvents).
     public static final RegistryObject<EntityType<IGoByJake.orefishfarm.fishing.OreFishingHook>> ORE_FISHING_HOOK = ENTITIES.register("fishing_hook",
             () -> EntityType.Builder.<IGoByJake.orefishfarm.fishing.OreFishingHook>of(IGoByJake.orefishfarm.fishing.OreFishingHook::new, MobCategory.MISC)
                     .noSave().noSummon().fireImmune().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(5)
@@ -143,6 +139,10 @@ public final class Registry {
     public static final RegistryObject<Item> SHELL_SINKER = tackle("shell_sinker", 48);
     public static final RegistryObject<Item> PUFFLOATER = tackle("puffloater", 64);
     public static final RegistryObject<Item> SKIM_PICKLE = tackle("skim_pickle", 96);
+    // Environment tackle: in #orefishfarm:lava_tackle / #orefishfarm:void_tackle, so the rod fishes only lava / only the void.
+    public static final RegistryObject<Item> OBSIDIAN_SINKER = tabbed("obsidian_sinker",
+            () -> new IGoByJake.orefishfarm.tackle.TackleItem(new Item.Properties().durability(64).fireResistant()));
+    public static final RegistryObject<Item> CHORUS_FLOAT = tackle("chorus_float", 64);
 
     // Kits and upgrades for the Fish Tank
     public static final RegistryObject<Item> DYNAMO_COIL = item("dynamo_coil");
