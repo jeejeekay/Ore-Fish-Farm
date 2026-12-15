@@ -34,7 +34,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The fish tank's block model: the block state's own parts (the 3 px base, the floor, its decor, the coil) plus all
+ * The fish tank's block model: the block state's own parts (the 3 px base, the floor, its decor), the Charge
+ * Harvester's tower in the one block of a power aquarium that holds it (model data), plus all
  * of the glass and liquid, which {@link TankGeometry} works out from the block's shape (model data
  * {@link TankBlockEntity#EXTRAS}). The walls' outer faces are on the tripwire layer, which always draws after the
  * translucent layer, so the outside of the glass is over everything behind it from every angle and never hides
@@ -54,8 +55,12 @@ public class TankExtrasModel extends BakedModelWrapper<BakedModel> {
         super(base);
     }
 
-    /** Nothing extra to load: the glass and liquid are built in code. */
+    /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
+    private static final ResourceLocation COIL = new ResourceLocation("orefishfarm", "block/tank/power_coil");
+
+    /** The coil model (the glass and liquid are built in code). */
     public static void register(ModelEvent.RegisterAdditional event) {
+        event.register(COIL);
     }
 
     public static void clearCache() {
@@ -78,6 +83,10 @@ public class TankExtrasModel extends BakedModelWrapper<BakedModel> {
                                              @NotNull ModelData data, @Nullable RenderType renderType) {
         List<BakedQuad> base = super.getQuads(state, side, rand, data, renderType);
         if (state == null) return base;
+        if ((renderType == null || renderType == RenderType.cutout()) && Boolean.TRUE.equals(data.get(TankBlockEntity.COIL))) {
+            BakedModel coil = Minecraft.getInstance().getModelManager().getModel(COIL);
+            base = concat(base, coil.getQuads(state, side, rand, ModelData.EMPTY, RenderType.cutout()));
+        }
         boolean glass = renderType == null || renderType == RenderType.tripwire(), liquid = renderType == null || renderType == RenderType.translucent();
         if (!glass && !liquid) return base;
         Integer shape = data.get(TankBlockEntity.EXTRAS);
@@ -118,7 +127,7 @@ public class TankExtrasModel extends BakedModelWrapper<BakedModel> {
 
     @Override
     public @NotNull ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data) {
-        return ChunkRenderTypeSet.union(super.getRenderTypes(state, rand, data), ChunkRenderTypeSet.of(RenderType.translucent(), RenderType.tripwire()));
+        return ChunkRenderTypeSet.union(super.getRenderTypes(state, rand, data), ChunkRenderTypeSet.of(RenderType.cutout(), RenderType.translucent(), RenderType.tripwire()));
     }
 
     // ------------------------------------------------------------------ baking

@@ -794,13 +794,16 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     /** This block's shape ({@link TankGeometry#shape}): which neighbours share its aquarium; 0 until worked out. */
     int extras;
     public static final net.minecraftforge.client.model.data.ModelProperty<Integer> EXTRAS = new net.minecraftforge.client.model.data.ModelProperty<>();
+    /** This block shows its power aquarium's Charge Harvester (one block per power aquarium; see Aquarium.apply). */
+    boolean coil;
+    public static final net.minecraftforge.client.model.data.ModelProperty<Boolean> COIL = new net.minecraftforge.client.model.data.ModelProperty<>();
 
     @Override
     public net.minecraftforge.client.model.data.ModelData getModelData() {
         int shape = this.extras;
         // not sent yet (or saved before 2.25): read it off the neighbours' block states, which say who they join
         if ((shape & TankGeometry.KNOWN) == 0 && this.level != null) shape = TankGeometry.shape(this::sharesAquarium);
-        return net.minecraftforge.client.model.data.ModelData.builder().with(EXTRAS, shape).build();
+        return net.minecraftforge.client.model.data.ModelData.builder().with(EXTRAS, shape).with(COIL, this.coil).build();
     }
 
     /** Whether the block at this offset is in this block's aquarium, going by the joins in the block states. */
@@ -828,6 +831,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         super.saveAdditional(tag);
         tag.putInt("Version", 3);
         if (this.extras != 0) tag.putInt("Shape", this.extras);
+        if (this.coil) tag.putBoolean("Coil", true);
         tag.putBoolean("Breeding", this.breeding);
         tag.put("Fish", this.fish.serializeNBT());
         tag.put("Shared", this.shared.serializeNBT());
@@ -894,6 +898,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         this.burnItem = tag.contains("BurnItem") ? ItemStack.of(tag.getCompound("BurnItem")) : ItemStack.EMPTY;
         this.energy = tag.getInt("Energy");
         this.extras = tag.getInt("Shape"); // "Extras" (before 2.25) meant something else: worked out again
+        this.coil = tag.getBoolean("Coil");
         this.needsCheck = true;
     }
 
@@ -912,10 +917,12 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
         ResourceLocation before = this.habitat;
         int extrasBefore = this.extras;
+        boolean coilBefore = this.coil;
         super.onDataPacket(net, pkt);
-        if (this.level != null && this.level.isClientSide && extrasBefore != this.extras) requestModelDataUpdate();
-        // A new habitat with the same look still needs its tint redrawn; new extras need the model rebuilt.
-        if (this.level != null && this.level.isClientSide && (!before.equals(this.habitat) || extrasBefore != this.extras)) {
+        boolean remodel = extrasBefore != this.extras || coilBefore != this.coil;
+        if (this.level != null && this.level.isClientSide && remodel) requestModelDataUpdate();
+        // A new habitat with the same look still needs its tint redrawn; new extras or coil need the model rebuilt.
+        if (this.level != null && this.level.isClientSide && (!before.equals(this.habitat) || remodel)) {
             this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 8);
         }
     }

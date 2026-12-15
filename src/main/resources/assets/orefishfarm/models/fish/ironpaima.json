@@ -1,5 +1,5 @@
 {
- "parent": "orefishfarm:fish_category/paima",
+ "parent": "orefishfarm:fish_category/paima_painted",
  "textures": {
   "t": "orefishfarm:item/fish/ironpaima",
   "particle": "orefishfarm:item/fish/ironpaima"

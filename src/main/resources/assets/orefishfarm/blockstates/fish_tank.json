@@ -2,29 +2,10 @@
   "multipart": [
     {
       "when": {
-        "role": "fish",
         "down": "false"
       },
       "apply": {
         "model": "orefishfarm:block/tank/fish_base"
-      }
-    },
-    {
-      "when": {
-        "role": "power",
-        "down": "false"
-      },
-      "apply": {
-        "model": "orefishfarm:block/tank/power_base"
-      }
-    },
-    {
-      "when": {
-        "role": "power",
-        "down": "false"
-      },
-      "apply": {
-        "model": "orefishfarm:block/tank/power_coil"
       }
     },
     {
@@ -56,7 +37,6 @@
     },
     {
       "when": {
-        "role": "fish",
         "look": "water",
         "down": "false",
         "north": "false",
@@ -170,84 +150,72 @@
       "when": {
         "OR": [
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "north": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "north": "true",
             "south": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "north": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "east": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "east": "true",
             "south": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "east": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "south": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "south": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "south": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "west": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "west": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "water",
             "down": "false",
             "west": "true",
@@ -359,7 +327,6 @@
     },
     {
       "when": {
-        "role": "fish",
         "look": "water",
         "down": "false",
         "north": "true",
@@ -471,7 +438,6 @@
     },
     {
       "when": {
-        "role": "fish",
         "look": "lava",
         "down": "false",
         "north": "false",
@@ -585,84 +551,72 @@
       "when": {
         "OR": [
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "north": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "north": "true",
             "south": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "north": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "east": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "east": "true",
             "south": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "east": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "south": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "south": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "south": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "west": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "west": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "lava",
             "down": "false",
             "west": "true",
@@ -774,7 +728,6 @@
     },
     {
       "when": {
-        "role": "fish",
         "look": "lava",
         "down": "false",
         "north": "true",
@@ -886,7 +839,6 @@
     },
     {
       "when": {
-        "role": "fish",
         "look": "void",
         "down": "false",
         "north": "false",
@@ -1000,84 +952,72 @@
       "when": {
         "OR": [
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "north": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "north": "true",
             "south": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "north": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "east": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "east": "true",
             "south": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "east": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "south": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "south": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "south": "true",
             "west": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "west": "true",
             "north": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "west": "true",
             "east": "false"
           },
           {
-            "role": "fish",
             "look": "void",
             "down": "false",
             "west": "true",
@@ -1189,7 +1129,6 @@
     },
     {
       "when": {
-        "role": "fish",
         "look": "void",
         "down": "false",
         "north": "true",

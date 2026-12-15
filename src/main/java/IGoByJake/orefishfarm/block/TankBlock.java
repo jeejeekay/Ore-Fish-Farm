@@ -223,6 +223,7 @@ public class TankBlock extends BaseEntityBlock {
         // Dynamo Coil: power role. Sneak with an empty hand to take it back out.
         if (held.is(Registry.DYNAMO_COIL.get()) && !sneak && state.getValue(ROLE) == TankRole.FISH) {
             Aquarium.convert(level, c, null, TankRole.POWER);
+            Aquarium.placeCoil(level, pos); // the harvester stands in the clicked tank
             useUp(player, hand, held);
             level.playSound(null, pos, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;

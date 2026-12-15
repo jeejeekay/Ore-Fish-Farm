@@ -149,6 +149,7 @@ public final class Aquarium {
         c.members = members;
         c.groupChanged();
         c.energy = Math.min(c.energyCapacity(), c.energy + energy);
+        BlockPos coil = coilSpot(level, group, set, c.role() == TankRole.POWER);
 
         for (BlockPos p : group) {
             BlockState state = level.getBlockState(p);
@@ -159,9 +160,47 @@ public final class Aquarium {
             TankBlockEntity t = tank(level, p);
             if (t != null) {
                 t.extras = extras(set, p);
+                t.coil = p.equals(coil);
                 t.setChanged();
                 level.sendBlockUpdated(p, ns, ns, Block.UPDATE_CLIENTS);
             }
+        }
+    }
+
+    /**
+     * Where a power aquarium's Charge Harvester shows: the block that already has it (moved down to its column's
+     * floor), else the first that had it, else the lowest block. Null for a fish aquarium. One per aquarium.
+     */
+    @Nullable
+    private static BlockPos coilSpot(Level level, List<BlockPos> group, Set<BlockPos> set, boolean power) {
+        if (!power) return null;
+        for (BlockPos p : group) {
+            TankBlockEntity t = tank(level, p);
+            if (t != null && t.coil) return floor(set, p);
+        }
+        return group.get(0);
+    }
+
+    /** The bottom block of this block's column in the aquarium. */
+    private static BlockPos floor(Set<BlockPos> set, BlockPos p) {
+        while (set.contains(p.below())) p = p.below();
+        return p;
+    }
+
+    /** Shows the aquarium's Charge Harvester on the floor of the clicked block's column (the only one shown). */
+    public static void placeCoil(Level level, BlockPos clicked) {
+        TankBlockEntity t0 = tank(level, clicked);
+        if (t0 == null) return;
+        TankBlockEntity c = t0.controllerOrSelf();
+        Set<BlockPos> set = new HashSet<>(c.members());
+        BlockPos at = floor(set, clicked);
+        for (BlockPos p : c.members()) {
+            TankBlockEntity t = tank(level, p);
+            if (t == null || t.coil == p.equals(at)) continue;
+            t.coil = p.equals(at);
+            t.setChanged();
+            BlockState s = level.getBlockState(p);
+            level.sendBlockUpdated(p, s, s, Block.UPDATE_CLIENTS);
         }
     }
 

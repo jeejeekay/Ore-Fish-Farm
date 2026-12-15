@@ -81,7 +81,7 @@ json.dump({'textures': {'particle': 'minecraft:block/sand'}, 'elements': []}, op
 # Blockstate: decor entries for every look and tier, picked per position from a weighted list, in 4 rotations.
 SIDES = ['north', 'east', 'south', 'west']
 def tier_when(look, tier):
-    base = {'role': 'fish', 'look': look, 'down': 'false'}
+    base = {'look': look, 'down': 'false'}  # power tanks keep their decor too
     if tier == 'small':
         return dict(base, **{s: 'false' for s in SIDES})
     if tier == 'large':
