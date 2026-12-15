@@ -229,28 +229,27 @@ def brasszino():
     return 'brasszino', 'brasszino', paint
 
 
-# Cuprum Eel: a fangtooth moray in copper - bright polished copper head, dark weathered copper body with scattered
-# green patina, bright copper spots on the body and fins
+# Cuprum Eel: the copper of its original item sprite (Jake liked it best): warm copper with a darker band along the
+# back, a lighter belly, a pale yellow eye, a few bright copper flecks and rare small patina flecks
 def cuprum_eel():
-    dark = hexes('#2c140c', '#3f1d12', '#56291a', '#6d3624', '#86452e')
-    bright = hexes('#b4532f', '#d46a3d', '#e88554', '#f4a679', '#ffc9a6')
-    patina = hexes('#245e4d', '#337a64', '#47967c', '#68b59a', '#8fd1b8')
+    copper = hexes('#4a2414', '#5f2f1a', '#783e24', '#8a4a2c', '#965432', '#9d6949', '#ad7a58', '#c3926c')
+    bright = hexes('#b8714a', '#d68d62', '#eab08a')
+    patina = hexes('#3f7f6b', '#5a9e86')
     n1, n2, n3, n4 = noise(61), noise(62), noise(63), noise(64)
     eye = (13.9, 7.9)
     def paint(p, n, e, face, s, t):
         part = e['part']; h = side_height(p, n, e)
-        soft = (n1(*p, sc=1.2) - 0.5) * 0.22 + (n2(*p, sc=0.45) - 0.5) * 0.1
-        if part in ('head', 'snout', 'jaw'):
-            if part == 'head' and is_eye(p, n, eye): return Sharp((40, 16, 10))
-            return pick(bright, 0.45 + 0.35 * (1 - h) + soft - (0.15 if n[1] > 0 else 0))
-        if spot(n3, p, 2.0, 0.76):                                           # the moray's pale spots, in bright copper
-            return Sharp(pick(bright, 0.7 + soft))
-        if spot(n4, p, 1.1, 0.7):                                            # scattered verdigris
-            return pick(patina, 0.3 + soft + 0.3 * (1 - h))
-        tone = 0.25 + 0.55 * (1 - h) + soft
-        if part.startswith('fin') or part in ('anal', 'tail_fin'): tone = 0.35 + soft
-        if n[1] < 0: tone = 0.75 + soft * 0.5
-        return pick(dark, tone)
+        soft = (n1(*p, sc=1.4) - 0.5) * 0.12 + (n2(*p, sc=0.5) - 0.5) * 0.05
+        if part == 'head' and is_eye(p, n, eye): return Sharp((214, 196, 120))
+        fin = part.startswith('fin') or part in ('anal', 'tail_fin')
+        if fin: return pick(copper, 0.3 + soft + 0.15 * (1 - t))
+        tone = 0.3 + 0.55 * (1 - h) + soft                                   # darker band on the back, lighter belly
+        if n[1] > 0: tone = 0.28 + soft
+        if n[1] < 0: tone = 0.85 + soft
+        if part in ('head', 'snout', 'jaw'): tone += 0.08
+        if n[2] != 0 and 0.2 < h < 0.8 and spot(n3, p, 2.0, 0.83): return Sharp(pick(bright, 0.5 + soft))
+        if n[2] != 0 and h > 0.4 and spot(n4, p, 2.4, 0.88): return Sharp(pick(patina, 0.5))
+        return pick(copper, tone)
     return 'cuprum_eel', 'cuprum_eel', paint
 
 
@@ -258,7 +257,7 @@ def cuprum_eel():
 def glass_eel():
     glass = hexes('#4f8792', '#6aaab6', '#8cc8d0', '#b3e1e6', '#d7f0f2', '#f2fbfc')
     n1 = noise(71)
-    eye = (14.3, 9.2)
+    eye = (14.5, 9.5)
     def paint(p, n, e, face, s, t):
         h = side_height(p, n, e); soft = (n1(*p, sc=1.2) - 0.5) * 0.15
         if e['to'][0] >= 14.9 and is_eye(p, n, eye): return Sharp((28, 44, 52))
