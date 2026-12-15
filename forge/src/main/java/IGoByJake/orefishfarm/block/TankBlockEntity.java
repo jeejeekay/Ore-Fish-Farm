@@ -487,14 +487,14 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         if (power && this.energy > 0) pushEnergy(mem);
 
         // Heat: the eating heat fish, each times its Heat stat factor, per tank block.
-        // Hot Blooded: any eating heat fish with the gene lifts the aquarium one level (at most seething).
+        // Hot Blooded: any eating fish with the gene lifts the aquarium one level (at most seething).
         float heat = 0;
         boolean hotBlooded = false;
         if (this.burn > 0) for (FishRef f : eaters) {
+            if (FishGenes.hasGene(f.stack(), FishGenes.HOT_BLOODED)) hotBlooded = true;
             FishData.Fish d = FishData.fish(f.stack());
             if (d == null || !d.makesHeat()) continue;
             heat += d.heat() * FishGenes.factor(f.stack(), FishGenes.HEAT);
-            if (FishGenes.hasGene(f.stack(), FishGenes.HOT_BLOODED)) hotBlooded = true;
         }
         heat /= Math.max(1, mem.size());
         int heatLevel = heat >= HEAT_SEETHING ? 3 : heat >= HEAT_KINDLED ? 2 : heat >= HEAT_SMOULDERING ? 1 : 0;

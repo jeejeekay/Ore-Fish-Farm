@@ -128,13 +128,6 @@ public final class Registry {
                     .noSave().noSummon().fireImmune().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(5)
                     .build(OreFishFarm.MODID + ":fishing_hook"));
 
-    // Squid don't have buckets in vanilla: these are their own mob buckets (caught by SquidBuckets).
-    public static final RegistryObject<Item> SQUID_BUCKET = tabbed("squid_bucket", () -> new net.minecraft.world.item.MobBucketItem(
-            () -> EntityType.SQUID, () -> net.minecraft.world.level.material.Fluids.WATER, () -> net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_FISH,
-            new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> GLOW_SQUID_BUCKET = tabbed("glow_squid_bucket", () -> new net.minecraft.world.item.MobBucketItem(
-            () -> EntityType.GLOW_SQUID, () -> net.minecraft.world.level.material.Fluids.WATER, () -> net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_FISH,
-            new Item.Properties().stacksTo(1)));
 
     // A live fish of any species, in its habitat's bucket.
     public static final RegistryObject<Item> FISH_BUCKET = ITEMS.register("fish_bucket", () -> new FishBucketItem(new Item.Properties().stacksTo(1)));
