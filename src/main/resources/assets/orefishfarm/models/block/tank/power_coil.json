@@ -3,7 +3,6 @@
   "ambientocclusion": false,
   "textures": {
     "coil": "orefishfarm:block/tank_coil",
-    "spark": "orefishfarm:block/tank_coil_spark",
     "particle": "orefishfarm:block/tank_coil"
   },
   "elements": [
@@ -888,72 +887,6 @@
             10
           ],
           "texture": "#coil"
-        }
-      }
-    },
-    {
-      "from": [
-        3,
-        2.375,
-        8
-      ],
-      "to": [
-        13,
-        12.375,
-        8
-      ],
-      "shade": false,
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#spark"
-        },
-        "south": {
-          "uv": [
-            16,
-            0,
-            0,
-            16
-          ],
-          "texture": "#spark"
-        }
-      }
-    },
-    {
-      "from": [
-        8,
-        2.375,
-        3
-      ],
-      "to": [
-        8,
-        12.375,
-        13
-      ],
-      "shade": false,
-      "faces": {
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#spark"
-        },
-        "west": {
-          "uv": [
-            16,
-            0,
-            0,
-            16
-          ],
-          "texture": "#spark"
         }
       }
     }
