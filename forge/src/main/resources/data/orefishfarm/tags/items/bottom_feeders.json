@@ -2,7 +2,10 @@
   "replace": false,
   "values": [
     "orefishfarm:cuprum_eel",
-    "orefishfarm:sturgzinc",
+    {
+      "id": "orefishfarm:sturgzinc",
+      "required": false
+    },
     "orefishfarm:glass_eel",
     "orefishfarm:stonefish",
     "orefishfarm:mudskipper",

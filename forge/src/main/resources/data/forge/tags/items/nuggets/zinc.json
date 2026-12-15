@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "orefishfarm:zinc_scale"
+    {
+      "id": "orefishfarm:zinc_scale",
+      "required": false
+    }
   ]
 }

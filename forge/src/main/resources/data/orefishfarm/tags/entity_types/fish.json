@@ -4,8 +4,14 @@
     "orefishfarm:obsidmarlin",
     "orefishfarm:ironpaima",
     "orefishfarm:dorado",
-    "orefishfarm:sturgzinc",
+    {
+      "id": "orefishfarm:sturgzinc",
+      "required": false
+    },
     "orefishfarm:cuprum_eel",
-    "orefishfarm:brasszino"
+    {
+      "id": "orefishfarm:brasszino",
+      "required": false
+    }
   ]
 }

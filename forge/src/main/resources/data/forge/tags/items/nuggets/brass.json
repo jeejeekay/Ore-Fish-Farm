@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "orefishfarm:brass_scale"
+    {
+      "id": "orefishfarm:brass_scale",
+      "required": false
+    }
   ]
 }

@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
-    "orefishfarm:brasszino",
+    {
+      "id": "orefishfarm:brasszino",
+      "required": false
+    },
     "orefishfarm:red_lampfish"
   ]
 }

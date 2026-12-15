@@ -67,9 +67,10 @@ public final class Registry {
     public static final RegistryObject<Item> OBSIDMARLIN = fish("obsidmarlin");
     public static final RegistryObject<Item> IRONPAIMA = fish("ironpaima");
     public static final RegistryObject<Item> DORADO = fish("dorado");
-    public static final RegistryObject<Item> STURGZINC = fish("sturgzinc");
+    // Only when another mod adds the metal (see Metals); null otherwise.
+    public static final RegistryObject<Item> STURGZINC = Metals.ZINC ? fish("sturgzinc") : null;
     public static final RegistryObject<Item> CUPRUM_EEL = fish("cuprum_eel");
-    public static final RegistryObject<Item> BRASSZINO = fish("brasszino");
+    public static final RegistryObject<Item> BRASSZINO = Metals.BRASS ? fish("brasszino") : null;
     // Fish without a mob of their own (drawn by the shared data fish), moved here from Quicreate in 2.20.0
     public static final RegistryObject<Item> GLASS_EEL = fish("glass_eel");
     public static final RegistryObject<Item> FUR_BEARING_TROUT = fish("fur_bearing_trout");
@@ -88,23 +89,24 @@ public final class Registry {
     public static final RegistryObject<EntityType<OreFish>> OBSIDMARLIN_MOB = fishMob("obsidmarlin");
     public static final RegistryObject<EntityType<OreFish>> IRONPAIMA_MOB = fishMob("ironpaima");
     public static final RegistryObject<EntityType<OreFish>> DORADO_MOB = fishMob("dorado");
-    public static final RegistryObject<EntityType<OreFish>> STURGZINC_MOB = fishMob("sturgzinc");
+    public static final RegistryObject<EntityType<OreFish>> STURGZINC_MOB = Metals.ZINC ? fishMob("sturgzinc") : null;
     public static final RegistryObject<EntityType<OreFish>> CUPRUM_EEL_MOB = fishMob("cuprum_eel");
-    public static final RegistryObject<EntityType<OreFish>> BRASSZINO_MOB = fishMob("brasszino");
+    public static final RegistryObject<EntityType<OreFish>> BRASSZINO_MOB = Metals.BRASS ? fishMob("brasszino") : null;
     /** One mob for every fish species without its own (data-pack and other mods' fish). */
     public static final RegistryObject<EntityType<IGoByJake.orefishfarm.entity.DataFish>> DATA_FISH_MOB = ENTITIES.register("data_fish",
             () -> EntityType.Builder.<IGoByJake.orefishfarm.entity.DataFish>of(IGoByJake.orefishfarm.entity.DataFish::new, MobCategory.WATER_AMBIENT)
                     .sized(0.5F, 0.35F).clientTrackingRange(4).build("data_fish"));
-    public static final List<RegistryObject<EntityType<OreFish>>> FISH_MOBS =
-            List.of(OBSIDMARLIN_MOB, IRONPAIMA_MOB, DORADO_MOB, STURGZINC_MOB, CUPRUM_EEL_MOB, BRASSZINO_MOB);
+    /** The fish with mobs of their own that are registered (the Sturgzinc and Brasszino only with their metal). */
+    public static final List<RegistryObject<EntityType<OreFish>>> FISH_MOBS = java.util.stream.Stream.of(
+            OBSIDMARLIN_MOB, IRONPAIMA_MOB, DORADO_MOB, STURGZINC_MOB, CUPRUM_EEL_MOB, BRASSZINO_MOB).filter(java.util.Objects::nonNull).toList();
 
     // What they make
     public static final RegistryObject<Item> OBSIDIAN_SCALE = item("obsidian_scale");
     public static final RegistryObject<Item> IRON_SCALE = item("iron_scale");
     public static final RegistryObject<Item> GOLD_SCALE = item("gold_scale");
-    public static final RegistryObject<Item> ZINC_SCALE = item("zinc_scale");
+    public static final RegistryObject<Item> ZINC_SCALE = Metals.ZINC ? item("zinc_scale") : null;
     public static final RegistryObject<Item> COPPER_TOOTH = item("copper_tooth");
-    public static final RegistryObject<Item> BRASS_SCALE = item("brass_scale");
+    public static final RegistryObject<Item> BRASS_SCALE = Metals.BRASS ? item("brass_scale") : null;
     public static final RegistryObject<Item> GLASS_TOOTH = item("glass_tooth");
     public static final RegistryObject<Item> PEBBLED_SCALE = item("pebbled_scale");
     public static final RegistryObject<Item> MUD_BLOB = item("mud_blob");
@@ -154,9 +156,9 @@ public final class Registry {
         egg("obsidmarlin", OBSIDMARLIN_MOB, 0x2E1F4F, 0xB67CFF);
         egg("ironpaima", IRONPAIMA_MOB, 0xB4B4B4, 0x6F6F6F);
         egg("dorado", DORADO_MOB, 0xF2C230, 0xE5532A);
-        egg("sturgzinc", STURGZINC_MOB, 0x9AA9B5, 0xEEF5FA);
+        if (Metals.ZINC) egg("sturgzinc", STURGZINC_MOB, 0x9AA9B5, 0xEEF5FA);
         egg("cuprum_eel", CUPRUM_EEL_MOB, 0xD4683F, 0x4FB59A);
-        egg("brasszino", BRASSZINO_MOB, 0xD9A944, 0x8A6A1F);
+        if (Metals.BRASS) egg("brasszino", BRASSZINO_MOB, 0xD9A944, 0x8A6A1F);
     }
 
     // Tanks
