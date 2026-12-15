@@ -71,10 +71,10 @@ def ironpaima():
         if part == 'tail':  # arapaima tail: rust red, darker rim
             edge = min(t, 1 - t, s) < 0.2
             return pick(rust, 0.25 + soft + (0 if edge else 0.25) + 0.2 * s)
-        if part == 'dorsal':
-            return pick(rust, 0.3 + soft + 0.2 * (1 - t)) if xn < 0.22 else pick(iron, 0.25 + soft + 0.2 * (1 - t))
+        if part == 'dorsal':                                # rusty red-orange like the tail, darker at the base
+            return pick(rust, 0.3 + soft + 0.25 * (1 - t))
         if 'fin' in part:
-            return pick(iron, 0.25 + soft)
+            return pick(rust, 0.35 + soft)
         if part in ('head', 'mid'):                         # mid: the deep gill section behind the head
             if part == 'head' and is_eye(p, n, eye): return Sharp((22, 22, 24))
             tone = 0.35 + 0.6 * (1 - h) + soft             # darker crown, pale throat
