@@ -78,7 +78,7 @@ def ironpaima():
         if part in ('head', 'mid'):                         # mid: the deep gill section behind the head
             if part == 'head' and is_eye(p, n, eye): return Sharp((22, 22, 24))
             tone = 0.35 + 0.6 * (1 - h) + soft             # darker crown, pale throat
-            if n[1] > 0: tone = 0.3 + soft
+            if n[1] > 0: tone = 0.22 + soft   # same dark iron back as the body
             if part == 'head' and n[0] > 0: tone = 0.5 + soft   # snout
             if part == 'mid' and n[2] != 0 and p[0] < 10.25 and n[1] == 0: tone -= 0.18   # gill cover edge
             return pick(iron, tone)
