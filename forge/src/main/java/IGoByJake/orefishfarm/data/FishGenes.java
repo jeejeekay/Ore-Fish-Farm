@@ -220,6 +220,14 @@ public final class FishGenes {
      * turned into levels (and a wild potential).
      */
     public static void ensure(ItemStack stack, RandomSource random) {
+        ensure(stack, random, null);
+    }
+
+    /**
+     * The same for a fish just caught alive in this liquid ("water", "lava", "void"; null when it wasn't fished up):
+     * the liquid decides whether "wild_genes" that name one apply.
+     */
+    public static void ensure(ItemStack stack, RandomSource random, @Nullable String liquid) {
         if (stack.isEmpty()) return;
         CompoundTag d = data(stack);
         if (d != null) {
@@ -254,7 +262,7 @@ public final class FishGenes {
         List<ResourceLocation> genes = new ArrayList<>(speciesGenes(species));
         // "wild_genes" in the fish's file: maybe one random gene from its list (e.g. a Barkacuda's tree).
         FishData.WildGenes w = FishData.wildGenes(species);
-        if (w != null && genes.size() < MAX_GENES && random.nextFloat() < w.chance()) {
+        if (w != null && (w.liquid() == null || w.liquid().equals(liquid)) && genes.size() < MAX_GENES && random.nextFloat() < w.chance()) {
             ResourceLocation g = w.oneOf().get(random.nextInt(w.oneOf().size()));
             if (!genes.contains(g)) genes.add(g);
         }

@@ -39,8 +39,10 @@ import java.util.Map;
  *                   { "item": "...", "weight": 2, "food": "orefishfarm:brine_flakes" },   only while the aquarium eats
  *                   { "item": "...", "weight": 2, "traits": ["orefishfarm:charged"] } ],  this (item or "#tag"), only
  *                                                 if the fish carries these genes. None met = the plain "product".
- *     "wild_genes": { "chance": 0.6, "one_of": ["orefishfarm:oak", "orefishfarm:birch"] },
+ *     "wild_genes": { "chance": 0.6, "one_of": ["orefishfarm:oak", "orefishfarm:birch"], "liquid": "lava" },
  *                               optional: a wild fish (caught or scooped) gets one of these genes at random, this often.
+ *                               With "liquid" (water, lava or void): only a fish caught alive in that liquid does (an
+ *                               Obsidmarlin is Hot Blooded only when it comes out of lava, see obsidmarlin.json).
  *                               Pair it with "products" entries that need those genes (see barkacuda.json).
  *     "product_tag": "orefishfarm:bark_scales",   optional: shed a random item of this tag instead (product = the count
  *                                                 and what shows when the tag is empty)
@@ -154,8 +156,11 @@ public final class FishData {
         }
     }
 
-    /** A wild fish's chance of one random gene from a list ("wild_genes"). Server side only. */
-    public record WildGenes(float chance, List<ResourceLocation> oneOf) {}
+    /**
+     * A wild fish's chance of one random gene from a list ("wild_genes"); with a liquid, only for a fish caught alive
+     * in that liquid. Server side only.
+     */
+    public record WildGenes(float chance, List<ResourceLocation> oneOf, @Nullable String liquid) {}
     private static Map<Item, WildGenes> wildGenes = Map.of();
 
     @Nullable
@@ -748,7 +753,8 @@ public final class FishData {
                 if (o.has("wild_genes")) {
                     JsonObject w = GsonHelper.getAsJsonObject(o, "wild_genes");
                     List<ResourceLocation> g = ids(GsonHelper.getAsJsonArray(w, "one_of"));
-                    if (!g.isEmpty()) wildOut.put(f, new WildGenes(Mth.clamp(GsonHelper.getAsFloat(w, "chance", 1F), 0F, 1F), g));
+                    if (!g.isEmpty()) wildOut.put(f, new WildGenes(Mth.clamp(GsonHelper.getAsFloat(w, "chance", 1F), 0F, 1F), g,
+                            w.has("liquid") ? GsonHelper.getAsString(w, "liquid") : null));
                 }
                 if (o.has("product_tag")) tagOut.put(f, new ResourceLocation(GsonHelper.getAsString(o, "product_tag")));
                 if (o.has("products")) {

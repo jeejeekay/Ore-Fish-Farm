@@ -5,5 +5,12 @@
     "count": 1
   },
   "habitat": "orefishfarm:water",
-  "scale": 1.75
+  "scale": 1.75,
+  "wild_genes": {
+    "chance": 1.0,
+    "one_of": [
+      "orefishfarm:hot_blooded"
+    ],
+    "liquid": "lava"
+  }
 }

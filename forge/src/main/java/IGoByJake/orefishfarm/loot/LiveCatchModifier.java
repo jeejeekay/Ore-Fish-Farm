@@ -21,8 +21,8 @@ import java.util.function.Supplier;
 /**
  * Live catches: when any fishing (water, lava, void, any mod's) pulls up a tank fish and the angler carries that
  * fish's habitat bucket (a water bucket for water fish, a lava bucket for heated fish, a Void Bucket for void
- * fish), the fish comes up alive in it and that bucket is used up; it gets its stats and genes then. Without
- * one it is a plain fish.
+ * fish), the fish comes up alive in it and that bucket is used up; it gets its stats and genes then, including
+ * any "wild_genes" tied to the liquid it came out of. Without one it is a plain fish.
  * Runs on every loot table; it only does anything when a fishing bobber is the one looting.
  */
 public class LiveCatchModifier extends LootModifier {
@@ -46,11 +46,29 @@ public class LiveCatchModifier extends LootModifier {
             if (f == null) continue;
             if (takeOne(player.getInventory(), FishData.habitat(f.habitat()))) {
                 ItemStack live = FishData.bucketOf(f);
-                IGoByJake.orefishfarm.data.FishGenes.ensure(live, ctx.getRandom());
+                IGoByJake.orefishfarm.data.FishGenes.ensure(live, ctx.getRandom(), liquid(ctx, hook));
                 loot.set(i, live);
             }
         }
         return loot;
+    }
+
+    /**
+     * The liquid being fished ("water", "lava", "void"), for genes only a fish from that liquid gets: from the table
+     * when it is a fishing table, else whatever the bobber sits in (a Salvage Fishing dive hands its catch over
+     * under its own table id).
+     */
+    @org.jetbrains.annotations.Nullable
+    private static String liquid(LootContext ctx, FishingHook hook) {
+        String l = TackleModifier.liquidOf(ctx.getQueriedLootTableId());
+        if (l != null) return l;
+        net.minecraft.core.BlockPos pos = hook.blockPosition();
+        for (net.minecraft.core.BlockPos p : new net.minecraft.core.BlockPos[]{pos, pos.below()}) {
+            net.minecraft.world.level.material.FluidState f = hook.level().getFluidState(p);
+            if (f.is(net.minecraft.tags.FluidTags.LAVA)) return "lava";
+            if (f.is(net.minecraft.tags.FluidTags.WATER)) return "water";
+        }
+        return null;
     }
 
     private static boolean takeOne(Inventory inv, FishData.Habitat h) {
