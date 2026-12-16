@@ -51,9 +51,12 @@ import java.util.List;
  *   <li>drops off an edge over the open void (void tackle, in a dimension type tagged
  *       {@code #orefishfarm:void_fishing}): stops a few blocks down, hovers and fishes the void table.</li>
  * </ul>
- * What it catches depends on the liquid and the dimension: {@code orefishfarm:gameplay/lava_fishing/<dim ns>/<dim path>}
- * (for example {@code .../lava_fishing/minecraft/the_nether}) if that table exists, otherwise the liquid's
- * plain table {@code orefishfarm:gameplay/lava_fishing} or {@code orefishfarm:gameplay/void_fishing}. Bite timing is vanilla's (100-600 ticks, minus Lure); Luck of the Sea
+ * What it catches: the liquid's plain table, {@code orefishfarm:gameplay/lava_fishing} (cooked cod and cooked salmon,
+ * the same baseline as Salvage Fishing's {@code salvagefishing:fishing/lava}) or {@code orefishfarm:gameplay/void_fishing},
+ * with the tackle's fish added on top by the tackle loot modifier. A pack can give a dimension its own table at
+ * {@code <table>/<dim ns>/<dim path>} (for example {@code .../lava_fishing/minecraft/the_nether}). With Salvage Fishing
+ * installed a lava cast becomes a dive instead ({@code salvagefishing_pools/lava.json}), which rolls that mod's base
+ * lava table. Bite timing is vanilla's (100-600 ticks, minus Lure); Luck of the Sea
  * counts. Catches go straight to the player, since nothing could be pulled out of lava or the void.
  */
 public class OreFishingHook extends FishingHook {

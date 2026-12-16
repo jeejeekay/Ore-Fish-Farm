@@ -123,7 +123,7 @@
   "item.orefishfarm.chorus_float.desc": "Tackle. Light enough to hang over the void",
   "tooltip.orefishfarm.lava_tackle": "Only fishes in lava",
   "tooltip.orefishfarm.void_tackle": "Only fishes over the void",
-  "jei.orefishfarm.info.obsidian_sinker": "Tackle that makes its rod fish lava, and only lava: a cast that lands in water reels straight back in. What it catches depends on the lava's dimension, and catches go straight to your inventory. Any tackle in #orefishfarm:lava_tackle does this.",
+  "jei.orefishfarm.info.obsidian_sinker": "Tackle that makes its rod fish lava, and only lava: a cast that lands in water reels straight back in. Lava gives cooked cod and cooked salmon, plus the fish this tackle adds, and catches go straight to your inventory. Any tackle in #orefishfarm:lava_tackle does this.",
   "jei.orefishfarm.info.chorus_float": "Tackle that makes its rod fish the void, and only the void: cast off an edge where nothing is below, all the way down (the End, or any dimension in #orefishfarm:void_fishing). The bobber settles a few blocks down and fishes the void; a cast that lands in water reels straight back in. Any tackle in #orefishfarm:void_tackle does this.",
   "item.orefishfarm.tackle.how": "Carry it near a rod in your inventory to clip it on, or hold it with a rod in your other hand and right-click",
   "message.orefishfarm.tackle_clipped": "Clipped on: %s",

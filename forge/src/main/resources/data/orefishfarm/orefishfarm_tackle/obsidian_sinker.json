@@ -1,4 +1,15 @@
 {
   "item": "orefishfarm:obsidian_sinker",
-  "bonuses": []
+  "bonuses": [
+    {
+      "fish": "orefishfarm:dorado",
+      "chance": 0.06,
+      "liquid": "lava"
+    },
+    {
+      "fish": "orefishfarm:obsidmarlin",
+      "chance": 0.06,
+      "liquid": "lava"
+    }
+  ]
 }

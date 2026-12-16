@@ -28,13 +28,18 @@ public class TackleModifier extends LootModifier {
         super(conditions);
     }
 
-    /** The liquid a fishing table is for, or null for any other table. */
+    /**
+     * The liquid a fishing table is for, or null for any other table. Besides vanilla's table and this mod's own,
+     * that is a liquid's base table {@code <ns>:fishing/<liquid>} (and its per-dimension tables below it), which is
+     * what Salvage Fishing's dive pools roll: {@code salvagefishing:fishing/lava} is cooked cod and salmon, and the
+     * lava tackle's fish are added to it here.
+     */
     static String liquidOf(ResourceLocation table) {
         if (table == null) return null;
         String p = table.getPath();
         if (p.startsWith("gameplay/fishing")) return "water";
-        if (p.contains("lava_fishing")) return "lava";
-        if (p.contains("void_fishing")) return "void";
+        if (p.contains("lava_fishing") || p.equals("fishing/lava") || p.startsWith("fishing/lava/")) return "lava";
+        if (p.contains("void_fishing") || p.equals("fishing/void") || p.startsWith("fishing/void/")) return "void";
         return null;
     }
 
