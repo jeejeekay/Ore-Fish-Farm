@@ -57,11 +57,14 @@ public final class TooltipEvents {
         if (fish != null && event.getItemStack().getItem() instanceof net.minecraft.world.item.BucketItem) {
             event.getToolTip().add(habitatLine(fish.habitat()));
         }
-        net.minecraft.resources.ResourceLocation foodHab = FishData.loaded() ? FishData.foodHabitat(event.getItemStack()) : null;
+        // Minecraft's own items (water and lava buckets as habitat kits, say) get no how-to-use lines from this mod.
+        net.minecraft.resources.ResourceLocation itemId = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
+        boolean vanilla = itemId != null && "minecraft".equals(itemId.getNamespace());
+        net.minecraft.resources.ResourceLocation foodHab = FishData.loaded() && !vanilla ? FishData.foodHabitat(event.getItemStack()) : null;
         if (foodHab != null) {
             event.getToolTip().add(Component.translatable("tooltip.orefishfarm.habitat_food", FishData.habitatName(foodHab)).withStyle(ChatFormatting.AQUA));
         }
-        FishData.Habitat kit = FishData.loaded() ? FishData.habitatForKit(event.getItemStack()) : null;
+        FishData.Habitat kit = FishData.loaded() && !vanilla ? FishData.habitatForKit(event.getItemStack()) : null;
         if (kit != null) {
             event.getToolTip().add(Component.translatable("tooltip.orefishfarm.habitat_kit", FishData.habitatName(kit.id())).withStyle(ChatFormatting.DARK_AQUA));
         }
