@@ -149,8 +149,8 @@ public class AquariumMenu extends AbstractContainerMenu {
     public int foodEnd() { return this.sharedStart + this.foodCount; }
 
     /**
-     * A newborn only comes out when scooped: click its slot holding its habitat's bucket (a water bucket, a lava
-     * bucket, or a Void Bucket for void fish). The bucket becomes the fish in a bucket.
+     * A newborn only comes out when scooped: click its slot holding the bucket of a habitat it can live in (a water
+     * bucket, a lava bucket, or a Void Bucket for void fish). The bucket becomes the fish in that bucket.
      */
     @Override
     public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
@@ -158,9 +158,11 @@ public class AquariumMenu extends AbstractContainerMenu {
             ItemStack fish = fs.getItem();
             if (FishGenes.isNewborn(fish)) {
                 ItemStack carried = getCarried();
-                if (type == net.minecraft.world.inventory.ClickType.PICKUP && !carried.isEmpty() && carried.is(FishData.scoop(fish))) {
+                net.minecraft.resources.ResourceLocation into = FishData.scoopHabitat(fish, carried);
+                if (type == net.minecraft.world.inventory.ClickType.PICKUP && into != null) {
                     ItemStack out = fish.copy();
                     FishGenes.clearNewborn(out);
+                    IGoByJake.orefishfarm.FishBucketItem.setHabitat(out, into);
                     fs.set(ItemStack.EMPTY);
                     if (carried.getCount() == 1) {
                         setCarried(out);

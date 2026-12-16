@@ -19,9 +19,10 @@ import net.minecraftforge.common.loot.LootModifier;
 import java.util.function.Supplier;
 
 /**
- * Live catches: when any fishing (water, lava, void, any mod's) pulls up a tank fish and the angler carries that
- * fish's habitat bucket (a water bucket for water fish, a lava bucket for heated fish, a Void Bucket for void
- * fish), the fish comes up alive in it and that bucket is used up; it gets its stats and genes then, including
+ * Live catches: when any fishing (water, lava, void, any mod's) pulls up a tank fish and the angler carries the
+ * bucket of a habitat it can live in (a water bucket for water fish, a lava bucket for heated fish, a Void Bucket
+ * for void fish; the liquid being fished first when a fish has several), the fish comes up alive in it and that
+ * bucket is used up; it gets its stats and genes then, including
  * any "wild_genes" tied to the liquid it came out of. Without one it is a plain fish.
  * Runs on every loot table; it only does anything when a fishing bobber is the one looting.
  */
@@ -44,10 +45,17 @@ public class LiveCatchModifier extends LootModifier {
             if (FishData.isBucketed(s)) continue;
             FishData.Fish f = FishData.fish(s);
             if (f == null) continue;
-            if (takeOne(player.getInventory(), FishData.habitat(f.habitat()))) {
+            String liquid = liquid(ctx, hook);
+            // The buckets it can come up in: the habitat that looks like the liquid being fished first.
+            java.util.List<net.minecraft.resources.ResourceLocation> homes = new java.util.ArrayList<>(FishData.habitats(f));
+            homes.sort(java.util.Comparator.comparingInt(h -> FishData.habitat(h).look().equals(liquid) ? 0 : 1));
+            for (net.minecraft.resources.ResourceLocation home : homes) {
+                if (!takeOne(player.getInventory(), FishData.habitat(home))) continue;
                 ItemStack live = FishData.bucketOf(f);
-                IGoByJake.orefishfarm.data.FishGenes.ensure(live, ctx.getRandom(), liquid(ctx, hook));
+                IGoByJake.orefishfarm.FishBucketItem.setHabitat(live, home);
+                IGoByJake.orefishfarm.data.FishGenes.ensure(live, ctx.getRandom(), liquid);
                 loot.set(i, live);
+                break;
             }
         }
         return loot;

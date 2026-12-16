@@ -240,7 +240,7 @@ public class PipeTankBlock extends Block {
                 return InteractionResult.CONSUME;
             }
             if (!player.getAbilities().instabuild) {
-                ItemStack empty = new ItemStack(FishData.habitat(FishData.habitatOf(held)).empty());
+                ItemStack empty = new ItemStack(FishData.habitat(FishData.bucketHabitat(held)).empty());
                 held.shrink(1);
                 if (held.isEmpty()) player.setItemInHand(hand, empty);
                 else if (!player.getInventory().add(empty)) player.drop(empty, false);

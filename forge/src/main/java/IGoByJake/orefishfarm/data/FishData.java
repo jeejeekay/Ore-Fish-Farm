@@ -54,7 +54,10 @@ import java.util.Map;
  *     "heat": 0.6,              how much this fish warms its aquarium while it eats (optional; 0 = not a heat fish).
  *                               The aquarium adds up its eating heat fish (each times its Heat stat factor) per block:
  *                               0.25 = smouldering, 0.7 = kindled, 1.4 = seething (read by Create as burner heat).
- *     "habitat": "orefishfarm:water",  which tank it lives in (optional; water by default)
+ *     "habitat": "orefishfarm:water",  which tank it lives in (optional; water by default). A list names every habitat
+ *                               it can live in, its own first: ["orefishfarm:water", "orefishfarm:heated"]. Any of their
+ *                               buckets then catches, scoops and carries it, and a fish with a lava habitat swims in
+ *                               lava and does not burn (see obsidmarlin.json).
  *     "bucket": "somemod:fish_bucket", optional: this mod's own bucket for the fish (else the generic Fish Bucket)
  *     "haul": 1.0,              optional: hauling fish (#orefishfarm:hauling_fish) carry this many times more in Pipe Tanks
  *     "scale": 2.0,               optional: the living mob (model and hitbox) is this many times bigger; tanks and screens unchanged
@@ -170,6 +173,55 @@ public final class FishData {
 
     private static Map<Item, List<Drop>> drops = Map.of();
     private static Map<Item, List<Drop>> pendingDrops = Map.of();
+
+    /** The habitats a species can live in besides its own (a list in its file's "habitat"); synced to clients. */
+    private static Map<Item, List<ResourceLocation>> moreHabitats = Map.of();
+    private static Map<Item, List<ResourceLocation>> pendingMoreHabitats = Map.of();
+
+    /** Every habitat this species can live in: its own first, then any others its file lists. */
+    public static List<ResourceLocation> habitats(Fish f) {
+        List<ResourceLocation> more = moreHabitats.get(f.item());
+        if (more == null || more.isEmpty()) return List.of(f.habitat());
+        List<ResourceLocation> out = new ArrayList<>();
+        out.add(f.habitat());
+        for (ResourceLocation h : more) if (!out.contains(h)) out.add(h);
+        return out;
+    }
+
+    /** Whether this fish can live in a tank (or bucket) of this habitat. */
+    public static boolean livesIn(ItemStack fish, ResourceLocation habitat) {
+        Fish f = fish(fish);
+        return f == null ? WATER.equals(habitat) : habitats(f).contains(habitat);
+    }
+
+    /**
+     * The habitat whose bucket this live fish is in: the one saved on a Fish Bucket when its species can live there
+     * (an Obsidmarlin in a lava bucket), else the species' own.
+     */
+    public static ResourceLocation bucketHabitat(ItemStack stack) {
+        Fish f = fish(stack);
+        if (f == null) return WATER;
+        ResourceLocation saved = IGoByJake.orefishfarm.FishBucketItem.habitat(stack);
+        return saved != null && habitats(f).contains(saved) ? saved : f.habitat();
+    }
+
+    /** The habitat of this fish that the container is the bucket of (so it can scoop or catch the fish), or null. */
+    @Nullable
+    public static ResourceLocation scoopHabitat(ItemStack fish, ItemStack container) {
+        if (container.isEmpty()) return null;
+        Fish f = fish(fish);
+        if (f == null) return null;
+        for (ResourceLocation h : habitats(f)) if (container.is(habitat(h).bucket())) return h;
+        return null;
+    }
+
+    /** A lava fish: one of its habitats looks like lava. Its mob swims in lava as in water and does not burn. */
+    public static boolean lavaFish(Item species) {
+        Fish f = byItem(species);
+        if (f == null) return false;
+        for (ResourceLocation h : habitats(f)) if ("lava".equals(habitat(h).look())) return true;
+        return false;
+    }
 
     /** This fish's "products" list, or empty if it has none. */
     public static List<Drop> drops(Fish f) {
@@ -374,6 +426,7 @@ public final class FishData {
             if (f.bucket() != null) buf.writeResourceLocation(ForgeRegistries.ITEMS.getKey(f.bucket()));
             buf.writeFloat(f.heat());
             buf.writeFloat(scale(f.item()));
+            writeIds(buf, moreHabitats.getOrDefault(f.item(), List.of()));
             ResourceLocation pt = productTags.get(f.item());
             buf.writeUtf(pt == null ? "" : pt.toString());
             List<Drop> dl = drops.getOrDefault(f.item(), List.of());
@@ -437,6 +490,7 @@ public final class FishData {
         Map<Item, Float> sc = new HashMap<>();
         Map<Item, ResourceLocation> tagsIn = new HashMap<>();
         Map<Item, List<Drop>> dropsIn = new HashMap<>();
+        Map<Item, List<ResourceLocation>> moreIn = new HashMap<>();
         int n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
             Item item = ForgeRegistries.ITEMS.getValue(buf.readResourceLocation());
@@ -448,6 +502,8 @@ public final class FishData {
             Item bucket = buf.readBoolean() ? ForgeRegistries.ITEMS.getValue(buf.readResourceLocation()) : null;
             float heat = buf.readFloat();
             float size = buf.readFloat();
+            List<ResourceLocation> more = readIds(buf);
+            if (item != null && !more.isEmpty()) moreIn.put(item, more);
             String pt = buf.readUtf();
             if (item != null && !pt.isEmpty()) tagsIn.put(item, new ResourceLocation(pt));
             int nd = buf.readVarInt();
@@ -499,6 +555,7 @@ public final class FishData {
         for (int i = 0; i < n; i++) gc.put(buf.readResourceLocation(), buf.readInt());
         pendingProductTags = tagsIn;
         pendingDrops = dropsIn;
+        pendingMoreHabitats = moreIn;
         return new Synced(f, x, food, hab, gc, sc);
     }
 
@@ -514,6 +571,7 @@ public final class FishData {
         scales = s.scales();
         productTags = pendingProductTags;
         drops = pendingDrops;
+        moreHabitats = pendingMoreHabitats;
         loaded = true;
         // JEI may already have built its lists before this arrived (on a server): give it the tank pages now.
         if (net.minecraftforge.fml.ModList.get().isLoaded("jei")) IGoByJake.orefishfarm.compat.jei.OreFishJei.lateRecipes();
@@ -732,6 +790,7 @@ public final class FishData {
         Map<Item, List<Drop>> dropOut = new HashMap<>();
         Map<Item, Float> haulOut = new HashMap<>();
         Map<Item, WildGenes> wildOut = new HashMap<>();
+        Map<Item, List<ResourceLocation>> moreOut = new HashMap<>();
         files.forEach((id, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
@@ -743,7 +802,15 @@ public final class FishData {
                     if (p == null) return; // product from a mod that isn't installed: skip the whole fish
                     product = p;
                 }
-                ResourceLocation hab = o.has("habitat") ? new ResourceLocation(GsonHelper.getAsString(o, "habitat")) : WATER;
+                ResourceLocation hab = WATER;
+                if (o.has("habitat") && o.get("habitat").isJsonArray()) {
+                    // A list: every habitat it can live in, its own first.
+                    List<ResourceLocation> all = ids(o.getAsJsonArray("habitat"));
+                    if (!all.isEmpty()) {
+                        hab = all.get(0);
+                        if (all.size() > 1) moreOut.put(f, List.copyOf(all.subList(1, all.size())));
+                    }
+                } else if (o.has("habitat")) hab = new ResourceLocation(GsonHelper.getAsString(o, "habitat"));
                 Item bucket = o.has("bucket") ? item(GsonHelper.getAsString(o, "bucket")) : null;
                 out.put(f, new Fish(f, product, 0,
                         breedTime(o), GsonHelper.getAsInt(o, "power", 0), hab, bucket,
@@ -787,6 +854,7 @@ public final class FishData {
         drops = dropOut;
         hauls = haulOut;
         wildGenes = wildOut;
+        moreHabitats = moreOut;
         byBucket = indexBuckets(out);
         LOG.info("Ore Fish Farm: {} fish", out.size());
     }

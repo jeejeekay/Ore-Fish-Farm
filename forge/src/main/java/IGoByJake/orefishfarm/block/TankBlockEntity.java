@@ -247,7 +247,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Whether the fish would be living outside its habitat here. */
     public boolean isForeign(ItemStack fishStack) {
-        return FishData.loaded() && !FishData.habitatOf(fishStack).equals(controllerOrSelf().habitat);
+        return FishData.loaded() && !FishData.livesIn(fishStack, controllerOrSelf().habitat);
     }
 
     /** Food slots in use for an aquarium of this many blocks: one per block, up to {@link #MAX_FOOD_SLOTS}. */
@@ -540,7 +540,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /** In its own habitat here, or Hardy (fine anywhere). */
     private boolean atHome(ItemStack fish) {
-        return FishData.habitatOf(fish).equals(this.habitat) || FishGenes.hasGene(fish, FishGenes.HARDY);
+        return FishData.livesIn(fish, this.habitat) || FishGenes.hasGene(fish, FishGenes.HARDY);
     }
 
     private List<FishRef> eaters(List<FishRef> fishes) {

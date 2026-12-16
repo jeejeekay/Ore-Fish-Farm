@@ -1,4 +1,5 @@
-"""Redraws bucket-of-fish sprites from the fish's tank model pieces (front + body + tail), with gen_fish_buckets.
+"""Redraws bucket-of-fish sprites from the fish's tank model pieces (front + body + tail), with gen_fish_buckets,
+and the fish-only part of each (fish_bucket_fish/<fish>.png) that is laid over another habitat's bucket.
    python tools/split_fish_models.py /tmp/split
    python tools/redraw_buckets.py <vanilla ref folder> <fish> [<fish> ...]
 The ref folder holds vanilla's bucket sprites (see gen_fish_buckets.bucket)."""
@@ -21,8 +22,17 @@ if __name__ == '__main__':
         fp = f'{DATA}/{name}.json'
         hab = (json.load(open(fp)).get('habitat') or 'orefishfarm:water').split(':')[1] if os.path.exists(fp) else 'water'
         paths = []
-        for part in ('_front', '', '_tail'):   # a piece may live in models/ or only in the split output
-            p = f'{OFF}/models/fish/{name}{part}.json'
-            paths.append(p if os.path.exists(p) else f'{SPLIT}/models/fish/{name}{part}.json')
-        bucket(ref, shrink(side(paths, resolve)), hab).save(f'{OFF}/textures/item/fish_bucket/{name}.png')
+        for part in ('_front', '', '_tail'):   # a piece may live in models/ or only in the split output; not every fish has a front
+            for p in (f'{OFF}/models/fish/{name}{part}.json', f'{SPLIT}/models/fish/{name}{part}.json'):
+                if os.path.exists(p): paths.append(p); break
+        fish = shrink(side(paths, resolve))
+        bucket(ref, fish, hab).save(f'{OFF}/textures/item/fish_bucket/{name}.png')
+        # Just the fish, where it lies in that sprite: drawn over another habitat's bucket (a lava bucket) for a
+        # fish that can live in more than one habitat (FishBucketRenderer, models/item/fish_bucket_fish/<fish>.json).
+        from PIL import Image
+        part = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); part.alpha_composite(fish, (3, 1))
+        os.makedirs(f'{OFF}/textures/item/fish_bucket_fish', exist_ok=True); os.makedirs(f'{OFF}/models/item/fish_bucket_fish', exist_ok=True)
+        part.save(f'{OFF}/textures/item/fish_bucket_fish/{name}.png')
+        with open(f'{OFF}/models/item/fish_bucket_fish/{name}.json', 'w') as out:
+            json.dump({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'orefishfarm:item/fish_bucket_fish/{name}'}}, out, indent=2); out.write('\n')
         print(name, hab)

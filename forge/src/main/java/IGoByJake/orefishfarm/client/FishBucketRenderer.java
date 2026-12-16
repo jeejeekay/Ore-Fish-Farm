@@ -12,7 +12,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Draws a Fish Bucket. A species with its own bucket sprite ({@code <ns>:models/item/fish_bucket/<fish>.json}, like
- * vanilla's bucket of cod: the fish lying across the top of a bucket) shows that. Any other species (fish added by
+ * vanilla's bucket of cod: the fish lying across the top of a bucket) shows that; in the bucket of another habitat
+ * it can live in, it shows that habitat's bucket with the fish part on top. Any other species (fish added by
  * datapacks or other mods without one) shows its habitat's bucket with the fish's sprite in front of it.
  */
 public class FishBucketRenderer extends BlockEntityWithoutLevelRenderer {
@@ -46,6 +47,21 @@ public class FishBucketRenderer extends BlockEntityWithoutLevelRenderer {
         }
         if (!species.isEmpty() && id != null) {
             var models = Minecraft.getInstance().getModelManager();
+            // In another habitat's bucket (an Obsidmarlin in a lava bucket): that bucket, with just the fish from the
+            // species' bucket sprite laid on top ({@code <ns>:models/item/fish_bucket_fish/<fish>.json}).
+            FishData.Fish known = FishData.fish(stack);
+            if (known != null && !FishData.bucketHabitat(stack).equals(known.habitat())) {
+                var part = models.getModel(new net.minecraft.resources.ResourceLocation(id.getNamespace(), "item/fish_bucket_fish/" + id.getPath()));
+                if (part != null && part != models.getMissingModel()) {
+                    pose.pushPose();
+                    pose.translate(0.5, 0.5, 0.5);
+                    items.renderStatic(FishBucketItem.look(stack), ItemDisplayContext.NONE, light, overlay, pose, buffers, null, 0);
+                    pose.scale(1F, 1F, 1.08F); // a hair thicker than the bucket, so the fish shows on both faces
+                    items.render(stack, ItemDisplayContext.NONE, false, pose, buffers, light, overlay, part);
+                    pose.popPose();
+                    return;
+                }
+            }
             var own = models.getModel(new net.minecraft.resources.ResourceLocation(id.getNamespace(), "item/fish_bucket/" + id.getPath()));
             if (own != null && own != models.getMissingModel()) {
                 pose.pushPose();

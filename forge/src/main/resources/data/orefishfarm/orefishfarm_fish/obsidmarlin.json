@@ -4,7 +4,10 @@
     "item": "orefishfarm:obsidian_scale",
     "count": 1
   },
-  "habitat": "orefishfarm:water",
+  "habitat": [
+    "orefishfarm:water",
+    "orefishfarm:heated"
+  ],
   "scale": 1.75,
   "wild_genes": {
     "chance": 1.0,

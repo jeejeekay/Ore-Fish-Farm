@@ -36,6 +36,16 @@ public final class TooltipEvents {
         return Component.translatable(HABITAT_KEY, FishData.habitatName(habitat)).withStyle(ChatFormatting.AQUA);
     }
 
+    /** "Habitat: Water, Heated" for a fish that can live in more than one. */
+    public static net.minecraft.network.chat.MutableComponent habitatLine(java.util.List<net.minecraft.resources.ResourceLocation> habitats) {
+        net.minecraft.network.chat.MutableComponent names = Component.empty();
+        for (int i = 0; i < habitats.size(); i++) {
+            if (i > 0) names.append(", ");
+            names.append(FishData.habitatName(habitats.get(i)));
+        }
+        return Component.translatable(HABITAT_KEY, names).withStyle(ChatFormatting.AQUA);
+    }
+
     public static final String HABITAT_KEY = "tooltip.orefishfarm.habitat";
 
     @SubscribeEvent
@@ -63,7 +73,7 @@ public final class TooltipEvents {
         }
         // Habitat: only on a fish in a bucket (a live fish); the tank screen adds its wrong-habitat warning to this line.
         if (fish != null && event.getItemStack().getItem() instanceof net.minecraft.world.item.BucketItem) {
-            event.getToolTip().add(habitatLine(fish.habitat()));
+            event.getToolTip().add(habitatLine(FishData.habitats(fish)));
         }
         net.minecraft.resources.ResourceLocation foodHab = FishData.loaded() ? FishData.foodHabitat(event.getItemStack()) : null;
         if (foodHab != null) {

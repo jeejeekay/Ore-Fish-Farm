@@ -35,6 +35,8 @@ import java.util.function.Consumer;
  */
 public class FishBucketItem extends MobBucketItem {
     public static final String KEY = "Fish";
+    /** The habitat whose bucket the fish is in, when that isn't its species' own (see {@link FishData#bucketHabitat}). */
+    public static final String HABITAT = "Habitat";
 
     public FishBucketItem(Properties props) {
         super(() -> Registry.FISH_MOBS.get(0).get(), () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, props);
@@ -57,6 +59,47 @@ public class FishBucketItem extends MobBucketItem {
         if (id == null) return null;
         Item item = ForgeRegistries.ITEMS.getValue(id);
         return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
+    }
+
+    /** The habitat saved on this Fish Bucket, or null (the species' own). */
+    @Nullable
+    public static ResourceLocation habitat(ItemStack stack) {
+        if (!(stack.getItem() instanceof FishBucketItem)) return null;
+        CompoundTag tag = stack.getTag();
+        return tag == null || !tag.contains(HABITAT) ? null : ResourceLocation.tryParse(tag.getString(HABITAT));
+    }
+
+    /** Puts the fish in this habitat's bucket (only a Fish Bucket can change; its species' own habitat is not saved). */
+    public static void setHabitat(ItemStack stack, @Nullable ResourceLocation habitat) {
+        if (!(stack.getItem() instanceof FishBucketItem)) return;
+        FishData.Fish f = FishData.fish(stack);
+        if (habitat == null || f == null || habitat.equals(f.habitat())) {
+            if (stack.getTag() != null) stack.getTag().remove(HABITAT);
+        } else stack.getOrCreateTag().putString(HABITAT, habitat.toString());
+    }
+
+    /**
+     * Emptying a fish out of another liquid's bucket (an Obsidmarlin in a lava bucket) places that liquid, with that
+     * bucket's own rules, then lets the fish out. A water fish bucket is vanilla's.
+     */
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        FishData.Habitat in = FishData.habitat(FishData.bucketHabitat(stack));
+        if (!(in.bucket() instanceof net.minecraft.world.item.BucketItem liquid) || liquid.getFluid() == Fluids.WATER || liquid.getFluid() == Fluids.EMPTY)
+            return super.use(level, player, hand);
+        net.minecraft.world.phys.BlockHitResult hit = getPlayerPOVHitResult(level, player, net.minecraft.world.level.ClipContext.Fluid.NONE);
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return net.minecraft.world.InteractionResultHolder.pass(stack);
+        BlockPos pos = hit.getBlockPos();
+        BlockPos next = pos.relative(hit.getDirection());
+        if (!level.mayInteract(player, pos) || !player.mayUseItemAt(next, hit.getDirection(), stack))
+            return net.minecraft.world.InteractionResultHolder.fail(stack);
+        if (!liquid.emptyContents(player, level, next, hit)) return net.minecraft.world.InteractionResultHolder.fail(stack);
+        this.checkExtraContent(player, level, stack, next);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.CriteriaTriggers.PLACED_BLOCK.trigger(sp, next, stack);
+        player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+        ItemStack left = player.getAbilities().instabuild ? stack : new ItemStack(in.empty());
+        return net.minecraft.world.InteractionResultHolder.sidedSuccess(left, level.isClientSide());
     }
 
     @Override
@@ -102,11 +145,11 @@ public class FishBucketItem extends MobBucketItem {
 
     @Override
     public ItemStack getCraftingRemainingItem(ItemStack stack) {
-        return new ItemStack(FishData.habitat(FishData.habitatOf(stack)).empty());
+        return new ItemStack(FishData.habitat(FishData.bucketHabitat(stack)).empty());
     }
 
     /** The habitat bucket this fish's bucket looks like (water, lava or void). */
     public static ItemStack look(ItemStack stack) {
-        return new ItemStack(FishData.habitat(FishData.habitatOf(stack)).bucket());
+        return new ItemStack(FishData.habitat(FishData.bucketHabitat(stack)).bucket());
     }
 }

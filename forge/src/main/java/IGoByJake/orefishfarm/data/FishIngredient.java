@@ -57,7 +57,7 @@ public class FishIngredient extends AbstractIngredient {
         if (f == null) return false;
         if (this.species != null && f.item() != this.species) return false;
         if (this.speciesTag != null && !new ItemStack(f.item()).is(this.speciesTag)) return false;
-        if (this.habitat != null && !this.habitat.equals(f.habitat())) return false;
+        if (this.habitat != null && !FishData.habitats(f).contains(this.habitat)) return false;
         if (!FishGenes.hasAll(stack, this.genes)) return false;
         for (ResourceLocation g : this.noneOf) if (FishGenes.hasGene(stack, g)) return false;
         return true;
@@ -70,7 +70,7 @@ public class FishIngredient extends AbstractIngredient {
         for (FishData.Fish f : FishData.allFish()) {
             if (this.species != null && f.item() != this.species) continue;
             if (this.speciesTag != null && !new ItemStack(f.item()).is(this.speciesTag)) continue;
-            if (this.habitat != null && !this.habitat.equals(f.habitat())) continue;
+            if (this.habitat != null && !FishData.habitats(f).contains(this.habitat)) continue;
             ItemStack s = FishData.bucketOf(f);
             if (!this.genes.isEmpty()) {
                 ListTag l = new ListTag();

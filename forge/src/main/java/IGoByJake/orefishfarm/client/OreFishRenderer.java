@@ -22,7 +22,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish> {
     @Override
     public void render(OreFish fish, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         float age = fish.tickCount + partial;
-        boolean wet = fish.isInWater();
+        boolean wet = fish.swimming();
         float big = SCALE * fish.sizeScale();
         String variant = fish instanceof IGoByJake.orefishfarm.entity.DataFish df && df.isSheared() ? "_sheared" : "";
         pose.pushPose();

@@ -57,6 +57,10 @@ public final class FishRender {
             String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
             event.register(new ResourceLocation(file.getNamespace(), path));
         });
+        rm.listResources("models/item/fish_bucket_fish", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
+            String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
+            event.register(new ResourceLocation(file.getNamespace(), path));
+        });
         rm.listResources("models/fish", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
             String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
             event.register(new ResourceLocation(file.getNamespace(), path));
