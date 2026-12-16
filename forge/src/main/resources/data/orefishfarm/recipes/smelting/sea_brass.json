@@ -6,13 +6,13 @@
     },
     {
       "type": "forge:item_exists",
-      "item": "orefishfarm:brasszino"
+      "item": "orefishfarm:sea_brass"
     }
   ],
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": {
-    "item": "orefishfarm:brasszino"
+    "item": "orefishfarm:sea_brass"
   },
   "result": "create:brass_ingot",
   "experience": 0.2,

@@ -37,7 +37,7 @@ import java.util.List;
 
 /**
  * The one Fish Tank block. Kits change it in place: a habitat kit (water bucket, Heating Coil, Void Lens, or any
- * item a habitat file names) changes what it is filled with; a Charge Harvester (id dynamo_coil) makes it a power tank
+ * item a habitat file names) changes what it is filled with; a Charge Harvester makes it a power tank
  * (sneak-use with an empty hand takes it back out). Tanks of the same habitat and role that touch join into one aquarium,
  * up to 8x8x8; the six connection properties hide the glass and frame between joined blocks. Inside corners and
  * steps (where an aquarium turns inward, sideways or upward) get extra pieces from the block entity's model data
@@ -220,8 +220,8 @@ public class TankBlock extends BaseEntityBlock {
             player.displayClientMessage(Component.translatable("message.orefishfarm.now_habitat", FishData.habitatName(h.id())), true);
             return InteractionResult.CONSUME;
         }
-        // Dynamo Coil: power role. Sneak with an empty hand to take it back out.
-        if (held.is(Registry.DYNAMO_COIL.get()) && !sneak && state.getValue(ROLE) == TankRole.FISH) {
+        // Charge Harvester: power role. Sneak with an empty hand to take it back out.
+        if (held.is(Registry.CHARGE_HARVESTER.get()) && !sneak && state.getValue(ROLE) == TankRole.FISH) {
             Aquarium.convert(level, c, null, TankRole.POWER);
             Aquarium.placeCoil(level, pos); // the harvester stands in the clicked tank
             useUp(player, hand, held);
@@ -230,7 +230,7 @@ public class TankBlock extends BaseEntityBlock {
         }
         if (held.isEmpty() && sneak && state.getValue(ROLE) == TankRole.POWER) {
             Aquarium.convert(level, c, null, TankRole.FISH);
-            give(player, new ItemStack(Registry.DYNAMO_COIL.get()));
+            give(player, new ItemStack(Registry.CHARGE_HARVESTER.get()));
             level.playSound(null, pos, SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;
         }

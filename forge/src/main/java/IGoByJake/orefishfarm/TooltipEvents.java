@@ -45,6 +45,14 @@ public final class TooltipEvents {
             event.getToolTip().add(Component.translatable("tooltip.orefishfarm.lava_tackle").withStyle(ChatFormatting.GOLD));
         if (event.getItemStack().is(IGoByJake.orefishfarm.tackle.Tackle.VOID_TACKLE))
             event.getToolTip().add(Component.translatable("tooltip.orefishfarm.void_tackle").withStyle(ChatFormatting.LIGHT_PURPLE));
+        // Minecraft's own items (water and lava buckets as habitat kits, buckets of cod or axolotl as fish...) get no
+        // lines from this mod; only a newborn still in its tank says how to take it out.
+        net.minecraft.resources.ResourceLocation itemId = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
+        if (itemId != null && "minecraft".equals(itemId.getNamespace())) {
+            if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(event.getItemStack()))
+                event.getToolTip().add(Component.translatable("tooltip.orefishfarm.newborn").withStyle(ChatFormatting.YELLOW));
+            return;
+        }
         FishData.Fish fish = FishData.loaded() ? FishData.fish(event.getItemStack()) : null;
         if (fish != null && fish.makesPower()) {
             event.getToolTip().add(Component.literal("⚡ ").withStyle(ChatFormatting.YELLOW)
@@ -57,19 +65,16 @@ public final class TooltipEvents {
         if (fish != null && event.getItemStack().getItem() instanceof net.minecraft.world.item.BucketItem) {
             event.getToolTip().add(habitatLine(fish.habitat()));
         }
-        // Minecraft's own items (water and lava buckets as habitat kits, say) get no how-to-use lines from this mod.
-        net.minecraft.resources.ResourceLocation itemId = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
-        boolean vanilla = itemId != null && "minecraft".equals(itemId.getNamespace());
-        net.minecraft.resources.ResourceLocation foodHab = FishData.loaded() && !vanilla ? FishData.foodHabitat(event.getItemStack()) : null;
+        net.minecraft.resources.ResourceLocation foodHab = FishData.loaded() ? FishData.foodHabitat(event.getItemStack()) : null;
         if (foodHab != null) {
             event.getToolTip().add(Component.translatable("tooltip.orefishfarm.habitat_food", FishData.habitatName(foodHab)).withStyle(ChatFormatting.AQUA));
         }
-        FishData.Habitat kit = FishData.loaded() && !vanilla ? FishData.habitatForKit(event.getItemStack()) : null;
+        FishData.Habitat kit = FishData.loaded() ? FishData.habitatForKit(event.getItemStack()) : null;
         if (kit != null) {
             event.getToolTip().add(Component.translatable("tooltip.orefishfarm.habitat_kit", FishData.habitatName(kit.id())).withStyle(ChatFormatting.DARK_AQUA));
         }
-        if (event.getItemStack().is(Registry.DYNAMO_COIL.get())) {
-            event.getToolTip().add(Component.translatable("tooltip.orefishfarm.dynamo_coil").withStyle(ChatFormatting.GOLD));
+        if (event.getItemStack().is(Registry.CHARGE_HARVESTER.get())) {
+            event.getToolTip().add(Component.translatable("tooltip.orefishfarm.charge_harvester").withStyle(ChatFormatting.GOLD));
         }
         if (fish != null && FishData.isHauler(fish) && event.getItemStack().getItem() instanceof net.minecraft.world.item.BucketItem) {
             double n = IGoByJake.orefishfarm.pipe.PipeNet.haulAmount(event.getItemStack(), fish);

@@ -1,5 +1,5 @@
 """Sea Brass (sea bream) shape: boxes + fin planes, UVs packed first-fit on a 32x32 texture (1 model unit = 1 uv unit = 2 texels).
-   python tools/make_sea_brass_shape.py forge/src/main/fishmodels/fish_category/brasszino.json  (then: python tools/paint_fish.py brasszino)"""
+   python tools/make_sea_brass_shape.py forge/src/main/fishmodels/fish_category/sea_brass.json  (then: python tools/paint_fish.py sea_brass)"""
 import json, math, sys
 OUT = sys.argv[1]
 Z0, Z1 = 7.15, 8.85     # thin, flat-sided body
@@ -53,6 +53,6 @@ groups = []
 for g, origin in (('front', [9.0, 8, 8]), ('body', [9.0, 8, 8]), ('tail', [2.4, 7.5, 8])):
     groups.append({'name': g, 'origin': origin, 'color': 0, 'children': [k for k, q in enumerate(boxes + planes) if q[3] == g]})
 m = {'credit': 'Ore Fish Farm: one fish shape. Groups front / body / tail become fish_category/<shape>[_front|_tail].json at build time; the body group\'s pivot is where the body swings, the tail group\'s pivot where the tail wags.',
-     'texture_size': [32, 32], 'textures': {'t': 'orefishfarm:item/fish/brasszino', 'particle': 'orefishfarm:item/fish/brasszino'},
+     'texture_size': [32, 32], 'textures': {'t': 'orefishfarm:item/fish/sea_brass', 'particle': 'orefishfarm:item/fish/sea_brass'},
      'elements': els, 'groups': groups}
 json.dump(m, open(OUT, 'w'), indent=1)

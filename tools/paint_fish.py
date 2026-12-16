@@ -208,8 +208,8 @@ def barkacuda():
     return 'barkacuda', 'barkacuda', paint
 
 
-# Brasszino: a golden dorado (salminus) in brass - dashed scale rows, orange-red fins, dark tail stripe
-def brasszino():
+# Sea Brass (id sea_brass, once brasszino): a gilt-head sea bream in brass
+def sea_brass():
     """Sea Brass: a gilt-head sea bream of brass (deep flat body, gold band across the forehead, dark gill patch)."""
     brass = hexes('#4f3a12', '#6e5219', '#8f6c22', '#b08a2c', '#cfa83a', '#e3c252', '#f0d77a', '#f8e9a8')
     bronze = hexes('#4a2c12', '#64401a', '#7f5522', '#9c6a2c', '#b98238', '#d09a4c')
@@ -254,7 +254,7 @@ def brasszino():
         return 255
     paint.alpha = alpha
     paint.fresh = True   # new shape and UV layout (2026-12-15: sea bream, was a golden dorado)
-    return 'brasszino', 'brasszino', paint
+    return 'sea_brass', 'sea_brass', paint
 
 
 # Cuprum Eel: the copper of its original item sprite (Jake liked it best): warm copper with a darker band along the
@@ -431,7 +431,7 @@ def fur_bearing_trout():
     return 'fish/fur_bearing_trout', 'fur_bearing_trout', paint
 
 
-FISH.update({'barkacuda': barkacuda, 'brasszino': brasszino, 'cuprum_eel': cuprum_eel, 'glass_eel': glass_eel,
+FISH.update({'barkacuda': barkacuda, 'sea_brass': sea_brass, 'cuprum_eel': cuprum_eel, 'glass_eel': glass_eel,
              'mudskipper': mudskipper, 'red_lampfish': red_lampfish, 'sandshark': sandshark, 'stonefish': stonefish,
              'sturgzinc': sturgzinc, 'fur_bearing_trout': fur_bearing_trout})
 

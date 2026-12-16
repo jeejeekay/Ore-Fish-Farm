@@ -5,8 +5,8 @@
   32
  ],
  "textures": {
-  "t": "orefishfarm:item/fish/brasszino",
-  "particle": "orefishfarm:item/fish/brasszino"
+  "t": "orefishfarm:item/fish/sea_brass",
+  "particle": "orefishfarm:item/fish/sea_brass"
  },
  "elements": [
   {

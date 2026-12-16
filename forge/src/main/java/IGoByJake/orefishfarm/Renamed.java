@@ -17,8 +17,9 @@ import java.util.Set;
  *       {@code orefishfarm:<id>}.</li>
  *   <li>Fish ids renamed to match their names (before the 1.0.0 release): {@code obsidian_fish} is now {@code obsidmarlin},
  *       {@code ferrofin} {@code ironpaima}, {@code gilded_carp} {@code dorado}, {@code zincray} and later {@code sturginc} {@code sturgzinc},
- *       {@code brass_bream} {@code brasszino}, {@code furry_trout} {@code fur_bearing_trout}, {@code stone_fish}
- *       {@code stonefish} (and their mobs and spawn eggs).</li>
+ *       {@code brass_bream} and later {@code brasszino} {@code sea_brass}, {@code furry_trout} {@code fur_bearing_trout},
+ *       {@code stone_fish} {@code stonefish} (and their mobs and spawn eggs).</li>
+ *   <li>The Charge Harvester's id now matches its name: {@code dynamo_coil} loads as {@code charge_harvester}.</li>
  * </ul>
  * Also the test builds' old Breeding and Power Tanks (blocks and items) load as Fish Tanks.
  * Saved items and mobs remap through missing mappings; species names saved inside fish buckets and data fish are
@@ -29,16 +30,18 @@ public final class Renamed {
     static final Set<String> FROM_QUICREATE = Set.of("glass_eel", "glass_tooth", "furry_trout", "stone_fish", "pebbled_scale",
             "mudskipper", "mud_blob", "sandshark", "sandy_teeth", "red_lampfish");
 
-    /** Old fish id paths (test builds before 1.0.0) to the new ones. */
-    static final Map<String, String> RENAMED = Map.of(
-            "obsidian_fish", "obsidmarlin",
-            "ferrofin", "ironpaima",
-            "gilded_carp", "dorado",
-            "zincray", "sturgzinc",
-            "sturginc", "sturgzinc",
-            "brass_bream", "brasszino",
-            "furry_trout", "fur_bearing_trout",
-            "stone_fish", "stonefish");
+    /** Old id paths (test builds before 1.0.0) to the new ones: the fish, and the Charge Harvester. */
+    static final Map<String, String> RENAMED = Map.ofEntries(
+            Map.entry("obsidian_fish", "obsidmarlin"),
+            Map.entry("ferrofin", "ironpaima"),
+            Map.entry("gilded_carp", "dorado"),
+            Map.entry("zincray", "sturgzinc"),
+            Map.entry("sturginc", "sturgzinc"),
+            Map.entry("brass_bream", "sea_brass"),
+            Map.entry("brasszino", "sea_brass"),
+            Map.entry("furry_trout", "fur_bearing_trout"),
+            Map.entry("stone_fish", "stonefish"),
+            Map.entry("dynamo_coil", "charge_harvester"));
 
     /** Pre-1.0 test-build Lava and Void Rods: gone (lava/void fishing is tackle now); dropped without a warning. */
     static final Set<String> GONE = Set.of("lava_rod", "void_rod");

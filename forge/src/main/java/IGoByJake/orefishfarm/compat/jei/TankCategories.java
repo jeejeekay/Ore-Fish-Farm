@@ -123,7 +123,7 @@ public final class TankCategories {
 
     // ---- Power Tank: power fish (+ food) -> FE/t
     static class PowerCategory extends Base<TankRecipes.Power> {
-        PowerCategory(IGuiHelper gui) { super(gui, Registry.DYNAMO_COIL.get()); }
+        PowerCategory(IGuiHelper gui) { super(gui, Registry.CHARGE_HARVESTER.get()); }
 
         @Override public RecipeType<TankRecipes.Power> getRecipeType() { return OreFishJei.POWER; }
 

@@ -14,7 +14,7 @@ def resolve(kind, rid):
     if rid in QTEX: return QTEX[rid]
     return f'{OFF}/textures/{path}.png'
 FISH = [('orefishfarm', 'obsidmarlin', 'water'), ('orefishfarm', 'ironpaima', 'water'), ('orefishfarm', 'dorado', 'water'),
-        ('orefishfarm', 'sturgzinc', 'water'), ('orefishfarm', 'cuprum_eel', 'water'), ('orefishfarm', 'brasszino', 'water'),
+        ('orefishfarm', 'sturgzinc', 'water'), ('orefishfarm', 'cuprum_eel', 'water'), ('orefishfarm', 'sea_brass', 'water'),
         ('quicreate', 'fur_bearing_trout', 'water'), ('quicreate', 'glass_eel', 'water')]
 os.makedirs('/tmp/bk/out', exist_ok=True)
 sheet = Image.new('RGBA', (len(FISH) * 136, 136), (58, 86, 128, 255))

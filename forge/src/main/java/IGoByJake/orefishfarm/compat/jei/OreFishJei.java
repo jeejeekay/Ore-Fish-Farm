@@ -78,7 +78,7 @@ public class OreFishJei implements IModPlugin {
         reg.addRecipeCatalyst(new ItemStack(Registry.FISH_TANK.get()), PRODUCT);
         reg.addRecipeCatalyst(new ItemStack(Registry.FISH_TANK.get()), BREEDING);
         reg.addRecipeCatalyst(new ItemStack(Registry.FISH_TANK.get()), BREEDING);
-        reg.addRecipeCatalyst(new ItemStack(Registry.DYNAMO_COIL.get()), POWER);
+        reg.addRecipeCatalyst(new ItemStack(Registry.CHARGE_HARVESTER.get()), POWER);
         reg.addRecipeCatalyst(new ItemStack(Registry.FISH_TANK.get()), POWER);
         reg.addRecipeCatalyst(new ItemStack(net.minecraft.world.item.Items.FISHING_ROD), TACKLE);
     }

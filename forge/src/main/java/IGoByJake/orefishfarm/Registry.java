@@ -70,7 +70,7 @@ public final class Registry {
     // Only when another mod adds the metal (see Metals); null otherwise.
     public static final RegistryObject<Item> STURGZINC = Metals.ZINC ? fish("sturgzinc") : null;
     public static final RegistryObject<Item> CUPRUM_EEL = fish("cuprum_eel");
-    public static final RegistryObject<Item> BRASSZINO = Metals.BRASS ? fish("brasszino") : null;
+    public static final RegistryObject<Item> SEA_BRASS = Metals.BRASS ? fish("sea_brass") : null;
     // Fish without a mob of their own (drawn by the shared data fish), moved here from Quicreate in 2.20.0
     public static final RegistryObject<Item> GLASS_EEL = fish("glass_eel");
     public static final RegistryObject<Item> FUR_BEARING_TROUT = fish("fur_bearing_trout");
@@ -91,14 +91,14 @@ public final class Registry {
     public static final RegistryObject<EntityType<OreFish>> DORADO_MOB = fishMob("dorado");
     public static final RegistryObject<EntityType<OreFish>> STURGZINC_MOB = Metals.ZINC ? fishMob("sturgzinc") : null;
     public static final RegistryObject<EntityType<OreFish>> CUPRUM_EEL_MOB = fishMob("cuprum_eel");
-    public static final RegistryObject<EntityType<OreFish>> BRASSZINO_MOB = Metals.BRASS ? fishMob("brasszino") : null;
+    public static final RegistryObject<EntityType<OreFish>> SEA_BRASS_MOB = Metals.BRASS ? fishMob("sea_brass") : null;
     /** One mob for every fish species without its own (data-pack and other mods' fish). */
     public static final RegistryObject<EntityType<IGoByJake.orefishfarm.entity.DataFish>> DATA_FISH_MOB = ENTITIES.register("data_fish",
             () -> EntityType.Builder.<IGoByJake.orefishfarm.entity.DataFish>of(IGoByJake.orefishfarm.entity.DataFish::new, MobCategory.WATER_AMBIENT)
                     .sized(0.5F, 0.35F).clientTrackingRange(4).build("data_fish"));
     /** The fish with mobs of their own that are registered (the Sturgzinc and Sea Brass only with their metal). */
     public static final List<RegistryObject<EntityType<OreFish>>> FISH_MOBS = java.util.stream.Stream.of(
-            OBSIDMARLIN_MOB, IRONPAIMA_MOB, DORADO_MOB, STURGZINC_MOB, CUPRUM_EEL_MOB, BRASSZINO_MOB).filter(java.util.Objects::nonNull).toList();
+            OBSIDMARLIN_MOB, IRONPAIMA_MOB, DORADO_MOB, STURGZINC_MOB, CUPRUM_EEL_MOB, SEA_BRASS_MOB).filter(java.util.Objects::nonNull).toList();
 
     // What they make
     public static final RegistryObject<Item> OBSIDIAN_SCALE = item("obsidian_scale");
@@ -145,7 +145,7 @@ public final class Registry {
     public static final RegistryObject<Item> CHORUS_FLOAT = tackle("chorus_float", 64);
 
     // Kits and upgrades for the Fish Tank
-    public static final RegistryObject<Item> DYNAMO_COIL = item("dynamo_coil");
+    public static final RegistryObject<Item> CHARGE_HARVESTER = item("charge_harvester");
 
     // Spawn eggs (fish colours: body, accent)
     private static void egg(String name, java.util.function.Supplier<? extends EntityType<? extends net.minecraft.world.entity.Mob>> type, int bg, int fg) {
@@ -158,7 +158,7 @@ public final class Registry {
         egg("dorado", DORADO_MOB, 0xF2C230, 0xE5532A);
         if (Metals.ZINC) egg("sturgzinc", STURGZINC_MOB, 0x9AA9B5, 0xEEF5FA);
         egg("cuprum_eel", CUPRUM_EEL_MOB, 0xD4683F, 0x4FB59A);
-        if (Metals.BRASS) egg("brasszino", BRASSZINO_MOB, 0xD9A944, 0x8A6A1F);
+        if (Metals.BRASS) egg("sea_brass", SEA_BRASS_MOB, 0xD9A944, 0x8A6A1F);
     }
 
     // Tanks

@@ -1,7 +1,0 @@
-{
- "parent": "orefishfarm:fish_category/brasszino_tail",
- "textures": {
-  "t": "orefishfarm:item/fish/brasszino",
-  "particle": "orefishfarm:item/fish/brasszino"
- }
-}

@@ -100,7 +100,7 @@ public final class RecipeText {
     public static Map<net.minecraft.world.level.ItemLike, String> infoPages() {
         Map<net.minecraft.world.level.ItemLike, String> m = new java.util.LinkedHashMap<>();
         m.put(IGoByJake.orefishfarm.Registry.FISH_TANK.get(), "fish_tank");
-        m.put(IGoByJake.orefishfarm.Registry.DYNAMO_COIL.get(), "dynamo_coil");
+        m.put(IGoByJake.orefishfarm.Registry.CHARGE_HARVESTER.get(), "charge_harvester");
         m.put(IGoByJake.orefishfarm.Registry.BRINE_FLAKES.get(), "habitat_food");
         m.put(IGoByJake.orefishfarm.Registry.EMBER_PELLETS.get(), "habitat_food");
         m.put(IGoByJake.orefishfarm.Registry.VOID_FLAKES.get(), "habitat_food");

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "orefishfarm:item/dynamo_coil"
+    "layer0": "orefishfarm:item/charge_harvester"
   }
 }

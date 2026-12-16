@@ -98,7 +98,7 @@ public class OreFishRei implements REIClientPlugin {
         EntryStack<ItemStack> tank = EntryStacks.of(Registry.FISH_TANK.get());
         reg.addWorkstations(PRODUCT, tank);
         reg.addWorkstations(BREEDING, tank);
-        reg.addWorkstations(POWER, EntryStacks.of(Registry.DYNAMO_COIL.get()), tank);
+        reg.addWorkstations(POWER, EntryStacks.of(Registry.CHARGE_HARVESTER.get()), tank);
         reg.addWorkstations(TACKLE, EntryStacks.of(net.minecraft.world.item.Items.FISHING_ROD));
     }
 
@@ -230,7 +230,7 @@ public class OreFishRei implements REIClientPlugin {
     }
 
     static final class PowerCategory extends Base<Power> {
-        PowerCategory() { super(Registry.DYNAMO_COIL.get(), "power_tank", 42); }
+        PowerCategory() { super(Registry.CHARGE_HARVESTER.get(), "power_tank", 42); }
         @Override public CategoryIdentifier<? extends Power> getCategoryIdentifier() { return POWER; }
 
         @Override

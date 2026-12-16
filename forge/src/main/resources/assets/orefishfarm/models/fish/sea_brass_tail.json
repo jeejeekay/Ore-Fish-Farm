@@ -1,0 +1,7 @@
+{
+ "parent": "orefishfarm:fish_category/sea_brass_tail",
+ "textures": {
+  "t": "orefishfarm:item/fish/sea_brass",
+  "particle": "orefishfarm:item/fish/sea_brass"
+ }
+}

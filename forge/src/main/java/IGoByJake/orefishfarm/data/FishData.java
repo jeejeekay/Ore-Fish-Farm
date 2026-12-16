@@ -65,7 +65,7 @@ import java.util.Map;
  * data/&lt;ns&gt;/orefishfarm_breeding/&lt;name&gt;.json
  *   { "parents": ["orefishfarm:cuprum_eel", "orefishfarm:sturgzinc"],
  *     "traits": ["orefishfarm:hot_blooded"],   optional: genes (traits) the baby must inherit
- *     "result": "orefishfarm:brasszino",
+ *     "result": "orefishfarm:sea_brass",
  *     "chance": 0.1 }   optional: chance the result is born on a try (default: the config's hybridChance)
  *   A recipe: any baby of these two that inherited all the traits becomes the result (with no traits, every baby
  *   does). The two are then a valid pair whatever their breeding groups. Where several recipes fit, the one with
