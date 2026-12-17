@@ -13,6 +13,8 @@ import net.minecraftforge.event.entity.EntityJoinLevelEvent;
  * which fishes only that environment (not water). Any mod's tackle can be added to the tags.
  */
 public final class FishingEvents {
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
+
     private FishingEvents() {}
 
     public static void onJoin(EntityJoinLevelEvent event) {
@@ -29,6 +31,8 @@ public final class FishingEvents {
         int lure = EnchantmentHelper.getFishingSpeedBonus(rod);
         int luck = EnchantmentHelper.getFishingLuckBonus(rod);
         event.getLevel().addFreshEntity(new OreFishingHook(player, hook, luck, lure, lava, voidOk));
+        LOGGER.debug("{} cast with {} tackle in {} from y {}", player.getName().getString(), lava ? "lava" : "void",
+                event.getLevel().dimension().location(), player.getY());
     }
 
     /** The rod being cast: main hand first, like vanilla. */

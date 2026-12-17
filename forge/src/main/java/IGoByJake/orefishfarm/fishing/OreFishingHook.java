@@ -6,7 +6,6 @@ import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -17,7 +16,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -27,7 +25,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -48,8 +45,11 @@ import java.util.List;
  *   <li>lands in water: reels itself in with an action-bar note (that tackle only fishes its own environment; a bobber
  *       left floating would also start Salvage Fishing's water dive);</li>
  *   <li>lands in lava (lava tackle): floats and fishes the lava table;</li>
- *   <li>drops off an edge over the open void (void tackle, in a dimension type tagged
- *       {@code #orefishfarm:void_fishing}): stops a few blocks down, hovers and fishes the void table.</li>
+ *   <li>drops off an edge over the open void (void tackle; any dimension: the skyblock Overworld, the End, Ad Astra's
+ *       orbits): once it is a few blocks below the angler and nothing at all is below it, blocks or liquids, down to
+ *       the bottom of the world, it stops, hovers and fishes the void table. Void and space are the same thing here.
+ *       A void cast that lands on something, or falls well past the angler with something below it, reels itself in
+ *       with an action-bar note. What it saw is written to the debug log.</li>
  * </ul>
  * What it catches: the liquid's plain table, {@code orefishfarm:gameplay/lava_fishing} (cooked cod and cooked salmon,
  * the same baseline as Salvage Fishing's {@code salvagefishing:fishing/lava}) or {@code orefishfarm:gameplay/void_fishing},
@@ -60,13 +60,15 @@ import java.util.List;
  * counts. Catches go straight to the player, since nothing could be pulled out of lava or the void.
  */
 public class OreFishingHook extends FishingHook {
-    public static final TagKey<DimensionType> VOID_FISHING = TagKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(OreFishFarm.MODID, "void_fishing"));
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     public static final ResourceLocation LAVA_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/lava_fishing");
     public static final ResourceLocation VOID_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/void_fishing");
     /** Persistent-data flag on a vanilla bobber this hook handed over to, so it isn't swapped again. */
     public static final String VANILLA_TAG = "orefishfarm_vanilla";
     /** How far below the cast a void bobber falls before it settles. */
     private static final double VOID_DROP = 4;
+    /** How far below the cast a void bobber may fall without finding open void before it is reeled in. */
+    private static final double VOID_GIVE_UP = 16;
 
     private static final EntityDataAccessor<Boolean> BITING = SynchedEntityData.defineId(OreFishingHook.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Byte> MODE = SynchedEntityData.defineId(OreFishingHook.class, EntityDataSerializers.BYTE);
@@ -156,10 +158,22 @@ public class OreFishingHook extends FishingHook {
                 this.entityData.set(MODE, LAVA);
                 return;
             }
-            if (this.voidOk && this.getY() < this.castY - VOID_DROP && overVoid()) {
-                this.anchorY = this.getY();
-                this.setDeltaMovement(this.getDeltaMovement().multiply(0.2D, 0.0D, 0.2D));
-                this.entityData.set(MODE, VOID);
+            if (this.voidOk && this.getY() < this.castY - VOID_DROP) {
+                BlockPos below = blockBelow();
+                if (below == null) {
+                    this.anchorY = this.getY();
+                    this.setDeltaMovement(this.getDeltaMovement().multiply(0.2D, 0.0D, 0.2D));
+                    this.entityData.set(MODE, VOID);
+                    LOGGER.debug("Void bobber settled over open void in {} at {} (cast from y {})", this.level().dimension().location(), this.blockPosition(), this.castY);
+                    return;
+                }
+                if (this.getY() < this.castY - VOID_GIVE_UP) {
+                    missedVoid(player, "fell " + Math.round(this.castY - this.getY()) + " blocks with " + this.level().getBlockState(below) + " below at " + below);
+                    return;
+                }
+            }
+            if (this.voidOk && this.onGround()) {
+                missedVoid(player, "landed on " + this.level().getBlockState(this.getOnPos()) + " at " + this.getOnPos());
                 return;
             }
         }
@@ -191,11 +205,32 @@ public class OreFishingHook extends FishingHook {
         this.reapplyPosition();
     }
 
-    /** Nothing at all below, all the way down: the open void. */
-    private boolean overVoid() {
-        if (!this.level().dimensionTypeRegistration().is(VOID_FISHING)) return false;
-        int top = this.level().getHeight(Heightmap.Types.WORLD_SURFACE, Mth.floor(this.getX()), Mth.floor(this.getZ()));
-        return top <= this.level().getMinBuildHeight();
+    /**
+     * The first block or liquid below the bobber, down to the bottom of the world, or null when there is none: the
+     * open void. Only what is below counts (an overhang above doesn't), and a chunk that isn't loaded counts as empty
+     * (nothing is loaded for it). Any dimension.
+     */
+    @org.jetbrains.annotations.Nullable
+    private BlockPos blockBelow() {
+        Level level = this.level();
+        int x = Mth.floor(this.getX()), z = Mth.floor(this.getZ());
+        int min = level.getMinBuildHeight();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, Mth.floor(this.getY()), z);
+        if (!level.hasChunkAt(pos)) return null;
+        if (level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) <= min) return null; // the whole column is empty
+        for (; pos.getY() >= min; pos.move(net.minecraft.core.Direction.DOWN)) {
+            net.minecraft.world.level.block.state.BlockState state = level.getBlockState(pos);
+            if (!state.isAir() || !state.getFluidState().isEmpty()) return pos.immutable();
+        }
+        return null;
+    }
+
+    /** A void cast that found no open void: say so (like a cast into water) and reel in. */
+    private void missedVoid(Player player, String why) {
+        LOGGER.debug("Void bobber in {} found no open void: {} (cast from y {})", this.level().dimension().location(), why, this.castY);
+        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.orefishfarm.void_miss")
+                .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), true);
+        this.discard();
     }
 
 
