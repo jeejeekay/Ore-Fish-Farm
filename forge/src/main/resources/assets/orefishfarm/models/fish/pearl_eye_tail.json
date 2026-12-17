@@ -1,0 +1,7 @@
+{
+  "parent": "orefishfarm:fish_category/pearl_eye_tail",
+  "textures": {
+    "t": "orefishfarm:item/fish/pearl_eye",
+    "particle": "orefishfarm:item/fish/pearl_eye"
+  }
+}

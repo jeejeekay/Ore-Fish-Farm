@@ -431,9 +431,64 @@ def fur_bearing_trout():
     return 'fish/fur_bearing_trout', 'fur_bearing_trout', paint
 
 
+# Pearl-eye: a barreleye of the void - a small dark violet-black body flecked with faint stars, a pale pearly
+# see-through dome over the head, two ender-pearl tube eyes inside it looking up (pearl lenses on top), pearly
+# "nostril" dots on the snout where a fish's eyes would be, wide smoky see-through pectoral wings, a forked tail
+def pearl_eye():
+    void = hexes('#0c0814', '#150e22', '#1f1531', '#2a1d42', '#382755', '#4a346b', '#5f4683', '#7a5d9e')
+    pearl = hexes('#0c3b38', '#12574f', '#1b7568', '#2b9584', '#4fb5a2', '#86d3c2', '#c2eee4')
+    dome = hexes('#8f86a8', '#b2aac6', '#d4cee2', '#efebf6')
+    fin = hexes('#1a1228', '#2a1d40', '#3d2b5a', '#544074', '#6e5890')
+    star = Sharp((214, 206, 236))
+    n1, n2, n3 = noise(81), noise(82), noise(83)
+    def paint(p, n, e, face, s, t):
+        part = e['part']; h = side_height(p, n, e)
+        soft = (n1(*p, sc=1.2) - 0.5) * 0.16 + (n2(*p, sc=0.45) - 0.5) * 0.06
+        if part.startswith('eye'):                                       # tube eyes: pearl lens on top, darker foot
+            if n[1] > 0: return Sharp(pearl[5])
+            if n[1] < 0: return pick(pearl, 0.1)
+            return pick(pearl, 0.15 + 0.5 * (p[1] - 8.5) / 1.4 + soft * 0.5)
+        if part == 'dome':
+            return pick(dome, 0.55 + 0.35 * (1 if n[1] > 0 else (p[1] - 8.6) / 2.0) + soft)
+        if part == 'tail':
+            return pick(fin, 0.45 + soft + 0.25 * (p[0] / 2.8))
+        if part.startswith('pectoral'):                                  # rays fanning out from the body
+            ray = int(abs(p[2] - 8) * 3) % 2 == 0
+            return pick(fin, 0.75 + soft - (0.2 if ray else 0) - 0.2 * abs(p[2] - 8) / 3.4)
+        if part in ('dorsal', 'anal', 'pelvic'):
+            return pick(fin, 0.5 + soft)
+        if part == 'snout' and n[2] != 0 and abs(p[0] - 14.05) < 0.26 and abs(p[1] - 7.25) < 0.26:
+            return Sharp(dome[3])                                        # pearly nostril, looks like an eye
+        if part == 'snout' and n[2] != 0 and p[0] > 14.0 and 6.45 < p[1] < 6.75:
+            return Sharp(void[0])                                        # small mouth
+        if n[2] != 0 and spot(n3, p, 2.6, 0.86): return star               # faint star flecks
+        tone = 0.12 + 0.55 * (1 - h) + soft                              # near black back, violet belly
+        if n[1] > 0: tone = 0.1 + soft
+        if n[1] < 0: tone = 0.72 + soft
+        if part in ('head', 'snout'): tone += 0.06
+        return pick(void, tone)
+    def alpha(p, n, e):
+        part = e['part']
+        if part == 'dome': return 80
+        if part == 'tail':   # forked
+            if abs(p[1] - 7.3) < (2.0 - p[0]) * 1.15: return 0
+            return 170
+        if part.startswith('pectoral'):   # rounded wing tips
+            out = abs(p[2] - 8) - 1.0
+            if out > 3.4 - 1.6 * abs(p[0] - 10.6) ** 2 / 2.0: return 0
+            return 150
+        if part == 'dorsal' and p[1] > 9.6 - (p[0] - 4.8) / 2.0 * 1.2: return 0
+        if part == 'anal' and p[1] < 5.0 + (p[0] - 4.4) / 2.0 * 0.9: return 0
+        if part in ('dorsal', 'anal', 'pelvic'): return 170
+        return 255
+    paint.alpha = alpha
+    paint.fresh = True
+    return 'pearl_eye', 'pearl_eye', paint
+
+
 FISH.update({'barkacuda': barkacuda, 'sea_brass': sea_brass, 'cuprum_eel': cuprum_eel, 'glass_eel': glass_eel,
              'mudskipper': mudskipper, 'red_lampfish': red_lampfish, 'sandshark': sandshark, 'stonefish': stonefish,
-             'sturgzinc': sturgzinc, 'fur_bearing_trout': fur_bearing_trout})
+             'sturgzinc': sturgzinc, 'fur_bearing_trout': fur_bearing_trout, 'pearl_eye': pearl_eye})
 
 def soft(paint, p, n, e, face, s, t):
     """The texel's colour blended with 8 points around it on the same face (unless it is Sharp)."""

@@ -1,4 +1,10 @@
 {
   "item": "orefishfarm:chorus_float",
-  "bonuses": []
+  "bonuses": [
+    {
+      "fish": "orefishfarm:pearl_eye",
+      "chance": 0.06,
+      "liquid": "void"
+    }
+  ]
 }

@@ -37,7 +37,7 @@ import net.minecraftforge.registries.RegistryObject;
  * Void Liquid: the void, scooped up. You get the first Void Bucket by aiming an empty bucket straight down into the
  * void (nothing below you all the way to the bottom of the world); after that, void liquid can be bucketed like
  * any other liquid. It spreads 2 blocks, and anything alive in it is hurt exactly like the void hurts (4 a tick,
- * through armor). Creative and spectator players are left alone. The Void Bucket is the void habitat's bucket.
+ * through armor). Creative and spectator players and void fish (the Pearl-eye) are left alone. The Void Bucket is the void habitat's bucket.
  */
 public final class VoidLiquid {
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, OreFishFarm.MODID);
@@ -79,6 +79,7 @@ public final class VoidLiquid {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide || !e.isInFluidType(TYPE.get())) return;
         if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return;
+        if (e instanceof IGoByJake.orefishfarm.entity.OreFish fish && fish.voidFish()) return; // void fish live in it
         e.hurt(e.damageSources().fellOutOfWorld(), 4.0F);
     }
 

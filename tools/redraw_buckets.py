@@ -20,7 +20,9 @@ if __name__ == '__main__':
     ref = sys.argv[1]
     for name in sys.argv[2:]:
         fp = f'{DATA}/{name}.json'
-        hab = (json.load(open(fp)).get('habitat') or 'orefishfarm:water').split(':')[1] if os.path.exists(fp) else 'water'
+        h = json.load(open(fp)).get('habitat') if os.path.exists(fp) else None
+        if isinstance(h, list): h = h[0] if h else None   # several habitats: its own is first
+        hab = (h or 'orefishfarm:water').split(':')[1]
         paths = []
         for part in ('_front', '', '_tail'):   # a piece may live in models/ or only in the split output; not every fish has a front
             for p in (f'{OFF}/models/fish/{name}{part}.json', f'{SPLIT}/models/fish/{name}{part}.json'):

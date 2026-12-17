@@ -100,6 +100,52 @@ def render(shape, tex, yaw=-25, pitch=20, scale=28, size=(520, 300)):
     return Image.fromarray(img)
 
 
+
+def render_alpha(shape, tex, yaw=-25, pitch=20, scale=28, size=(520, 300)):
+    """Like render, but see-through texels are blended over what is behind them (back to front), so domes, glass
+    and see-through fins look as they will in game. Slower."""
+    tex = np.asarray(Image.open(tex).convert('RGBA')) if isinstance(tex, str) else np.asarray(tex.convert('RGBA'))
+    TS = tex.shape[1]; k = TS / 16
+    _, els = load(shape)
+    W, H = size
+    a, b = math.radians(yaw), math.radians(pitch)
+    d = np.array([-math.sin(a) * math.cos(b), -math.sin(b), -math.cos(a) * math.cos(b)])
+    r = np.array([math.cos(a), 0, -math.sin(a)])
+    up = np.cross(r, d)
+    ys, xs = np.mgrid[0:H, 0:W]
+    centre = np.array([8, 7.5, 8])
+    O = centre + ((xs - W / 2) / scale)[..., None] * r + ((H / 2 - ys) / scale)[..., None] * up - 40 * d
+    dists, cols = [], []
+    for e in els:
+        for face, f in e['faces'].items():
+            if 'uv' not in f: continue
+            o, ua, va, n = face_frame(e, face)
+            if np.dot(n, d) >= 0 and np.linalg.norm(np.cross(ua, va)) > 0: continue
+            M = np.stack([ua, va, -d], 1)
+            if abs(np.linalg.det(M)) < 1e-9: continue
+            sol = (O - o) @ np.linalg.inv(M).T
+            s, t, dist = sol[..., 0], sol[..., 1], sol[..., 2]
+            u0, v0, u1, v1 = [c * k for c in f['uv']]
+            px = np.clip(np.floor(u0 + s * (u1 - u0)).astype(int), 0, TS - 1)
+            py = np.clip(np.floor(v0 + t * (v1 - v0)).astype(int), 0, TS - 1)
+            texel = tex[py, px].astype(float)
+            ok = (s >= 0) & (s < 1) & (t >= 0) & (t < 1) & (texel[..., 3] > 0)
+            c = np.zeros((H, W, 4)); c[..., :3] = texel[..., :3] * SHADE[face]; c[..., 3] = texel[..., 3] / 255 * ok
+            dists.append(np.where(ok, dist, -np.inf)); cols.append(c)
+    D = np.stack(dists); C = np.stack(cols)
+    order = np.argsort(-D, axis=0)                      # far to near
+    out = np.zeros((H, W, 3)); cover = np.zeros((H, W))
+    for i in range(D.shape[0]):
+        c = np.take_along_axis(C, order[i][None, ..., None].repeat(4, -1), 0)[0]
+        al = c[..., 3:4]
+        out = out * (1 - al) + c[..., :3] * al
+        cover = cover * (1 - al[..., 0]) + al[..., 0]
+    img = np.zeros((H, W, 4), np.uint8)
+    img[..., :3] = np.clip(out / np.maximum(cover, 1e-6)[..., None], 0, 255).astype(np.uint8)
+    img[..., 3] = (np.clip(cover, 0, 1) * 255).astype(np.uint8)
+    return Image.fromarray(img)
+
+
 if __name__ == '__main__' and sys.argv[1] == 'render':
     shape, tex, out = sys.argv[2:5]
     views = [render(shape, tex, yaw=0, pitch=0), render(shape, tex, yaw=-30, pitch=25), render(shape, tex, yaw=150, pitch=-20)]

@@ -215,6 +215,14 @@ public final class FishData {
         return null;
     }
 
+    /** A void fish: one of its habitats looks like the void. Its mob swims in void liquid as in water, unhurt. */
+    public static boolean voidFish(Item species) {
+        Fish f = byItem(species);
+        if (f == null) return false;
+        for (ResourceLocation h : habitats(f)) if ("void".equals(habitat(h).look())) return true;
+        return false;
+    }
+
     /** A lava fish: one of its habitats looks like lava. Its mob swims in lava as in water and does not burn. */
     public static boolean lavaFish(Item species) {
         Fish f = byItem(species);

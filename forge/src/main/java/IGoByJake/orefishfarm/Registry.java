@@ -79,6 +79,7 @@ public final class Registry {
     public static final RegistryObject<Item> SANDSHARK = fish("sandshark");
     public static final RegistryObject<Item> RED_LAMPFISH = fish("red_lampfish");
     public static final RegistryObject<Item> BARKACUDA = fish("barkacuda");
+    public static final RegistryObject<Item> PEARL_EYE = fish("pearl_eye"); // a barreleye of the void (void fishing)
 
     // Living fish: same ids as the items.
     private static RegistryObject<EntityType<OreFish>> fishMob(String name) {

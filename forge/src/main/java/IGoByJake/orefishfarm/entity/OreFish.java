@@ -17,7 +17,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  *
  * <p>A lava fish (a species with a lava habitat, {@link IGoByJake.orefishfarm.data.FishData#lavaFish}) also lives in
  * lava: it does not burn, breathes there, swims and finds its way through lava as through water, and is scooped out
- * with a lava bucket.
+ * with a lava bucket. A void fish ({@link IGoByJake.orefishfarm.data.FishData#voidFish}, the Pearl-eye) does the same
+ * in void liquid, which doesn't hurt it, and is scooped with a Void Bucket. A fish that can't live in water can't be
+ * scooped with a water bucket.
  */
 public class OreFish extends AbstractFish {
     public OreFish(EntityType<? extends AbstractFish> type, Level level) {
@@ -37,29 +39,50 @@ public class OreFish extends AbstractFish {
         return s == 1F ? super.getDimensions(pose) : super.getDimensions(pose).scale(s);
     }
 
-    // ---------------------------------------------------------------- lava fish
+    // ---------------------------------------------------------------- lava and void fish
 
-    private int lavaCheckedAt = -1000;
-    private boolean lava;
+    private int homeCheckedAt = -1000;
+    private boolean lava, voidFish;
 
-    /** Whether this species has a lava habitat (looked up again every two seconds, since fish data can change). */
-    public boolean lavaFish() {
-        if (this.tickCount < 2 || this.tickCount - this.lavaCheckedAt >= 40) {
-            this.lavaCheckedAt = this.tickCount;
+    /** Looks the species' habitats up again every two seconds (fish data can change). */
+    private void checkHome() {
+        if (this.tickCount < 2 || this.tickCount - this.homeCheckedAt >= 40) {
+            this.homeCheckedAt = this.tickCount;
             ItemStack fish = fishItem();
             this.lava = !fish.isEmpty() && IGoByJake.orefishfarm.data.FishData.lavaFish(fish.getItem());
+            this.voidFish = !fish.isEmpty() && IGoByJake.orefishfarm.data.FishData.voidFish(fish.getItem());
         }
+    }
+
+    /** A species with a lava habitat: lives in lava as in water, doesn't burn. */
+    public boolean lavaFish() {
+        checkHome();
         return this.lava;
     }
 
-    /** In lava it lives in (and not in water, which wins where both touch it). */
-    private boolean inHomeLava() {
-        return isInLava() && !isInWater() && lavaFish();
+    /** A species with a void habitat: lives in void liquid as in water, isn't hurt by it. */
+    public boolean voidFish() {
+        checkHome();
+        return this.voidFish;
     }
 
-    /** In a liquid it swims in: water, or lava for a lava fish. */
+    /** Whether it can live in this liquid: water always, lava if a lava fish, void liquid if a void fish. */
+    public boolean livesIn(net.minecraft.world.level.material.FluidState fluid) {
+        if (fluid.isEmpty()) return false;
+        if (fluid.is(net.minecraft.tags.FluidTags.WATER)) return true;
+        if (fluid.is(net.minecraft.tags.FluidTags.LAVA)) return lavaFish();
+        return voidFish() && fluid.getFluidType() == IGoByJake.orefishfarm.voidliquid.VoidLiquid.TYPE.get();
+    }
+
+    /** In a liquid of its own other than water (lava for a lava fish, void liquid for a void fish); water wins where both touch it. */
+    private boolean inHomeLiquid() {
+        if (isInWater()) return false;
+        return isInLava() && lavaFish() || voidFish() && isInFluidType(IGoByJake.orefishfarm.voidliquid.VoidLiquid.TYPE.get());
+    }
+
+    /** In a liquid it swims in: water, lava for a lava fish, void liquid for a void fish. */
     public boolean swimming() {
-        return isInWater() || isInLava() && lavaFish();
+        return isInWater() || inHomeLiquid();
     }
 
     @Override
@@ -67,17 +90,17 @@ public class OreFish extends AbstractFish {
         return super.fireImmune() || lavaFish();
     }
 
-    /** Lava is as good as water to a lava fish: no drowning in it. */
+    /** Its own liquid (lava, void liquid) is as good as water to it: no drowning in it. */
     @Override
     protected void handleAirSupply(int air) {
-        if (isAlive() && inHomeLava()) setAirSupply(getMaxAirSupply());
+        if (isAlive() && inHomeLiquid()) setAirSupply(getMaxAirSupply());
         else super.handleAirSupply(air);
     }
 
-    /** Swims through lava the way a fish swims through water (vanilla's fish travel, minus the slow sinking). */
+    /** Swims through its own liquid the way a fish swims through water (vanilla's fish travel, minus the slow sinking). */
     @Override
     public void travel(net.minecraft.world.phys.Vec3 input) {
-        if (isEffectiveAi() && inHomeLava()) {
+        if (isEffectiveAi() && inHomeLiquid()) {
             moveRelative(0.01F, input);
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(0.9D));
@@ -86,24 +109,24 @@ public class OreFish extends AbstractFish {
 
     @Override
     public void aiStep() {
-        if (inHomeLava()) setOnGround(false); // resting on the lava's floor is not being stranded: no flopping
+        if (inHomeLiquid()) setOnGround(false); // resting on the floor of its own liquid is not being stranded: no flopping
         super.aiStep();
     }
 
     @Override
     protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
-        return new LavaSwimNavigation(this, level);
+        return new HomeSwimNavigation(this, level);
     }
 
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(3, new LavaSwimGoal(this));
+        this.goalSelector.addGoal(3, new HomeSwimGoal(this));
     }
 
-    /** Vanilla's swimming paths, with lava counting as water for a lava fish. */
-    private static class LavaSwimNavigation extends net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation {
-        LavaSwimNavigation(net.minecraft.world.entity.Mob mob, Level level) {
+    /** Vanilla's swimming paths, with its own liquid (lava, void liquid) counting as water. */
+    private static class HomeSwimNavigation extends net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation {
+        HomeSwimNavigation(net.minecraft.world.entity.Mob mob, Level level) {
             super(mob, level);
         }
 
@@ -112,13 +135,13 @@ public class OreFish extends AbstractFish {
             this.nodeEvaluator = new net.minecraft.world.level.pathfinder.SwimNodeEvaluator(false) {
                 @Override
                 public net.minecraft.world.level.pathfinder.BlockPathTypes getBlockPathType(net.minecraft.world.level.BlockGetter level, int x, int y, int z, net.minecraft.world.entity.Mob mob) {
-                    if (!(mob instanceof OreFish fish) || !fish.lavaFish()) return super.getBlockPathType(level, x, y, z, mob);
+                    if (!(mob instanceof OreFish fish) || !fish.lavaFish() && !fish.voidFish()) return super.getBlockPathType(level, x, y, z, mob);
                     net.minecraft.core.BlockPos.MutableBlockPos pos = new net.minecraft.core.BlockPos.MutableBlockPos();
                     for (int i = x; i < x + this.entityWidth; i++) {
                         for (int j = y; j < y + this.entityHeight; j++) {
                             for (int k = z; k < z + this.entityDepth; k++) {
                                 net.minecraft.world.level.material.FluidState fluid = level.getFluidState(pos.set(i, j, k));
-                                if (!fluid.is(net.minecraft.tags.FluidTags.WATER) && !fluid.is(net.minecraft.tags.FluidTags.LAVA))
+                                if (!fish.livesIn(fluid))
                                     return net.minecraft.world.level.pathfinder.BlockPathTypes.BLOCKED;
                             }
                         }
@@ -130,18 +153,18 @@ public class OreFish extends AbstractFish {
         }
     }
 
-    /** Picks somewhere in the lava to swim to (vanilla's random swimming only looks for water). */
-    private static class LavaSwimGoal extends net.minecraft.world.entity.ai.goal.RandomSwimmingGoal {
+    /** Picks somewhere in its own liquid to swim to (vanilla's random swimming only looks for water). */
+    private static class HomeSwimGoal extends net.minecraft.world.entity.ai.goal.RandomSwimmingGoal {
         private final OreFish fish;
 
-        LavaSwimGoal(OreFish fish) {
+        HomeSwimGoal(OreFish fish) {
             super(fish, 1.0D, 40);
             this.fish = fish;
         }
 
         @Override
         public boolean canUse() {
-            return this.fish.inHomeLava() && super.canUse();
+            return this.fish.inHomeLiquid() && super.canUse();
         }
 
         @Override
@@ -151,7 +174,7 @@ public class OreFish extends AbstractFish {
             net.minecraft.util.RandomSource random = this.fish.getRandom();
             for (int i = 0; i < 12; i++) {
                 net.minecraft.core.BlockPos to = at.offset(random.nextInt(21) - 10, random.nextInt(9) - 4, random.nextInt(21) - 10);
-                if (this.fish.level().getFluidState(to).is(net.minecraft.tags.FluidTags.LAVA)) return net.minecraft.world.phys.Vec3.atCenterOf(to);
+                if (this.fish.livesIn(this.fish.level().getFluidState(to))) return net.minecraft.world.phys.Vec3.atCenterOf(to);
             }
             return null;
         }
@@ -165,6 +188,9 @@ public class OreFish extends AbstractFish {
     protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         ItemStack fish = fishItem();
+        if (isAlive() && !fish.isEmpty() && held.is(Items.WATER_BUCKET)
+                && IGoByJake.orefishfarm.data.FishData.scoopHabitat(fish, held) == null)
+            return net.minecraft.world.InteractionResult.PASS; // not a water fish (a void-only Pearl-eye): needs its own bucket
         if (isAlive() && !fish.isEmpty() && !held.is(Items.WATER_BUCKET)) {
             net.minecraft.resources.ResourceLocation into = IGoByJake.orefishfarm.data.FishData.scoopHabitat(fish, held);
             if (into != null) {
