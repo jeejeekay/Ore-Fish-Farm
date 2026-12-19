@@ -218,6 +218,16 @@ public final class FishRender {
 
     /** As {@link #render(ItemStack, PoseStack, MultiBufferSource, int, float)}, with a model variant (e.g. "_sheared") if it exists. */
     public static void render(ItemStack stack, String variant, PoseStack pose, MultiBufferSource buffers, int light, float tailDeg) {
+        render(stack, variant, pose, buffers, light, tailDeg, true);
+    }
+
+    /**
+     * As above. cull = false draws both sides of every face: for screens (the tank screen, Patchouli's entity pages)
+     * that turn the model round with a rotation where vanilla uses a flip, which shows it mirrored. Mirrored, only
+     * the faces' back sides point at the viewer, so with culling the near side of each box vanished and the inside of
+     * the far side showed through it, texture reversed. Vanilla mobs never cull, so they hide this.
+     */
+    public static void render(ItemStack stack, String variant, PoseStack pose, MultiBufferSource buffers, int light, float tailDeg, boolean cull) {
         if (stack.isEmpty()) return;
         Fish fish = variant.isEmpty() ? NONE : lookup(stack, variant);
         if (fish.body == null) fish = lookup(stack);
@@ -228,7 +238,8 @@ public final class FishRender {
             pose.popPose();
             return;
         }
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS));
+        VertexConsumer vc = buffers.getBuffer(cull ? RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS)
+                : RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
         pose.pushPose();
         pose.translate(-0.5F, -0.5F, -0.5F);
         float tailOwn = tailDeg;
@@ -281,7 +292,7 @@ public final class FishRender {
             pose.mulPose(Axis.XP.rotationDegrees(180)); // screen y points down
             pose.mulPose(Axis.YP.rotationDegrees(yaw));
             Lighting.setupForFlatItems();
-            render(stack, pose, g.bufferSource(), LightTexture.FULL_BRIGHT, tailDeg);
+            render(stack, "", pose, g.bufferSource(), LightTexture.FULL_BRIGHT, tailDeg, false); // turned, not flipped: no culling
             g.flush();
             Lighting.setupFor3DItems();
         } else {

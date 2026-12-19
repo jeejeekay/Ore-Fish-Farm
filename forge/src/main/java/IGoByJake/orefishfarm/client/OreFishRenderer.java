@@ -10,7 +10,13 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** Living ore fish: the same side-view model the tanks use, turned to face where it swims, tail wagging. */
+/**
+ * Living ore fish: the same side-view model the tanks use, turned to face where it swims, tail wagging.
+ *
+ * <p>A fish that isn't in a world (a picture of one: Patchouli's entity pages, other screens that show a mob) is
+ * never ticked or in water, so it is drawn upright and swimming, wagging by the clock, with both sides of every face
+ * (see {@link FishRender#render(net.minecraft.world.item.ItemStack, String, PoseStack, MultiBufferSource, int, float, boolean)}).
+ */
 public class OreFishRenderer extends EntityRenderer<OreFish> {
     private static final float SCALE = 0.55F;
 
@@ -21,8 +27,9 @@ public class OreFishRenderer extends EntityRenderer<OreFish> {
 
     @Override
     public void render(OreFish fish, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        float age = fish.tickCount + partial;
-        boolean wet = fish.swimming();
+        boolean shown = !fish.isAddedToWorld(); // a picture of a fish, not one in the world
+        float age = shown ? (net.minecraft.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
+        boolean wet = shown || fish.swimming();
         float big = SCALE * fish.sizeScale();
         String variant = fish instanceof IGoByJake.orefishfarm.entity.DataFish df && df.isSheared() ? "_sheared" : "";
         pose.pushPose();
@@ -36,7 +43,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish> {
         }
         pose.scale(big, big, big);
         float wag = Mth.sin(age * (wet ? 0.6F : 1.4F)) * (wet ? 18F : 28F);
-        FishRender.render(fish.fishItem(), variant, pose, buffers, light, wag);
+        FishRender.render(fish.fishItem(), variant, pose, buffers, light, wag, !shown);
         pose.popPose();
         super.render(fish, yaw, partial, pose, buffers, light);
     }
