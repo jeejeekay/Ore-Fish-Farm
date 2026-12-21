@@ -46,6 +46,13 @@ public class PipeTankBlock extends Block {
     private static final Map<BlockState, VoxelShape> SHAPES = new HashMap<>();
     private static final VoxelShape CORE = Block.box(5, 5, 5, 11, 11, 11); // the 6 px tube
 
+    public static final com.mojang.serialization.MapCodec<PipeTankBlock> CODEC = simpleCodec(PipeTankBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends Block> codec() {
+        return CODEC;
+    }
+
     public PipeTankBlock(Properties props) {
         super(props);
         BlockState s = this.stateDefinition.any();
