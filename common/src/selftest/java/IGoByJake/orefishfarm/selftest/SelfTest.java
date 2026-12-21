@@ -139,6 +139,7 @@ public final class SelfTest {
                 .withParameter(LootContextParams.ORIGIN, hook.position())
                 .withParameter(LootContextParams.TOOL, angler.getMainHandItem())
                 .withParameter(LootContextParams.THIS_ENTITY, hook)
+                .withParameter(LootContextParams.KILLER_ENTITY, angler)
                 .withLuck(0)
                 .create(LootContextParamSets.FISHING);
         int ours = 0;

@@ -293,6 +293,7 @@ public class OreFishingHook extends FishingHook {
                     .withParameter(LootContextParams.ORIGIN, this.position())
                     .withParameter(LootContextParams.TOOL, rod)
                     .withParameter(LootContextParams.THIS_ENTITY, this)
+                    .withParameter(LootContextParams.KILLER_ENTITY, player) // required for fishing tables from 1.20.2
                     .withLuck(this.luck + player.getLuck())
                     .create(LootContextParamSets.FISHING);
             ResourceLocation tableId = tableId(level, mode == LAVA ? LAVA_TABLE : VOID_TABLE);
