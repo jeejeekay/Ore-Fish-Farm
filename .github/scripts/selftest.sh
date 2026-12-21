@@ -10,7 +10,7 @@ online-mode=false
 max-tick-time=-1
 spawn-protection=0
 P
-timeout 900 ./gradlew runSelftestServer --console=plain > "$RUNNER_TEMP/selftest-run.log" 2>&1
+timeout 900 ./gradlew runSelftestServer -Pselftest --console=plain > "$RUNNER_TEMP/selftest-run.log" 2>&1
 echo "gradle exit code $?"
 tail -200 "$RUNNER_TEMP/selftest-run.log" > "$OUT/selftest-run.log"
 grep -nE "orefishfarm|Exception|ERROR|FATAL|Caused by|Mixin|\[selftest\]" "$RUNNER_TEMP/selftest-run.log" | head -300 > "$OUT/selftest-notable.log"

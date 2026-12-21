@@ -99,19 +99,15 @@ minecraft {
         server {
             property 'forge.enabledGameTestNamespaces', mod_id
             args '--nogui'
-        }
-
-        // The build's self-test: a dedicated server that runs the checks in src/selftest (+ ../common/src/selftest),
-        // writes run/selftest/selftest.txt and stops. Never in the released jar.
-        selftestServer {
-            parent runs.server
-            workingDirectory project.file('run/selftest')
-            property 'orefishfarm.selftest', 'true'
-            args '--nogui'
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                    source sourceSets.selftest
+            // The build's self-test (gradlew runSelftestServer -Pselftest): the same server in run/selftest with the
+            // checks in src/selftest (+ ../common/src/selftest); it writes run/selftest/selftest.txt and stops.
+            if (project.hasProperty('selftest')) {
+                workingDirectory project.file('run/selftest')
+                property 'orefishfarm.selftest', 'true'
+                mods {
+                    "${mod_id}" {
+                        source sourceSets.selftest
+                    }
                 }
             }
         }
@@ -216,4 +212,9 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// The self-test's task name, the same as the Fabric project's (see the server run above).
+tasks.register('runSelftestServer') {
+    dependsOn 'runServer'
 }
