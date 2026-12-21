@@ -8,7 +8,6 @@ import IGoByJake.orefishfarm.platform.Platform;
 import IGoByJake.orefishfarm.platform.Reg;
 import IGoByJake.orefishfarm.platform.items.IItemHandler;
 import IGoByJake.orefishfarm.tackle.TackleEvents;
-import IGoByJake.orefishfarm.voidliquid.VoidLiquid;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -153,11 +152,6 @@ public final class FabricPlatform implements Platform {
     @Override
     public FishBucketItem newFishBucket(Item.Properties props) {
         return new FabricFishBucketItem(props);
-    }
-
-    @Override
-    public VoidLiquid.Parts registerVoidLiquid() {
-        return FabricVoidLiquid.register();
     }
 
     @Override

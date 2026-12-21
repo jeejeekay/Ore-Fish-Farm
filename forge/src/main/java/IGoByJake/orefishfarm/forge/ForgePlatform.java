@@ -8,7 +8,6 @@ import IGoByJake.orefishfarm.entity.DataFish;
 import IGoByJake.orefishfarm.platform.Platform;
 import IGoByJake.orefishfarm.platform.Reg;
 import IGoByJake.orefishfarm.platform.items.IItemHandler;
-import IGoByJake.orefishfarm.voidliquid.VoidLiquid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
@@ -155,11 +154,6 @@ public final class ForgePlatform implements Platform {
     @Override
     public FishBucketItem newFishBucket(Item.Properties props) {
         return new ForgeFishBucketItem(props);
-    }
-
-    @Override
-    public VoidLiquid.Parts registerVoidLiquid() {
-        return ForgeVoidLiquid.parts();
     }
 
     @Override

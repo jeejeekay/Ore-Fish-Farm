@@ -17,7 +17,6 @@ public final class OreFishFarm {
     /** Registers everything and reads the config. Call once, from the loader's entry point. */
     public static void init() {
         Config.load();
-        IGoByJake.orefishfarm.voidliquid.VoidLiquid.init();
         Registry.init();
         Network.register();
     }

@@ -32,6 +32,29 @@ public record StatBars(List<Row> rows) implements TooltipComponent {
             if (i > 0) c.append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY));
             c.append(Component.translatable("stat.orefishfarm." + s)).append(" " + FishGenes.level(stack, s) + "/" + FishGenes.potential(stack, s));
         }
-        return c;
+        // What the bars need, kept on the line itself (a style field drawing ignores), so a loader without a hook that
+        // knows the item stack (Fabric) can still swap this line for the bars: see fromMarker.
+        StringBuilder code = new StringBuilder(MARK);
+        for (String st : stats) code.append(';').append(st).append(',').append(FishGenes.level(stack, st)).append(',').append(FishGenes.potential(stack, st));
+        return c.withStyle(style -> style.withInsertion(code.toString()));
+    }
+
+    private static final String MARK = "orefishfarm:statbars";
+
+    /** The bars a {@link #marker} line stands for, or null for any other line. */
+    @org.jetbrains.annotations.Nullable
+    public static StatBars fromMarker(Component line) {
+        String code = line.getStyle().getInsertion();
+        if (code == null || !code.startsWith(MARK)) return null;
+        List<Row> rows = new ArrayList<>();
+        for (String part : code.substring(MARK.length()).split(";")) {
+            String[] f = part.split(",");
+            if (f.length != 3) continue;
+            try {
+                rows.add(new Row(f[0], Integer.parseInt(f[1]), Integer.parseInt(f[2])));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return rows.isEmpty() ? null : new StatBars(rows);
     }
 }

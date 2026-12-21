@@ -8,7 +8,7 @@ import IGoByJake.orefishfarm.data.FishMatch;
 import IGoByJake.orefishfarm.fishing.FishingEvents;
 import IGoByJake.orefishfarm.pipe.PipeNetworks;
 import IGoByJake.orefishfarm.tackle.TackleEvents;
-import IGoByJake.orefishfarm.voidliquid.VoidLiquid;
+import IGoByJake.orefishfarm.VoidBucket;
 import com.mojang.serialization.Codec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -20,7 +20,6 @@ import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -70,7 +69,7 @@ public class OreFishFarmForge {
         });
         bus.addListener((PlayerInteractEvent.RightClickItem e) -> {
             InteractionResult r = TackleEvents.useItem(e.getEntity(), e.getHand());
-            if (r == null) r = VoidLiquid.useItem(e.getEntity(), e.getLevel(), e.getHand());
+            if (r == null) r = VoidBucket.useItem(e.getEntity(), e.getLevel(), e.getHand());
             if (r != null) {
                 e.setCanceled(true);
                 e.setCancellationResult(r);
@@ -78,7 +77,6 @@ public class OreFishFarmForge {
         });
         bus.addListener((ItemFishedEvent e) -> TackleEvents.fished(e.getHookEntity()));
         bus.addListener((EntityLeaveLevelEvent e) -> TackleEvents.entityLeft(e.getEntity()));
-        bus.addListener((LivingEvent.LivingTickEvent e) -> VoidLiquid.livingTick(e.getEntity()));
         bus.addListener((TickEvent.LevelTickEvent e) -> {
             if (e.phase == TickEvent.Phase.END && e.level instanceof ServerLevel sl) PipeNetworks.levelTick(sl);
         });

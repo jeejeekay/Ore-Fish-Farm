@@ -125,6 +125,9 @@ public final class Registry {
                     .build(OreFishFarm.MODID + ":fishing_hook"));
 
 
+    // The void habitat's bucket (no liquid in it; see VoidBucket).
+    public static final Reg<Item> VOID_BUCKET = Registry.<Item>item("void_bucket", () -> new Item(VoidBucket.properties()));
+
     // A live fish of any species, in its habitat's bucket.
     public static final Reg<FishBucketItem> FISH_BUCKET = item("fish_bucket", () -> Platform.get().newFishBucket(new Item.Properties().stacksTo(1)));
 
@@ -197,7 +200,7 @@ public final class Registry {
                     if (!st.isEmpty() && seen.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()) + String.valueOf(st.getTag()))) out.accept(st);
                 };
                 TAB_ORDER.forEach(r -> add.accept(new ItemStack(r.get())));
-                add.accept(new ItemStack(IGoByJake.orefishfarm.voidliquid.VoidLiquid.BUCKET.get()));
+                add.accept(new ItemStack(VOID_BUCKET.get()));
                 // Each of our fish alive in a bucket, ready for a tank.
                 for (var m : FISH_MOBS) {
                     Item fish = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(m.getId());

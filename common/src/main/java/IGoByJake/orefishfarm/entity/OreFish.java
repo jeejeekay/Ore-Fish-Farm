@@ -16,9 +16,9 @@ import net.minecraft.world.level.Level;
  *
  * <p>A lava fish (a species with a lava habitat, {@link IGoByJake.orefishfarm.data.FishData#lavaFish}) also lives in
  * lava: it does not burn, breathes there, swims and finds its way through lava as through water, and is scooped out
- * with a lava bucket. A void fish ({@link IGoByJake.orefishfarm.data.FishData#voidFish}, the Pearl-eye) does the same
- * in void liquid, which doesn't hurt it, and is scooped with a Void Bucket. A fish that can't live in water can't be
- * scooped with a water bucket.
+ * with a lava bucket. A void fish ({@link IGoByJake.orefishfarm.data.FishData#voidFish}, the Pearl-eye) has no liquid of
+ * its own in the world: it lives in void tanks and the Void Bucket. A fish that can't live in water can't be scooped
+ * with a water bucket.
  */
 public class OreFish extends AbstractFish {
     public OreFish(EntityType<? extends AbstractFish> type, Level level) {
@@ -59,27 +59,26 @@ public class OreFish extends AbstractFish {
         return this.lava;
     }
 
-    /** A species with a void habitat: lives in void liquid as in water, isn't hurt by it. */
+    /** A species with a void habitat (it can't live in water, so a water bucket doesn't scoop it). */
     public boolean voidFish() {
         checkHome();
         return this.voidFish;
     }
 
-    /** Whether it can live in this liquid: water always, lava if a lava fish, void liquid if a void fish. */
+    /** Whether it can live in this liquid: water always, lava if a lava fish. */
     public boolean livesIn(net.minecraft.world.level.material.FluidState fluid) {
         if (fluid.isEmpty()) return false;
         if (fluid.is(net.minecraft.tags.FluidTags.WATER)) return true;
-        if (fluid.is(net.minecraft.tags.FluidTags.LAVA)) return lavaFish();
-        return voidFish() && IGoByJake.orefishfarm.voidliquid.VoidLiquid.isVoid(fluid);
+        return fluid.is(net.minecraft.tags.FluidTags.LAVA) && lavaFish();
     }
 
-    /** In a liquid of its own other than water (lava for a lava fish, void liquid for a void fish); water wins where both touch it. */
+    /** In a liquid of its own other than water (lava for a lava fish); water wins where both touch it. */
     private boolean inHomeLiquid() {
         if (isInWater()) return false;
-        return isInLava() && lavaFish() || voidFish() && IGoByJake.orefishfarm.voidliquid.VoidLiquid.isIn(this);
+        return isInLava() && lavaFish();
     }
 
-    /** In a liquid it swims in: water, lava for a lava fish, void liquid for a void fish. */
+    /** In a liquid it swims in: water, or lava for a lava fish. */
     public boolean swimming() {
         return isInWater() || inHomeLiquid();
     }
@@ -89,7 +88,7 @@ public class OreFish extends AbstractFish {
         return super.fireImmune() || lavaFish();
     }
 
-    /** Its own liquid (lava, void liquid) is as good as water to it: no drowning in it. */
+    /** Its own liquid (lava) is as good as water to it: no drowning in it. */
     @Override
     protected void handleAirSupply(int air) {
         if (isAlive() && inHomeLiquid()) setAirSupply(getMaxAirSupply());
@@ -123,7 +122,7 @@ public class OreFish extends AbstractFish {
         this.goalSelector.addGoal(3, new HomeSwimGoal(this));
     }
 
-    /** Vanilla's swimming paths, with its own liquid (lava, void liquid) counting as water. */
+    /** Vanilla's swimming paths, with its own liquid (lava) counting as water. */
     private static class HomeSwimNavigation extends net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation {
         HomeSwimNavigation(net.minecraft.world.entity.Mob mob, Level level) {
             super(mob, level);
@@ -134,7 +133,7 @@ public class OreFish extends AbstractFish {
             this.nodeEvaluator = new net.minecraft.world.level.pathfinder.SwimNodeEvaluator(false) {
                 @Override
                 public net.minecraft.world.level.pathfinder.BlockPathTypes getBlockPathType(net.minecraft.world.level.BlockGetter level, int x, int y, int z, net.minecraft.world.entity.Mob mob) {
-                    if (!(mob instanceof OreFish fish) || !fish.lavaFish() && !fish.voidFish()) return super.getBlockPathType(level, x, y, z, mob);
+                    if (!(mob instanceof OreFish fish) || !fish.lavaFish()) return super.getBlockPathType(level, x, y, z, mob);
                     net.minecraft.core.BlockPos.MutableBlockPos pos = new net.minecraft.core.BlockPos.MutableBlockPos();
                     for (int i = x; i < x + this.entityWidth; i++) {
                         for (int j = y; j < y + this.entityHeight; j++) {

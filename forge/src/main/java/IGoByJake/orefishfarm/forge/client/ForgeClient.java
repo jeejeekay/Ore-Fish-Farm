@@ -8,10 +8,7 @@ import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
 import IGoByJake.orefishfarm.client.TankOutline;
 import IGoByJake.orefishfarm.data.StatBars;
-import IGoByJake.orefishfarm.voidliquid.VoidLiquidRenderer;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
@@ -23,19 +20,16 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.client.event.RenderHighlightEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.event.RenderTooltipEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-import java.io.IOException;
 
 /** Hooks Forge's client events up to the shared client code. */
 public final class ForgeClient {
@@ -64,14 +58,6 @@ public final class ForgeClient {
         });
         modBus.addListener((RegisterColorHandlersEvent.Item e) ->
                 e.register((stack, tint) -> ClientSetup.waterColor(tint), Registry.FISH_TANK.get(), Registry.PIPE_TANK.get()));
-        modBus.addListener((RegisterShadersEvent e) -> {
-            try {
-                e.registerShader(new ShaderInstance(e.getResourceProvider(), VoidLiquidRenderer.SHADER, DefaultVertexFormat.POSITION),
-                        VoidLiquidRenderer::setShader);
-            } catch (IOException ex) {
-                throw new RuntimeException(ex);
-            }
-        });
 
         IEventBus bus = MinecraftForge.EVENT_BUS;
         bus.addListener((ItemTooltipEvent e) -> TooltipEvents.addLines(e.getItemStack(), e.getToolTip()));
@@ -81,12 +67,8 @@ public final class ForgeClient {
         });
         bus.addListener((RenderLevelStageEvent e) -> {
             var stage = e.getStage();
-            if (stage == RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS) VoidLiquidRenderer.render(e.getPoseStack(), e.getCamera().getPosition());
-            else if (stage == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) PipeClient.render(e.getPoseStack(), e.getCamera().getPosition(), e.getPartialTick());
+            if (stage == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) PipeClient.render(e.getPoseStack(), e.getCamera().getPosition(), e.getPartialTick());
             else if (stage == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) TankOutline.render(e.getPoseStack(), e.getCamera().getPosition());
-        });
-        bus.addListener((TickEvent.ClientTickEvent e) -> {
-            if (e.phase == TickEvent.Phase.END) VoidLiquidRenderer.tick();
         });
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PipeClient.logout());
         bus.addListener((ScreenEvent.Render.Post e) -> TackleBubble.render(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY()));

@@ -6,7 +6,7 @@ import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.data.FishData;
 import IGoByJake.orefishfarm.pipe.PipeNetworks;
 import IGoByJake.orefishfarm.tackle.TackleEvents;
-import IGoByJake.orefishfarm.voidliquid.VoidLiquid;
+import IGoByJake.orefishfarm.VoidBucket;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -72,7 +72,7 @@ public class OreFishFarmFabric implements ModInitializer {
 
         UseItemCallback.EVENT.register((player, level, hand) -> {
             InteractionResult r = TackleEvents.useItem(player, hand);
-            if (r == null) r = VoidLiquid.useItem(player, level, hand);
+            if (r == null) r = VoidBucket.useItem(player, level, hand);
             return r == null ? InteractionResultHolder.pass(player.getItemInHand(hand)) : new InteractionResultHolder<>(r, player.getItemInHand(hand));
         });
         ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> TackleEvents.entityLeft(entity));

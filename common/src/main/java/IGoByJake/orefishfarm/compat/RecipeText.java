@@ -108,7 +108,7 @@ public final class RecipeText {
         m.put(IGoByJake.orefishfarm.Registry.OBSIDIAN_SINKER.get(), "obsidian_sinker");
         m.put(IGoByJake.orefishfarm.Registry.FISH_BUCKET.get(), "fish_bucket");
         m.put(IGoByJake.orefishfarm.Registry.CHORUS_FLOAT.get(), "chorus_float");
-        m.put(IGoByJake.orefishfarm.voidliquid.VoidLiquid.BUCKET.get(), "void_bucket");
+        m.put(IGoByJake.orefishfarm.Registry.VOID_BUCKET.get(), "void_bucket");
         return m;
     }
 
