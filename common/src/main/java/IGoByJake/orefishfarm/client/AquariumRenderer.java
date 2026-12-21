@@ -156,4 +156,12 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
     public boolean shouldRenderOffScreen(TankBlockEntity be) {
         return true;
     }
+
+    /**
+     * The box the aquarium is drawn in: the whole aquarium for its controller. NeoForge asks the renderer for this (it
+     * overrides NeoForge's renderer hook, so no @Override: plain Minecraft has no such method).
+     */
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(IGoByJake.orefishfarm.block.TankBlockEntity tank) {
+        return tank.renderBounds();
+    }
 }

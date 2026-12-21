@@ -58,7 +58,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         for (var m : FabricPlatform.TO_CLIENT) listen(m);
         FabricPlatform.clientSender = ClientPlayNetworking::send;
 
-        ClientSetup.screens();
+        ClientSetup.screens(net.minecraft.client.gui.screens.MenuScreens::register);
         ClientSetup.renderers(new ClientSetup.Renderers() {
             @Override
             public <E extends Entity> void entity(EntityType<? extends E> type, EntityRendererProvider<E> provider) {

@@ -26,10 +26,15 @@ public final class ClientSetup {
 
     private ClientSetup() {}
 
-    /** Once the game is set up (on the main thread). */
-    public static void screens() {
-        MenuScreens.register(Registry.AQUARIUM_MENU.get(), AquariumScreen::new);
-        MenuScreens.register(Registry.PIPE_MENU.get(), PipeScreen::new);
+    /** Where menu screens are registered (MenuScreens.register, or the loader's own event where that is closed). */
+    public interface Screens {
+        <M extends net.minecraft.world.inventory.AbstractContainerMenu, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+        void register(net.minecraft.world.inventory.MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> screen);
+    }
+
+    public static void screens(Screens r) {
+        r.register(Registry.AQUARIUM_MENU.get(), AquariumScreen::new);
+        r.register(Registry.PIPE_MENU.get(), PipeScreen::new);
     }
 
     /** Where renderers are registered. */

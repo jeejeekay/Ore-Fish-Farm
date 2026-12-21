@@ -1,11 +1,11 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     },
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "orefishfarm:sturgzinc"
     }
   ],
@@ -20,16 +20,19 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "type": "forge:partial_nbt",
+      "type": "neoforge:nbt",
       "item": "orefishfarm:fish_bucket",
-      "nbt": {
+      "tag": {
         "Fish": "orefishfarm:sturgzinc"
       },
+      "strict": false,
       "fabric:type": "fabric:nbt",
       "base": {
         "item": "orefishfarm:fish_bucket"
       },
-      "strict": false
+      "nbt": {
+        "Fish": "orefishfarm:sturgzinc"
+      }
     }
   ],
   "result": {

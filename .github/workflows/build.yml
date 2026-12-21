@@ -30,15 +30,15 @@ jobs:
 
   build:
     needs: check
-    name: ${{ matrix.loader }} 1.20.1
+    name: ${{ matrix.loader }} 1.20.4
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { loader: forge, java: "17" }
-          - { loader: fabric, java: "17" }
+          - { loader: neoforge, java: "17" }
+          # fabric/ on this branch is still 1.20.1's code: Fabric 1.20.4 comes later
     defaults:
       run:
         working-directory: ${{ matrix.loader }}
@@ -88,7 +88,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: orefishfarm-${{ matrix.loader }}-mc1.20.1
+          name: orefishfarm-${{ matrix.loader }}-mc1.20.4
           path: |
             ${{ matrix.loader }}/build/libs/*.jar
             !${{ matrix.loader }}/build/libs/*-sources.jar

@@ -2,16 +2,19 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "type": "forge:partial_nbt",
+      "type": "neoforge:nbt",
       "item": "orefishfarm:fish_bucket",
-      "nbt": {
+      "tag": {
         "Fish": "orefishfarm:obsidmarlin"
       },
+      "strict": false,
       "fabric:type": "fabric:nbt",
       "base": {
         "item": "orefishfarm:fish_bucket"
       },
-      "strict": false
+      "nbt": {
+        "Fish": "orefishfarm:obsidmarlin"
+      }
     }
   ],
   "result": {
