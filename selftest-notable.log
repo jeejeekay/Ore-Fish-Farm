@@ -1,0 +1,96 @@
+3603:Note: /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/selftest/java/IGoByJake/orefishfarm/selftest/SelfTest.java uses or overrides a deprecated API.
+3649:[16:58:08] [main/DEBUG] [mixin/]: MixinService [ModLauncher] was successfully booted in cpw.mods.cl.ModuleClassLoader@527e5409
+3651:[16:58:08] [main/DEBUG] [mixin/]: Initialising Mixin Platform Manager
+3653:[16:58:08] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for ModLauncher Root Container(ModLauncher:4f56a0a2)
+3654:[16:58:08] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container ModLauncher Root Container(ModLauncher:4f56a0a2)
+3655:[16:58:08] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for ModLauncher Root Container(ModLauncher:4f56a0a2)
+3656:[16:58:08] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container ModLauncher Root Container(ModLauncher:4f56a0a2)
+3680:[16:58:08] [main/DEBUG] [ne.mi.fm.lo.ta.CommonLaunchHandler/CORE]: Got mod coordinates orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/selftest:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/selftest from env
+3681:[16:58:08] [main/DEBUG] [ne.mi.fm.lo.ta.CommonLaunchHandler/CORE]: Found supplied mod coordinates [{orefishfarm=[/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main, /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/main, /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/selftest, /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/selftest]}]
+3692:[16:58:08] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file main with {orefishfarm} mods - versions {1.7.0}
+3724:[16:58:08] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file main with {orefishfarm} mods - versions {1.7.0}
+3786:[16:58:09] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+3787:[16:58:09] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+3789:[16:58:09] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(minecraft)
+3790:[16:58:09] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(minecraft)
+3791:[16:58:09] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(minecraft)
+3792:[16:58:09] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(minecraft)
+3793:[16:58:09] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(minecraft)]
+3795:[16:58:09] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(forge)
+3796:[16:58:09] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(forge)
+3797:[16:58:09] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(forge)
+3798:[16:58:09] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(forge)
+3799:[16:58:09] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(forge)]
+3800:[16:58:09] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(orefishfarm)
+3801:[16:58:09] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(orefishfarm)
+3802:[16:58:09] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(orefishfarm)
+3803:[16:58:09] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(orefishfarm)
+3804:[16:58:09] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(orefishfarm)
+3805:[16:58:09] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(orefishfarm)]
+3807:[16:58:09] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(jei)
+3808:[16:58:09] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(jei)
+3809:[16:58:09] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(jei)
+3810:[16:58:09] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(jei)
+3811:[16:58:09] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(jei)]
+3813:[16:58:09] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+3814:[16:58:09] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(minecraft)]
+3815:[16:58:09] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(forge)]
+3816:[16:58:09] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(orefishfarm)]
+3817:[16:58:09] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(jei)]
+3820:[16:58:09] [main/DEBUG] [mixin/]: Preparing mixins for MixinEnvironment[DEFAULT]
+3917:java.lang.UnsupportedOperationException: Reflective setAccessible(true) disabled
+3949:java.lang.IllegalAccessException: class io.netty.util.internal.PlatformDependent0$7 (in module io.netty.common) cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to module io.netty.common
+3950:	at jdk.internal.reflect.Reflection.newIllegalAccessException(Reflection.java:392) ~[?:?] {}
+3996:[16:58:14] [main/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for IGoByJake.orefishfarm.forge.OreFishFarmForge
+4015:[16:58:14] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for orefishfarm
+4016:[16:58:14] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing IGoByJake.orefishfarm.selftest.ForgeSelfTest to FORGE
+4019:[16:58:14] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing IGoByJake.orefishfarm.forge.ForgeRenamed to FORGE
+4020:[16:58:14] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing IGoByJake.orefishfarm.forge.ForgeEntitySetup to MOD
+4350:[16:58:17] [main/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:orefishfarm for mod file /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main
+4352:[16:58:17] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+4358:[16:58:18] [main/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+4457:[16:58:21] [Server thread/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [orefishfarm]
+4464:[selftest] PASS loader forge
+4465:[selftest] PASS item orefishfarm:ironpaima
+4466:[selftest] PASS item orefishfarm:glass_eel
+4467:[selftest] PASS item orefishfarm:fish_bucket
+4468:[selftest] PASS item orefishfarm:fish_tank
+4469:[selftest] PASS item orefishfarm:pipe_tank
+4470:[selftest] PASS item orefishfarm:void_bucket
+4471:[selftest] PASS no void liquid
+4472:[selftest] PASS void bucket holds no liquid
+4473:[selftest] PASS creative tab
+4474:[selftest] PASS fish files loaded (12 fish)
+4475:[selftest] PASS config file
+4476:[selftest] PASS recipe orefishfarm:raw/ironpaima
+4477:[selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+4478:[selftest] PASS recipe orefishfarm:squid_spinner
+4479:[selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+4480:[selftest] PASS recipe orefishfarm:pipe_tank
+4481:[selftest] PASS fish bucket ingredient matches its fish
+4482:[selftest] PASS fish bucket ingredient refuses other fish
+4483:[selftest] PASS fish mob
+4484:[selftest] PASS data fish mob (ForgeDataFish)
+4485:[selftest] PASS fish tank block entity (ForgeTankBlockEntity)
+4486:[selftest] PASS fish tank block entity is the loader's
+4487:[selftest] PASS fish bucket item is the loader's (ForgeFishBucketItem)
+4488:[selftest] PASS fish tank inventory (17 slots)
+4489:[selftest] PASS fish tank takes a live fish (orefishfarm:red_lampfish)
+4490:[selftest] PASS tank item capability
+4491:[selftest] PASS void habitat's bucket
+4492:[selftest] PASS our fish in ordinary fishing (261 in 3000 catches)
+4493:[selftest] PASS caught alive without a bucket (live fish item) (261 live fish items)
+4494:[selftest] PASS live fish item picked up by its bucket (1 fish_bucket)
+4495:[selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+4496:[selftest] PASS ore fish flies the item's arc (x 9.32)
+4497:[selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.6863847)
+4498:[selftest] PASS caught alive in a water bucket
+4499:[selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+4500:[selftest] PASS cod flies the item's arc (x 9.32)
+4501:[selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.6863847)
+4502:[selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+4503:[selftest] PASS salmon flies the item's arc (x 9.32)
+4504:[selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.6863847)
+4505:[selftest] PASS config read (400)
+4506:[selftest] PASS tank_fish tag
+4507:[selftest] RESULT PASS
