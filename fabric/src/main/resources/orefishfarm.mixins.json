@@ -6,7 +6,6 @@
   "refmap": "orefishfarm-fabric-refmap.json",
   "mixins": [
     "FishingHookMixin",
-    "LivingEntityMixin",
     "LootTableMixin",
     "ServerLevelMixin"
   ],

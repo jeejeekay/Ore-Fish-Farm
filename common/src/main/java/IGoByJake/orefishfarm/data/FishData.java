@@ -213,7 +213,7 @@ public final class FishData {
         return null;
     }
 
-    /** A void fish: one of its habitats looks like the void. Its mob swims in void liquid as in water, unhurt. */
+    /** A void fish: one of its habitats looks like the void. It lives in void tanks and the Void Bucket only. */
     public static boolean voidFish(Item species) {
         Fish f = byItem(species);
         if (f == null) return false;

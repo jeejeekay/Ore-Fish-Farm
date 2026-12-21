@@ -86,8 +86,6 @@ public interface Platform {
 
     FishBucketItem newFishBucket(Item.Properties props);
 
-    /** Registers the void liquid's source and flowing fluid, its block and its bucket (see VoidLiquid). */
-    IGoByJake.orefishfarm.voidliquid.VoidLiquid.Parts registerVoidLiquid();
 
     DataFish newDataFish(EntityType<? extends AbstractFish> type, Level level);
 

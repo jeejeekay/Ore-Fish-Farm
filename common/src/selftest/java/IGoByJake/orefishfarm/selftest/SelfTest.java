@@ -7,7 +7,6 @@ import IGoByJake.orefishfarm.block.TankBlockEntity;
 import IGoByJake.orefishfarm.data.FishData;
 import IGoByJake.orefishfarm.platform.Platform;
 import IGoByJake.orefishfarm.platform.items.IItemHandler;
-import IGoByJake.orefishfarm.voidliquid.VoidLiquid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -85,8 +84,8 @@ public final class SelfTest {
         // registration
         for (String id : new String[]{"ironpaima", "glass_eel", "fish_bucket", "fish_tank", "pipe_tank", "void_bucket"})
             check("item orefishfarm:" + id, BuiltInRegistries.ITEM.containsKey(OreFishFarm.id(id)), "");
-        check("block orefishfarm:void_liquid", BuiltInRegistries.BLOCK.containsKey(OreFishFarm.id("void_liquid")), "");
-        check("fluids", BuiltInRegistries.FLUID.containsKey(OreFishFarm.id("void_liquid")) && BuiltInRegistries.FLUID.containsKey(OreFishFarm.id("flowing_void_liquid")), "");
+        check("no void liquid", !BuiltInRegistries.BLOCK.containsKey(OreFishFarm.id("void_liquid")) && !BuiltInRegistries.FLUID.containsKey(OreFishFarm.id("void_liquid")), "");
+        check("void bucket holds no liquid", !(Registry.VOID_BUCKET.get() instanceof net.minecraft.world.item.BucketItem), "");
         check("creative tab", BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(OreFishFarm.id("main")), "");
 
         // data files
@@ -128,11 +127,7 @@ public final class SelfTest {
         loaderChecks.run(level, tank);
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
 
-        // void liquid
-        BlockPos v = tank.above(3);
-        level.setBlock(v, VoidLiquid.BLOCK.get().defaultBlockState(), 2);
-        check("void liquid", VoidLiquid.isVoid(level.getFluidState(v)), "");
-        level.setBlock(v, Blocks.AIR.defaultBlockState(), 2);
+        check("void habitat's bucket", FishData.habitat(OreFishFarm.id("void")).bucket() == Registry.VOID_BUCKET.get(), "");
 
         // fishing: our fish in ordinary catches, and alive in the angler's water bucket (the loot changes)
         angler.setPos(2.5, level.getMinBuildHeight() + 90, 2.5);

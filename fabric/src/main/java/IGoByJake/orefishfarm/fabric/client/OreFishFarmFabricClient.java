@@ -11,22 +11,15 @@ import IGoByJake.orefishfarm.client.TackleBubble;
 import IGoByJake.orefishfarm.client.TankOutline;
 import IGoByJake.orefishfarm.data.StatBars;
 import IGoByJake.orefishfarm.fabric.FabricPlatform;
-import IGoByJake.orefishfarm.voidliquid.VoidLiquid;
-import IGoByJake.orefishfarm.voidliquid.VoidLiquidRenderer;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
-import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
@@ -102,13 +95,6 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
                             model != null && tankStates.contains(ctx.id()) && !(model instanceof FabricTankModel) ? new FabricTankModel(model) : model);
                 });
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new AfterModels());
-
-        // The void liquid's look: its textures, and the starfield drawn over it.
-        FluidRenderHandlerRegistry.INSTANCE.register(VoidLiquid.SOURCE.get(), VoidLiquid.FLOWING.get(), new SimpleFluidRenderHandler(
-                new ResourceLocation(OreFishFarm.MODID, "block/void_liquid_still"), new ResourceLocation(OreFishFarm.MODID, "block/void_liquid_flow")));
-        CoreShaderRegistrationCallback.EVENT.register(ctx -> ctx.register(VoidLiquidRenderer.SHADER, DefaultVertexFormat.POSITION, VoidLiquidRenderer::setShader));
-        ClientTickEvents.END_CLIENT_TICK.register(mc -> VoidLiquidRenderer.tick());
-        WorldRenderEvents.BEFORE_ENTITIES.register(ctx -> VoidLiquidRenderer.render(ctx.matrixStack(), ctx.camera().getPosition()));
 
         // Pipes' fish, the tank outline.
         WorldRenderEvents.AFTER_ENTITIES.register(ctx -> PipeClient.render(ctx.matrixStack(), ctx.camera().getPosition(), ctx.tickDelta()));

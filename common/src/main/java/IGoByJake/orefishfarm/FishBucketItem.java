@@ -87,8 +87,13 @@ public class FishBucketItem extends MobBucketItem {
     public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         FishData.Habitat in = FishData.habitat(FishData.bucketHabitat(stack));
-        if (!(in.bucket() instanceof net.minecraft.world.item.BucketItem liquid)
-                || IGoByJake.orefishfarm.platform.Platform.get().bucketFluid(liquid) == Fluids.WATER
+        if (!(in.bucket() instanceof net.minecraft.world.item.BucketItem liquid)) {
+            // a bucket with no liquid to pour (the Void Bucket): its fish only goes into a Fish Tank
+            if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.orefishfarm.cant_release")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY), true);
+            return net.minecraft.world.InteractionResultHolder.fail(stack);
+        }
+        if (IGoByJake.orefishfarm.platform.Platform.get().bucketFluid(liquid) == Fluids.WATER
                 || IGoByJake.orefishfarm.platform.Platform.get().bucketFluid(liquid) == Fluids.EMPTY)
             return super.use(level, player, hand);
         net.minecraft.world.phys.BlockHitResult hit = getPlayerPOVHitResult(level, player, net.minecraft.world.level.ClipContext.Fluid.NONE);
