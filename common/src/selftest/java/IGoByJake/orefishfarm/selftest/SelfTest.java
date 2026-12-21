@@ -116,6 +116,8 @@ public final class SelfTest {
         level.setBlock(tank, Registry.FISH_TANK.get().defaultBlockState(), 3);
         check("fish tank block entity", level.getBlockEntity(tank) instanceof TankBlockEntity,
                 String.valueOf(level.getBlockEntity(tank) == null ? null : level.getBlockEntity(tank).getClass().getSimpleName()));
+        check("fish tank block entity is the loader's", level.getBlockEntity(tank) != null && level.getBlockEntity(tank).getClass() != TankBlockEntity.class, "");
+        check("fish bucket item is the loader's", Registry.FISH_BUCKET.get().getClass() != FishBucketItem.class, Registry.FISH_BUCKET.get().getClass().getSimpleName());
         IItemHandler h = Platform.get().itemHandler(level, tank, Direction.UP);
         check("fish tank inventory", h != null && h.getSlots() > 0, h == null ? "" : h.getSlots() + " slots");
         FishData.Fish waterFish = FishData.allFish().stream().filter(f -> f.habitat().equals(FishData.WATER)).findFirst().orElse(null);

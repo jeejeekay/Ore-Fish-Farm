@@ -96,7 +96,7 @@ public class TankBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new TankBlockEntity(pos, state);
+        return IGoByJake.orefishfarm.platform.Platform.get().newTank(pos, state);
     }
 
     @Nullable
