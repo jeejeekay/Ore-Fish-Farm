@@ -215,6 +215,12 @@ public final class ConfigSpec {
             return v;
         }
 
+        public ConfigValue<Boolean> define(String key, boolean def) {
+            ConfigValue<Boolean> v = new ConfigValue<>(section(), key, take(), def, raw -> raw instanceof Boolean);
+            this.entries.add(v);
+            return v;
+        }
+
         /** A list whose every element passes {@code element}. */
         public <T> ConfigValue<List<? extends T>> defineList(String key, List<? extends T> def, Predicate<Object> element) {
             ConfigValue<List<? extends T>> v = new ConfigValue<>(section(), key, take(), def,

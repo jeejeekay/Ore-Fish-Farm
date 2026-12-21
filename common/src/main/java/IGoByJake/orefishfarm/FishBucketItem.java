@@ -135,6 +135,16 @@ public class FishBucketItem extends MobBucketItem {
         if (e != null) level.gameEvent(player, GameEvent.ENTITY_PLACE, pos);
     }
 
+    /**
+     * A live fish has its stats and genes from the moment it is in an inventory (a bucket from the creative tab, a
+     * recipe or a command too), so its tooltip shows them before it ever goes into a tank.
+     */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity holder, int slot, boolean selected) {
+        if (!level.isClientSide && FishData.loaded() && !IGoByJake.orefishfarm.data.FishGenes.has(stack) && FishData.fish(stack) != null)
+            IGoByJake.orefishfarm.data.FishGenes.ensure(stack, level.random);
+    }
+
     /** Crafting with a fish bucket (into its raw ore, say) leaves the empty bucket of its habitat. */
     public static ItemStack craftingRemainder(ItemStack stack) {
         return new ItemStack(FishData.habitat(FishData.bucketHabitat(stack)).empty());

@@ -65,8 +65,8 @@ public final class TooltipEvents {
             lines.add(Component.literal("⚡ ").withStyle(ChatFormatting.YELLOW)
                     .append(Component.translatable("tooltip.orefishfarm.power_fish").withStyle(ChatFormatting.GOLD)));
         }
-        // Habitat: only on a fish in a bucket (a live fish); the tank screen adds its wrong-habitat warning to this line.
-        if (fish != null && stack.getItem() instanceof net.minecraft.world.item.BucketItem) {
+        // Habitat: only on a live fish (in a bucket, or caught alive without one); the tank screen adds its wrong-habitat warning to this line.
+        if (fish != null && (stack.getItem() instanceof net.minecraft.world.item.BucketItem || FishItem.isLive(stack))) {
             lines.add(habitatLine(FishData.habitats(fish)));
         }
         net.minecraft.resources.ResourceLocation foodHab = FishData.loaded() ? FishData.foodHabitat(stack) : null;

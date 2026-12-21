@@ -78,21 +78,27 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
 
         // The tank: glass outside on the tripwire layer (drawn after the translucent one), the rest set per quad.
         BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), RenderType.tripwire());
-        BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), RenderType.tripwire());
+        BlockRenderLayerMap.INSTANCE.putItem(Registry.FISH_TANK.get().asItem(), RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putItem(Registry.PIPE_TANK.get().asItem(), RenderType.translucent());
         ColorProviderRegistry.BLOCK.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
         ColorProviderRegistry.ITEM.register((stack, tint) -> ClientSetup.waterColor(tint), Registry.FISH_TANK.get(), Registry.PIPE_TANK.get());
 
         // Models: the fish shapes, bucket pictures and coil baked as extras; the tank's states wrapped.
         PreparableModelLoadingPlugin.register(
-                (resources, executor) -> CompletableFuture.supplyAsync(() -> extraModels(resources), executor),
-                (extras, plugin) -> {
-                    plugin.addModels(extras);
+                (resources, executor) -> CompletableFuture.supplyAsync(() -> new Models(extraModels(resources), FabricLayerModel.readLayers(resources)), executor),
+                (models, plugin) -> {
+                    plugin.addModels(models.extras());
                     Set<ResourceLocation> tankStates = new HashSet<>();
                     for (BlockState s : Registry.FISH_TANK.get().getStateDefinition().getPossibleStates())
                         tankStates.add(BlockModelShaper.stateToModelLocation(s));
-                    plugin.modifyModelAfterBake().register((model, ctx) ->
-                            model != null && tankStates.contains(ctx.id()) && !(model instanceof FabricTankModel) ? new FabricTankModel(model) : model);
+                    plugin.modifyModelAfterBake().register((model, ctx) -> {
+                        if (model == null) return null;
+                        if (tankStates.contains(ctx.id()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
+                        String layer = ctx.id() instanceof net.minecraft.client.resources.model.ModelResourceLocation ? null : models.layers().get(ctx.id());
+                        return layer != null ? new FabricLayerModel(model, layer) : model;
+                    });
                 });
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new AfterModels());
 
@@ -109,6 +115,8 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
             ScreenMouseEvents.allowMouseRelease(screen).register((s, mx, my, button) -> !TackleBubble.release(s, mx, my));
         });
     }
+
+    private record Models(Collection<ResourceLocation> extras, java.util.Map<ResourceLocation, String> layers) {}
 
     private static <M> void listen(FabricPlatform.Message<M> m) {
         ClientPlayNetworking.registerGlobalReceiver(m.id(), (client, listener, buf, sender) -> {

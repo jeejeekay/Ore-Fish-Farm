@@ -141,11 +141,32 @@ public final class SelfTest {
                 .withParameter(LootContextParams.THIS_ENTITY, hook)
                 .withLuck(0)
                 .create(LootContextParamSets.FISHING);
-        int ours = 0;
+        int ours = 0, liveItems = 0;
+        ItemStack liveItem = ItemStack.EMPTY;
         for (int i = 0; i < 3000; i++)
-            for (ItemStack s : table.getRandomItems(params))
+            for (ItemStack s : table.getRandomItems(params)) {
                 if (OreFishFarm.MODID.equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace())) ours++;
+                if (IGoByJake.orefishfarm.FishItem.isLive(s)) {
+                    liveItems++;
+                    liveItem = s;
+                }
+            }
         check("our fish in ordinary fishing", ours > 30, ours + " in 3000 catches");
+        check("caught alive without a bucket (live fish item)", liveItems > 0, liveItems + " live fish items");
+        if (!liveItem.isEmpty()) {
+            // A bucket of its liquid clicked onto it picks it up, stats and all.
+            FishData.Fish lf = FishData.fish(liveItem);
+            ItemStack bucket = new ItemStack(FishData.habitat(FishData.habitats(lf).get(0)).bucket());
+            net.minecraft.world.inventory.Slot slot = new net.minecraft.world.inventory.Slot(new net.minecraft.world.SimpleContainer(liveItem.copy()), 0, 0, 0);
+            ItemStack[] carried = {bucket};
+            net.minecraft.world.entity.SlotAccess access = new net.minecraft.world.entity.SlotAccess() {
+                public ItemStack get() { return carried[0]; }
+                public boolean set(ItemStack s) { carried[0] = s; return true; }
+            };
+            boolean took = slot.getItem().overrideOtherStackedOnMe(slot.getItem(), bucket, slot, net.minecraft.world.inventory.ClickAction.PRIMARY, angler, access);
+            check("live fish item picked up by its bucket", took && carried[0].getItem() instanceof FishBucketItem
+                    && IGoByJake.orefishfarm.data.FishGenes.has(carried[0]) && FishData.fish(carried[0]) == lf, String.valueOf(carried[0]));
+        }
         for (int i = 0; i < 9; i++) angler.getInventory().setItem(9 + i, new ItemStack(Items.WATER_BUCKET));
         int alive = 0;
         for (int i = 0; i < 3000 && alive == 0; i++)

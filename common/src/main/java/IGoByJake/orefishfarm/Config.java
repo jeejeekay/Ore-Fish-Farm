@@ -36,6 +36,7 @@ public final class Config {
     public static final ConfigSpec.DoubleValue TANK_MAX_LONE;
     public static final ConfigSpec.DoubleValue TANK_MIN;
     public static final ConfigSpec.ConfigValue<java.util.List<? extends String>> TANK_SIZE_OVERRIDES;
+    public static final ConfigSpec.ConfigValue<Boolean> CATCH_ALIVE;
     public static final ConfigSpec.DoubleValue HAUL_BASE, PIPE_SWIM_SPEED, CARGO_NUDGE;
     public static final ConfigSpec.IntValue PIPE_START_DELAY, PIPE_SCAN_TICKS, PIPE_MAX_SCAN_TICKS, PIPES_PER_FISH_SLOT, INVENTORIES_PER_FISH_SLOT, PIPE_MAX_FISH, PIPE_MAX_NETWORK, PIPE_MAX_COMMANDS;
 
@@ -103,6 +104,10 @@ public final class Config {
                         "minecraft:cod=0.53", "minecraft:salmon=0.45", "minecraft:tropical_fish=0.62",
                         "minecraft:pufferfish=0.6", "minecraft:axolotl=0.44", "minecraft:tadpole=0.64"),
                         o -> o instanceof String str && str.contains("="));
+        b.pop().push("fishing");
+        CATCH_ALIVE = b.comment("Ore fish are caught alive. With a matching bucket in your inventory one comes up straight in a Fish Bucket;",
+                "without one it is a live fish item with its stats, that a matching bucket picks up later (click the bucket onto it).",
+                "false = fish without a bucket come up as plain fish items with no stats.").define("catchAlive", true);
         b.pop().push("pipes");
         HAUL_BASE = b.comment("Items a normal hauling fish carries per trip (its Haul stat multiplies this).").defineInRange("haulBase", 4.0, 0.01, 1000.0);
         PIPE_SWIM_SPEED = b.comment("How fast hauling fish swim, in blocks per second.").defineInRange("swimSpeed", 4.0, 0.25, 64.0);
