@@ -1,0 +1,124 @@
+exit code 0
+===== errors
+===== warnings (first 40)
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:105: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:106: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:108: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:127: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:155: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:514: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:625: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:634: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:753: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:754: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:755: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:756: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:757: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:821: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:834: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:922: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishData.java:945: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/src/main/java/IGoByJake/orefishfarm/forge/ForgePlatform.java:72: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishMatch.java:38: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishMatch.java:85: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishMatch.java:86: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishMatch.java:88: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/data/FishMatch.java:120: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/rei/OreFishRei.java:200: warning: [removal] <T>setTooltipProcessor(EntryStack<? extends T>,BiFunction<EntryStack<T>,Tooltip,Tooltip>) in ClientEntryStacks has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/RecipeText.java:58: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:42: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:43: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:45: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:47: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:135: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:154: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:168: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:172: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/tackle/Tackle.java:175: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/src/main/java/IGoByJake/orefishfarm/forge/OreFishFarmForge.java:42: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/src/main/java/IGoByJake/orefishfarm/forge/VoidFluidType.java:17: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/src/main/java/IGoByJake/orefishfarm/forge/VoidFluidType.java:18: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/fishing/OreFishingHook.java:61: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/fishing/OreFishingHook.java:62: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/fishing/OreFishingHook.java:328: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+===== last 80 lines
+            add.accept(new ResourceLocation(file.getNamespace(), path));
+                       ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:59: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            add.accept(new ResourceLocation(file.getNamespace(), path));
+                       ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:63: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            add.accept(new ResourceLocation(file.getNamespace(), path));
+                       ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:79: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        rm.getResource(new ResourceLocation("orefishfarm", "fish_joints.json")).ifPresent(res -> {
+                       ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:101: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        var file = new ResourceLocation(fishModel.getNamespace(), "models/fish/" + fishModel.getPath() + ".json");
+                   ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:122: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        ResourceLocation id = new ResourceLocation(item.getNamespace(), item.getPath() + suffix);
+                              ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:126: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            BakedModel body = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(k.getNamespace(), "fish/" + k.getPath()));
+                                                                                        ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:128: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            BakedModel tail = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(k.getNamespace(), "fish/" + k.getPath() + "_tail"));
+                                                                                        ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:130: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                tail = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(item.getNamespace(), "fish/" + item.getPath() + "_tail"));
+                                                                                 ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:132: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            BakedModel front = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(k.getNamespace(), "fish/" + k.getPath() + "_front"));
+                                                                                         ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/FishRender.java:134: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                front = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(item.getNamespace(), "fish/" + item.getPath() + "_front"));
+                                                                                  ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/AquariumRenderer.java:51: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("orefishfarm", "bottom_feeders"));
+                                                                                            ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/AquariumRenderer.java:53: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("orefishfarm", "fast_swimmers"));
+                                                                                            ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/AquariumScreen.java:31: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEX = new ResourceLocation(OreFishFarm.MODID, "textures/gui/aquarium.png");
+                                                ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/AquariumScreen.java:32: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation ICONS = new ResourceLocation(OreFishFarm.MODID, "textures/gui/tank.png");
+                                                  ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/client/AquariumScreen.java:301: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation NEWBORN_BUCKET = new ResourceLocation(OreFishFarm.MODID, "textures/gui/newborn_bucket.png");
+                                                           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/rei/OreFishRei.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+80 warnings
+
+> Task :splitFishModels
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+> Task :reobfJar
+> Task :jarJar SKIPPED
+> Task :reobfJarJar SKIPPED
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797835440198.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 8m 2s
+8 actionable tasks: 8 executed
