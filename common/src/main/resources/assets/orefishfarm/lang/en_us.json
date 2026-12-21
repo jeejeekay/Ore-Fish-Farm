@@ -163,7 +163,7 @@
   "block.orefishfarm.pipe_tank": "Pipe Tank",
   "container.orefishfarm.pipe_network": "Pipe Network",
   "stat.orefishfarm.haul": "Haul",
-  "tooltip.orefishfarm.hauler": "Hauling fish: carries about %s items per trip in Pipe Tanks",
+  "tooltip.orefishfarm.hauler": "Hauling Fish",
   "message.orefishfarm.pipe_not_hauler": "Only hauling fish swim in Pipe Tanks",
   "message.orefishfarm.pipe_full": "This network has no free fish slot (one more for every 4 pipes and 2 inventories)",
   "screen.orefishfarm.pipe.commands": "Commands",

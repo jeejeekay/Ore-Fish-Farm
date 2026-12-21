@@ -81,9 +81,7 @@ public final class TooltipEvents {
             lines.add(Component.translatable("tooltip.orefishfarm.charge_harvester").withStyle(ChatFormatting.GOLD));
         }
         if (fish != null && FishData.isHauler(fish) && stack.getItem() instanceof net.minecraft.world.item.BucketItem) {
-            double n = IGoByJake.orefishfarm.pipe.PipeNet.haulAmount(stack, fish);
-            lines.add(Component.translatable("tooltip.orefishfarm.hauler", String.format(java.util.Locale.ROOT, n == Math.floor(n) ? "%.0f" : "%.2f", n))
-                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+            lines.add(Component.translatable("tooltip.orefishfarm.hauler").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
         if (fish != null) IGoByJake.orefishfarm.data.FishGenes.tooltip(stack, lines, IGoByJake.orefishfarm.data.FishGenes.shownStats(fish));
         if (stack.is(FishItem.HYBRID_FISH)) {
