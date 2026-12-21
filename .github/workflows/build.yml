@@ -38,7 +38,6 @@ jobs:
       matrix:
         include:
           - { loader: neoforge, java: "17" }
-          # fabric/ on this branch is still 1.20.1's code: Fabric 1.20.4 comes later
     defaults:
       run:
         working-directory: ${{ matrix.loader }}
