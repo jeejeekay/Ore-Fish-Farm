@@ -94,11 +94,11 @@ public final class SelfTest {
 
         // recipes, including the loader-specific keys (conditions, the partial-NBT ingredient, c:/forge: tags)
         for (String id : new String[]{"raw/ironpaima", "fish/glass_from_glass_eel_bucket", "squid_spinner", "iron_ingot_from_nuggets", "pipe_tank"}) {
-            Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(OreFishFarm.id(id));
+            Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(OreFishFarm.id(id)).map(h -> h.value());
             check("recipe orefishfarm:" + id, r.isPresent(), "");
         }
         server.getRecipeManager().byKey(OreFishFarm.id("fish/glass_from_glass_eel_bucket")).ifPresent(r -> {
-            var ing = r.getIngredients().get(0);
+            var ing = r.value().getIngredients().get(0);
             check("fish bucket ingredient matches its fish", ing.test(FishBucketItem.of(Registry.GLASS_EEL.get())), "");
             check("fish bucket ingredient refuses other fish", !ing.test(FishBucketItem.of(Registry.IRONPAIMA.get())), "");
         });
