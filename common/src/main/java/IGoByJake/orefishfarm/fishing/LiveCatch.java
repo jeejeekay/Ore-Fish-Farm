@@ -142,6 +142,7 @@ public final class LiveCatch {
 
     /** Start of each server level tick: flying fish get the item's speed for this tick; landed ones are let go. */
     public static void tick(ServerLevel level) {
+        FishGenes.ensureInventories(level);
         if (FLYING.isEmpty()) return;
         for (Iterator<Map.Entry<Entity, Flight>> it = FLYING.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<Entity, Flight> en = it.next();

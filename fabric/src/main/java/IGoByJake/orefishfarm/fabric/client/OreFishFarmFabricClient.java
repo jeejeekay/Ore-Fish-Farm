@@ -79,7 +79,6 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         // The tank: glass outside on the tripwire layer (drawn after the translucent one), the rest set per quad.
         BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), RenderType.tripwire());
         BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), RenderType.tripwire());
-        BlockRenderLayerMap.INSTANCE.putItem(Registry.FISH_TANK.get().asItem(), RenderType.translucent());
         BlockRenderLayerMap.INSTANCE.putItem(Registry.PIPE_TANK.get().asItem(), RenderType.translucent());
         ColorProviderRegistry.BLOCK.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
@@ -96,6 +95,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
                     plugin.modifyModelAfterBake().register((model, ctx) -> {
                         if (model == null) return null;
                         if (tankStates.contains(ctx.id()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
+                        if (TANK_ITEM.equals(ctx.id())) return new FabricTankItemModel(model);
                         String layer = ctx.id() instanceof net.minecraft.client.resources.model.ModelResourceLocation ? null : models.layers().get(ctx.id());
                         return layer != null ? new FabricLayerModel(model, layer) : model;
                     });
@@ -115,6 +115,9 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
             ScreenMouseEvents.allowMouseRelease(screen).register((s, mx, my, button) -> !TackleBubble.release(s, mx, my));
         });
     }
+
+    private static final net.minecraft.client.resources.model.ModelResourceLocation TANK_ITEM =
+            new net.minecraft.client.resources.model.ModelResourceLocation(new ResourceLocation("orefishfarm", "fish_tank"), "inventory");
 
     private record Models(Collection<ResourceLocation> extras, java.util.Map<ResourceLocation, String> layers) {}
 

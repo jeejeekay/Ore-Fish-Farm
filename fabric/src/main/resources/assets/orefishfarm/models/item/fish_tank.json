@@ -1,6 +1,5 @@
 {
  "parent": "minecraft:block/block",
- "render_type": "minecraft:translucent",
  "textures": {
   "sand": "minecraft:block/sand",
   "water": "minecraft:block/water_still",

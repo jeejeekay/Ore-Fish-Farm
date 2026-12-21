@@ -49,10 +49,10 @@ public final class TooltipEvents {
             lines.add(Component.translatable("tooltip.orefishfarm.lava_tackle").withStyle(ChatFormatting.GOLD));
         if (stack.is(IGoByJake.orefishfarm.tackle.Tackle.VOID_TACKLE))
             lines.add(Component.translatable("tooltip.orefishfarm.void_tackle").withStyle(ChatFormatting.LIGHT_PURPLE));
-        // Minecraft's own items (water and lava buckets as habitat kits, buckets of cod or axolotl as fish...) get no
-        // lines from this mod; only a newborn still in its tank says how to take it out.
+        // Minecraft's own items (water and lava buckets as habitat kits, cod as food...) get no lines from this mod, but
+        // a live fish in its bucket (a bucket of cod) shows its stats like any other; a newborn says how to take it out.
         net.minecraft.resources.ResourceLocation itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if (itemId != null && "minecraft".equals(itemId.getNamespace())) {
+        if (itemId != null && "minecraft".equals(itemId.getNamespace()) && !(FishData.loaded() && FishData.isBucketed(stack))) {
             if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(stack))
                 lines.add(Component.translatable("tooltip.orefishfarm.newborn").withStyle(ChatFormatting.YELLOW));
             return;
