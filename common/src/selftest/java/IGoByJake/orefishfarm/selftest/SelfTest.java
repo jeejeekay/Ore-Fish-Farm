@@ -164,7 +164,10 @@ public final class SelfTest {
         flingCheck(level, new ItemStack(Items.SALMON), "salmon");
 
         // babies: the plain fish item with stats in its tank; only breeding puts one there; a pipe takes it out dead
-        if (level.getBlockEntity(tank) instanceof TankBlockEntity tbe) {
+        level.setBlock(tank, Registry.FISH_TANK.get().defaultBlockState(), 3);
+        h = Platform.get().itemHandler(level, tank, Direction.UP);
+        check("tank placed again for the baby checks", level.getBlockEntity(tank) instanceof TankBlockEntity && h != null, "");
+        if (level.getBlockEntity(tank) instanceof TankBlockEntity tbe && h != null) {
             ItemStack baby = new ItemStack(Items.COD);
             IGoByJake.orefishfarm.data.FishGenes.ensure(baby, level.random);
             baby.getOrCreateTag().getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY).putBoolean("Newborn", true);
@@ -181,6 +184,7 @@ public final class SelfTest {
             ItemStack outAdult = tbe.pipeTakeFish(new ItemStack(Items.COD_BUCKET), false);
             check("pipe takes a bucketed fish out with its stats", put && outAdult.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(outAdult), String.valueOf(outAdult));
         }
+        level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
 
         // config values read back
