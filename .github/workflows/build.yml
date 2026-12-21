@@ -1,0 +1,76 @@
+# Builds this branch's jars on every push. Results: GitHub repo -> "Actions" tab, and the branch
+# "ci-out/<this branch>-<loader>" (build log + the jar).
+#
+# One job per loader project on this branch (forge/ or neoforge/, and fabric/ once it exists), each on the Java of
+# this Minecraft version.
+name: build
+
+on:
+  push:
+    branches: ['mc/**', 'wip/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only to push the results branch
+
+jobs:
+  build:
+    name: ${{ matrix.loader }} 1.20.1
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { loader: forge, java: "17" }
+    defaults:
+      run:
+        working-directory: ${{ matrix.loader }}
+    env:
+      LOADER: ${{ matrix.loader }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Results folder
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          echo "OUT=$RUNNER_TEMP/out" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - uses: gradle/actions/setup-gradle@v4   # caches Minecraft + dependencies between runs
+
+      - name: Build (compile + jar)
+        run: |
+          chmod +x gradlew
+          bash ../.github/scripts/gradle-run.sh build build
+
+      - name: Keep the jar
+        if: always()
+        run: |
+          mkdir -p "$OUT/jar"
+          for j in build/libs/*.jar; do
+            [ -e "$j" ] || continue
+            case "$j" in *-sources.jar|*-dev.jar|*-slim.jar) continue;; esac
+            cp "$j" "$OUT/jar/"
+          done
+          ls -la "$OUT/jar"
+
+      - name: Push results to ci-out
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash ../.github/scripts/push-results.sh
+
+      - name: Upload jar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orefishfarm-${{ matrix.loader }}-mc1.20.1
+          path: |
+            ${{ matrix.loader }}/build/libs/*.jar
+            !${{ matrix.loader }}/build/libs/*-sources.jar
+          if-no-files-found: ignore
