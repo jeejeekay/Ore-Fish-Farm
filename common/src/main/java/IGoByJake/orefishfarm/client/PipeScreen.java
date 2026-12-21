@@ -57,7 +57,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
-        renderBackground(g, mx, my, partial);
+        renderBackground(g);
         super.render(g, mx, my, partial);
         if (this.edit.isVisible()) this.edit.render(g, mx, my, partial);
         renderTooltip(g, mx, my);
@@ -310,7 +310,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     }
 
     @Override
-    public boolean mouseScrolled(double mx, double my, double scrollX, double delta) {
+    public boolean mouseScrolled(double mx, double my, double delta) {
         int lx = this.leftPos + LIST_X, ly = this.topPos + LIST_Y;
         if (in((int) mx, (int) my, lx, ly, LIST_W, LIST_ROWS * ROW_H)) {
             this.listScroll -= (int) Math.signum(delta);
@@ -321,7 +321,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             this.cmdScroll -= (int) Math.signum(delta);
             return true;
         }
-        return super.mouseScrolled(mx, my, scrollX, delta);
+        return super.mouseScrolled(mx, my, delta);
     }
 
     @Override
@@ -350,6 +350,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     @Override
     protected void containerTick() {
         super.containerTick();
+        this.edit.tick();
     }
 
     private void startEdit(int kind, int target, int x, int y, int w, String text) {

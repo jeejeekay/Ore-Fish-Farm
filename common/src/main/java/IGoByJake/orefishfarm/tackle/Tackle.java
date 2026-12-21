@@ -143,7 +143,7 @@ public final class Tackle {
         bonuses = s.data();
         loaded = true;
         if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("jei")) IGoByJake.orefishfarm.compat.jei.OreFishJei.lateTackle();
-        if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.TankRecipes.callIfPresent("IGoByJake.orefishfarm.compat.rei.OreFishRei", "lateTackle");
+        if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.rei.OreFishRei.lateTackle();
     }
 
     public static List<Bonus> bonusesOf(ItemStack tackle) {

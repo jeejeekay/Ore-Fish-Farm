@@ -85,15 +85,4 @@ public final class TankRecipes {
         FishData.Fish f = FishData.fish(new ItemStack(item));
         return f != null ? FishData.bucketOf(f) : new ItemStack(item);
     }
-
-    /** Calls a recipe viewer's static method by name, when that viewer's pages are part of this build (REI isn't on every version). */
-    public static void callIfPresent(String className, String method) {
-        try {
-            Class.forName(className).getMethod(method).invoke(null);
-        } catch (ClassNotFoundException e) {
-            // not built for this version
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            com.mojang.logging.LogUtils.getLogger().warn("Ore Fish Farm: {}.{} failed: {}", className, method, e.toString());
-        }
-    }
 }

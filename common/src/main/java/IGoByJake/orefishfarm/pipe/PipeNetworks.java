@@ -39,14 +39,12 @@ public final class PipeNetworks extends SavedData {
     private int nextId = 1;
     private ServerLevel level;
 
-    private static final SavedData.Factory<PipeNetworks> FACTORY = new SavedData.Factory<>(PipeNetworks::new, PipeNetworks::load, null);
-
     private PipeNetworks() {
         this.index.defaultReturnValue(0);
     }
 
     public static PipeNetworks get(ServerLevel level) {
-        PipeNetworks n = level.getDataStorage().computeIfAbsent(FACTORY, NAME);
+        PipeNetworks n = level.getDataStorage().computeIfAbsent(PipeNetworks::load, PipeNetworks::new, NAME);
         n.level = level;
         return n;
     }
@@ -70,7 +68,7 @@ public final class PipeNetworks extends SavedData {
 
     /** At the end of each server level's tick. */
     public static void levelTick(ServerLevel sl) {
-        PipeNetworks n = sl.getDataStorage().get(FACTORY, NAME);
+        PipeNetworks n = sl.getDataStorage().get(PipeNetworks::load, NAME);
         if (n == null) return;
         n.level = sl;
         n.flush();
