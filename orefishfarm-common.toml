@@ -1,0 +1,147 @@
+#Each fish's own numbers (what it drops, power, breeding time) are in data/<namespace>/orefishfarm_fish/*.json.
+#These settings change them for every fish. 20 ticks = 1 second.
+[growth]
+	#How often a fish in a Fish Tank drops its product while it eats. 400 = every 20 seconds. Higher = slower.
+	#Range: 1 ~ 1728000
+	growthTicks = 400
+	#A different timer for certain fish: "<fish item id>=<ticks>".
+	#The cod is here as an example (it drops nothing yet).
+	growthTicksPerFish = ["minecraft:cod=4000"]
+	#Timers run up to this many ticks early or late at random, so fish don't all drop at once. 0 = exact.
+	#Range: 0 ~ 72000
+	timerJitterTicks = 50
+
+[breeding]
+	#Chance a baby of two fish of the same species is born.
+	#Range: 0.0 ~ 1.0
+	sameSpeciesChance = 0.5
+	#Chance a baby of two different species is born.
+	#Range: 0.0 ~ 1.0
+	crossChance = 0.3
+	#Chance a hybrid (a breeding recipe's fish) is born, unless the recipe sets its own.
+	#Range: 0.0 ~ 1.0
+	hybridChance = 0.1
+	#Multiplies every fish's breeding time. 2 = fish breed half as often.
+	#Range: 0.01 ~ 100.0
+	breedTimeMultiplier = 1.0
+	#Breeding time in seconds for fish that don't set their own (e.g. cod).
+	#Range: 1 ~ 86400
+	defaultBreedTime = 180
+
+[food]
+	#Multiplies how long each piece of food lasts. 2 = food lasts twice as long.
+	#Range: 0.01 ~ 100.0
+	foodTimeMultiplier = 1.0
+	#How long one piece lasts, for fish foods that don't set their own.
+	#Range: 1 ~ 72000
+	defaultFoodTicks = 4800
+
+[power]
+	#Multiplies the FE power fish make.
+	#Range: 0.0 ~ 100.0
+	powerMultiplier = 1.0
+	#FE each power tank block can store.
+	#Range: 100 ~ 2147483647
+	energyCapacity = 20000
+	#Most FE per tick a power tank sends out.
+	#Range: 1 ~ 2147483647
+	energyOutput = 1000
+
+[aquarium]
+	#Largest aquarium tanks can join into, in blocks along each side.
+	#Range: 1 ~ 16
+	maxAquariumSize = 8
+
+[habitat]
+	#How long a fish in the wrong habitat waits for its habitat food before it starts getting hurt.
+	#Range: 0 ~ 72000
+	graceTicks = 200
+	#How long it is hurt before it dies. Take it out in time to save it.
+	#Range: 1 ~ 72000
+	hurtTicks = 60
+
+[stats]
+	#What each stat level does, levels 0 to 10 (11 numbers). 1.0 = normal; 2.0 = twice the drops,
+	#food time, FE, heat or haul. Default: level 3 is normal, each level +25%, level 10 = 3x.
+	statMultipliers = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 3.0]
+	#How common each level is on wild fish, levels 0 to 10 (11 numbers; bigger = more common).
+	#Default: level 3 is half of all wild fish, level 10 is about 1 in 4,300.
+	wildLevelWeights = [81.0, 243.0, 729.0, 2187.0, 729.0, 243.0, 81.0, 27.0, 9.0, 3.0, 1.0]
+	#Potential is the highest level a fish's babies can reach. Higher = wild fish start with more potential.
+	#Range: -10.0 ~ 20.0
+	wildPotentialBase = 9.0
+	#How much less potential a wild fish has for each level it already has.
+	#Range: -5.0 ~ 5.0
+	wildPotentialPerLevel = 0.5
+	#How much wild potential varies at random.
+	#Range: 0.0 ~ 10.0
+	wildPotentialSpread = 1.5
+	#Babies' stats. Higher = babies more likely to beat their parents.
+	#Range: 0 ~ 40
+	breedBonusRolls = 1
+	#Higher = babies' stats come out higher.
+	#Range: 0.0 ~ 1.0
+	breedRollBaseChance = 0.25
+	#Higher = strong parents help more.
+	#Range: -1.0 ~ 1.0
+	breedRollChancePerPoint = 0.025
+	#Cap on how much strong parents help.
+	#Range: 0.0 ~ 1.0
+	breedRollChanceMax = 0.5
+	#Babies' potential. Higher = babies more likely to gain potential.
+	#Range: -40 ~ 40
+	breedPotentialBonusRolls = -1
+
+[tank_display]
+	#How much a mob's real size shows in tanks. 0 = all the same size, 1 = true to size.
+	#Range: 0.0 ~ 1.0
+	sizePower = 0.5
+	#A mob this long (in blocks) is drawn at the normal size.
+	#Range: 0.05 ~ 8.0
+	referenceSize = 0.5
+	#Largest a fish is drawn, in blocks: in an aquarium of 2+ tanks, and in a single tank.
+	#Range: 0.1 ~ 2.0
+	maxSizeJoined = 0.8
+	#Range: 0.1 ~ 1.0
+	maxSizeLone = 0.6
+	#Smallest a fish is drawn, in blocks (babies can be smaller).
+	#Range: 0.02 ~ 1.0
+	minSize = 0.2
+	#Fix a mob that looks too big or too small in tanks and pipes: "<entity id>=<multiplier>"
+	#(below 1 = smaller). Ore Fish Farm's own fish need nothing here.
+	modelSizeFixes = ["minecraft:cod=0.53", "minecraft:salmon=0.45", "minecraft:tropical_fish=0.62", "minecraft:pufferfish=0.6", "minecraft:axolotl=0.44", "minecraft:tadpole=0.64"]
+
+[pipes]
+	#Items a normal hauling fish carries per trip (its Haul stat multiplies this).
+	#Range: 0.01 ~ 1000.0
+	haulBase = 4.0
+	#How fast hauling fish swim, in blocks per second.
+	#Range: 0.25 ~ 64.0
+	swimSpeed = 4.0
+	#Where a pipe fish holds its cargo: negative = closer to the fish. Can be changed while the game runs.
+	#Range: -0.5 ~ 0.5
+	cargoNudge = -0.06
+	#Most ticks a fish waits before setting off, so fish sent out together spread out. 0 = straight away.
+	#Range: 0 ~ 400
+	startDelay = 30
+	#How often a network looks for work. Lower = quicker to react, more work for the server.
+	#Range: 1 ~ 1200
+	scanTicks = 20
+	#An idle network slows its looking down to this.
+	#Range: 1 ~ 2400
+	maxScanTicks = 80
+	#A network gets one more fish slot for every this many pipes...
+	#Range: 1 ~ 4096
+	pipesPerExtraFishSlot = 4
+	#...and this many connected inventories (it needs both).
+	#Range: 1 ~ 4096
+	inventoriesPerExtraFishSlot = 2
+	#Most fish slots a network can have.
+	#Range: 1 ~ 16
+	maxFishSlots = 16
+	#Most pipes in one network; more pipes make a separate network.
+	#Range: 1 ~ 65536
+	maxPipesPerNetwork = 2048
+	#Most commands in one network.
+	#Range: 1 ~ 256
+	maxCommands = 64

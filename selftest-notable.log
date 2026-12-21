@@ -1,0 +1,35 @@
+87:[16:04:22] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+91:[16:04:22] [main/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+120:[selftest] PASS loader neoforge
+121:[selftest] PASS item orefishfarm:ironpaima
+122:[selftest] PASS item orefishfarm:glass_eel
+123:[selftest] PASS item orefishfarm:fish_bucket
+124:[selftest] PASS item orefishfarm:fish_tank
+125:[selftest] PASS item orefishfarm:pipe_tank
+126:[selftest] PASS item orefishfarm:void_bucket
+127:[selftest] PASS no void liquid
+128:[selftest] PASS void bucket holds no liquid
+129:[selftest] PASS creative tab
+130:[selftest] PASS fish files loaded (12 fish)
+131:[selftest] PASS config file
+132:[selftest] PASS recipe orefishfarm:raw/ironpaima
+133:[selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+134:[selftest] PASS recipe orefishfarm:squid_spinner
+135:[selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+136:[selftest] PASS recipe orefishfarm:pipe_tank
+137:[selftest] PASS fish bucket ingredient matches its fish
+138:[selftest] PASS fish bucket ingredient refuses other fish
+139:[selftest] PASS fish mob
+140:[selftest] PASS data fish mob (NeoDataFish)
+141:[selftest] PASS fish tank block entity (NeoTankBlockEntity)
+142:[selftest] PASS fish tank block entity is the loader's
+143:[selftest] PASS fish bucket item is the loader's (NeoFishBucketItem)
+144:[selftest] PASS fish tank inventory (17 slots)
+145:[selftest] PASS fish tank takes a live fish (orefishfarm:dorado)
+146:[selftest] PASS tank item capability
+147:[selftest] PASS void habitat's bucket
+148:[selftest] PASS our fish in ordinary fishing (225 in 3000 catches)
+149:[selftest] PASS caught alive in a water bucket
+150:[selftest] PASS config read (400)
+151:[selftest] PASS tank_fish tag
+152:[selftest] RESULT PASS
