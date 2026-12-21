@@ -150,8 +150,11 @@ public class PipeTankBlock extends Block {
         }
     }
 
-    /** A neighbour's block entity changed (Forge): its inventory may have just appeared. */
-    @Override
+    /**
+     * A neighbour's block entity changed: its inventory may have just appeared. Forge and NeoForge call this (it
+     * overrides their block hook, so no @Override here: plain Minecraft has no such method); on Fabric the delayed
+     * re-checks cover it.
+     */
     public void onNeighborChange(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos, BlockPos neighbor) {
         if (level instanceof LevelAccessor la) recheckSoon(la, pos);
     }

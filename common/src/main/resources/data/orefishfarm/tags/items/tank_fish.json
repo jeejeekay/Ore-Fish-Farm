@@ -21,6 +21,10 @@
       "id": "#forge:raw_fishes",
       "required": false
     },
+    {
+      "id": "#c:raw_fishes",
+      "required": false
+    },
     "orefishfarm:glass_eel",
     "orefishfarm:fur_bearing_trout",
     "orefishfarm:stonefish",

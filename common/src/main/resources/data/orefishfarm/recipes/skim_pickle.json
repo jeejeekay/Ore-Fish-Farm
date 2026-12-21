@@ -9,9 +9,14 @@
     "S": {
       "item": "minecraft:string"
     },
-    "G": {
-      "tag": "forge:nuggets/gold"
-    },
+    "G": [
+      {
+        "tag": "forge:nuggets/gold"
+      },
+      {
+        "tag": "c:gold_nuggets"
+      }
+    ],
     "P": {
       "item": "minecraft:sea_pickle"
     }

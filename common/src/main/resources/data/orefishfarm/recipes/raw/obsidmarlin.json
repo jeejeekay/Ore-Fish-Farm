@@ -6,7 +6,12 @@
       "item": "orefishfarm:fish_bucket",
       "nbt": {
         "Fish": "orefishfarm:obsidmarlin"
-      }
+      },
+      "fabric:type": "fabric:nbt",
+      "base": {
+        "item": "orefishfarm:fish_bucket"
+      },
+      "strict": false
     }
   ],
   "result": {

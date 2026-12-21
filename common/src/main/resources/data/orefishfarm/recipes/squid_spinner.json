@@ -9,9 +9,14 @@
     "S": {
       "item": "minecraft:string"
     },
-    "N": {
-      "tag": "forge:nuggets/iron"
-    },
+    "N": [
+      {
+        "tag": "forge:nuggets/iron"
+      },
+      {
+        "tag": "c:iron_nuggets"
+      }
+    ],
     "I": {
       "item": "minecraft:ink_sac"
     }

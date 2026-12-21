@@ -9,6 +9,14 @@
       "item": "orefishfarm:sturgzinc"
     }
   ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
@@ -16,7 +24,12 @@
       "item": "orefishfarm:fish_bucket",
       "nbt": {
         "Fish": "orefishfarm:sturgzinc"
-      }
+      },
+      "fabric:type": "fabric:nbt",
+      "base": {
+        "item": "orefishfarm:fish_bucket"
+      },
+      "strict": false
     }
   ],
   "result": {

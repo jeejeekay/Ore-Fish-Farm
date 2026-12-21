@@ -929,7 +929,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     // ------------------------------------------------------------------ automation
 
     /** What pipes, hoppers and other mods' item movers see on any block of the aquarium. */
-    public IItemHandler automation() {
+    public IGoByJake.orefishfarm.platform.items.IItemHandlerModifiable automation() {
         return new Automation(this);
     }
 
@@ -946,6 +946,12 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         return n;
     }
 
+    /** Puts the aquarium's buffer back to a value (Fabric's transactions undo with this). */
+    public void setEnergyStored(int value) {
+        TankBlockEntity c = controllerOrSelf();
+        if (c.energy != value) { c.energy = value; c.setChanged(); }
+    }
+
     public int energyStored() {
         return controllerOrSelf().energy;
     }
@@ -959,7 +965,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
      * output. Fish and food go in, only the output comes out. A fish from another habitat is only accepted when
      * the habitat food for this tank is in the food slots.
      */
-    private record Automation(TankBlockEntity self) implements IItemHandler {
+    private record Automation(TankBlockEntity self) implements IGoByJake.orefishfarm.platform.items.IItemHandlerModifiable {
         private TankBlockEntity c() { return self.controllerOrSelf(); }
 
         private List<TankBlockEntity> mem() {
@@ -1002,6 +1008,14 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             int i = slot - fishSlots();
             if (i < FOOD) return ItemStack.EMPTY;
             return c().shared.extractItem(shared(i), amount, simulate);
+        }
+
+        /** Puts a slot back as it was (Fabric's transactions undo with this); not for moving items in. */
+        @Override
+        public void setStackInSlot(int slot, ItemStack stack) {
+            int f = fishSlots();
+            if (slot < f) mem().get(slot / FISH).fish.setStackInSlot(slot % FISH, stack);
+            else c().shared.setStackInSlot(shared(slot - f), stack);
         }
 
         @Override
