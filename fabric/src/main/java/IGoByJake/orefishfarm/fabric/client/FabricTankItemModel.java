@@ -18,15 +18,19 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 /**
- * The Fish Tank in an inventory, drawn like Forge's two-part item model: the frame, sand and plants cut out, the glass
+ * The Fish Tank (and Pipe Tank) in an inventory, drawn like Forge's two-part item model: the frame, sand and plants cut out, the glass
  * and water translucent (drawn after, over them). One translucent layer for all of it drew parts in the wrong order.
  */
 public class FabricTankItemModel extends ForwardingBakedModel {
     private static final Set<ResourceLocation> SEE_THROUGH = Set.of(
             new ResourceLocation("orefishfarm", "block/tank_glass"), new ResourceLocation("minecraft", "block/water_still"));
 
-    public FabricTankItemModel(BakedModel base) {
+    /** Every quad translucent (the Pipe Tank item, like its Forge model's render_type). */
+    private final boolean allTranslucent;
+
+    public FabricTankItemModel(BakedModel base, boolean allTranslucent) {
         this.wrapped = base;
+        this.allTranslucent = allTranslucent;
     }
 
     @Override
@@ -41,8 +45,8 @@ public class FabricTankItemModel extends ForwardingBakedModel {
             super.emitItemQuads(stack, random, context);
             return;
         }
-        RenderMaterial cutout = r.materialFinder().blendMode(0, BlendMode.CUTOUT).find();
         RenderMaterial translucent = r.materialFinder().blendMode(0, BlendMode.TRANSLUCENT).find();
+        RenderMaterial cutout = this.allTranslucent ? translucent : r.materialFinder().blendMode(0, BlendMode.CUTOUT).find();
         QuadEmitter out = context.getEmitter();
         for (Direction d : Direction.values()) for (BakedQuad q : this.wrapped.getQuads(null, d, random.get())) emit(out, q, cutout, translucent);
         for (BakedQuad q : this.wrapped.getQuads(null, null, random.get())) emit(out, q, cutout, translucent);

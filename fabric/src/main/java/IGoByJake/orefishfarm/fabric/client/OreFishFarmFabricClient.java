@@ -79,7 +79,9 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         // The tank: glass outside on the tripwire layer (drawn after the translucent one), the rest set per quad.
         BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), RenderType.tripwire());
         BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), RenderType.tripwire());
-        BlockRenderLayerMap.INSTANCE.putItem(Registry.PIPE_TANK.get().asItem(), RenderType.translucent());
+        // No putItem for these: on Fabric 1.20.1 putItem of a block's item sets the BLOCK's layer, which put the
+        // pipe glass on translucent with its water (sorted together, so water vanished in patches). The items get
+        // their layers from FabricTankItemModel instead.
         ColorProviderRegistry.BLOCK.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
         ColorProviderRegistry.ITEM.register((stack, tint) -> ClientSetup.waterColor(tint), Registry.FISH_TANK.get(), Registry.PIPE_TANK.get());
@@ -95,7 +97,8 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
                     plugin.modifyModelAfterBake().register((model, ctx) -> {
                         if (model == null) return null;
                         if (tankStates.contains(ctx.id()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
-                        if (TANK_ITEM.equals(ctx.id())) return new FabricTankItemModel(model);
+                        if (TANK_ITEM.equals(ctx.id())) return new FabricTankItemModel(model, false);
+                        if (PIPE_ITEM.equals(ctx.id())) return new FabricTankItemModel(model, true);
                         String layer = ctx.id() instanceof net.minecraft.client.resources.model.ModelResourceLocation ? null : models.layers().get(ctx.id());
                         if (layer == null) return model;
                         LAYERED.incrementAndGet();
@@ -122,6 +125,9 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
             new net.minecraft.client.resources.model.ModelResourceLocation(new ResourceLocation("orefishfarm", "fish_tank"), "inventory");
 
     private static final java.util.concurrent.atomic.AtomicInteger LAYERED = new java.util.concurrent.atomic.AtomicInteger();
+
+    private static final net.minecraft.client.resources.model.ModelResourceLocation PIPE_ITEM =
+            new net.minecraft.client.resources.model.ModelResourceLocation(new ResourceLocation("orefishfarm", "pipe_tank"), "inventory");
 
     private record Models(Collection<ResourceLocation> extras, java.util.Map<ResourceLocation, String> layers) {}
 
