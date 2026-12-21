@@ -45,7 +45,7 @@ public final class ConfigSpec {
             Object raw = read.get(e.path());
             if (raw == null || !e.accept(raw)) {
                 if (raw != null) LOG.warn("Ore Fish Farm: {} = {} in {} isn't allowed; using {}", e.path(), raw, file.getFileName(), e.def);
-                e.value = e.def;
+                e.reset();
                 fix = true;
             }
         }
@@ -98,6 +98,10 @@ public final class ConfigSpec {
 
         String path() {
             return this.section.isEmpty() ? this.key : this.section + "." + this.key;
+        }
+
+        void reset() {
+            this.value = this.def;
         }
 
         /** Takes the value read from the file if it is allowed. */

@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -150,7 +150,7 @@ public final class Tackle {
         return tackle.isEmpty() ? List.of() : bonuses.getOrDefault(tackle.getItem(), List.of());
     }
 
-    static void reloadListeners(java.util.function.BiConsumer<ResourceLocation, net.minecraft.server.packs.resources.PreparableReloadListener> add) {
+    public static void reloadListeners(java.util.function.BiConsumer<ResourceLocation, net.minecraft.server.packs.resources.PreparableReloadListener> add) {
         add.accept(new ResourceLocation(IGoByJake.orefishfarm.OreFishFarm.MODID, "tackle"), new Listener());
     }
 

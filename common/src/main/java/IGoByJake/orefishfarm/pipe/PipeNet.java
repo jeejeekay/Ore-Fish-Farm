@@ -398,7 +398,7 @@ public final class PipeNet {
      * Sends the fish to pipe {@code to}. For the drawing, a leg that ends at an inventory runs on into that block
      * (the fish swims into the chest), and the next leg starts back inside it.
      */
-    private void startLeg(ServerLevel level, HaulFish f, long to, byte state, long start, @javax.annotation.Nullable Endpoint into) {
+    private void startLeg(ServerLevel level, HaulFish f, long to, byte state, long start, @org.jetbrains.annotations.Nullable Endpoint into) {
         long[] path = route(f.at, to);
         long[] shown = path;
         if (f.inside != NONE && path.length > 0) shown = prepend(f.inside, shown);

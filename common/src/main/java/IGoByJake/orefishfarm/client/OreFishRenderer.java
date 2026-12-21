@@ -27,7 +27,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish> {
 
     @Override
     public void render(OreFish fish, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        boolean shown = !fish.isAddedToWorld(); // a picture of a fish, not one in the world
+        boolean shown = fish.level().getEntity(fish.getId()) != fish; // a picture of a fish, not one in the world
         float age = shown ? (net.minecraft.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
         boolean wet = shown || fish.swimming();
         float big = SCALE * fish.sizeScale();

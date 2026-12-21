@@ -39,12 +39,6 @@ public class SlotItemHandler extends Slot {
     }
 
     @Override
-    public void initialize(ItemStack stack) {
-        ((IItemHandlerModifiable) this.handler).setStackInSlot(this.index, stack);
-        setChanged();
-    }
-
-    @Override
     public void onQuickCraft(ItemStack a, ItemStack b) {
     }
 

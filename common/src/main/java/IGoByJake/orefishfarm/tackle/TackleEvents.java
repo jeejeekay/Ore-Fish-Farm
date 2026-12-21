@@ -81,7 +81,7 @@ public final class TackleEvents {
             return new Action(buf.readVarInt(), buf.readBoolean());
         }
 
-        public void handle(@javax.annotation.Nullable net.minecraft.server.level.ServerPlayer player) {
+        public void handle(@org.jetbrains.annotations.Nullable net.minecraft.server.level.ServerPlayer player) {
             if (player == null) return;
             if (this.clip) clipOn(player, this.slot);
             else takeOff(player, this.slot);

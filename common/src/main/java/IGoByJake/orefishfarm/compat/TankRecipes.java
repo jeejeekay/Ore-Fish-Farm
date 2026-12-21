@@ -13,7 +13,7 @@ public final class TankRecipes {
 
     /** drop: one entry of a fish's weighted "products" list (null for a plain product). growthTicks: ticks between drops. */
     public record Product(ItemStack fish, List<ItemStack> product, int growthTicks, List<ItemStack> foods,
-                          @javax.annotation.Nullable FishData.Drop drop) {}
+                          @org.jetbrains.annotations.Nullable FishData.Drop drop) {}
 
     /**
      * One breeding pair and what it can make. results: the baby species (one for a same-species pair, either parent's

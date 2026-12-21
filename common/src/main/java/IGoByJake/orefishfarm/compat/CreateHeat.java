@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 
 import org.slf4j.Logger;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Heat fish warm their aquarium, and Create reads that heat exactly like a Blaze Burner's: no Create code is needed
