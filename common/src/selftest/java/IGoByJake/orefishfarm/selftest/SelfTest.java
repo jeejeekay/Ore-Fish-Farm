@@ -1,0 +1,164 @@
+package IGoByJake.orefishfarm.selftest;
+
+import IGoByJake.orefishfarm.FishBucketItem;
+import IGoByJake.orefishfarm.OreFishFarm;
+import IGoByJake.orefishfarm.Registry;
+import IGoByJake.orefishfarm.block.TankBlockEntity;
+import IGoByJake.orefishfarm.data.FishData;
+import IGoByJake.orefishfarm.platform.Platform;
+import IGoByJake.orefishfarm.platform.items.IItemHandler;
+import IGoByJake.orefishfarm.voidliquid.VoidLiquid;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Checks run on a real dedicated server by the build, never part of the released jar. The loader's selftest glue
+ * starts them on the first server tick when the server runs with {@code -Dorefishfarm.selftest=true}; they write
+ * {@code selftest.txt} and stop the server. They catch what a port breaks without a compile error: registration,
+ * data files and recipes the loader can't read, the loot changes, the tank's inventory, the loader's mixins and
+ * events.
+ */
+public final class SelfTest {
+    private static final List<String> LINES = new ArrayList<>();
+    private static boolean failed, ran;
+
+    private SelfTest() {}
+
+    public static boolean wanted() {
+        return System.getProperty("orefishfarm.selftest") != null && !ran;
+    }
+
+    public static void check(String what, boolean ok, String detail) {
+        LINES.add((ok ? "PASS " : "FAIL ") + what + (detail == null || detail.isEmpty() ? "" : " (" + detail + ")"));
+        if (!ok) failed = true;
+    }
+
+    /** Loader-specific checks on a placed fish tank (its inventory as other mods see it). */
+    public interface TankCheck {
+        void run(ServerLevel level, BlockPos tank);
+    }
+
+    public static void run(MinecraftServer server, ServerPlayer angler, TankCheck loaderChecks) {
+        ran = true;
+        try {
+            checks(server, angler, loaderChecks);
+        } catch (Throwable t) {
+            java.io.StringWriter w = new java.io.StringWriter();
+            t.printStackTrace(new java.io.PrintWriter(w));
+            check("no exception", false, w.toString());
+        }
+        LINES.add(failed ? "RESULT FAIL" : "RESULT PASS");
+        try {
+            Files.write(Path.of("selftest.txt"), LINES);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+        LINES.forEach(l -> System.out.println("[selftest] " + l));
+        server.halt(false);
+    }
+
+    private static void checks(MinecraftServer server, ServerPlayer angler, TankCheck loaderChecks) {
+        ServerLevel level = server.overworld();
+        check("loader " + Platform.get().loader(), true, "");
+
+        // registration
+        for (String id : new String[]{"ironpaima", "glass_eel", "fish_bucket", "fish_tank", "pipe_tank", "void_bucket"})
+            check("item orefishfarm:" + id, BuiltInRegistries.ITEM.containsKey(OreFishFarm.id(id)), "");
+        check("block orefishfarm:void_liquid", BuiltInRegistries.BLOCK.containsKey(OreFishFarm.id("void_liquid")), "");
+        check("fluids", BuiltInRegistries.FLUID.containsKey(OreFishFarm.id("void_liquid")) && BuiltInRegistries.FLUID.containsKey(OreFishFarm.id("flowing_void_liquid")), "");
+        check("creative tab", BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(OreFishFarm.id("main")), "");
+
+        // data files
+        check("fish files loaded", FishData.loaded() && FishData.allFish().size() >= 10, FishData.allFish().size() + " fish");
+        check("config file", Files.exists(Platform.get().configDir().resolve("orefishfarm-common.toml")), "");
+
+        // recipes, including the loader-specific keys (conditions, the partial-NBT ingredient, c:/forge: tags)
+        for (String id : new String[]{"raw/ironpaima", "fish/glass_from_glass_eel_bucket", "squid_spinner", "iron_ingot_from_nuggets", "pipe_tank"}) {
+            Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(OreFishFarm.id(id));
+            check("recipe orefishfarm:" + id, r.isPresent(), "");
+        }
+        server.getRecipeManager().byKey(OreFishFarm.id("fish/glass_from_glass_eel_bucket")).ifPresent(r -> {
+            var ing = r.getIngredients().get(0);
+            check("fish bucket ingredient matches its fish", ing.test(FishBucketItem.of(Registry.GLASS_EEL.get())), "");
+            check("fish bucket ingredient refuses other fish", !ing.test(FishBucketItem.of(Registry.IRONPAIMA.get())), "");
+        });
+
+        // mobs (their attributes must be registered, or making one throws)
+        Entity fish = Registry.IRONPAIMA_MOB.get().create(level);
+        check("fish mob", fish != null, "");
+        Entity data = Registry.DATA_FISH_MOB.get().create(level);
+        check("data fish mob", data != null, data == null ? "" : data.getClass().getSimpleName());
+
+        // a fish tank: its block entity, and its inventory taking a live water fish
+        level.getChunk(0, 0);
+        BlockPos tank = new BlockPos(2, level.getMinBuildHeight() + 80, 2);
+        level.setBlock(tank, Registry.FISH_TANK.get().defaultBlockState(), 3);
+        check("fish tank block entity", level.getBlockEntity(tank) instanceof TankBlockEntity,
+                String.valueOf(level.getBlockEntity(tank) == null ? null : level.getBlockEntity(tank).getClass().getSimpleName()));
+        IItemHandler h = Platform.get().itemHandler(level, tank, Direction.UP);
+        check("fish tank inventory", h != null && h.getSlots() > 0, h == null ? "" : h.getSlots() + " slots");
+        FishData.Fish waterFish = FishData.allFish().stream().filter(f -> f.habitat().equals(FishData.WATER)).findFirst().orElse(null);
+        if (h != null && waterFish != null) {
+            ItemStack live = FishData.bucketOf(waterFish);
+            check("fish tank takes a live fish", h.insertItem(0, live, true).isEmpty(), String.valueOf(BuiltInRegistries.ITEM.getKey(waterFish.item())));
+        }
+        loaderChecks.run(level, tank);
+        level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
+
+        // void liquid
+        BlockPos v = tank.above(3);
+        level.setBlock(v, VoidLiquid.BLOCK.get().defaultBlockState(), 2);
+        check("void liquid", VoidLiquid.isVoid(level.getFluidState(v)), "");
+        level.setBlock(v, Blocks.AIR.defaultBlockState(), 2);
+
+        // fishing: our fish in ordinary catches, and alive in the angler's water bucket (the loot changes)
+        angler.setPos(2.5, level.getMinBuildHeight() + 90, 2.5);
+        angler.getInventory().clearContent();
+        angler.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.FISHING_ROD));
+        FishingHook hook = new FishingHook(angler, level, 0, 0);
+        var table = server.getLootData().getLootTable(BuiltInLootTables.FISHING);
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, hook.position())
+                .withParameter(LootContextParams.TOOL, angler.getMainHandItem())
+                .withParameter(LootContextParams.THIS_ENTITY, hook)
+                .withLuck(0)
+                .create(LootContextParamSets.FISHING);
+        int ours = 0;
+        for (int i = 0; i < 3000; i++)
+            for (ItemStack s : table.getRandomItems(params))
+                if (OreFishFarm.MODID.equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace())) ours++;
+        check("our fish in ordinary fishing", ours > 30, ours + " in 3000 catches");
+        for (int i = 0; i < 9; i++) angler.getInventory().setItem(9 + i, new ItemStack(Items.WATER_BUCKET));
+        int alive = 0;
+        for (int i = 0; i < 3000 && alive == 0; i++)
+            for (ItemStack s : table.getRandomItems(params)) if (s.getItem() instanceof FishBucketItem || FishData.isBucketed(s)) alive++;
+        check("caught alive in a water bucket", alive > 0, "");
+        hook.discard();
+
+        // config values read back
+        check("config read", IGoByJake.orefishfarm.Config.GROWTH_TICKS.get() > 0, String.valueOf(IGoByJake.orefishfarm.Config.GROWTH_TICKS.get()));
+        ResourceLocation tag = OreFishFarm.id("tank_fish");
+        check("tank_fish tag", BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag)).isPresent(), "");
+    }
+}

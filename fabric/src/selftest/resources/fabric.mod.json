@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "orefishfarm_selftest",
+  "version": "1.0.0",
+  "name": "Ore Fish Farm build checks",
+  "description": "Build-only: runs Ore Fish Farm's checks on a real server. Never released.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["IGoByJake.orefishfarm.selftest.FabricSelfTest"]
+  },
+  "depends": {
+    "orefishfarm": "*"
+  }
+}

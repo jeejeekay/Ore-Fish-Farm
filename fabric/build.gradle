@@ -11,10 +11,38 @@ base {
     archivesName = "${mod_id}-fabric-mc${mc_label}"
 }
 
+// src/selftest (+ ../common/src/selftest): checks the jar on a real dedicated server (gradlew runSelftestServer, see
+// .github/scripts/selftest.sh). A mod of its own that only that run loads; never in the released jar.
+sourceSets {
+    selftest {
+        java.srcDir('../common/src/selftest/java')
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 loom {
     accessWidenerPath = file('src/main/resources/orefishfarm.accesswidener')
     mixin {
         defaultRefmapName = 'orefishfarm-fabric-refmap.json'
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        "${mod_id}_selftest" {
+            sourceSet sourceSets.selftest
+        }
+    }
+    runs {
+        selftestServer {
+            server()
+            source sourceSets.selftest
+            runDir 'run/selftest'
+            programArgs '--nogui'
+            property 'orefishfarm.selftest', 'true'
+            ideConfigGenerated false
+        }
     }
 }
 

@@ -64,6 +64,9 @@ jobs:
           chmod +x gradlew
           bash ../.github/scripts/gradle-run.sh build build
 
+      - name: Self-test on a dedicated server
+        run: bash ../.github/scripts/selftest.sh
+
       - name: Keep the jar
         if: always()
         run: |

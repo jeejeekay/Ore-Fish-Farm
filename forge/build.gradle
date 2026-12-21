@@ -17,6 +17,15 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+// src/selftest (+ ../common/src/selftest): the build's checks on a real server (runSelftestServer below).
+sourceSets {
+    selftest {
+        java.srcDir('../common/src/selftest/java')
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 minecraft {
     // The mappings can be changed at any time and must be in the following format.
     // Channel:   Version:
@@ -90,6 +99,21 @@ minecraft {
         server {
             property 'forge.enabledGameTestNamespaces', mod_id
             args '--nogui'
+        }
+
+        // The build's self-test: a dedicated server that runs the checks in src/selftest (+ ../common/src/selftest),
+        // writes run/selftest/selftest.txt and stops. Never in the released jar.
+        selftestServer {
+            parent runs.server
+            workingDirectory project.file('run/selftest')
+            property 'orefishfarm.selftest', 'true'
+            args '--nogui'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                    source sourceSets.selftest
+                }
+            }
         }
 
         // This run config launches GameTestServer and runs all registered gametests, then exits.
