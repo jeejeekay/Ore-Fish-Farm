@@ -57,11 +57,12 @@ public final class LiveCatch {
         return stack.getTag() != null && stack.getTag().getBoolean(TAG);
     }
 
-    /** Takes the mark off (a catch that stays an item is an ordinary fish item). */
+    /** Takes the mark and the stats off: a catch that stays an item is dead, an ordinary fish item. */
     public static void unmark(ItemStack stack) {
         CompoundTag t = stack.getTag();
         if (t == null) return;
         t.remove(TAG);
+        t.remove(FishGenes.KEY);
         if (t.isEmpty()) stack.setTag(null);
     }
 
@@ -108,6 +109,7 @@ public final class LiveCatch {
         ItemStack bucket = FishData.bucketOf(f);
         if (!(bucket.getItem() instanceof MobBucketItem mb)) return null;
         FishGenes.copyData(fish, bucket);
+        unmark(bucket);
         FishBucketItem.setHabitat(bucket, FishData.habitats(f).isEmpty() ? null : FishData.habitats(f).get(0));
         BlockPos at = BlockPos.containing(pos);
         if (mb instanceof FishBucketItem) return FishBucketItem.release(level, bucket, at);

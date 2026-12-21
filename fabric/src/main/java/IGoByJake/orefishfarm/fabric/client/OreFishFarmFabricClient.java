@@ -97,7 +97,9 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
                         if (tankStates.contains(ctx.id()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
                         if (TANK_ITEM.equals(ctx.id())) return new FabricTankItemModel(model);
                         String layer = ctx.id() instanceof net.minecraft.client.resources.model.ModelResourceLocation ? null : models.layers().get(ctx.id());
-                        return layer != null ? new FabricLayerModel(model, layer) : model;
+                        if (layer == null) return model;
+                        LAYERED.incrementAndGet();
+                        return new FabricLayerModel(model, layer);
                     });
                 });
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new AfterModels());
@@ -118,6 +120,8 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
 
     private static final net.minecraft.client.resources.model.ModelResourceLocation TANK_ITEM =
             new net.minecraft.client.resources.model.ModelResourceLocation(new ResourceLocation("orefishfarm", "fish_tank"), "inventory");
+
+    private static final java.util.concurrent.atomic.AtomicInteger LAYERED = new java.util.concurrent.atomic.AtomicInteger();
 
     private record Models(Collection<ResourceLocation> extras, java.util.Map<ResourceLocation, String> layers) {}
 
@@ -149,6 +153,10 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         @Override
         public void onResourceManagerReload(ResourceManager resources) {
             ClientSetup.modelsBaked();
+            // How many pipe and tank parts are drawn on their own layers (pipes have 186): a check when they look wrong.
+            org.slf4j.LoggerFactory.getLogger("orefishfarm").info("Ore Fish Farming and Pipes: {} block model parts on their own layers, renderer {}",
+                    LAYERED.getAndSet(0), net.fabricmc.fabric.api.renderer.v1.RendererAccess.INSTANCE.getRenderer() == null ? "none"
+                            : net.fabricmc.fabric.api.renderer.v1.RendererAccess.INSTANCE.getRenderer().getClass().getName());
         }
     }
 }

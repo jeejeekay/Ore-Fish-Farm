@@ -121,7 +121,6 @@
   "message.orefishfarm.cant_release": "This fish can't be let out: put it in a Fish Tank",
   "jei.orefishfarm.info.obsidian_sinker": "Tackle that makes its rod fish lava, and only lava: a cast that lands in water reels straight back in. Lava gives cooked cod and cooked salmon, plus the fish this tackle adds, and catches go straight to your inventory. Any tackle in #orefishfarm:lava_tackle does this.",
   "jei.orefishfarm.info.chorus_float": "Tackle that makes its rod fish the void, and only the void, in any dimension (a void world, the End, space): cast off an edge so the bobber drops at least 4 blocks below you with nothing under it, blocks or liquids, all the way to the bottom of the world. It then hangs there and fishes the void; purple particles and a chorus sound mean a bite. A cast that lands on something, or into water, reels straight back in. Any tackle in #orefishfarm:void_tackle does this.",
-  "tooltip.orefishfarm.live_fish": "Alive. Click a bucket of its liquid onto it to pick it up.",
   "item.orefishfarm.tackle.how": "Clip tackle to your rod in your inventory.",
   "message.orefishfarm.tackle_clipped": "Clipped on: %s",
   "gui.orefishfarm.tackle.none": "No tackle",

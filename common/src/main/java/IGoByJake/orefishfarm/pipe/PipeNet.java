@@ -291,6 +291,7 @@ public final class PipeNet {
                 HaulFish f = java.util.Collections.min(idle, java.util.Comparator.comparingDouble(x -> BlockPos.of(x.at).distSqr(sp)));
                 int haul = rollHaul(f.bucket, level.random);
                 int amount = Math.min(Math.min(haul, avail), Math.min(room, need));
+                if (FishData.isSingleFish(item) || (FishData.loaded() && FishData.fish(item) != null && tankAt(level, s) != null)) amount = Math.min(amount, 1);
                 if (amount <= 0) continue; // rolled nothing this time: it tries again next look
                 idle.remove(f);
                 f.cargo = item.copyWithCount(1);
@@ -333,6 +334,16 @@ public final class PipeNet {
             case TO_SOURCE -> {
                 Endpoint s = byId(f.src);
                 IItemHandler h = s == null ? null : handler(level, s);
+                // A named fish (any of its species, whatever its stats) is taken one at a time, as it is.
+                ItemStack one = s == null ? ItemStack.EMPTY : takeFish(level, s, h, f.cargo);
+                if (!one.isEmpty()) {
+                    f.cargo = one;
+                    f.amount = 1;
+                    Endpoint t = byId(f.dst);
+                    startLeg(level, f, t == null ? f.at : t.accessPipe(this.pipes), TO_TARGET, now, t);
+                    PipeNetworks.get(level).setDirty();
+                    return;
+                }
                 int got = h == null ? 0 : extract(h, f.cargo, f.amount);
                 if (got <= 0) {
                     clear(f);
@@ -378,7 +389,7 @@ public final class PipeNet {
         List<Integer> tries = new ArrayList<>();
         tries.add(f.ret);
         for (Command c : this.commands) {
-            if (c.on && (c.filter.isEmpty() || ItemStack.isSameItemSameTags(c.filter, f.cargo)) && !tries.contains(c.to)) tries.add(c.to);
+            if (c.on && (c.filter.isEmpty() || FishData.sameKind(f.cargo, c.filter)) && !tries.contains(c.to)) tries.add(c.to);
         }
         if (!tries.contains(f.dst)) tries.add(f.dst);
         for (int id : tries) {
@@ -437,7 +448,7 @@ public final class PipeNet {
     /** What fish on their way to source {@code src} will take of this item. */
     private int outbound(int src, ItemStack item) {
         int n = 0;
-        for (HaulFish f : this.fish) if (f != null && f.state == TO_SOURCE && f.src == src && ItemStack.isSameItemSameTags(f.cargo, item)) n += f.amount;
+        for (HaulFish f : this.fish) if (f != null && f.state == TO_SOURCE && f.src == src && FishData.sameKind(f.cargo, item)) n += f.amount;
         return n;
     }
 
@@ -446,7 +457,7 @@ public final class PipeNet {
         int n = 0;
         for (HaulFish f : this.fish) {
             if (f == null || f.dst != dst || !(f.state == TO_SOURCE || f.state == TO_TARGET || f.state == RETURNING)) continue;
-            if (item == null || ItemStack.isSameItemSameTags(f.cargo, item)) n += f.amount;
+            if (item == null || FishData.sameKind(f.cargo, item)) n += f.amount;
         }
         return n;
     }
@@ -469,9 +480,42 @@ public final class PipeNet {
         int n = 0, slots = Math.min(h.getSlots(), MAX_SLOTS_SCANNED);
         for (int i = 0; i < slots; i++) {
             ItemStack s = h.getStackInSlot(i);
-            if (!s.isEmpty() && ItemStack.isSameItemSameTags(s, item)) n += s.getCount();
+            if (!s.isEmpty() && FishData.sameKind(s, item)) n += s.getCount();
         }
         return n;
+    }
+
+    /** The Fish Tank (any block of an aquarium) behind this endpoint, or null. */
+    @Nullable
+    static IGoByJake.orefishfarm.block.TankBlockEntity tankAt(ServerLevel level, Endpoint e) {
+        for (long[] a : e.access) {
+            BlockPos inv = BlockPos.of(a[0]).relative(Direction.from3DDataValue((int) a[1]));
+            if (level.isLoaded(inv) && level.getBlockEntity(inv) instanceof IGoByJake.orefishfarm.block.TankBlockEntity t) return t;
+        }
+        return null;
+    }
+
+    /**
+     * One fish of the filter's kind out of the source, as it is (its stats kept): out of a Fish Tank's fish slots
+     * (only a command that names the fish takes them; a newborn comes out a plain fish item), or a bucketed fish or
+     * newborn from any other inventory. Empty when there is none (ordinary items go the usual way).
+     */
+    private static ItemStack takeFish(ServerLevel level, Endpoint src, @Nullable IItemHandler h, ItemStack filter) {
+        if (!FishData.loaded() || filter.isEmpty() || FishData.fish(filter) == null) return ItemStack.EMPTY;
+        IGoByJake.orefishfarm.block.TankBlockEntity tank = tankAt(level, src);
+        if (tank != null) {
+            ItemStack got = tank.pipeTakeFish(filter, false);
+            if (!got.isEmpty()) return got;
+        }
+        if (h == null) return ItemStack.EMPTY;
+        int slots = Math.min(h.getSlots(), MAX_SLOTS_SCANNED);
+        for (int i = 0; i < slots; i++) {
+            ItemStack st = h.getStackInSlot(i);
+            if (!FishData.isSingleFish(st) || !FishData.sameKind(st, filter)) continue;
+            ItemStack got = h.extractItem(i, 1, false);
+            if (!got.isEmpty()) return got;
+        }
+        return ItemStack.EMPTY;
     }
 
     static int countAll(IItemHandler h) {

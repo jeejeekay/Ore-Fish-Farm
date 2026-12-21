@@ -306,7 +306,8 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
      */
     private void drawNewborns(GuiGraphics g) {
         for (Slot slot : this.menu.slots) {
-            if (!(slot instanceof AquariumMenu.FishSlot fs) || !fs.isActive() || !IGoByJake.orefishfarm.data.FishGenes.isNewborn(slot.getItem())) continue;
+            if (!(slot instanceof AquariumMenu.FishSlot fs) || !fs.isActive() || !IGoByJake.orefishfarm.data.FishGenes.isNewborn(slot.getItem())
+                    || !IGoByJake.orefishfarm.data.FishData.isBucketed(slot.getItem())) continue; // only old newborns still in buckets
             g.pose().pushPose();
             g.pose().translate(0, 0, 380);
             com.mojang.blaze3d.systems.RenderSystem.enableBlend();

@@ -141,35 +141,20 @@ public final class SelfTest {
                 .withParameter(LootContextParams.THIS_ENTITY, hook)
                 .withLuck(0)
                 .create(LootContextParamSets.FISHING);
-        int ours = 0, liveItems = 0;
-        ItemStack liveItem = ItemStack.EMPTY;
+        int ours = 0, marked = 0;
+        ItemStack caught = ItemStack.EMPTY;
         for (int i = 0; i < 3000; i++)
             for (ItemStack s : table.getRandomItems(params)) {
                 if (OreFishFarm.MODID.equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace())) ours++;
-                if (IGoByJake.orefishfarm.FishItem.isLive(s)) {
-                    liveItems++;
-                    liveItem = s;
+                if (IGoByJake.orefishfarm.fishing.LiveCatch.marked(s)) {
+                    marked++;
+                    if (s.getItem() instanceof IGoByJake.orefishfarm.FishItem) caught = s;
                 }
             }
         check("our fish in ordinary fishing", ours > 30, ours + " in 3000 catches");
-        check("caught alive without a bucket (live fish item)", liveItems > 0, liveItems + " live fish items");
-        if (!liveItem.isEmpty()) {
-            // A bucket of its liquid clicked onto it picks it up, stats and all.
-            FishData.Fish lf = FishData.fish(liveItem);
-            ItemStack bucket = new ItemStack(FishData.habitat(FishData.habitats(lf).get(0)).bucket());
-            net.minecraft.world.inventory.Slot slot = new net.minecraft.world.inventory.Slot(new net.minecraft.world.SimpleContainer(liveItem.copy()), 0, 0, 0);
-            ItemStack[] carried = {bucket};
-            net.minecraft.world.entity.SlotAccess access = new net.minecraft.world.entity.SlotAccess() {
-                public ItemStack get() { return carried[0]; }
-                public boolean set(ItemStack s) { carried[0] = s; return true; }
-            };
-            boolean took = slot.getItem().getItem().overrideOtherStackedOnMe(slot.getItem(), bucket, slot, net.minecraft.world.inventory.ClickAction.PRIMARY, angler, access);
-            check("live fish item picked up by its bucket", took && carried[0].getItem() instanceof FishBucketItem
-                    && IGoByJake.orefishfarm.data.FishGenes.has(carried[0]) && FishData.fish(carried[0]) == lf, String.valueOf(carried[0]));
-            // Thrown out of the water it is the fish itself, flying like the item, with no fall damage.
-            flingCheck(level, liveItem, "ore fish");
-
-        }
+        check("fish caught alive without a bucket (to fly out as mobs)", marked > 0 && !caught.isEmpty(), marked + " marked");
+        // Thrown out of the water it is the fish itself, flying like the item, with no fall damage.
+        if (!caught.isEmpty()) flingCheck(level, caught, "ore fish");
         for (int i = 0; i < 9; i++) angler.getInventory().setItem(9 + i, new ItemStack(Items.WATER_BUCKET));
         int alive = 0;
         for (int i = 0; i < 3000 && alive == 0; i++)
@@ -177,6 +162,25 @@ public final class SelfTest {
         check("caught alive in a water bucket", alive > 0, "");
         flingCheck(level, new ItemStack(Items.COD), "cod");
         flingCheck(level, new ItemStack(Items.SALMON), "salmon");
+
+        // babies: the plain fish item with stats in its tank; only breeding puts one there; a pipe takes it out dead
+        if (level.getBlockEntity(tank) instanceof TankBlockEntity tbe) {
+            ItemStack baby = new ItemStack(Items.COD);
+            IGoByJake.orefishfarm.data.FishGenes.ensure(baby, level.random);
+            baby.getOrCreateTag().getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY).putBoolean("Newborn", true);
+            check("tank refuses a plain fish item from outside", !h.insertItem(0, new ItemStack(Items.COD), true).isEmpty(), "");
+            boolean in = tbe.controllerOrSelf().insertFishAnywhere(baby.copy());
+            check("newborn fish item sits in the tank", in, "");
+            ItemStack outBaby = tbe.pipeTakeFish(new ItemStack(Items.COD), false);
+            check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && !outBaby.hasTag(), String.valueOf(outBaby.getTag()));
+            ItemStack adult = new ItemStack(Items.COD_BUCKET);
+            IGoByJake.orefishfarm.data.FishGenes.ensure(adult, level.random);
+            check("bucket of cod filter matches any bucket of cod", FishData.sameKind(adult, new ItemStack(Items.COD_BUCKET)), "");
+            check("raw cod filter doesn't match a bucket of cod", !FishData.sameKind(adult, new ItemStack(Items.COD)), "");
+            boolean put = tbe.controllerOrSelf().insertFishAnywhere(adult.copy());
+            ItemStack outAdult = tbe.pipeTakeFish(new ItemStack(Items.COD_BUCKET), false);
+            check("pipe takes a bucketed fish out with its stats", put && outAdult.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(outAdult), String.valueOf(outAdult));
+        }
         hook.discard();
 
         // config values read back
