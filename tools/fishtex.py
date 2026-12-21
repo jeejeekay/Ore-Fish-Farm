@@ -3,19 +3,19 @@ covers (so a painter can colour by position on the body), and render a textured 
 
   python tools/fishtex.py render <shape> <texture.png> <out.png>
 
-Shapes are forge/src/main/fishmodels/fish_category/<shape>.json (Blockbench, 16 units, head toward +x, tail at x 0).
+Shapes are common/src/main/fishmodels/fish_category/<shape>.json (Blockbench, 16 units, head toward +x, tail at x 0).
 UVs are in 16-unit space; a 32x32 texture has 2 px per unit. Face directions follow Minecraft's block models.
 """
 import json, math, sys
 import numpy as np
 from PIL import Image
 
-SHAPES = 'forge/src/main/fishmodels/fish_category'
+SHAPES = 'common/src/main/fishmodels/fish_category'
 
 
 def path_of(shape):
-    """'barkacuda' -> fish_category/barkacuda.json; 'fish/fur_bearing_trout' -> forge/src/main/fishmodels/fish/..."""
-    return f'forge/src/main/fishmodels/{shape}.json' if '/' in shape else f'{SHAPES}/{shape}.json'
+    """'barkacuda' -> fish_category/barkacuda.json; 'fish/fur_bearing_trout' -> common/src/main/fishmodels/fish/..."""
+    return f'common/src/main/fishmodels/{shape}.json' if '/' in shape else f'{SHAPES}/{shape}.json'
 
 
 def load(shape):

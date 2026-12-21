@@ -6,8 +6,8 @@ The ref folder holds vanilla's bucket sprites (see gen_fish_buckets.bucket)."""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 from gen_fish_buckets import side, shrink, bucket
-OFF = 'forge/src/main/resources/assets/orefishfarm'; SPLIT = '/tmp/split/assets/orefishfarm'
-DATA = 'forge/src/main/resources/data/orefishfarm/orefishfarm_fish'
+OFF = 'common/src/main/resources/assets/orefishfarm'; SPLIT = '/tmp/split/assets/orefishfarm'
+DATA = 'common/src/main/resources/data/orefishfarm/orefishfarm_fish'
 
 def resolve(kind, rid):
     ns, path = rid.split(':')

@@ -5,7 +5,7 @@ import json, itertools
 from fractions import Fraction as F
 from PIL import Image
 
-ROOT = 'forge/src/main/resources/assets/orefishfarm'
+ROOT = 'common/src/main/resources/assets/orefishfarm'
 BS = json.load(open(ROOT + '/blockstates/pipe_tank.json'))['multipart']
 DIRS = ['north', 'south', 'west', 'east', 'up', 'down']
 VEC = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1, 0, 0), 'up': (0, 1, 0), 'down': (0, -1, 0)}

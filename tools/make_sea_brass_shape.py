@@ -1,5 +1,5 @@
 """Sea Brass (sea bream) shape: boxes + fin planes, UVs packed first-fit on a 32x32 texture (1 model unit = 1 uv unit = 2 texels).
-   python tools/make_sea_brass_shape.py forge/src/main/fishmodels/fish_category/sea_brass.json  (then: python tools/paint_fish.py sea_brass)"""
+   python tools/make_sea_brass_shape.py common/src/main/fishmodels/fish_category/sea_brass.json  (then: python tools/paint_fish.py sea_brass)"""
 import json, math, sys
 OUT = sys.argv[1]
 Z0, Z1 = 7.15, 8.85     # thin, flat-sided body
