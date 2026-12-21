@@ -167,18 +167,7 @@ public final class SelfTest {
             check("live fish item picked up by its bucket", took && carried[0].getItem() instanceof FishBucketItem
                     && IGoByJake.orefishfarm.data.FishGenes.has(carried[0]) && FishData.fish(carried[0]) == lf, String.valueOf(carried[0]));
             // Thrown out of the water it is the fish itself, flying like the item, with no fall damage.
-            ItemStack thrown = liveItem.copy();
-            thrown.setCount(1);
-            IGoByJake.orefishfarm.fishing.LiveCatch.mark(thrown);
-            net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(level, 2.5, level.getMinBuildHeight() + 100, 2.5, thrown);
-            drop.setDeltaMovement(0.3, 0.4, 0);
-            int before = level.getEntitiesOfClass(IGoByJake.orefishfarm.entity.OreFish.class, new net.minecraft.world.phys.AABB(-10, level.getMinBuildHeight(), -10, 15, level.getMaxBuildHeight(), 15)).size();
-            level.addFreshEntity(drop);
-            var flying = level.getEntitiesOfClass(IGoByJake.orefishfarm.entity.OreFish.class, new net.minecraft.world.phys.AABB(-10, level.getMinBuildHeight(), -10, 15, level.getMaxBuildHeight(), 15));
-            IGoByJake.orefishfarm.entity.OreFish mob = flying.stream().filter(IGoByJake.orefishfarm.entity.OreFish::flying).findFirst().orElse(null);
-            check("caught fish flies out as the mob", flying.size() > before && mob != null && mob.getDeltaMovement().x > 0.2, flying.size() + " fish mobs");
-            check("flying fish takes no fall damage", mob != null && !mob.causeFallDamage(50F, 1F, level.damageSources().fall()), "");
-            if (mob != null) mob.discard();
+            flingCheck(level, liveItem, "ore fish");
 
         }
         for (int i = 0; i < 9; i++) angler.getInventory().setItem(9 + i, new ItemStack(Items.WATER_BUCKET));
@@ -186,11 +175,41 @@ public final class SelfTest {
         for (int i = 0; i < 3000 && alive == 0; i++)
             for (ItemStack s : table.getRandomItems(params)) if (s.getItem() instanceof FishBucketItem || FishData.isBucketed(s)) alive++;
         check("caught alive in a water bucket", alive > 0, "");
+        flingCheck(level, new ItemStack(Items.COD), "cod");
+        flingCheck(level, new ItemStack(Items.SALMON), "salmon");
         hook.discard();
 
         // config values read back
         check("config read", IGoByJake.orefishfarm.Config.GROWTH_TICKS.get() > 0, String.valueOf(IGoByJake.orefishfarm.Config.GROWTH_TICKS.get()));
         ResourceLocation tag = OreFishFarm.id("tank_fish");
         check("tank_fish tag", BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag)).isPresent(), "");
+    }
+
+    /** A marked catch's item entity becomes its fish mob, flies the item's arc and lands unhurt. */
+    private static void flingCheck(net.minecraft.server.level.ServerLevel level, ItemStack fishItem, String name) {
+        ItemStack thrown = fishItem.copy();
+        thrown.setCount(1);
+        IGoByJake.orefishfarm.fishing.LiveCatch.mark(thrown);
+        double y = level.getMaxBuildHeight() - 30;
+        net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(level, 2.5, y, 2.5, thrown);
+        drop.setDeltaMovement(0.3, 0.4, 0);
+        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(-8, y - 60, -8, 24, level.getMaxBuildHeight(), 24);
+        level.addFreshEntity(drop);
+        var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box, IGoByJake.orefishfarm.fishing.LiveCatch::flying);
+        net.minecraft.world.entity.animal.AbstractFish mob = mobs.isEmpty() ? null : mobs.get(0);
+        boolean noItem = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).isEmpty();
+        check(name + " caught alive flies out as the mob", mob != null && noItem && mob.getDeltaMovement().x > 0.2,
+                mob == null ? "no flying fish mob" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
+        if (mob == null) return;
+        // Fly it like the server would for a while: it follows the item's speed (gravity 0.04, drag 0.98).
+        double vx = 0.3 * 0.98;
+        for (int t = 0; t < 30; t++) {
+            IGoByJake.orefishfarm.fishing.LiveCatch.tick(level);
+            if (t == 0) vx = mob.getDeltaMovement().x;
+            mob.tick();
+        }
+        check(name + " flies the item's arc", Math.abs(vx - 0.3) < 1.0E-6 && mob.getX() > 7, String.format(java.util.Locale.ROOT, "x %.2f", mob.getX()));
+        check(name + " takes no fall damage", mob.getHealth() == mob.getMaxHealth() && mob.fallDistance == 0F, mob.getHealth() + "/" + mob.getMaxHealth());
+        mob.discard();
     }
 }

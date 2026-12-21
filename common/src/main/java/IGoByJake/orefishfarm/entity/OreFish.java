@@ -95,44 +95,9 @@ public class OreFish extends AbstractFish {
         else super.handleAirSupply(air);
     }
 
-    // ---------------------------------------------------------------- reeled in alive
-
-    /** Ticks left of flying to the angler (0 = not flying). It flies like a caught item and lands with no fall damage. */
-    private int flight;
-
-    public void startFlight() {
-        this.flight = 200;
-        this.fallDistance = 0F;
-    }
-
-    public boolean flying() {
-        return this.flight > 0;
-    }
-
-    /** A caught item's flight: less gravity and drag than a mob's, so it lands where the item would have. */
-    private void flyTick() {
-        net.minecraft.world.phys.Vec3 v = getDeltaMovement().add(0, -0.04D, 0);
-        move(net.minecraft.world.entity.MoverType.SELF, v);
-        setDeltaMovement(getDeltaMovement().scale(0.98D));
-        this.fallDistance = 0F;
-        if (--this.flight <= 0 || onGround() || swimming() || this.horizontalCollision) {
-            this.flight = 0;
-            this.fallDistance = 0F;
-        }
-    }
-
-    @Override
-    public boolean causeFallDamage(float distance, float multiplier, net.minecraft.world.damagesource.DamageSource source) {
-        return !flying() && super.causeFallDamage(distance, multiplier, source);
-    }
-
     /** Swims through its own liquid the way a fish swims through water (vanilla's fish travel, minus the slow sinking). */
     @Override
     public void travel(net.minecraft.world.phys.Vec3 input) {
-        if (flying()) {
-            flyTick();
-            return;
-        }
         if (isEffectiveAi() && inHomeLiquid()) {
             moveRelative(0.01F, input);
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());

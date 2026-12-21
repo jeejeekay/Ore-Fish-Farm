@@ -121,9 +121,9 @@ public final class FishingLoot {
                 break;
             }
             // No bucket for it: this mod's fish still come up alive, with their stats.
-            // On its way out it becomes the fish itself, flying the same arc to the angler (LiveCatch).
-            if (!bucketed && s.getItem() instanceof IGoByJake.orefishfarm.FishItem && IGoByJake.orefishfarm.Config.CATCH_ALIVE.get()) {
-                IGoByJake.orefishfarm.data.FishGenes.ensure(s, ctx.getRandom(), liquid);
+            // Any fish with a mob (cod, salmon, this mod's, other mods'): on its way out it becomes the fish itself, flying the same arc to the angler (LiveCatch).
+            if (!bucketed && IGoByJake.orefishfarm.Config.CATCH_ALIVE.get() && IGoByJake.orefishfarm.fishing.LiveCatch.hasMob(f)) {
+                if (s.getItem() instanceof IGoByJake.orefishfarm.FishItem) IGoByJake.orefishfarm.data.FishGenes.ensure(s, ctx.getRandom(), liquid);
                 IGoByJake.orefishfarm.fishing.LiveCatch.mark(s);
             }
         }

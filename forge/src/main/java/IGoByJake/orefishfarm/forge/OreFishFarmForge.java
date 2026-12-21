@@ -83,6 +83,7 @@ public class OreFishFarmForge {
         bus.addListener((EntityLeaveLevelEvent e) -> TackleEvents.entityLeft(e.getEntity()));
         bus.addListener((TickEvent.LevelTickEvent e) -> {
             if (e.phase == TickEvent.Phase.END && e.level instanceof ServerLevel sl) PipeNetworks.levelTick(sl);
+            if (e.phase == TickEvent.Phase.START && e.level instanceof ServerLevel sl) IGoByJake.orefishfarm.fishing.LiveCatch.tick(sl);
         });
 
         DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> IGoByJake.orefishfarm.forge.client.ForgeClient.init(modBus));
