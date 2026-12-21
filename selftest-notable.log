@@ -1,0 +1,56 @@
+66:	- orefishfarm 1.7.0
+67:	- orefishfarm_selftest 1.0.0
+68:[16:53:50] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+69:[16:53:50] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+70:[16:53:51] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+73:[16:53:55] [main/ERROR] (Minecraft) No data fixer registered for obsidmarlin
+74:[16:53:55] [main/ERROR] (Minecraft) No data fixer registered for ironpaima
+75:[16:53:55] [main/ERROR] (Minecraft) No data fixer registered for dorado
+76:[16:53:55] [main/ERROR] (Minecraft) No data fixer registered for cuprum_eel
+77:[16:53:55] [main/ERROR] (Minecraft) No data fixer registered for data_fish
+79:[16:53:55] [main/ERROR] (Minecraft) No key layers in MapLike[{}]
+83:[16:53:56] [main/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+103:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS loader fabric
+104:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:ironpaima
+105:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:glass_eel
+106:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:fish_bucket
+107:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:fish_tank
+108:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:pipe_tank
+109:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:void_bucket
+110:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS no void liquid
+111:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS void bucket holds no liquid
+112:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS creative tab
+113:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish files loaded (12 fish)
+114:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS config file
+115:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:raw/ironpaima
+116:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+117:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:squid_spinner
+118:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+119:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:pipe_tank
+120:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish bucket ingredient matches its fish
+121:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish bucket ingredient refuses other fish
+122:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish mob
+123:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS data fish mob (DataFish)
+124:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish tank block entity (FabricTankBlockEntity)
+125:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish tank block entity is the loader's
+126:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish bucket item is the loader's (FabricFishBucketItem)
+127:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish tank inventory (17 slots)
+128:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish tank takes a live fish (orefishfarm:fur_bearing_trout)
+129:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tank item storage
+130:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS void habitat's bucket
+131:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS our fish in ordinary fishing (275 in 3000 catches)
+132:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS caught alive without a bucket (live fish item) (275 live fish items)
+133:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS live fish item picked up by its bucket (1 fish_bucket)
+134:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+135:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS ore fish flies the item's arc (x 9.32)
+136:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.6863847)
+137:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS caught alive in a water bucket
+138:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+139:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS cod flies the item's arc (x 9.32)
+140:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.6863847)
+141:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+142:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS salmon flies the item's arc (x 9.32)
+143:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.6863847)
+144:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS config read (400)
+145:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tank_fish tag
+146:[16:53:59] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] RESULT PASS
