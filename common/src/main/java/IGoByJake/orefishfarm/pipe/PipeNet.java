@@ -55,7 +55,7 @@ public final class PipeNet {
     /** Most slots of one inventory looked through per command per look (big storage blocks stay cheap). */
     private static final int MAX_SLOTS_SCANNED = 256;
     private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FAST_SWIMMERS =
-            net.minecraft.tags.ItemTags.create(new ResourceLocation("orefishfarm", "fast_swimmers"));
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation("orefishfarm", "fast_swimmers"));
     public static final byte IDLE = 0, TO_SOURCE = 1, TO_TARGET = 2, RETURNING = 3, HOLDING = 4;
 
     public final int id;

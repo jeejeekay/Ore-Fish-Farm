@@ -39,12 +39,12 @@ import java.util.Map;
  */
 public final class Tackle {
     public static final String KEY = "OreFishTackle";
-    public static final TagKey<Item> TACKLE = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "tackle"));
-    public static final TagKey<Item> CUSTOM_BOBBER = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "custom_bobber"));
+    public static final TagKey<Item> TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "tackle"));
+    public static final TagKey<Item> CUSTOM_BOBBER = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "custom_bobber"));
     /** Tackle that makes its rod fish lava, and only lava (the Obsidian Sinker). */
-    public static final TagKey<Item> LAVA_TACKLE = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "lava_tackle"));
+    public static final TagKey<Item> LAVA_TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "lava_tackle"));
     /** Tackle that makes its rod fish the void, and only the void (the Chorus Float). */
-    public static final TagKey<Item> VOID_TACKLE = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "void_tackle"));
+    public static final TagKey<Item> VOID_TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "void_tackle"));
     private static final Logger LOG = LogUtils.getLogger();
 
     public record Bonus(Item fish, float chance, @Nullable String liquid, @Nullable ResourceLocation dimension) {

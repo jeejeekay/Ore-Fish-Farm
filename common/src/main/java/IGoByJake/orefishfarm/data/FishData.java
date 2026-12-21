@@ -102,10 +102,10 @@ public final class FishData {
     private static final Logger LOG = LogUtils.getLogger();
     private static final Gson GSON = new GsonBuilder().create();
 
-    public static final TagKey<Item> TANK_FISH = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "tank_fish"));
-    public static final TagKey<Item> FISH_FOOD = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "fish_food"));
+    public static final TagKey<Item> TANK_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "tank_fish"));
+    public static final TagKey<Item> FISH_FOOD = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "fish_food"));
     /** Fish that live in Pipe Tanks and carry items (species items, e.g. minecraft:cod). */
-    public static final TagKey<Item> HAULING_FISH = ItemTags.create(new ResourceLocation(OreFishFarm.MODID, "hauling_fish"));
+    public static final TagKey<Item> HAULING_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "hauling_fish"));
 
     /** Fish file "haul": this species' multiplier on what it carries (default 1). Read where the files are (server). */
     private static Map<Item, Float> hauls = Map.of();
@@ -152,7 +152,7 @@ public final class FishData {
         public boolean fedBy(ItemStack eating) {
             if (food == null) return true;
             if (eating == null || eating.isEmpty()) return false;
-            if (food.startsWith("#")) return eating.is(net.minecraft.tags.ItemTags.create(new ResourceLocation(food.substring(1))));
+            if (food.startsWith("#")) return eating.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(food.substring(1))));
             return String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(eating.getItem())).equals(food);
         }
     }
@@ -266,7 +266,7 @@ public final class FishData {
         ResourceLocation tag = productTags.get(f.item());
         if (tag == null) return List.of(f.product().copy());
         List<ItemStack> out = new ArrayList<>();
-        net.minecraft.core.registries.BuiltInRegistries.ITEM.getTagOrEmpty(net.minecraft.tags.ItemTags.create(tag))
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getTagOrEmpty(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag))
                 .forEach(h -> out.add(new ItemStack(h.value(), Math.max(1, f.product().getCount()))));
         return out.isEmpty() ? List.of(f.product().copy()) : out;
     }

@@ -214,7 +214,7 @@ public class TankBlock extends BaseEntityBlock {
             // The habitat's bucket is poured in (a lava or void bucket comes back empty); an empty bucket is kept.
             if (!held.is(net.minecraft.world.item.Items.BUCKET)) useUp(player, hand, held);
             if (old.kit() != null && old.kit() != net.minecraft.world.item.Items.BUCKET
-                    && !new ItemStack(old.kit()).hasCraftingRemainingItem()) give(player, new ItemStack(old.kit()));
+                    && IGoByJake.orefishfarm.platform.Platform.get().craftingRemainder(new ItemStack(old.kit())).isEmpty()) give(player, new ItemStack(old.kit()));
             level.playSound(null, pos, h.look().equals("lava") ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1F, 1F);
             player.displayClientMessage(Component.translatable("message.orefishfarm.now_habitat", FishData.habitatName(h.id())), true);
             return InteractionResult.CONSUME;

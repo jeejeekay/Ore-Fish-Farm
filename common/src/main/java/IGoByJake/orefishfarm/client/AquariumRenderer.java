@@ -48,9 +48,9 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
     private static final double MAX_DIST = 32;
     private static final Map<BlockPos, SwimPaths> CACHE = new HashMap<>();
     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> BOTTOM_FEEDERS =
-            net.minecraft.tags.ItemTags.create(new net.minecraft.resources.ResourceLocation("orefishfarm", "bottom_feeders"));
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("orefishfarm", "bottom_feeders"));
     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FAST_SWIMMERS =
-            net.minecraft.tags.ItemTags.create(new net.minecraft.resources.ResourceLocation("orefishfarm", "fast_swimmers"));
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("orefishfarm", "fast_swimmers"));
     static final int NORMAL = SwimPaths.NORMAL, BOTTOM = SwimPaths.BOTTOM, FAST = SwimPaths.FAST;
 
     /** The swim style for the fish in this bucket, from its species' tags. */
