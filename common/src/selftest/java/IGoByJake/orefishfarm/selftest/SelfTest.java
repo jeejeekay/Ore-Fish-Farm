@@ -163,7 +163,7 @@ public final class SelfTest {
                 public ItemStack get() { return carried[0]; }
                 public boolean set(ItemStack s) { carried[0] = s; return true; }
             };
-            boolean took = slot.getItem().overrideOtherStackedOnMe(slot.getItem(), bucket, slot, net.minecraft.world.inventory.ClickAction.PRIMARY, angler, access);
+            boolean took = slot.getItem().getItem().overrideOtherStackedOnMe(slot.getItem(), bucket, slot, net.minecraft.world.inventory.ClickAction.PRIMARY, angler, access);
             check("live fish item picked up by its bucket", took && carried[0].getItem() instanceof FishBucketItem
                     && IGoByJake.orefishfarm.data.FishGenes.has(carried[0]) && FishData.fish(carried[0]) == lf, String.valueOf(carried[0]));
         }
