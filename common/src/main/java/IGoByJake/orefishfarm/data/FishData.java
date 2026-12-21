@@ -581,7 +581,7 @@ public final class FishData {
         loaded = true;
         // JEI may already have built its lists before this arrived (on a server): give it the tank pages now.
         if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("jei")) IGoByJake.orefishfarm.compat.jei.OreFishJei.lateRecipes();
-        if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.rei.OreFishRei.lateRecipes();
+        if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.TankRecipes.callIfPresent("IGoByJake.orefishfarm.compat.rei.OreFishRei", "lateRecipes");
     }
 
     /** The fish a stack is or carries: a plain fish item, a Fish Bucket, or another mod's fish bucket. */

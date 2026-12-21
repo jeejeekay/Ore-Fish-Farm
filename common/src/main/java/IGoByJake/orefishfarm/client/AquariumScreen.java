@@ -149,7 +149,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
-        renderBackground(g);
+        renderBackground(g, mx, my, partial);
         super.render(g, mx, my, partial);
         renderTooltip(g, mx, my);
         int x = mx - this.leftPos, y = my - this.topPos;
@@ -343,7 +343,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             // modelSizeFixes: a vanilla fish's model is longer than its hitbox, so it would overflow the slot.
             int scale = Math.max(4, Math.round(20 * FishLook.modelFix(mob) / big));
             org.joml.Quaternionf q = new org.joml.Quaternionf().rotateZ((float) Math.PI).mul(new org.joml.Quaternionf().rotateY((float) Math.PI / 2));
-            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y + Math.round(mob.getBbHeight() * scale / 2), scale, q, null, living);
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y + Math.round(mob.getBbHeight() * scale / 2), scale, new org.joml.Vector3f(), q, null, living);
         } else {
             g.renderItem(bucket, x - 8, y - 8);
         }
@@ -404,12 +404,12 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    public boolean mouseScrolled(double mx, double my, double delta) {
+    public boolean mouseScrolled(double mx, double my, double scrollX, double delta) {
         if (this.menu.maxRow() > 0) {
             scrollTo(this.menu.row() - (int) Math.signum(delta));
             return true;
         }
-        return super.mouseScrolled(mx, my, delta);
+        return super.mouseScrolled(mx, my, scrollX, delta);
     }
 
     @Override
