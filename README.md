@@ -26,6 +26,6 @@ Minecraft 1.20.4, NeoForge (Fabric for 1.20.4 not made yet). Ore fish you keep i
 
 ## How the code is laid out (since 1.5.0)
 - `common/`: everything that only uses Minecraft itself (code, art, data, and the Blockbench fish shapes in `common/src/main/fishmodels`). Both loader projects build it in through `common/common.gradle`.
-- `neoforge/`: the Gradle project (`gradlew build` makes `build/libs/orefishfarm-neoforge-mc1.20.4-<version>.jar`). Fabric 1.20.4 will be a `fabric/` project made from 1.20.1's. Each holds only what its loader does its own way, behind `platform.Platform` / `platform.ClientPlatform` (registration, networking, inventories and power, the void liquid, loot changes, events, models).
+- `neoforge/`: the Gradle project (`gradlew build` makes `build/libs/orefishfarm-neoforge-mc1.20.4-<version>.jar`). Fabric 1.20.4 will be a `fabric/` project made from 1.20.1's. Each holds only what its loader does its own way, behind `platform.Platform` / `platform.ClientPlatform` (registration, networking, inventories and power, loot changes, events, models).
 - Recipes are read by both loaders: on this branch NeoForge's keys (`"neoforge:conditions"`, `"type": "neoforge:nbt"` with `"item"`/`"tag"`) next to Fabric's (`"fabric:load_conditions"`, `"fabric:type": "fabric:nbt"` with `"base"`/`"nbt"`); `forge:` tags + `c:` tags.
 - `src/selftest` (each loader, plus `common/src/selftest`): checks run on a real dedicated server by the GitHub build (`gradlew runSelftestServer -Pselftest`); never in the jar.
