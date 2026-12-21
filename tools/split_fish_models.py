@@ -1,9 +1,9 @@
-"""Python copy of build.gradle's splitFishModels (for checking without Gradle): splits forge/src/main/fishmodels/<folder>/*.json
+"""Python copy of build.gradle's splitFishModels (for checking without Gradle): splits common/src/main/fishmodels/<folder>/*.json
 into <out>/assets/orefishfarm/models/<folder>/<shape>[_<group>].json and fish_joints.json.
 Usage: python tools/split_fish_models.py <out dir>"""
 import json, os, sys
 out = sys.argv[1]
-SRC = 'forge/src/main/fishmodels'
+SRC = 'common/src/main/fishmodels'
 joints = {}
 def collect(children, acc):
     for c in children:

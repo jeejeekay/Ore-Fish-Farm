@@ -9,7 +9,7 @@ Run from the repo root: python tools/gen_tank_glass.py
 import glob, os
 from PIL import Image
 
-TX = 'forge/src/main/resources/assets/orefishfarm/textures/block'
+TX = 'common/src/main/resources/assets/orefishfarm/textures/block'
 BODY = (222, 243, 252, 30)
 FADE = [(236, 250, 255, 135), (226, 246, 254, 72)]
 

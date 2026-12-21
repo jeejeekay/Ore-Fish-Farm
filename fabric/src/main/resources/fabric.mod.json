@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "contact": {
+    "homepage": "https://github.com/jeejeekay/ore-fish-farm",
+    "sources": "https://github.com/jeejeekay/ore-fish-farm",
+    "issues": "https://github.com/jeejeekay/ore-fish-farm/issues"
+  },
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["IGoByJake.orefishfarm.fabric.OreFishFarmFabric"],
+    "client": ["IGoByJake.orefishfarm.fabric.client.OreFishFarmFabricClient"],
+    "jei_mod_plugin": ["IGoByJake.orefishfarm.compat.jei.OreFishJei"],
+    "rei_client": ["IGoByJake.orefishfarm.compat.rei.OreFishRei"]
+  },
+  "mixins": ["orefishfarm.mixins.json"],
+  "accessWidener": "orefishfarm.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "${minecraft_dep}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "jei": "*",
+    "roughlyenoughitems": "*"
+  }
+}

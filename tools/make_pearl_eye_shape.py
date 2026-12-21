@@ -1,7 +1,7 @@
 """Pearl-eye shape (a barreleye of the void): small dark body, a see-through dome over the head with two upward
 tube eyes inside, wide wing-like pectoral fins held out flat, a small mouth, a forked tail.
 Boxes + fin planes, UVs packed first-fit on a 32x32 texture (1 model unit = 1 uv unit = 2 texels).
-   python tools/make_pearl_eye_shape.py forge/src/main/fishmodels/fish_category/pearl_eye.json  (then: python tools/paint_fish.py pearl_eye)
+   python tools/make_pearl_eye_shape.py common/src/main/fishmodels/fish_category/pearl_eye.json  (then: python tools/paint_fish.py pearl_eye)
 
 The tube eyes come before the dome in the element list: they are drawn first, so the see-through dome is laid over
 them and they show through it (the other way round, the dome would hide them)."""

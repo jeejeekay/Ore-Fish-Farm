@@ -1,0 +1,272 @@
+package IGoByJake.orefishfarm.entity;
+
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.AbstractFish;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+
+/**
+ * A living ore fish. Each fish item has a matching mob with the same id (orefishfarm:ironpaima, ...). It swims
+ * like a cod; scooping it with a water bucket gives you a Fish Bucket, ready for a tank.
+ *
+ * <p>A lava fish (a species with a lava habitat, {@link IGoByJake.orefishfarm.data.FishData#lavaFish}) also lives in
+ * lava: it does not burn, breathes there, swims and finds its way through lava as through water, and is scooped out
+ * with a lava bucket. A void fish ({@link IGoByJake.orefishfarm.data.FishData#voidFish}, the Pearl-eye) does the same
+ * in void liquid, which doesn't hurt it, and is scooped with a Void Bucket. A fish that can't live in water can't be
+ * scooped with a water bucket.
+ */
+public class OreFish extends AbstractFish {
+    public OreFish(EntityType<? extends AbstractFish> type, Level level) {
+        super(type, level);
+        refreshDimensions(); // the type gives the unscaled size; use the fish file's scale from the start
+    }
+
+    /** Fish file "scale": the mob (hitbox and model) is that many times bigger. Tanks fit the mob by its hitbox, so they stay the same. */
+    public float sizeScale() {
+        ItemStack fish = fishItem();
+        return fish.isEmpty() ? 1F : IGoByJake.orefishfarm.data.FishData.scale(fish.getItem());
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+        float s = sizeScale();
+        return s == 1F ? super.getDimensions(pose) : super.getDimensions(pose).scale(s);
+    }
+
+    // ---------------------------------------------------------------- lava and void fish
+
+    private int homeCheckedAt = -1000;
+    private boolean lava, voidFish;
+
+    /** Looks the species' habitats up again every two seconds (fish data can change). */
+    private void checkHome() {
+        if (this.tickCount < 2 || this.tickCount - this.homeCheckedAt >= 40) {
+            this.homeCheckedAt = this.tickCount;
+            ItemStack fish = fishItem();
+            this.lava = !fish.isEmpty() && IGoByJake.orefishfarm.data.FishData.lavaFish(fish.getItem());
+            this.voidFish = !fish.isEmpty() && IGoByJake.orefishfarm.data.FishData.voidFish(fish.getItem());
+        }
+    }
+
+    /** A species with a lava habitat: lives in lava as in water, doesn't burn. */
+    public boolean lavaFish() {
+        checkHome();
+        return this.lava;
+    }
+
+    /** A species with a void habitat: lives in void liquid as in water, isn't hurt by it. */
+    public boolean voidFish() {
+        checkHome();
+        return this.voidFish;
+    }
+
+    /** Whether it can live in this liquid: water always, lava if a lava fish, void liquid if a void fish. */
+    public boolean livesIn(net.minecraft.world.level.material.FluidState fluid) {
+        if (fluid.isEmpty()) return false;
+        if (fluid.is(net.minecraft.tags.FluidTags.WATER)) return true;
+        if (fluid.is(net.minecraft.tags.FluidTags.LAVA)) return lavaFish();
+        return voidFish() && IGoByJake.orefishfarm.voidliquid.VoidLiquid.isVoid(fluid);
+    }
+
+    /** In a liquid of its own other than water (lava for a lava fish, void liquid for a void fish); water wins where both touch it. */
+    private boolean inHomeLiquid() {
+        if (isInWater()) return false;
+        return isInLava() && lavaFish() || voidFish() && IGoByJake.orefishfarm.voidliquid.VoidLiquid.isIn(this);
+    }
+
+    /** In a liquid it swims in: water, lava for a lava fish, void liquid for a void fish. */
+    public boolean swimming() {
+        return isInWater() || inHomeLiquid();
+    }
+
+    @Override
+    public boolean fireImmune() {
+        return super.fireImmune() || lavaFish();
+    }
+
+    /** Its own liquid (lava, void liquid) is as good as water to it: no drowning in it. */
+    @Override
+    protected void handleAirSupply(int air) {
+        if (isAlive() && inHomeLiquid()) setAirSupply(getMaxAirSupply());
+        else super.handleAirSupply(air);
+    }
+
+    /** Swims through its own liquid the way a fish swims through water (vanilla's fish travel, minus the slow sinking). */
+    @Override
+    public void travel(net.minecraft.world.phys.Vec3 input) {
+        if (isEffectiveAi() && inHomeLiquid()) {
+            moveRelative(0.01F, input);
+            move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            setDeltaMovement(getDeltaMovement().scale(0.9D));
+        } else super.travel(input);
+    }
+
+    @Override
+    public void aiStep() {
+        if (inHomeLiquid()) setOnGround(false); // resting on the floor of its own liquid is not being stranded: no flopping
+        super.aiStep();
+    }
+
+    @Override
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+        return new HomeSwimNavigation(this, level);
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        this.goalSelector.addGoal(3, new HomeSwimGoal(this));
+    }
+
+    /** Vanilla's swimming paths, with its own liquid (lava, void liquid) counting as water. */
+    private static class HomeSwimNavigation extends net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation {
+        HomeSwimNavigation(net.minecraft.world.entity.Mob mob, Level level) {
+            super(mob, level);
+        }
+
+        @Override
+        protected net.minecraft.world.level.pathfinder.PathFinder createPathFinder(int maxNodes) {
+            this.nodeEvaluator = new net.minecraft.world.level.pathfinder.SwimNodeEvaluator(false) {
+                @Override
+                public net.minecraft.world.level.pathfinder.BlockPathTypes getBlockPathType(net.minecraft.world.level.BlockGetter level, int x, int y, int z, net.minecraft.world.entity.Mob mob) {
+                    if (!(mob instanceof OreFish fish) || !fish.lavaFish() && !fish.voidFish()) return super.getBlockPathType(level, x, y, z, mob);
+                    net.minecraft.core.BlockPos.MutableBlockPos pos = new net.minecraft.core.BlockPos.MutableBlockPos();
+                    for (int i = x; i < x + this.entityWidth; i++) {
+                        for (int j = y; j < y + this.entityHeight; j++) {
+                            for (int k = z; k < z + this.entityDepth; k++) {
+                                net.minecraft.world.level.material.FluidState fluid = level.getFluidState(pos.set(i, j, k));
+                                if (!fish.livesIn(fluid))
+                                    return net.minecraft.world.level.pathfinder.BlockPathTypes.BLOCKED;
+                            }
+                        }
+                    }
+                    return net.minecraft.world.level.pathfinder.BlockPathTypes.WATER;
+                }
+            };
+            return new net.minecraft.world.level.pathfinder.PathFinder(this.nodeEvaluator, maxNodes);
+        }
+    }
+
+    /** Picks somewhere in its own liquid to swim to (vanilla's random swimming only looks for water). */
+    private static class HomeSwimGoal extends net.minecraft.world.entity.ai.goal.RandomSwimmingGoal {
+        private final OreFish fish;
+
+        HomeSwimGoal(OreFish fish) {
+            super(fish, 1.0D, 40);
+            this.fish = fish;
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.fish.inHomeLiquid() && super.canUse();
+        }
+
+        @Override
+        @org.jetbrains.annotations.Nullable
+        protected net.minecraft.world.phys.Vec3 getPosition() {
+            net.minecraft.core.BlockPos at = this.fish.blockPosition();
+            net.minecraft.util.RandomSource random = this.fish.getRandom();
+            for (int i = 0; i < 12; i++) {
+                net.minecraft.core.BlockPos to = at.offset(random.nextInt(21) - 10, random.nextInt(9) - 4, random.nextInt(21) - 10);
+                if (this.fish.livesIn(this.fish.level().getFluidState(to))) return net.minecraft.world.phys.Vec3.atCenterOf(to);
+            }
+            return null;
+        }
+    }
+
+    /**
+     * Scooped with the bucket of another habitat it can live in (a lava bucket for a lava fish): a Fish Bucket in
+     * that liquid. A water bucket is vanilla's fish bucketing.
+     */
+    @Override
+    protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        ItemStack fish = fishItem();
+        if (isAlive() && !fish.isEmpty() && held.is(Items.WATER_BUCKET)
+                && IGoByJake.orefishfarm.data.FishData.scoopHabitat(fish, held) == null)
+            return net.minecraft.world.InteractionResult.PASS; // not a water fish (a void-only Pearl-eye): needs its own bucket
+        if (isAlive() && !fish.isEmpty() && !held.is(Items.WATER_BUCKET)) {
+            net.minecraft.resources.ResourceLocation into = IGoByJake.orefishfarm.data.FishData.scoopHabitat(fish, held);
+            if (into != null) {
+                playSound(getPickupSound(), 1.0F, 1.0F);
+                ItemStack bucket = getBucketItemStack();
+                saveToBucketTag(bucket);
+                IGoByJake.orefishfarm.FishBucketItem.setHabitat(bucket, into);
+                player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(held, player, bucket, false));
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.CriteriaTriggers.FILLED_BUCKET.trigger(sp, bucket);
+                discard();
+                return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+            }
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    @Override
+    public void tick() {
+        // Fish data (and so the scale) can arrive after the mob was made, or change on /reload.
+        if (this.tickCount % 40 == 1 && Math.abs(getBbWidth() - getType().getWidth() * sizeScale()) > 1.0E-3) refreshDimensions();
+        super.tick();
+    }
+
+    /** The fish item with this mob's id. */
+    public ItemStack fishItem() {
+        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()));
+        return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
+    }
+
+    /** Scooped with a water bucket (vanilla's fish bucketing): a Fish Bucket of this species, with the mob's data. */
+    @Override
+    public ItemStack getBucketItemStack() {
+        ItemStack fish = fishItem();
+        return fish.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET) : IGoByJake.orefishfarm.FishBucketItem.of(fish.getItem());
+    }
+
+    /** Stats and genes carried by a fish let out of a bucket, so scooping it again keeps them. */
+    @org.jetbrains.annotations.Nullable private net.minecraft.nbt.CompoundTag genes;
+
+    /** Scooped: the bucket gets the fish's stats and genes (rolled now if it never had any). */
+    @Override
+    public void saveToBucketTag(ItemStack bucket) {
+        super.saveToBucketTag(bucket);
+        if (this.genes != null) bucket.getOrCreateTag().put(IGoByJake.orefishfarm.data.FishGenes.KEY, this.genes.copy());
+        IGoByJake.orefishfarm.data.FishGenes.ensure(bucket, getRandom());
+    }
+
+    @Override
+    public void loadFromBucketTag(net.minecraft.nbt.CompoundTag tag) {
+        super.loadFromBucketTag(tag);
+        if (tag.contains(IGoByJake.orefishfarm.data.FishGenes.KEY)) this.genes = tag.getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY).copy();
+    }
+
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (this.genes != null) tag.put(IGoByJake.orefishfarm.data.FishGenes.KEY, this.genes);
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains(IGoByJake.orefishfarm.data.FishGenes.KEY)) this.genes = tag.getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY);
+    }
+
+    @Override
+    protected SoundEvent getFlopSound() {
+        return SoundEvents.COD_FLOP;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.COD_DEATH;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.COD_HURT;
+    }
+}

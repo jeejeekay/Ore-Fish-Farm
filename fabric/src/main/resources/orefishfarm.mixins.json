@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "IGoByJake.orefishfarm.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "orefishfarm-fabric-refmap.json",
+  "mixins": [
+    "FishingHookMixin",
+    "LivingEntityMixin",
+    "LootTableMixin",
+    "ServerLevelMixin"
+  ],
+  "client": [
+    "GuiGraphicsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

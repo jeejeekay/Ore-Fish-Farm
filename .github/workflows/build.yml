@@ -1,8 +1,8 @@
 # Builds this branch's jars on every push. Results: GitHub repo -> "Actions" tab, and the branch
 # "ci-out/<this branch>-<loader>" (build log + the jar).
 #
-# One job per loader project on this branch (forge/ or neoforge/, and fabric/ once it exists), each on the Java of
-# this Minecraft version.
+# One job per loader project on this branch (forge/ or neoforge/, and fabric/), each on the Java of this Minecraft
+# version, after a quick check that common/ holds no loader code and both loaders carry the same mod version.
 name: build
 
 on:
@@ -14,7 +14,22 @@ permissions:
   contents: write   # only to push the results branch
 
 jobs:
+  check:
+    name: shared code check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: common/ uses Minecraft only; one mod version
+        run: |
+          if grep -rnE "net\.minecraftforge|net\.neoforged|net\.fabricmc" common/src/main/java; then
+            echo "::error::loader classes in common/ (they belong in the loader's own project)"; exit 1
+          fi
+          versions=$(grep -h '^mod_version=' */gradle.properties | sort -u)
+          echo "$versions"
+          [ "$(echo "$versions" | wc -l)" = "1" ] || { echo "::error::the loaders' mod_version differ"; exit 1; }
+
   build:
+    needs: check
     name: ${{ matrix.loader }} 1.20.1
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -23,6 +38,7 @@ jobs:
       matrix:
         include:
           - { loader: forge, java: "17" }
+          - { loader: fabric, java: "17" }
     defaults:
       run:
         working-directory: ${{ matrix.loader }}
@@ -47,6 +63,9 @@ jobs:
         run: |
           chmod +x gradlew
           bash ../.github/scripts/gradle-run.sh build build
+
+      - name: Self-test on a dedicated server
+        run: bash ../.github/scripts/selftest.sh
 
       - name: Keep the jar
         if: always()

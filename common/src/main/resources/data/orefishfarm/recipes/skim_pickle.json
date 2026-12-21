@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "GPG",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "G": [
+      {
+        "tag": "forge:nuggets/gold"
+      },
+      {
+        "tag": "c:gold_nuggets"
+      }
+    ],
+    "P": {
+      "item": "minecraft:sea_pickle"
+    }
+  },
+  "result": {
+    "item": "orefishfarm:skim_pickle"
+  }
+}
