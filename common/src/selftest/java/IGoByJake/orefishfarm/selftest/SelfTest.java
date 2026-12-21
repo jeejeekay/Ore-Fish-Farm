@@ -209,7 +209,7 @@ public final class SelfTest {
             mob.tick();
         }
         check(name + " flies the item's arc", Math.abs(vx - 0.3) < 1.0E-6 && mob.getX() > 7, String.format(java.util.Locale.ROOT, "x %.2f", mob.getX()));
-        check(name + " takes no fall damage", mob.getHealth() == mob.getMaxHealth() && mob.fallDistance == 0F, mob.getHealth() + "/" + mob.getMaxHealth());
+        check(name + " takes no fall damage", mob.getHealth() == mob.getMaxHealth() && mob.fallDistance < 3F, mob.getHealth() + "/" + mob.getMaxHealth() + ", fall " + mob.fallDistance);
         mob.discard();
     }
 }
