@@ -26,6 +26,6 @@ Minecraft 1.20.1, Forge and Fabric. Ore fish you keep in tanks.
 
 ## How the code is laid out (since 1.5.0)
 - `common/`: everything that only uses Minecraft itself (code, art, data, and the Blockbench fish shapes in `common/src/main/fishmodels`). Both loader projects build it in through `common/common.gradle`.
-- `forge/` and `fabric/`: one Gradle project each (`gradlew build` makes `build/libs/orefishfarm-<loader>-mc1.20.1-<version>.jar`). Each holds only what its loader does its own way, behind `platform.Platform` / `platform.ClientPlatform` (registration, networking, inventories and power, the void liquid, loot changes, events, models).
+- `forge/` and `fabric/`: one Gradle project each (`gradlew build` makes `build/libs/orefishfarm-<loader>-mc1.20.1-<version>.jar`). Each holds only what its loader does its own way, behind `platform.Platform` / `platform.ClientPlatform` (registration, networking, inventories and power, loot changes, events, models).
 - Recipes are read by both loaders: keep Forge's keys and add Fabric's next to them (`"conditions"` + `"fabric:load_conditions"`, `forge:partial_nbt` + `"fabric:type": "fabric:nbt"` with `"base"`, `forge:` tags + `c:` tags).
 - `src/selftest` (each loader, plus `common/src/selftest`): checks run on a real dedicated server by the GitHub build (`gradlew runSelftestServer -Pselftest`); never in the jar.
