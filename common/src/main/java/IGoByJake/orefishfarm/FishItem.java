@@ -44,7 +44,7 @@ public class FishItem extends Item {
     }
 
     /** The Fish Bucket a live fish and a bucket of its liquid make: one fish, with its stats and genes. */
-    private static ItemStack bucketUp(ItemStack fish, ResourceLocation home) {
+    public static ItemStack bucketUp(ItemStack fish, ResourceLocation home) {
         ItemStack out = FishData.bucketOf(FishData.fish(fish));
         FishGenes.copyData(fish, out);
         FishBucketItem.setHabitat(out, home);

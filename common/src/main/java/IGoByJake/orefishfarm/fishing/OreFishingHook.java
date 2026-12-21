@@ -306,6 +306,11 @@ public class OreFishingHook extends FishingHook {
             CriteriaTriggers.FISHING_ROD_HOOKED.trigger((ServerPlayer) player, rod, this, loot);
             for (ItemStack stack : loot) {
                 if (stack.is(ItemTags.FISHES)) player.awardStat(Stats.FISH_CAUGHT, 1);
+                // Caught alive without a bucket: the fish itself flies out of the lava or void to the angler.
+                if (LiveCatch.marked(stack) && LiveCatch.fling(level, stack, this.position(), LiveCatch.arc(this.position(), player))) {
+                    level.addFreshEntity(new ExperienceOrb(level, player.getX(), player.getY() + 0.5D, player.getZ() + 0.5D, this.random.nextInt(6) + 1));
+                    continue;
+                }
                 if (!player.getInventory().add(stack)) {
                     ItemEntity drop = new ItemEntity(level, player.getX(), player.getY() + 0.5, player.getZ(), stack);
                     drop.setNoPickUpDelay();

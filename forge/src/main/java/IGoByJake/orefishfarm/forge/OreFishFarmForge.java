@@ -61,6 +61,10 @@ public class OreFishFarmForge {
         bus.addListener((AddReloadListenerEvent e) -> FishData.reloadListeners((id, listener) -> e.addListener(listener)));
         bus.addListener((OnDatapackSyncEvent e) -> Network.datapackSync(e.getPlayerList().getServer(), e.getPlayer()));
         bus.addListener((EntityJoinLevelEvent e) -> {
+            if (IGoByJake.orefishfarm.fishing.LiveCatch.replaceItem(e.getEntity())) {
+                e.setCanceled(true);
+                return;
+            }
             var hook = FishingEvents.replaceHook(e.getEntity());
             if (hook != null) {
                 e.setCanceled(true);

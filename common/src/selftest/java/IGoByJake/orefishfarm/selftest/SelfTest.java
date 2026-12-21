@@ -166,6 +166,20 @@ public final class SelfTest {
             boolean took = slot.getItem().getItem().overrideOtherStackedOnMe(slot.getItem(), bucket, slot, net.minecraft.world.inventory.ClickAction.PRIMARY, angler, access);
             check("live fish item picked up by its bucket", took && carried[0].getItem() instanceof FishBucketItem
                     && IGoByJake.orefishfarm.data.FishGenes.has(carried[0]) && FishData.fish(carried[0]) == lf, String.valueOf(carried[0]));
+            // Thrown out of the water it is the fish itself, flying like the item, with no fall damage.
+            ItemStack thrown = liveItem.copy();
+            thrown.setCount(1);
+            IGoByJake.orefishfarm.fishing.LiveCatch.mark(thrown);
+            net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(level, 2.5, level.getMinBuildHeight() + 100, 2.5, thrown);
+            drop.setDeltaMovement(0.3, 0.4, 0);
+            int before = level.getEntitiesOfClass(IGoByJake.orefishfarm.entity.OreFish.class, new net.minecraft.world.phys.AABB(-10, level.getMinBuildHeight(), -10, 15, level.getMaxBuildHeight(), 15)).size();
+            level.addFreshEntity(drop);
+            var flying = level.getEntitiesOfClass(IGoByJake.orefishfarm.entity.OreFish.class, new net.minecraft.world.phys.AABB(-10, level.getMinBuildHeight(), -10, 15, level.getMaxBuildHeight(), 15));
+            IGoByJake.orefishfarm.entity.OreFish mob = flying.stream().filter(IGoByJake.orefishfarm.entity.OreFish::flying).findFirst().orElse(null);
+            check("caught fish flies out as the mob", flying.size() > before && mob != null && mob.getDeltaMovement().x > 0.2, flying.size() + " fish mobs");
+            check("flying fish takes no fall damage", mob != null && !mob.causeFallDamage(50F, 1F, level.damageSources().fall()), "");
+            if (mob != null) mob.discard();
+
         }
         for (int i = 0; i < 9; i++) angler.getInventory().setItem(9 + i, new ItemStack(Items.WATER_BUCKET));
         int alive = 0;

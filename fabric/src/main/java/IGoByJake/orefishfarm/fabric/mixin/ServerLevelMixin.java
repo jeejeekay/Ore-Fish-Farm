@@ -16,4 +16,10 @@ public abstract class ServerLevelMixin {
         var hook = FishingEvents.replaceHook(entity);
         if (hook != null) cir.setReturnValue(((ServerLevel) (Object) this).addFreshEntity(hook));
     }
+
+    /** A fish caught alive flies to the angler as the mob, not the item (Forge: EntityJoinLevelEvent). */
+    @Inject(method = "addFreshEntity", at = @At("HEAD"), cancellable = true)
+    private void orefishfarm$liveCatch(Entity entity, CallbackInfoReturnable<Boolean> cir) {
+        if (IGoByJake.orefishfarm.fishing.LiveCatch.replaceItem(entity)) cir.setReturnValue(true);
+    }
 }
