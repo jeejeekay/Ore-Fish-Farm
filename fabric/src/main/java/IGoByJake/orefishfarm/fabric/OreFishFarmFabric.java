@@ -33,7 +33,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
-/** Jake's Ore Fish Farm on Fabric: registers everything through {@link OreFishFarm#init()} and hooks Fabric's events up. */
+/** Ore Fish Farming and Pipes on Fabric: registers everything through {@link OreFishFarm#init()} and hooks Fabric's events up. */
 public class OreFishFarmFabric implements ModInitializer {
     private static boolean createHooked;
 

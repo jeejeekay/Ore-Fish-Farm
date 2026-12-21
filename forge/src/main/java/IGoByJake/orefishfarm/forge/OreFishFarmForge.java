@@ -32,7 +32,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
- * Jake's Ore Fish Farm on Forge: registers everything through {@link OreFishFarm#init()} and hooks Forge's events up
+ * Ore Fish Farming and Pipes on Forge: registers everything through {@link OreFishFarm#init()} and hooks Forge's events up
  * to the shared handlers.
  */
 @Mod(OreFishFarm.MODID)

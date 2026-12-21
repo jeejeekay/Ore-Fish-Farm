@@ -1,7 +1,7 @@
 package IGoByJake.orefishfarm;
 
 /**
- * Jake's Ore Fish Farm: ore fish you keep in tanks. Fish in a Fish Tank eat fish food and, every bite, may drop
+ * Ore Fish Farming and Pipes: ore fish you keep in tanks. Fish in a Fish Tank eat fish food and, every bite, may drop
  * their product (scales, teeth). With breeding on, pairs sometimes make a new fish. Power fish (the Cuprum Eel)
  * can run a tank in power mode and make energy. Each live fish has stats and genes (see FishGenes). Fish,
  * foods, crossbreeds and gene colours are datapack files (see FishData).

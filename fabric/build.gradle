@@ -8,7 +8,7 @@ group = mod_group_id
 
 // The jar is named orefishfarm-fabric-mc<Minecraft versions>-<mod version>.jar, the scheme the upload script reads
 base {
-    archivesName = "${mod_id}-fabric-mc${mc_label}"
+    archivesName = "${jar_name}-fabric-mc${mc_label}"
 }
 
 // src/selftest (+ ../common/src/selftest): checks the jar on a real dedicated server (gradlew runSelftestServer, see
