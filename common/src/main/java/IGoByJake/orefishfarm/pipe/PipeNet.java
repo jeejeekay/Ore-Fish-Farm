@@ -414,12 +414,16 @@ public final class PipeNet {
         long[] shown = path;
         if (f.inside != NONE && path.length > 0) shown = prepend(f.inside, shown);
         long block = into == null ? NONE : into.blockAt(to);
-        if (block != NONE && path.length > 0) shown = append(shown, block);
+        // Already inside the inventory this leg goes into (it just delivered there and the next job starts there):
+        // it stays put instead of swimming out into the pipe and straight back in.
+        boolean stay = block != NONE && block == f.inside && to == f.at;
+        if (stay) shown = new long[] {block};
+        else if (block != NONE && path.length > 0) shown = append(shown, block);
         f.inside = block;
         double speed = Config.PIPE_SWIM_SPEED.get();
         FishData.Fish d = FishData.fish(f.bucket);
         if (d != null && new ItemStack(d.item()).is(FAST_SWIMMERS)) speed *= 1.5;
-        int ticks = Math.max(4, (int) Math.round((shown.length - 1) * 20 / speed));
+        int ticks = stay ? 1 : Math.max(4, (int) Math.round((shown.length - 1) * 20 / speed));
         f.state = state;
         f.from = f.at;
         f.at = to;
