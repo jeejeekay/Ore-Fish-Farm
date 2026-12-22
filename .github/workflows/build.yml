@@ -66,6 +66,9 @@ jobs:
       - name: Self-test on a dedicated server
         run: bash ../.github/scripts/selftest.sh
 
+      - name: Pictures from a real client
+        run: bash ../.github/scripts/demo.sh
+
       - name: Keep the jar
         if: always()
         run: |
