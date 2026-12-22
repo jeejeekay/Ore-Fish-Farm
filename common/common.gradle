@@ -16,6 +16,8 @@ def fishModelsOut = layout.buildDirectory.dir('generated/fishmodels')
 tasks.register('splitFishModels') {
     def srcDir = new File(commonDir, 'fishmodels')
     inputs.dir(srcDir)
+    def neoForge = projectDir.name == 'neoforge'
+    inputs.property('neoForge', neoForge)
     outputs.dir(fishModelsOut)
     doLast {
         def out = fishModelsOut.get().asFile
@@ -48,7 +50,9 @@ tasks.register('splitFishModels') {
                     def outName = name == 'body' ? shape : "${shape}_${name}"
                     def file = new File(out, "assets/orefishfarm/models/${folder.name}/${outName}.json")
                     file.parentFile.mkdirs()
-                    file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model))
+                    def text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model))
+                    // The glow setting (Red Lampfish) is written with Forge's key; NeoForge refuses that one and wants its own.
+                    file.text = neoForge ? text.replace('"forge_data"', '"neoforge_data"') : text
                 }
                 def j = new LinkedHashMap()
                 if (pieces['body']?.origin) j.body = pieces['body'].origin
