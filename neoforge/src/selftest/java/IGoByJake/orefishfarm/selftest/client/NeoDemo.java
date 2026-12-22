@@ -98,6 +98,7 @@ public final class NeoDemo {
             case 240 -> shot(mc, "03_lava_void_power_tanks");
             case 245 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, 0F, 25F));
             case 280 -> shot(mc, "04_pipes");
+            case 283 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 6.5, 0F, 10F));
             case 285 -> run.accept((l, p) -> {
                 if (l.getBlockEntity(TANK) instanceof TankBlockEntity b) {
                     TankBlockEntity c = b.controllerOrSelf();
@@ -119,8 +120,12 @@ public final class NeoDemo {
                     if (!at(m, m.commands.get(0).to(), CHEST_B)) edit(mc, PipePackets.TO, 0, 1, ItemStack.EMPTY);
                 }
             }
+            case 380 -> edit(mc, PipePackets.TOGGLE, 0, 0, ItemStack.EMPTY); // new commands start off
             case 400 -> shot(mc, "06_pipe_screen");
-            case 405 -> mc.player.closeContainer();
+            case 405 -> {
+                mc.player.closeContainer();
+                run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, 0F, 25F));
+            }
             case 430 -> shot(mc, "07_pipes_hauling");
             case 435 -> {
                 run.accept((l, p) -> p.setGameMode(GameType.SURVIVAL));
@@ -230,6 +235,7 @@ public final class NeoDemo {
 
     private static void shot(Minecraft mc, String name) {
         Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), c -> {});
+        if (name.contains("screen")) LINES.add((mc.screen != null ? "PASS " : "FAIL ") + name + " is open");
         LINES.add("shot " + name + " screen " + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()));
     }
 

@@ -197,6 +197,8 @@ public final class SelfTest {
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
 
+        lavaCheck(server, level, angler);
+
         // tackle on a rod: its wear stays with it through a save
         ItemStack rod = new ItemStack(Items.FISHING_ROD), piece = new ItemStack(Registry.SQUID_SPINNER.get());
         piece.setDamageValue(5);
@@ -211,6 +213,50 @@ public final class SelfTest {
         check("config read", IGoByJake.orefishfarm.Config.GROWTH_TICKS.get() > 0, String.valueOf(IGoByJake.orefishfarm.Config.GROWTH_TICKS.get()));
         ResourceLocation tag = OreFishFarm.id("tank_fish");
         check("tank_fish tag", BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag)).isPresent(), "");
+    }
+
+    /** Lava tackle: the cast bobber is swapped for ours, floats in lava, gets a bite and brings up the lava table's catch. */
+    private static void lavaCheck(MinecraftServer server, ServerLevel level, ServerPlayer angler) {
+        int y = level.getMinBuildHeight() + 60;
+        for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) {
+            level.setBlock(new BlockPos(x, y - 1, z), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(new BlockPos(x, y, z), (x % 4 == 0 || z % 4 == 0 ? Blocks.STONE : Blocks.LAVA).defaultBlockState(), 2);
+        }
+        ItemStack rod = new ItemStack(Items.FISHING_ROD);
+        IGoByJake.orefishfarm.tackle.Tackle.set(rod, new ItemStack(Registry.OBSIDIAN_SINKER.get()));
+        angler.getInventory().clearContent();
+        angler.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rod);
+        angler.setPos(2.5, y + 2, 0.5);
+        FishingHook cast = new FishingHook(angler, level, 0, 0);
+        cast.setPos(2.5, y + 1.5, 2.5);
+        cast.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        level.addFreshEntity(cast);
+        FishingHook ours = angler.fishing;
+        check("lava tackle casts our bobber", ours instanceof IGoByJake.orefishfarm.fishing.OreFishingHook, String.valueOf(ours));
+        if (!(ours instanceof IGoByJake.orefishfarm.fishing.OreFishingHook)) return;
+        int bite = -1;
+        try {
+            var nibble = IGoByJake.orefishfarm.fishing.OreFishingHook.class.getDeclaredField("nibble");
+            nibble.setAccessible(true);
+            for (int t = 0; t < 1500 && bite < 0 && !ours.isRemoved(); t++) {
+                ours.tick();
+                if (nibble.getInt(ours) > 0) bite = t;
+            }
+        } catch (ReflectiveOperationException e) {
+            check("bobber's bite field", false, e.toString());
+        }
+        check("something bites in lava", bite >= 0, bite + " ticks");
+        var near = new net.minecraft.world.phys.AABB(-20, y - 20, -20, 25, y + 60, 25);
+        int before = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, near).size();
+        int damage = ours.retrieve(rod);
+        boolean inBag = false;
+        for (int i = 0; i < angler.getInventory().getContainerSize(); i++) {
+            ItemStack s = angler.getInventory().getItem(i);
+            inBag |= !s.isEmpty() && !s.is(Items.FISHING_ROD);
+        }
+        var fish = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, near);
+        check("lava catch reaches the angler", damage == 1 && (inBag || fish.size() > before), "in the inventory: " + inBag + ", flying: " + (fish.size() - before));
+        fish.forEach(Entity::discard);
     }
 
     /** A marked catch's item entity becomes its fish mob, is lobbed high to where the item was going and lands unhurt. */
