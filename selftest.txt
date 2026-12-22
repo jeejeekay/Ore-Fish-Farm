@@ -1,0 +1,63 @@
+PASS loader neoforge
+PASS item orefishfarm:ironpaima
+PASS item orefishfarm:glass_eel
+PASS item orefishfarm:fish_bucket
+PASS item orefishfarm:fish_tank
+PASS item orefishfarm:pipe_tank
+PASS item orefishfarm:void_bucket
+PASS no void liquid
+PASS void bucket holds no liquid
+PASS creative tab
+PASS fish files loaded (12 fish)
+PASS config file
+PASS recipe orefishfarm:raw/ironpaima
+PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+PASS recipe orefishfarm:squid_spinner
+PASS recipe orefishfarm:iron_ingot_from_nuggets
+PASS recipe orefishfarm:pipe_tank
+PASS fish bucket ingredient matches its fish
+PASS fish bucket ingredient refuses other fish
+PASS fish mob
+PASS data fish mob (NeoDataFish)
+PASS fish tank block entity (NeoTankBlockEntity)
+PASS fish tank block entity is the loader's
+PASS fish bucket item is the loader's (NeoFishBucketItem)
+PASS fish tank inventory (17 slots)
+PASS fish tank takes a live fish (orefishfarm:red_lampfish)
+PASS tank item capability
+PASS void habitat's bucket
+PASS our fish in ordinary fishing (244 in 3000 catches)
+PASS fish caught alive without a bucket (to fly out as mobs) (2582 marked)
+PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+PASS ore fish keeps the stats it was caught with when scooped
+PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+PASS ore fish takes no fall damage (3.0/3.0, fall 0.76)
+PASS caught alive in a water bucket
+PASS cod caught alive flies out as the mob (minecraft:cod)
+PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+PASS cod takes no fall damage (3.0/3.0, fall 0.76)
+PASS salmon caught alive flies out as the mob (minecraft:salmon)
+PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+PASS salmon takes no fall damage (3.0/3.0, fall 0.76)
+PASS tank placed again for the baby checks
+PASS changing a fish leaves its copies alone
+PASS tank refuses a plain fish item from outside
+PASS newborn fish item sits in the tank
+PASS newborn out of the tank by click (1 minecraft:cod)
+PASS newborn out of the tank by shift-click (1 minecraft:cod)
+PASS newborn out of the tank by number key (1 minecraft:cod)
+PASS newborn out of the tank by drop (1 minecraft:cod)
+PASS newborn out of the tank by bucket (1 minecraft:cod_bucket)
+PASS pipe takes a newborn out as a plain fish item ({})
+PASS bucket of cod filter matches any bucket of cod
+PASS raw cod filter doesn't match a bucket of cod
+PASS tank keeps its fish and their stats through a save
+PASS pipe takes a bucketed fish out with its stats (1 minecraft:cod_bucket)
+PASS lava tackle casts our bobber (OreFishingHook['Bobber'/13, l='ServerLevel[world]', x=2.50, y=-2.50, z=2.50])
+PASS something bites in lava (666 ticks)
+PASS lava catch reaches the angler (in the inventory: true, flying: 0)
+PASS tackle stays on the rod through a save (1 orefishfarm:squid_spinner)
+PASS tackle comes off the rod clean ({})
+PASS config read (400)
+PASS tank_fish tag
+RESULT PASS

@@ -1,0 +1,67 @@
+74:		Ore Fish Farming and Pipes 1.8.0 (orefishfarm)
+76:[21:45:42] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+89:[21:45:50] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+93:[21:45:51] [main/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+112:[selftest] PASS loader neoforge
+113:[selftest] PASS item orefishfarm:ironpaima
+114:[selftest] PASS item orefishfarm:glass_eel
+115:[selftest] PASS item orefishfarm:fish_bucket
+116:[selftest] PASS item orefishfarm:fish_tank
+117:[selftest] PASS item orefishfarm:pipe_tank
+118:[selftest] PASS item orefishfarm:void_bucket
+119:[selftest] PASS no void liquid
+120:[selftest] PASS void bucket holds no liquid
+121:[selftest] PASS creative tab
+122:[selftest] PASS fish files loaded (12 fish)
+123:[selftest] PASS config file
+124:[selftest] PASS recipe orefishfarm:raw/ironpaima
+125:[selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+126:[selftest] PASS recipe orefishfarm:squid_spinner
+127:[selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+128:[selftest] PASS recipe orefishfarm:pipe_tank
+129:[selftest] PASS fish bucket ingredient matches its fish
+130:[selftest] PASS fish bucket ingredient refuses other fish
+131:[selftest] PASS fish mob
+132:[selftest] PASS data fish mob (NeoDataFish)
+133:[selftest] PASS fish tank block entity (NeoTankBlockEntity)
+134:[selftest] PASS fish tank block entity is the loader's
+135:[selftest] PASS fish bucket item is the loader's (NeoFishBucketItem)
+136:[selftest] PASS fish tank inventory (17 slots)
+137:[selftest] PASS fish tank takes a live fish (orefishfarm:red_lampfish)
+138:[selftest] PASS tank item capability
+139:[selftest] PASS void habitat's bucket
+140:[selftest] PASS our fish in ordinary fishing (244 in 3000 catches)
+141:[selftest] PASS fish caught alive without a bucket (to fly out as mobs) (2582 marked)
+142:[selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+143:[selftest] PASS ore fish keeps the stats it was caught with when scooped
+144:[selftest] PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+145:[selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.76)
+146:[selftest] PASS caught alive in a water bucket
+147:[selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+148:[selftest] PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+149:[selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.76)
+150:[selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+151:[selftest] PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+152:[selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.76)
+153:[selftest] PASS tank placed again for the baby checks
+154:[selftest] PASS changing a fish leaves its copies alone
+155:[selftest] PASS tank refuses a plain fish item from outside
+156:[selftest] PASS newborn fish item sits in the tank
+157:[selftest] PASS newborn out of the tank by click (1 minecraft:cod)
+158:[selftest] PASS newborn out of the tank by shift-click (1 minecraft:cod)
+159:[selftest] PASS newborn out of the tank by number key (1 minecraft:cod)
+160:[selftest] PASS newborn out of the tank by drop (1 minecraft:cod)
+161:[selftest] PASS newborn out of the tank by bucket (1 minecraft:cod_bucket)
+162:[selftest] PASS pipe takes a newborn out as a plain fish item ({})
+163:[selftest] PASS bucket of cod filter matches any bucket of cod
+164:[selftest] PASS raw cod filter doesn't match a bucket of cod
+165:[selftest] PASS tank keeps its fish and their stats through a save
+166:[selftest] PASS pipe takes a bucketed fish out with its stats (1 minecraft:cod_bucket)
+167:[selftest] PASS lava tackle casts our bobber (OreFishingHook['Bobber'/13, l='ServerLevel[world]', x=2.50, y=-2.50, z=2.50])
+168:[selftest] PASS something bites in lava (666 ticks)
+169:[selftest] PASS lava catch reaches the angler (in the inventory: true, flying: 0)
+170:[selftest] PASS tackle stays on the rod through a save (1 orefishfarm:squid_spinner)
+171:[selftest] PASS tackle comes off the rod clean ({})
+172:[selftest] PASS config read (400)
+173:[selftest] PASS tank_fish tag
+174:[selftest] RESULT PASS
