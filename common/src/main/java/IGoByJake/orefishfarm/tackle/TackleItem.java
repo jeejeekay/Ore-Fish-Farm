@@ -36,7 +36,6 @@ public class TackleItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tips, TooltipFlag flag) {
-        tips.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
-        tips.add(Component.translatable("item.orefishfarm.tackle.how").withStyle(ChatFormatting.DARK_GRAY));
+        tips.add(Component.translatable("item.orefishfarm.tackle.how").withStyle(ChatFormatting.GRAY));
     }
 }

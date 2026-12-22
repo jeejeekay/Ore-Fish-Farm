@@ -33,7 +33,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * Jake's Ore Fish Farm on NeoForge: registers everything through {@link OreFishFarm#init()} and hooks NeoForge's events
+ * Ore Fish Farming and Pipes on NeoForge: registers everything through {@link OreFishFarm#init()} and hooks NeoForge's events
  * up to the shared handlers.
  */
 @Mod(OreFishFarm.MODID)
@@ -67,6 +67,10 @@ public class OreFishFarmNeo {
         bus.addListener((AddReloadListenerEvent e) -> FishData.reloadListeners((id, listener) -> e.addListener(listener)));
         bus.addListener((OnDatapackSyncEvent e) -> Network.datapackSync(e.getPlayerList().getServer(), e.getPlayer()));
         bus.addListener((EntityJoinLevelEvent e) -> {
+            if (IGoByJake.orefishfarm.fishing.LiveCatch.replaceItem(e.getEntity())) {
+                e.setCanceled(true);
+                return;
+            }
             var hook = FishingEvents.replaceHook(e.getEntity());
             if (hook != null) {
                 e.setCanceled(true);
@@ -85,6 +89,7 @@ public class OreFishFarmNeo {
         bus.addListener((EntityLeaveLevelEvent e) -> TackleEvents.entityLeft(e.getEntity()));
         bus.addListener((TickEvent.LevelTickEvent e) -> {
             if (e.phase == TickEvent.Phase.END && e.level instanceof ServerLevel sl) PipeNetworks.levelTick(sl);
+            if (e.phase == TickEvent.Phase.START && e.level instanceof ServerLevel sl) IGoByJake.orefishfarm.fishing.LiveCatch.tick(sl);
         });
 
         if (FMLEnvironment.dist == Dist.CLIENT) IGoByJake.orefishfarm.neoforge.client.NeoClient.init(modBus);

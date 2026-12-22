@@ -142,21 +142,143 @@ public final class SelfTest {
                 .withParameter(LootContextParams.KILLER_ENTITY, angler)
                 .withLuck(0)
                 .create(LootContextParamSets.FISHING);
-        int ours = 0;
+        int ours = 0, marked = 0;
+        ItemStack caught = ItemStack.EMPTY;
         for (int i = 0; i < 3000; i++)
-            for (ItemStack s : table.getRandomItems(params))
+            for (ItemStack s : table.getRandomItems(params)) {
                 if (OreFishFarm.MODID.equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace())) ours++;
+                if (IGoByJake.orefishfarm.fishing.LiveCatch.marked(s)) {
+                    marked++;
+                    if (s.getItem() instanceof IGoByJake.orefishfarm.FishItem) caught = s;
+                }
+            }
         check("our fish in ordinary fishing", ours > 30, ours + " in 3000 catches");
+        check("fish caught alive without a bucket (to fly out as mobs)", marked > 0 && !caught.isEmpty(), marked + " marked");
+        // Thrown out of the water it is the fish itself, flying like the item, with no fall damage.
+        if (!caught.isEmpty()) flingCheck(level, caught, "ore fish");
         for (int i = 0; i < 9; i++) angler.getInventory().setItem(9 + i, new ItemStack(Items.WATER_BUCKET));
         int alive = 0;
         for (int i = 0; i < 3000 && alive == 0; i++)
             for (ItemStack s : table.getRandomItems(params)) if (s.getItem() instanceof FishBucketItem || FishData.isBucketed(s)) alive++;
         check("caught alive in a water bucket", alive > 0, "");
+        flingCheck(level, new ItemStack(Items.COD), "cod");
+        flingCheck(level, new ItemStack(Items.SALMON), "salmon");
+
+        // babies: the plain fish item with stats in its tank; only breeding puts one there; a pipe takes it out dead
+        level.setBlock(tank, Registry.FISH_TANK.get().defaultBlockState(), 3);
+        h = Platform.get().itemHandler(level, tank, Direction.UP);
+        check("tank placed again for the baby checks", level.getBlockEntity(tank) instanceof TankBlockEntity && h != null, "");
+        if (level.getBlockEntity(tank) instanceof TankBlockEntity tbe && h != null) {
+            ItemStack baby = new ItemStack(Items.COD);
+            IGoByJake.orefishfarm.data.FishGenes.ensure(baby, level.random);
+            baby.getOrCreateTag().getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY).putBoolean("Newborn", true);
+            check("tank refuses a plain fish item from outside", !h.insertItem(0, new ItemStack(Items.COD), true).isEmpty(), "");
+            boolean in = tbe.controllerOrSelf().insertFishAnywhere(baby.copy());
+            check("newborn fish item sits in the tank", in, "");
+            // by hand: a click, a shift-click and a number key each give a plain fish item; the right bucket keeps it alive
+            FakeHands.newbornByHand(level, angler, tbe, baby);
+            tbe.controllerOrSelf().insertFishAnywhere(baby.copy());
+            ItemStack outBaby = tbe.pipeTakeFish(new ItemStack(Items.COD), false);
+            check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && !outBaby.hasTag(), String.valueOf(outBaby.getTag()));
+            ItemStack adult = new ItemStack(Items.COD_BUCKET);
+            IGoByJake.orefishfarm.data.FishGenes.ensure(adult, level.random);
+            check("bucket of cod filter matches any bucket of cod", FishData.sameKind(adult, new ItemStack(Items.COD_BUCKET)), "");
+            check("raw cod filter doesn't match a bucket of cod", !FishData.sameKind(adult, new ItemStack(Items.COD)), "");
+            boolean put = tbe.controllerOrSelf().insertFishAnywhere(adult.copy());
+            ItemStack outAdult = tbe.pipeTakeFish(new ItemStack(Items.COD_BUCKET), false);
+            check("pipe takes a bucketed fish out with its stats", put && outAdult.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(outAdult), String.valueOf(outAdult));
+        }
+        level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
 
         // config values read back
         check("config read", IGoByJake.orefishfarm.Config.GROWTH_TICKS.get() > 0, String.valueOf(IGoByJake.orefishfarm.Config.GROWTH_TICKS.get()));
         ResourceLocation tag = OreFishFarm.id("tank_fish");
         check("tank_fish tag", BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag)).isPresent(), "");
+    }
+
+    /** A marked catch's item entity becomes its fish mob, is lobbed high to where the item was going and lands unhurt. */
+    private static void flingCheck(net.minecraft.server.level.ServerLevel level, ItemStack fishItem, String name) {
+        ItemStack thrown = fishItem.copy();
+        thrown.setCount(1);
+        IGoByJake.orefishfarm.fishing.LiveCatch.mark(thrown);
+        double y = level.getMaxBuildHeight() - 30;
+        net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(level, 2.5, y, 2.5, thrown);
+        drop.setDeltaMovement(0.3, 0.4, 0);
+        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(-8, y - 60, -8, 24, level.getMaxBuildHeight(), 24);
+        level.addFreshEntity(drop);
+        var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box, IGoByJake.orefishfarm.fishing.LiveCatch::flying);
+        net.minecraft.world.entity.animal.AbstractFish mob = mobs.isEmpty() ? null : mobs.get(0);
+        boolean noItem = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).isEmpty();
+        check(name + " caught alive flies out as the mob", mob != null && noItem && mob.getDeltaMovement().x > 0.1 && mob.getDeltaMovement().y > 0.5,
+                mob == null ? "no flying fish mob" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
+        if (mob == null) return;
+        if (mob instanceof IGoByJake.orefishfarm.entity.OreFish && IGoByJake.orefishfarm.data.FishGenes.has(fishItem)) {
+            ItemStack scooped = mob.getBucketItemStack();
+            mob.saveToBucketTag(scooped);
+            boolean same = IGoByJake.orefishfarm.data.FishGenes.genes(scooped).equals(IGoByJake.orefishfarm.data.FishGenes.genes(fishItem));
+            for (String stat : IGoByJake.orefishfarm.data.FishGenes.STATS)
+                same &= IGoByJake.orefishfarm.data.FishGenes.level(scooped, stat) == IGoByJake.orefishfarm.data.FishGenes.level(fishItem, stat)
+                        && IGoByJake.orefishfarm.data.FishGenes.potential(scooped, stat) == IGoByJake.orefishfarm.data.FishGenes.potential(fishItem, stat);
+            check(name + " keeps the stats it was caught with when scooped", same, "");
+        }
+        // Fly it like the server would: no player near, so it aims where the item was going (3 blocks on, same height),
+        // goes up high and comes down there.
+        double top = y;
+        int ticks = 0;
+        for (int t = 0; t < 60 && IGoByJake.orefishfarm.fishing.LiveCatch.flying(mob); t++) {
+            IGoByJake.orefishfarm.fishing.LiveCatch.tick(level);
+            if (!IGoByJake.orefishfarm.fishing.LiveCatch.flying(mob)) break;
+            mob.tick();
+            top = Math.max(top, mob.getY());
+            ticks++;
+            if (mob.getY() <= y && t > 5) break;
+        }
+        check(name + " lobbed high and comes down where it was going", top > y + 2.5 && Math.abs(mob.getX() - 5.5) < 0.5 && Math.abs(mob.getY() - y) < 0.6,
+                String.format(java.util.Locale.ROOT, "top +%.1f, at x %.2f y %+.2f after %d ticks", top - y, mob.getX(), mob.getY() - y, ticks));
+        check(name + " takes no fall damage", mob.getHealth() == mob.getMaxHealth() && mob.fallDistance < 3F, mob.getHealth() + "/" + mob.getMaxHealth() + ", fall " + mob.fallDistance);
+        mob.discard();
+    }
+
+    /** Takes a newborn out through the tank's screen in every way a player can. */
+    private static final class FakeHands {
+        static void newbornByHand(net.minecraft.server.level.ServerLevel level, ServerPlayer player, TankBlockEntity tank, ItemStack baby) {
+            TankBlockEntity c = tank.controllerOrSelf();
+            tank.pipeTakeFish(new ItemStack(Items.COD), false);
+            for (String how : new String[]{"click", "shift-click", "number key", "drop", "bucket"}) {
+                player.getInventory().clearContent();
+                c.insertFishAnywhere(baby.copy());
+                var menu = (IGoByJake.orefishfarm.menu.AquariumMenu) c.createMenu(1, player.getInventory(), player);
+                int slot = -1;
+                for (int i = 0; i < menu.slots.size() && slot < 0; i++)
+                    if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(menu.slots.get(i).getItem())) slot = i;
+                if (slot < 0) {
+                    check("newborn shows in the tank screen", false, how);
+                    return;
+                }
+                if (how.equals("bucket")) menu.setCarried(new ItemStack(Items.WATER_BUCKET));
+                menu.clicked(slot, how.equals("number key") ? 3 : 0, switch (how) {
+                    case "shift-click" -> net.minecraft.world.inventory.ClickType.QUICK_MOVE;
+                    case "number key" -> net.minecraft.world.inventory.ClickType.SWAP;
+                    case "drop" -> net.minecraft.world.inventory.ClickType.THROW;
+                    default -> net.minecraft.world.inventory.ClickType.PICKUP;
+                }, player);
+                ItemStack got = menu.getCarried();
+                if (how.equals("drop")) {
+                    var box = player.getBoundingBox().inflate(4);
+                    for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) {
+                        if (e.getItem().is(Items.COD)) got = e.getItem();
+                        e.discard();
+                    }
+                }
+                for (int i = 0; i < player.getInventory().getContainerSize() && got.isEmpty(); i++) got = player.getInventory().getItem(i);
+                boolean gone = !menu.slots.get(slot).hasItem();
+                boolean ok = how.equals("bucket")
+                        ? got.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(got) && !IGoByJake.orefishfarm.data.FishGenes.isNewborn(got)
+                        : ItemStack.matches(got, new ItemStack(Items.COD));
+                check("newborn out of the tank by " + how, gone && ok, got + (gone ? "" : ", still in the tank"));
+            }
+            player.getInventory().clearContent();
+        }
     }
 }

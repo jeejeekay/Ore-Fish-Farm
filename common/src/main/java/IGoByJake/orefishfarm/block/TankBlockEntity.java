@@ -53,7 +53,7 @@ import java.util.Set;
  * Yield and Charge scale each fish's products and FE. Breeding counts down on the aquarium's bite ({@link #BITE}).
  *
  * <p>Breeding (while switched on): pairs sometimes breed on a bite. A baby needs a free fish slot; it swims in the
- * tank as a newborn and only comes out when scooped with its habitat's bucket (see FishGenes).
+ * tank as a newborn and comes out alive when scooped with its habitat's bucket, or by hand as a plain fish item (see FishGenes).
  *
  * <p>Habitats: a fish in a tank of another habitat gets a grace period (the tank reaches for that habitat's food
  * at once). With the habitat food being eaten, it is fine. Without, after the grace it is hurt a few times and
@@ -229,7 +229,9 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Whether a fish may go in this block's slot (power tanks take only power fish). */
     boolean canHoldFish(int slot, ItemStack stack) {
-        if (!FishData.isFish(stack)) return false;
+        // A newborn is the plain fish item (with its stats) until it is scooped into a bucket; only breeding makes one.
+        boolean newborn = FishGenes.isNewborn(stack) && !FishData.isBucketed(stack) && FishData.fish(stack) != null;
+        if (!FishData.isFish(stack) && !newborn) return false;
         if (role() == TankRole.POWER && FishData.loaded()) {
             FishData.Fish f = FishData.fish(stack);
             if (f == null || !f.makesPower()) return false;
@@ -273,6 +275,25 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     /** Controller: is a habitat food for this tank being eaten right now? */
     public boolean isProtected() {
         return this.burn > 0 && this.habitat.equals(FishData.foodHabitat(this.burnItem));
+    }
+
+    /**
+     * Pipes, for a command that names the fish: takes one fish of this kind ({@link FishData#sameKind}) out of the
+     * aquarium. A bucketed fish comes out as it is; a newborn dies on the way out and is a plain fish item.
+     */
+    public ItemStack pipeTakeFish(ItemStack filter, boolean simulate) {
+        List<TankBlockEntity> mem = controllerOrSelf().memberBEs();
+        if (mem == null) mem = List.of(this);
+        for (TankBlockEntity t : mem) {
+            for (int s = 0; s < FISH; s++) {
+                ItemStack st = t.fish.getStackInSlot(s);
+                if (st.isEmpty() || !FishData.sameKind(st, filter)) continue;
+                ItemStack out = FishData.isBucketed(st) && !FishGenes.isNewborn(st) ? st.copy() : FishData.deadItem(st);
+                if (!simulate) t.fish.setStackInSlot(s, ItemStack.EMPTY);
+                return out;
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     /** Controller: puts a fish in the first open slot anywhere in the aquarium. */
@@ -669,14 +690,15 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
      */
     private void breedPair(FishData.Fish fa, FishData.Fish fb, ItemStack a, ItemStack b) {
         if (this.level == null) return;
-        ItemStack baby = FishData.bucketOf(fa.item() == fb.item() || this.level.random.nextBoolean() ? fa : fb);
+        // A baby is the plain fish item, its stats in its data, until it is scooped out with a bucket (AquariumMenu).
+        ItemStack baby = new ItemStack((fa.item() == fb.item() || this.level.random.nextBoolean() ? fa : fb).item());
         FishGenes.inherit(baby, a, b, this.level.random);
         float chance = fa.item() == fb.item() ? FishData.sameSpeciesChance() : FishData.crossChance();
         for (FishData.Cross c : FishData.hybridsFor(fa.item(), fb.item())) {
             if (!FishGenes.hasAll(baby, c.traits())) continue;
             FishData.Fish h = FishData.fish(c.result());
             if (h == null) continue;
-            ItemStack hybrid = FishData.bucketOf(h);
+            ItemStack hybrid = new ItemStack(h.item());
             FishGenes.copyData(baby, hybrid);
             FishGenes.addGenes(hybrid, FishGenes.speciesGenes(h.item()));
             baby = hybrid;

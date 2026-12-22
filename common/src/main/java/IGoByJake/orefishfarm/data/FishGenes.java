@@ -46,7 +46,7 @@ import java.util.List;
  * potential) the next time they are bucketed or put in a tank.
  *
  * <p>Newborns: a fish bred in a tank is flagged {@code Newborn} until someone scoops it out with its habitat's
- * bucket, and {@code Unseen} (the screen shows an asterisk) until a player hovers it.
+ * bucket (taken out any other way it is a plain, dead fish item), and {@code Unseen} (the screen shows an asterisk) until a player hovers it.
  */
 public final class FishGenes {
     public static final String KEY = "OreFishGenes";
@@ -458,6 +458,21 @@ public final class FishGenes {
                 if (net.minecraft.locale.Language.getInstance().has(key))
                     lines.add(Component.literal(" ").append(geneName(gene)).append(": ")
                             .append(Component.translatable(key)).withStyle(ChatFormatting.DARK_GRAY));
+            }
+        }
+    }
+
+    /**
+     * Once a second: live fish in players' inventories get their stats if they have none, also the ones in other
+     * mods' and Minecraft's buckets (a bucket of cod), which have no inventory tick of this mod's own.
+     */
+    public static void ensureInventories(net.minecraft.server.level.ServerLevel level) {
+        if (level.getGameTime() % 20 != 7 || !FishData.loaded()) return;
+        for (net.minecraft.server.level.ServerPlayer p : level.players()) {
+            net.minecraft.world.entity.player.Inventory inv = p.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                ItemStack s = inv.getItem(i);
+                if (!s.isEmpty() && !has(s) && FishData.isBucketed(s)) ensure(s, level.random);
             }
         }
     }

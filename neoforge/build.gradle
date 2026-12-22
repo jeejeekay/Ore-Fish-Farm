@@ -7,9 +7,9 @@ plugins {
 version = mod_version
 group = mod_group_id
 
-// The jar is named orefishfarm-neoforge-mc<Minecraft version>-<mod version>.jar, the scheme the upload script reads
+// The jar is named orefishfarmingandpipes-neoforge-mc<Minecraft version>-<mod version>.jar, the scheme the upload script reads
 base {
-    archivesName = "${mod_id}-neoforge-mc${mc_label}"
+    archivesName = "${jar_name}-neoforge-mc${mc_label}"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -40,6 +40,12 @@ neoForge {
             gameDirectory = project.file('run/selftest')
             systemProperty 'orefishfarm.selftest', 'true'
         }
+        demoClient {
+            client()
+            gameDirectory = project.file('run/demo')
+            systemProperty 'orefishfarm.demo', 'true'
+            programArguments.addAll '--quickPlaySingleplayer', 'demo', '--width', '1280', '--height', '720'
+        }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
         }
@@ -61,6 +67,7 @@ dependencies {
     selftestImplementation sourceSets.main.output
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    if (project.hasProperty('demo')) runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}" // the build's client check, with JEI
 }
 
 // REI pages aren't built for this version yet (no REI dependency here).

@@ -120,19 +120,36 @@ public class FishBucketItem extends MobBucketItem {
     @Override
     public void checkExtraContent(@Nullable Player player, Level level, ItemStack stack, BlockPos pos) {
         if (!(level instanceof ServerLevel server)) return;
+        Entity e = release(server, stack, pos);
+        if (e != null) level.gameEvent(player, GameEvent.ENTITY_PLACE, pos);
+    }
+
+    /** The fish in this bucket as a living mob at pos (its stats and genes go with it), or null if it has none. */
+    @Nullable
+    public static Entity release(ServerLevel server, ItemStack stack, BlockPos pos) {
         Item species = species(stack);
-        if (species == null) return;
+        if (species == null) return null;
         ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
-        if (id == null) return;
+        if (id == null) return null;
         // The species' own mob, or the shared data fish for species without one.
         EntityType<?> type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(id) ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(id) : Registry.DATA_FISH_MOB.get();
-        if (type == null) return;
+        if (type == null) return null;
         Entity e = type.spawn(server, stack, null, pos, MobSpawnType.BUCKET, true, false);
         if (e instanceof Bucketable b) {
             b.loadFromBucketTag(stack.getOrCreateTag());
             b.setFromBucket(true);
         }
-        if (e != null) level.gameEvent(player, GameEvent.ENTITY_PLACE, pos);
+        return e;
+    }
+
+    /**
+     * A live fish has its stats and genes from the moment it is in an inventory (a bucket from the creative tab, a
+     * recipe or a command too), so its tooltip shows them before it ever goes into a tank.
+     */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity holder, int slot, boolean selected) {
+        if (!level.isClientSide && FishData.loaded() && !IGoByJake.orefishfarm.data.FishGenes.has(stack) && FishData.fish(stack) != null)
+            IGoByJake.orefishfarm.data.FishGenes.ensure(stack, level.random);
     }
 
     /** Crafting with a fish bucket (into its raw ore, say) leaves the empty bucket of its habitat. */

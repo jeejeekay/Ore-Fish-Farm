@@ -66,6 +66,9 @@ jobs:
       - name: Self-test on a dedicated server
         run: bash ../.github/scripts/selftest.sh
 
+      - name: Pictures from a real client
+        run: bash ../.github/scripts/demo.sh
+
       - name: Keep the jar
         if: always()
         run: |
@@ -87,7 +90,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: orefishfarm-${{ matrix.loader }}-mc1.20.4
+          name: orefishfarmingandpipes-${{ matrix.loader }}-mc1.20.4
           path: |
             ${{ matrix.loader }}/build/libs/*.jar
             !${{ matrix.loader }}/build/libs/*-sources.jar

@@ -105,6 +105,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
                 float base = lone ? (pair ? SIZE_PAIR : SIZE_ALONE) : SIZE_ROAM;
                 Entity mob = FishLook.mob(bucket);
                 float size = mob == null ? base : FishLook.tankSize(mob, base, lone);
+                size *= FishLook.ageSize(bucket);
                 // built in the background the first time (a new or changed aquarium): drawn from the next frame on
                 SwimPaths.Path path = paths.pathOrNull(m * TankBlockEntity.FISH + s, m, style, body(mob, size));
                 if (path == null) continue;

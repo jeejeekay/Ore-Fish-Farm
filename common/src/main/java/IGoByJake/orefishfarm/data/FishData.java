@@ -643,6 +643,43 @@ public final class FishData {
         return byBucket.containsKey(stack.getItem()) || stack.getItem() instanceof net.minecraft.world.item.MobBucketItem;
     }
 
+    /**
+     * Whether a stack counts as a pipe command's filter item: the same item with the same data, or (for fish, whose
+     * stats make every one different) the same species in the same form: any bucket of that species for a bucketed
+     * filter, any newborn of it for a plain fish item filter.
+     */
+    public static boolean sameKind(ItemStack stack, ItemStack filter) {
+        if (ItemStack.isSameItemSameTags(stack, filter)) return true;
+        if (!loaded || stack.isEmpty() || filter.isEmpty()) return false;
+        Fish a = fish(stack), b = fish(filter);
+        if (a == null || b == null || a.item() != b.item()) return false;
+        boolean bs = isBucketed(stack), bf = isBucketed(filter);
+        if (bs != bf) return false;
+        if (bs) return true;
+        return stack.getItem() == filter.getItem() && (IGoByJake.orefishfarm.data.FishGenes.has(stack) || IGoByJake.orefishfarm.data.FishGenes.has(filter));
+    }
+
+    /** The live fish a newborn is, in its bucket with its stats and genes: what scooping it gives. */
+    public static ItemStack scooped(ItemStack newborn) {
+        Fish f = fish(newborn);
+        if (f == null) return newborn.copy();
+        ItemStack out = isBucketed(newborn) ? newborn.copy() : bucketOf(f);
+        if (!isBucketed(newborn)) FishGenes.copyData(newborn, out);
+        FishGenes.clearNewborn(out);
+        return out;
+    }
+
+    /** A fish that left its tank without a bucket: dead, so the plain fish item with none of a live fish's data. */
+    public static ItemStack deadItem(ItemStack fish) {
+        Fish f = fish(fish);
+        return f == null ? ItemStack.EMPTY : new ItemStack(f.item());
+    }
+
+    /** A fish carried one at a time by pipes, as it is: a bucketed fish, or a newborn (with its stats). */
+    public static boolean isSingleFish(ItemStack stack) {
+        return loaded && !stack.isEmpty() && fish(stack) != null && (isBucketed(stack) || IGoByJake.orefishfarm.data.FishGenes.has(stack));
+    }
+
     /** Whether a tank takes this stack as a fish: only live, bucketed fish. */
     public static boolean isFish(ItemStack stack) {
         return isBucketed(stack);

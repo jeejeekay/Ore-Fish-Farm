@@ -110,13 +110,21 @@ public final class FishingLoot {
             // The buckets it can come up in: the habitat that looks like the liquid being fished first.
             List<ResourceLocation> homes = new java.util.ArrayList<>(FishData.habitats(f));
             homes.sort(java.util.Comparator.comparingInt(h -> FishData.habitat(h).look().equals(liquid) ? 0 : 1));
+            boolean bucketed = false;
             for (ResourceLocation home : homes) {
                 if (!takeOne(player.getInventory(), FishData.habitat(home))) continue;
                 ItemStack live = FishData.bucketOf(f);
                 IGoByJake.orefishfarm.FishBucketItem.setHabitat(live, home);
                 IGoByJake.orefishfarm.data.FishGenes.ensure(live, ctx.getRandom(), liquid);
                 loot.set(i, live);
+                bucketed = true;
                 break;
+            }
+            // No bucket for it: this mod's fish still come up alive, with their stats.
+            // Any fish with a mob (cod, salmon, this mod's, other mods'): on its way out it becomes the fish itself, flying the same arc to the angler (LiveCatch).
+            if (!bucketed && IGoByJake.orefishfarm.Config.CATCH_ALIVE.get() && IGoByJake.orefishfarm.fishing.LiveCatch.hasMob(f)) {
+                if (s.getItem() instanceof IGoByJake.orefishfarm.FishItem) IGoByJake.orefishfarm.data.FishGenes.ensure(s, ctx.getRandom(), liquid);
+                IGoByJake.orefishfarm.fishing.LiveCatch.mark(s);
             }
         }
         return loot;
