@@ -1,0 +1,190 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :splitFishModels UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileSelftestJava
+
+> Task :downloadAssets
+Loaded 114 artifacts from /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 12
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/6d20748b9e4ca777c37911b177ef294a90babc40/12.json
+100/3790 downloads
+200/3790 downloads
+300/3790 downloads
+400/3790 downloads
+500/3790 downloads
+600/3790 downloads
+700/3790 downloads
+800/3790 downloads
+900/3790 downloads
+1000/3790 downloads
+1100/3790 downloads
+1200/3790 downloads
+1300/3790 downloads
+1400/3790 downloads
+1500/3790 downloads
+1600/3790 downloads
+1700/3790 downloads
+1800/3790 downloads
+1900/3790 downloads
+2000/3790 downloads
+2100/3790 downloads
+2200/3790 downloads
+2300/3790 downloads
+2400/3790 downloads
+2500/3790 downloads
+2600/3790 downloads
+2700/3790 downloads
+2800/3790 downloads
+2900/3790 downloads
+3000/3790 downloads
+3100/3790 downloads
+3200/3790 downloads
+3300/3790 downloads
+3400/3790 downloads
+3500/3790 downloads
+3600/3790 downloads
+3700/3790 downloads
+Downloaded 3790 files with a total size of 628 MiB
+
+> Task :writeSelftestServerLegacyClasspath
+> Task :prepareSelftestServerRun
+> Task :processSelftestResources NO-SOURCE
+> Task :selftestClasses
+
+> Task :runSelftestServer
+2026-12-22 21:46:06,645 main WARN Advanced terminal features are not available in this environment
+[21:46:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserveruserdev, --gameDir, ., --fml.neoForgeVersion, 20.4.253, --fml.fmlVersion, 2.0.17, --fml.mcVersion, 1.20.4, --fml.neoFormVersion, 20240627.114801, --nogui]
+[21:46:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[21:46:06] [main/WARN] [ne.ne.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/run/selftest/config/fml.toml is not correct. Correcting
+[21:46:06] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [disableConfigWatcher] was corrected from null to false
+[21:46:06] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[21:46:06] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[21:46:06] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserveruserdev
+[21:46:06] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.13.4+mixin.0.8.5/8adf0cff1795a169141b9e16ad7b9f6e2527a990/sponge-mixin-0.13.4+mixin.0.8.5.jar%2389!/ Service=ModLauncher Env=SERVER
+[21:46:07] [main/INFO] [ne.ne.fm.lo.mo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[21:46:08] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserveruserdev' with arguments [--gameDir, ., --nogui]
+[21:46:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:46:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:46:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[21:46:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[21:46:17] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:46:17] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 20.4.253, for MC 1.20.4 with MCP 20240627.114801
+[21:46:17] [modloading-worker-0/INFO] [IG.or.Metals/]: Ore Fish Farm: no mod adds a zinc ingot, so its fish are left out
+[21:46:17] [modloading-worker-0/INFO] [IG.or.Metals/]: Ore Fish Farm: no mod adds a brass ingot, so its fish are left out
+[21:46:19] [main/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Configuration file /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/run/selftest/config/neoforge-common.toml is not correct. Correcting
+[21:46:19] [main/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:46:19] [main/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general.splitPacketMaxSizeLimitMb was corrected from null to its default, 128. 
+[21:46:19] [main/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general.maxAdhocChannelLimit was corrected from null to its default, 2048. 
+[21:46:19] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[21:46:19] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-20.4.253.jar%23124!/assets/.mcassetsroot' uses unexpected schema
+[21:46:19] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-20.4.253.jar%23124!/data/.mcassetsroot' uses unexpected schema
+[21:46:20] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[21:46:20] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[21:46:21] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[21:46:21] [main/INFO] [minecraft/AdvancementTree]: Loaded 1271 advancements
+[21:46:21] [main/INFO] [IG.or.da.FishData/]: Ore Fish Farm: 12 fish
+[21:46:21] [main/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[21:46:21] [main/INFO] [IG.or.da.FishData/]: Ore Fish Farm: 1 breeding recipes
+[21:46:22] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.4
+[21:46:22] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[21:46:22] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[21:46:22] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[21:46:22] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[21:46:22] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[21:46:22] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:46:22] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[21:46:22] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:46:22] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:46:22] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Configuration file /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/run/selftest/config/neoforge-server.toml is not correct. Correcting
+[21:46:22] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:46:22] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[21:46:22] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[21:46:22] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[21:46:22] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, neoforge:default_handler. 
+[21:46:22] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[21:46:22] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[21:46:23] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[21:46:23] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:23] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:24] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 3%
+[21:46:24] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 30%
+[21:46:25] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 79%
+[21:46:25] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 2206 ms
+[21:46:25] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.049s)! For help, type "help"
+[21:46:25] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: []
+[21:46:25] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[selftest] PASS loader neoforge
+[selftest] PASS item orefishfarm:ironpaima
+[selftest] PASS item orefishfarm:glass_eel
+[selftest] PASS item orefishfarm:fish_bucket
+[selftest] PASS item orefishfarm:fish_tank
+[selftest] PASS item orefishfarm:pipe_tank
+[selftest] PASS item orefishfarm:void_bucket
+[selftest] PASS no void liquid
+[selftest] PASS void bucket holds no liquid
+[selftest] PASS creative tab
+[selftest] PASS fish files loaded (12 fish)
+[selftest] PASS config file
+[selftest] PASS recipe orefishfarm:raw/ironpaima
+[selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+[selftest] PASS recipe orefishfarm:squid_spinner
+[selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+[selftest] PASS recipe orefishfarm:pipe_tank
+[selftest] PASS fish bucket ingredient matches its fish
+[selftest] PASS fish bucket ingredient refuses other fish
+[selftest] PASS fish mob
+[selftest] PASS data fish mob (NeoDataFish)
+[selftest] PASS fish tank block entity (NeoTankBlockEntity)
+[selftest] PASS fish tank block entity is the loader's
+[selftest] PASS fish bucket item is the loader's (NeoFishBucketItem)
+[selftest] PASS fish tank inventory (17 slots)
+[selftest] PASS fish tank takes a live fish (orefishfarm:ironpaima)
+[selftest] PASS tank item capability
+[selftest] PASS void habitat's bucket
+[selftest] PASS our fish in ordinary fishing (261 in 3000 catches)
+[selftest] PASS fish caught alive without a bucket (to fly out as mobs) (2612 marked)
+[selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+[selftest] PASS ore fish keeps the stats it was caught with when scooped
+[selftest] PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+[selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.76)
+[selftest] PASS caught alive in a water bucket
+[selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+[selftest] PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+[selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.76)
+[selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+[selftest] PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+[selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.76)
+[selftest] PASS tank placed again for the baby checks
+[selftest] PASS tank refuses a plain fish item from outside
+[selftest] PASS newborn fish item sits in the tank
+[selftest] PASS newborn out of the tank by click (1 minecraft:cod)
+[selftest] PASS newborn out of the tank by shift-click (1 minecraft:cod)
+[selftest] PASS newborn out of the tank by number key (1 minecraft:cod)
+[selftest] PASS newborn out of the tank by drop (1 minecraft:cod)
+[selftest] PASS newborn out of the tank by bucket (1 minecraft:cod_bucket)
+[selftest] PASS pipe takes a newborn out as a plain fish item (null)
+[selftest] PASS bucket of cod filter matches any bucket of cod
+[selftest] PASS raw cod filter doesn't match a bucket of cod
+[selftest] PASS pipe takes a bucketed fish out with its stats (1 minecraft:cod_bucket)
+[selftest] PASS config read (400)
+[selftest] PASS tank_fish tag
+[selftest] RESULT PASS
+[21:46:25] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:46:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:46:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:46:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[21:46:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[21:46:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[21:46:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[21:46:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:46:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:46:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797975950032.json
+
+BUILD SUCCESSFUL in 42s
+9 actionable tasks: 5 executed, 4 up-to-date

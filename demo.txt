@@ -1,0 +1,21 @@
+PASS orefishfarm:ironpaima into the tank
+PASS orefishfarm:dorado into the tank
+PASS orefishfarm:cuprum_eel into the tank
+PASS orefishfarm:fur_bearing_trout into the tank
+PASS orefishfarm:dorado newborn into the tank
+PASS minecraft:cod newborn into the tank
+PASS cod into the pipes
+shot 01_scene screen none
+shot 02_tank_close screen none
+shot 03_lava_void_power_tanks screen none
+shot 04_pipes screen none
+PASS 05_tank_screen is open
+shot 05_tank_screen screen AquariumScreen
+PASS pipe network
+PASS 06_pipe_screen is open
+shot 06_pipe_screen screen PipeScreen
+shot 07_pipes_hauling screen none
+shot 08_inventory_fish_tooltip screen InventoryScreen
+shot 09_inventory_rod_tooltip screen InventoryScreen
+PASS cod hauled iron to the other chest (15)
+RESULT PASS
