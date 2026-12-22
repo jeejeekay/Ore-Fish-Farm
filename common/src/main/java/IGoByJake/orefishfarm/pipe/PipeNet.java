@@ -410,6 +410,9 @@ public final class PipeNet {
      * (the fish swims into the chest), and the next leg starts back inside it.
      */
     private void startLeg(ServerLevel level, HaulFish f, long to, byte state, long start, @org.jetbrains.annotations.Nullable Endpoint into) {
+        // Already inside this inventory (through whichever of its pipes): the leg ends where the fish is.
+        if (into != null && f.inside != NONE && into.blockAt(to) != f.inside)
+            for (long[] a : into.access) if (this.pipes.contains(a[0]) && into.blockAt(a[0]) == f.inside && a[0] == f.at) to = a[0];
         long[] path = route(f.at, to);
         long[] shown = path;
         if (f.inside != NONE && path.length > 0) shown = prepend(f.inside, shown);
