@@ -1,0 +1,90 @@
+exit code 0
+===== errors
+===== warnings (first 40)
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/src/main/java/IGoByJake/orefishfarm/neoforge/NeoFishBucketItem.java:17: warning: [removal] initializeClient(Consumer<IClientItemExtensions>) in Item has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/src/main/java/IGoByJake/orefishfarm/neoforge/NeoEntitySetup.java:14: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/src/main/java/IGoByJake/orefishfarm/neoforge/NeoEntitySetup.java:14: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:84: warning: [removal] onTooltip(IRecipeSlotView,List<Component>) in IRecipeSlotTooltipCallback has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:84: warning: [removal] addTooltipCallback(IRecipeSlotTooltipCallback) in IRecipeSlotBuilder has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:115: warning: [removal] <V>createTypedIngredient(IIngredientType<V>,V) in IIngredientManager has been deprecated and marked for removal
+===== last 80 lines
+[1m*** Started working on [4mstripServer[0m[0m
+ [1m[92m✓[0m Completed [4mstripClient[0m in 2.45s
+ [1m[92m✓[0m Completed [4mmergeMappings[0m in 2.92s
+ [1m[92m✓[0m Completed [4mstripServer[0m in 1.53s
+[1m*** Started working on [4mmerge[0m[0m
+ ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
+ [1m[92m✓[0m Completed [4mmerge[0m in 2.36s
+[1m*** Started working on [4mrename[0m[0m
+ ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
+ [1m[92m✓[0m Completed [4mrename[0m in 4.29s
+[1m*** Started working on [4mdecompile[0m[0m
+ ↳ Running external tool org.vineflower:vineflower:1.10.1
+ [1m[92m✓[0m Completed [4mdecompile[0m in 42.41s
+[1m*** Started working on [4minject[0m[0m
+ [1m[92m✓[0m Completed [4minject[0m in 1.01s
+[1m*** Started working on [4mpatch[0m[0m
+ ↳ Running external tool io.codechicken:DiffPatch:2.0.0.36:all
+ [1m[92m✓[0m Completed [4mpatch[0m in 1.58s
+[1m*** Started working on [4mapplyNeoforgePatches[0m[0m
+ ↳ Running external tool io.codechicken:DiffPatch:2.0.0.36:all
+ [1m[92m✓[0m Completed [4mapplyNeoforgePatches[0m in 1.42s
+[1m*** Started working on [4mtransformSources[0m[0m
+ ↳ Running external tool net.neoforged.jst:jst-cli-bundle:1.0.74
+ [1m[92m✓[0m Completed [4mtransformSources[0m in 5.78s
+[1m*** Started working on [4mrecompile[0m[0m
+ 96 items on the compile classpath
+ 0 items on the sourcepath
+[1m*** Started working on [4msourcesWithNeoForge[0m[0m
+ Compiling 5364 source files
+ [1m[92m✓[0m Completed [4msourcesWithNeoForge[0m in 1.85s
+Copied 0 resource files
+ [1m[92m✓[0m Completed [4mrecompile[0m in 25.23s
+[1m*** Started working on [4mcompiledWithNeoForge[0m[0m
+ [1m[92m✓[0m Completed [4mcompiledWithNeoForge[0m in 2.50s
+[1m*** Started working on [4msourcesAndCompiledWithNeoForge[0m[0m
+ [1m[92m✓[0m Completed [4msourcesAndCompiledWithNeoForge[0m in 2.10s
+Total runtime: 93.12s
+
+
+> Task :compileJava
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/src/main/java/IGoByJake/orefishfarm/neoforge/NeoFishBucketItem.java:17: warning: [removal] initializeClient(Consumer<IClientItemExtensions>) in Item has been deprecated and marked for removal
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+                ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/src/main/java/IGoByJake/orefishfarm/neoforge/NeoEntitySetup.java:14: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = OreFishFarm.MODID, bus = EventBusSubscriber.Bus.MOD)
+                                               ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/src/main/java/IGoByJake/orefishfarm/neoforge/NeoEntitySetup.java:14: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = OreFishFarm.MODID, bus = EventBusSubscriber.Bus.MOD)
+                                                                       ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:84: warning: [removal] onTooltip(IRecipeSlotView,List<Component>) in IRecipeSlotTooltipCallback has been deprecated and marked for removal
+            if (r.drop() != null && !dropNotes(r).isEmpty()) out.addTooltipCallback((view, tips) -> tips.addAll(dropNotes(r)));
+                                                                                    ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:84: warning: [removal] addTooltipCallback(IRecipeSlotTooltipCallback) in IRecipeSlotBuilder has been deprecated and marked for removal
+            if (r.drop() != null && !dropNotes(r).isEmpty()) out.addTooltipCallback((view, tips) -> tips.addAll(dropNotes(r)));
+                                                                ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:115: warning: [removal] <V>createTypedIngredient(IIngredientType<V>,V) in IIngredientManager has been deprecated and marked for removal
+        lines.forEach((fish, text) -> im.createTypedIngredient(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, new ItemStack(fish))
+                                        ^
+  where V is a type-variable:
+    V extends Object declared in method <V>createTypedIngredient(IIngredientType<V>,V)
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+6 warnings
+
+> Task :splitFishModels
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797966035826.json
+
+BUILD SUCCESSFUL in 2m 11s
+5 actionable tasks: 5 executed

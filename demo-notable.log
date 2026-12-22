@@ -1,0 +1,29 @@
+31:		Just Enough Items 19.76.1.484 (jei)
+35:		Ore Fish Farming and Pipes 1.7.5 (orefishfarm)
+59:[19:04:01] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+60:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+85:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+88:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.1.268.jar:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/arti
+152:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.1.268.jar:/home/runner/work/Ore-Fish-Farm/Ore-F
+181:[19:04:01] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/orefishfarm, mod/mezz_config, mod/neoforge, mod/jei
+184:[19:04:05] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+185:[19:04:05] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+186:[19:04:05] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+187:java.lang.IllegalStateException: Failed to open OpenAL device
+258:[19:04:06] [Render thread/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+270:[19:04:09] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+271:[19:04:09] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI...
+272:[19:04:09] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI took 1.199 milliseconds
+278:[19:04:09] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 151.2 milliseconds
+289:[19:04:09] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft took 60.65 milliseconds
+298:[19:04:10] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+299:[19:04:10] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkRocketRecipeManagerPlugin
+300:[19:04:10] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:minecraft took 31.54 milliseconds
+303:[19:04:10] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 275.6 milliseconds
+304:[19:04:10] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:internal took 33.55 milliseconds
+312:[19:04:10] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+316:Dec 22, 2026 7:04:10 PM mezz.jei.modshade.org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+321:[19:04:11] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 712.4 milliseconds
+326:[19:04:11] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 1.502 seconds
+329:[19:04:46] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+331:[19:04:46] [Render thread/INFO] [me.je.ne.pl.ne.NeoForgeGuiPlugin/]: Stopping JEI GUI
