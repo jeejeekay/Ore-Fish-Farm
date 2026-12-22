@@ -328,7 +328,7 @@ public final class TackleBubble {
         } else {
             IGoByJake.orefishfarm.platform.Platform.get().sendToServer(new TackleEvents.Action(target.index, clip));
         }
-        if (mc.player != null) mc.player.playSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_CHAIN, 0.6F, clip ? 1.4F : 0.9F);
+        if (mc.player != null) mc.player.playSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_CHAIN.value(), 0.6F, clip ? 1.4F : 0.9F);
         return true;
     }
 
