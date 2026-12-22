@@ -34,10 +34,10 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(SPECIES, "");
-        this.entityData.define(SHEARED, false);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SPECIES, "");
+        builder.define(SHEARED, false);
     }
 
     public boolean isSheared() {
@@ -86,7 +86,7 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
             if (!this.level().isClientSide) {
                 for (ItemStack s : shearOff(net.minecraft.sounds.SoundSource.PLAYERS)) drop(s);
                 this.gameEvent(net.minecraft.world.level.gameevent.GameEvent.SHEAR, player);
-                held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                held.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
                 return net.minecraft.world.InteractionResult.SUCCESS;
             }
             return net.minecraft.world.InteractionResult.CONSUME;
@@ -127,10 +127,10 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     @Override
     public void saveToBucketTag(ItemStack bucket) {
         super.saveToBucketTag(bucket);
-        bucket.getOrCreateTag().putString(FishBucketItem.KEY, this.entityData.get(SPECIES));
+        IGoByJake.orefishfarm.data.StackData.edit(bucket, t -> t.putString(FishBucketItem.KEY, this.entityData.get(SPECIES)));
         if (isSheared()) {
-            bucket.getOrCreateTag().putBoolean("Sheared", true);
-            bucket.getOrCreateTag().putInt("Regrow", this.regrow);
+            IGoByJake.orefishfarm.data.StackData.edit(bucket, t -> t.putBoolean("Sheared", true));
+            IGoByJake.orefishfarm.data.StackData.edit(bucket, t -> t.putInt("Regrow", this.regrow));
         }
     }
 

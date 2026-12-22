@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "orefishfarm:ironpaima"
+  },
+  "result": {
+    "id": "minecraft:raw_iron"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

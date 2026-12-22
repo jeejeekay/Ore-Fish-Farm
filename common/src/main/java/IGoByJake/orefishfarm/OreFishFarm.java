@@ -22,6 +22,6 @@ public final class OreFishFarm {
     }
 
     public static net.minecraft.resources.ResourceLocation id(String path) {
-        return new net.minecraft.resources.ResourceLocation(MODID, path);
+        return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 }

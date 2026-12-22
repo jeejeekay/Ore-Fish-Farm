@@ -55,7 +55,7 @@ public final class RecipeText {
         if (!d.traits().isEmpty()) out.add(genes(d.traits()));
         if (d.food() != null) {
             Component food = d.food().startsWith("#") ? Component.literal(d.food())
-                    : new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(d.food()))).getHoverName();
+                    : new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(d.food()))).getHoverName();
             out.add(Component.translatable("jei.orefishfarm.needs_food", food));
         }
         return out;

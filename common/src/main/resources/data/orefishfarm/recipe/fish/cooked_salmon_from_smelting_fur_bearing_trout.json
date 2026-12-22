@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "orefishfarm:fur_bearing_trout"
+  },
+  "result": {
+    "id": "minecraft:cooked_salmon"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

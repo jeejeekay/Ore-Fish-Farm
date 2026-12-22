@@ -36,7 +36,7 @@ public class OreFishJei implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return new ResourceLocation(OreFishFarm.MODID, "tanks");
+        return ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "tanks");
     }
 
     @Override
@@ -62,10 +62,22 @@ public class OreFishJei implements IModPlugin {
     /** Each species' Fish Bucket is its own entry in JEI. */
     @Override
     public void registerItemSubtypes(mezz.jei.api.registration.ISubtypeRegistration reg) {
-        reg.registerSubtypeInterpreter(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, Registry.FISH_BUCKET.get(), (stack, ctx) -> {
-            var t = stack.getTag();
-            return t != null && t.contains(IGoByJake.orefishfarm.FishBucketItem.KEY) ? t.getString(IGoByJake.orefishfarm.FishBucketItem.KEY) : "";
+        reg.registerSubtypeInterpreter(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, Registry.FISH_BUCKET.get(), new mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter<ItemStack>() {
+            @Override
+            public Object getSubtypeData(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext ctx) {
+                return IGoByJake.orefishfarm.FishBucketItem.species(stack);
+            }
+
+            @Override
+            public String getLegacyStringSubtypeInfo(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext ctx) {
+                return speciesId(stack);
+            }
         });
+    }
+
+    private static String speciesId(ItemStack bucket) {
+        var species = IGoByJake.orefishfarm.FishBucketItem.species(bucket);
+        return species == null ? "" : String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species));
     }
 
     private static void info(IRecipeRegistration reg, net.minecraft.world.level.ItemLike item, String key) {
@@ -129,10 +141,10 @@ public class OreFishJei implements IModPlugin {
         var im = rt.getIngredientManager();
         java.util.Set<String> have = new java.util.HashSet<>();
         for (ItemStack s : im.getAllIngredients(mezz.jei.api.constants.VanillaTypes.ITEM_STACK))
-            if (s.is(Registry.FISH_BUCKET.get()) && s.getTag() != null) have.add(s.getTag().getString(IGoByJake.orefishfarm.FishBucketItem.KEY));
+            if (s.is(Registry.FISH_BUCKET.get())) have.add(speciesId(s));
         List<ItemStack> missing = new ArrayList<>();
         for (ItemStack s : FishData.extraBuckets())
-            if (!have.contains(s.getOrCreateTag().getString(IGoByJake.orefishfarm.FishBucketItem.KEY))) missing.add(s);
+            if (!have.contains(speciesId(s))) missing.add(s);
         if (!missing.isEmpty()) im.addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, missing);
     }
 

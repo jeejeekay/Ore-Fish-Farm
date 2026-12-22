@@ -1,6 +1,6 @@
 # Ore Fish Farming and Pipes
 
-Minecraft 1.20.1, Forge and Fabric. Ore fish you keep in tanks.
+Minecraft 1.21.1, NeoForge (Fabric for 1.21.1 not made yet). Ore fish you keep in tanks.
 
 - **Fish Tank**: one fish + fish food. One piece of food feeds one fish for 4 minutes. Every 20 seconds of eating is a bite, and each bite rolls the fish's product chance (scales, teeth). One output slot: pipe it out.
 - **Rarity tiers** (chance per bite): common 90% (Obsidmarlin), uncommon 75% (Ironpaima, Sturgzinc, Cuprum Eel), rare 60% (Dorado, Sea Brass). Rarer tiers for new fish: epic 45%, legendary 25%, mythic 10%.
@@ -16,7 +16,7 @@ Minecraft 1.20.1, Forge and Fabric. Ore fish you keep in tanks.
 ## Adding fish with a datapack
 - `data/<ns>/orefishfarm_fish/<name>.json`: `{"fish": id, "product": {"item": id, "count": n}, "breed_time": 180, "power": 0}` (a fish drops its product every growth timer while it eats: 20 seconds, or set per fish in the config's `[growth]` section)
 - `data/<ns>/orefishfarm_breeding/<name>.json`: `{"parents": [a, {"species": b, "genes": ["orefishfarm:mutagenic"]}], "requires": [gene...], "result": {"item": id}, "chance": 0.04}` (a parent can be an id or an object that also needs genes; `requires`: genes either parent must have)
-- **Genes:** a gene is an item tag in a `genes/` folder: `data/<ns>/tags/items/genes/<gene>.json` lists the species born with it (`orefishfarm:genes/mutagenic` ships empty). Optional colour: `data/<ns>/orefishfarm_gene/<gene>.json` `{"color": "#C040C0"}`; name: lang key `gene.<ns>.<gene>`.
+- **Genes:** a gene is an item tag in a `genes/` folder: `data/<ns>/tags/item/genes/<gene>.json` lists the species born with it (`orefishfarm:genes/mutagenic` ships empty). Optional colour: `data/<ns>/orefishfarm_gene/<gene>.json` `{"color": "#C040C0"}`; name: lang key `gene.<ns>.<gene>`.
 - **Recipe ingredient** `{"type": "orefishfarm:fish", "fabric:type": "orefishfarm:fish", "species": id or "#tag", "genes": [...], "none_of": [...], "habitat": id}` (all optional): a live fish with those genes, in any recipe. Forge reads `"type"`, Fabric `"fabric:type"`; give both.
 - **Fish models:** shared category models in `models/fish_category/` (ore, ray, stone, power, alloy, each with a `_tail`). A fish's `models/fish/<fish>.json` just names one as its parent and gives its texture.
 - `data/<ns>/orefishfarm_food/<name>.json`: `{"item": id, "ticks": 4800}` (how long one piece feeds one fish; chances are rolled per bite, every `biteTicks` of eating)
@@ -26,6 +26,6 @@ Minecraft 1.20.1, Forge and Fabric. Ore fish you keep in tanks.
 
 ## How the code is laid out (since 1.5.0)
 - `common/`: everything that only uses Minecraft itself (code, art, data, and the Blockbench fish shapes in `common/src/main/fishmodels`). Both loader projects build it in through `common/common.gradle`.
-- `forge/` and `fabric/`: one Gradle project each (`gradlew build` makes `build/libs/orefishfarm-<loader>-mc1.20.1-<version>.jar`). Each holds only what its loader does its own way, behind `platform.Platform` / `platform.ClientPlatform` (registration, networking, inventories and power, loot changes, events, models).
-- Recipes are read by both loaders: keep Forge's keys and add Fabric's next to them (`"conditions"` + `"fabric:load_conditions"`, `forge:partial_nbt` + `"fabric:type": "fabric:nbt"` with `"base"`, `forge:` tags + `c:` tags).
+- `neoforge/`: the Gradle project (`gradlew build` makes `build/libs/orefishfarmingandpipes-neoforge-mc1.21.1-<version>.jar`). Fabric 1.21.1 will be a `fabric/` project made from 1.20.1's. Each holds only what its loader does its own way, behind `platform.Platform` / `platform.ClientPlatform` (registration, networking, inventories and power, loot changes, events, models).
+- Recipes are read by both loaders: on this branch NeoForge's keys (`"neoforge:conditions"`) next to Fabric's (`"fabric:load_conditions"`), a fish in a bucket as the `orefishfarm:fish` ingredient (there is no partial-NBT ingredient any more), and `c:` tags. A stack's own data is the `minecraft:custom_data` component (`data/StackData`); a rod's tackle is `orefishfarm:tackle`.
 - `src/selftest` (each loader, plus `common/src/selftest`): checks run on a real dedicated server by the GitHub build (`gradlew runSelftestServer -Pselftest`); never in the jar.

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "orefishfarm:dorado"
+  },
+  "result": {
+    "id": "minecraft:raw_gold"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

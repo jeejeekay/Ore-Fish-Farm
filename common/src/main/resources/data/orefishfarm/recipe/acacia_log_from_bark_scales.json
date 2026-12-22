@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "orefishfarm:acacia_bark_scale"
+    }
+  },
+  "result": {
+    "id": "minecraft:acacia_log"
+  }
+}

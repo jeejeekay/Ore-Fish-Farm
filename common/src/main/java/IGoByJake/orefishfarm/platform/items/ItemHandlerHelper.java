@@ -7,7 +7,7 @@ public final class ItemHandlerHelper {
 
     /** Same item and tag, and stackable. */
     public static boolean canItemStacksStack(ItemStack a, ItemStack b) {
-        return !a.isEmpty() && !b.isEmpty() && a.isStackable() && ItemStack.isSameItemSameTags(a, b);
+        return !a.isEmpty() && !b.isEmpty() && a.isStackable() && ItemStack.isSameItemSameComponents(a, b);
     }
 
     /** Puts the stack in: first onto matching stacks, then into empty slots. Returns what is left. */

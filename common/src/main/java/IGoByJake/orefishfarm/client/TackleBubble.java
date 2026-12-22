@@ -364,7 +364,7 @@ public final class TackleBubble {
         if (clip && !old.isEmpty() && !s.getMenu().getCarried().equals(old)) {
             // the old piece went into the inventory: send whichever slot it landed in
             for (int i = 0; i < 36; i++) {
-                if (ItemStack.isSameItemSameTags(inv.getItem(i), old)) sendCreative(inv.getItem(i), i < 9 ? 36 + i : i);
+                if (ItemStack.isSameItemSameComponents(inv.getItem(i), old)) sendCreative(inv.getItem(i), i < 9 ? 36 + i : i);
             }
         }
     }

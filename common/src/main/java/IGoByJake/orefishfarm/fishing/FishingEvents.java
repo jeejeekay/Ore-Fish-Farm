@@ -21,7 +21,7 @@ public final class FishingEvents {
      */
     @org.jetbrains.annotations.Nullable
     public static OreFishingHook replaceHook(net.minecraft.world.entity.Entity entity) {
-        if (entity.level().isClientSide || entity.getClass() != FishingHook.class) return null;
+        if (!(entity.level() instanceof net.minecraft.server.level.ServerLevel level) || entity.getClass() != FishingHook.class) return null;
         FishingHook hook = (FishingHook) entity;
         if (hook.getTags().contains(OreFishingHook.VANILLA_TAG)) return null;
         Player player = hook.getPlayerOwner();
@@ -30,8 +30,8 @@ public final class FishingEvents {
         ItemStack piece = IGoByJake.orefishfarm.tackle.Tackle.get(rod);
         boolean lava = piece.is(IGoByJake.orefishfarm.tackle.Tackle.LAVA_TACKLE), voidOk = piece.is(IGoByJake.orefishfarm.tackle.Tackle.VOID_TACKLE);
         if (!lava && !voidOk) return null;
-        int lure = EnchantmentHelper.getFishingSpeedBonus(rod);
-        int luck = EnchantmentHelper.getFishingLuckBonus(rod);
+        int lure = (int) (EnchantmentHelper.getFishingTimeReduction(level, rod, player) * 20F); // ticks off the wait (Lure), as vanilla
+        int luck = EnchantmentHelper.getFishingLuckBonus(level, rod, player);
         LOGGER.debug("{} cast with {} tackle in {} from y {}", player.getName().getString(), lava ? "lava" : "void",
                 entity.level().dimension().location(), player.getY());
         return new OreFishingHook(player, hook, luck, lure, lava, voidOk);

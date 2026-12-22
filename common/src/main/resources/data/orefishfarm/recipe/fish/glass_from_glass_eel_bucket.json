@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "orefishfarm:fish",
+      "fabric:type": "orefishfarm:fish",
+      "species": "orefishfarm:glass_eel"
+    }
+  ],
+  "result": {
+    "id": "minecraft:glass"
+  }
+}

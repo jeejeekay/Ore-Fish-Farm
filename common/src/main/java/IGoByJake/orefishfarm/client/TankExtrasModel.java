@@ -35,7 +35,6 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class TankExtrasModel {
     private static final FaceBakery BAKERY = new FaceBakery();
-    private static final ResourceLocation MODEL = new ResourceLocation("orefishfarm", "block/fish_tank_glass");
     /** Per shape and look: [layer 0 = tripwire (outer glass), 1 = translucent (liquid, inner glass)][cull side, 6 = none] */
     private static final Map<Long, List<BakedQuad>[][]> CACHE = new ConcurrentHashMap<>();
     private static final Direction[] DIRS = Direction.values();
@@ -43,7 +42,7 @@ public final class TankExtrasModel {
     private TankExtrasModel() {}
 
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
-    public static final ResourceLocation COIL = new ResourceLocation("orefishfarm", "block/tank/power_coil");
+    public static final ResourceLocation COIL = ResourceLocation.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
 
     /** The coil model (the glass and liquid are built in code). */
     public static void registerModels(java.util.function.Consumer<ResourceLocation> add) {
@@ -87,7 +86,7 @@ public final class TankExtrasModel {
     // ------------------------------------------------------------------ baking
 
     private static TextureAtlasSprite sprite(String id) {
-        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(new ResourceLocation(id));
+        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ResourceLocation.parse(id));
     }
 
     @SuppressWarnings("unchecked")
@@ -118,7 +117,7 @@ public final class TankExtrasModel {
             Direction cull = f.cull ? dir : null;
             BlockElementFace face = new BlockElementFace(cull, tint, "", new BlockFaceUV(uv, 0));
             BakedQuad q = BAKERY.bakeQuad(new Vector3f(f.from[0], f.from[1], f.from[2]), new Vector3f(f.to[0], f.to[1], f.to[2]),
-                    face, sp, dir, BlockModelRotation.X0_Y0, null, shade, MODEL);
+                    face, sp, dir, BlockModelRotation.X0_Y0, null, shade);
             if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
         }

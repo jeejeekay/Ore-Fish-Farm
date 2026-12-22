@@ -6,8 +6,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -35,7 +33,26 @@ import java.util.List;
  */
 public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTag, List<ResourceLocation> genes,
                         List<ResourceLocation> noneOf, @Nullable ResourceLocation habitat) {
-    public static final ResourceLocation ID = new ResourceLocation(OreFishFarm.MODID, "fish");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "fish");
+
+    /** The same fields as a codec (recipes are read with codecs from Minecraft 1.20.2 on). */
+    public static final com.mojang.serialization.MapCodec<FishMatch> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(i -> i.group(
+            com.mojang.serialization.Codec.STRING.optionalFieldOf("species").forGetter(m -> m.species() != null
+                    ? java.util.Optional.of(String.valueOf(BuiltInRegistries.ITEM.getKey(m.species())))
+                    : m.speciesTag() != null ? java.util.Optional.of("#" + m.speciesTag().location()) : java.util.Optional.empty()),
+            ResourceLocation.CODEC.listOf().optionalFieldOf("genes", List.of()).forGetter(FishMatch::genes),
+            ResourceLocation.CODEC.listOf().optionalFieldOf("none_of", List.of()).forGetter(FishMatch::noneOf),
+            ResourceLocation.CODEC.optionalFieldOf("habitat").forGetter(m -> java.util.Optional.ofNullable(m.habitat()))
+    ).apply(i, (species, genes, noneOf, habitat) -> {
+        Item item = null;
+        TagKey<Item> tag = null;
+        if (species.isPresent()) {
+            String sp = species.get();
+            if (sp.startsWith("#")) tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(sp.substring(1)));
+            else item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(sp));
+        }
+        return new FishMatch(item, tag, genes, noneOf, habitat.orElse(null));
+    }));
 
     public boolean test(@Nullable ItemStack stack) {
         if (stack == null || !FishData.isBucketed(stack)) return false;
@@ -57,12 +74,7 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
             if (this.speciesTag != null && !new ItemStack(f.item()).is(this.speciesTag)) continue;
             if (this.habitat != null && !FishData.habitats(f).contains(this.habitat)) continue;
             ItemStack s = FishData.bucketOf(f);
-            if (!this.genes.isEmpty()) {
-                ListTag l = new ListTag();
-                for (ResourceLocation g : this.genes) l.add(StringTag.valueOf(g.toString()));
-                s.getOrCreateTagElement(FishGenes.KEY).put("Genes", l);
-            }
-            out.add(s);
+            out.add(FishGenes.withGenes(s, this.genes));
         }
         return out;
     }
@@ -82,10 +94,10 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
         TagKey<Item> tag = null;
         if (o.has("species")) {
             String s = GsonHelper.getAsString(o, "species");
-            if (s.startsWith("#")) tag = TagKey.create(Registries.ITEM, new ResourceLocation(s.substring(1)));
-            else species = BuiltInRegistries.ITEM.get(new ResourceLocation(s));
+            if (s.startsWith("#")) tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(s.substring(1)));
+            else species = BuiltInRegistries.ITEM.get(ResourceLocation.parse(s));
         }
-        ResourceLocation hab = o.has("habitat") ? new ResourceLocation(GsonHelper.getAsString(o, "habitat")) : null;
+        ResourceLocation hab = o.has("habitat") ? ResourceLocation.parse(GsonHelper.getAsString(o, "habitat")) : null;
         return new FishMatch(species, tag, ids(o, "genes"), ids(o, "none_of"), hab);
     }
 
@@ -117,7 +129,7 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
 
     private static List<ResourceLocation> ids(JsonObject o, String key) {
         List<ResourceLocation> out = new ArrayList<>();
-        if (o.has(key)) for (JsonElement e : GsonHelper.getAsJsonArray(o, key)) out.add(new ResourceLocation(e.getAsString()));
+        if (o.has(key)) for (JsonElement e : GsonHelper.getAsJsonArray(o, key)) out.add(ResourceLocation.parse(e.getAsString()));
         return out;
     }
 }

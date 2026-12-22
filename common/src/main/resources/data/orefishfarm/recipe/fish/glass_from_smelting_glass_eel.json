@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "orefishfarm:glass_eel"
+  },
+  "result": {
+    "id": "minecraft:glass"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

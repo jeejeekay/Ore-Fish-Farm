@@ -8,7 +8,7 @@ import IGoByJake.orefishfarm.menu.AquariumMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -330,7 +330,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             if (cur.isEmpty()) {
                 int n = Math.min(limit, stack.getCount());
                 this.shared.setStackInSlot(i, stack.split(n));
-            } else if (ItemStack.isSameItemSameTags(cur, stack) && cur.getCount() < limit) {
+            } else if (ItemStack.isSameItemSameComponents(cur, stack) && cur.getCount() < limit) {
                 int n = Math.min(limit - cur.getCount(), stack.getCount());
                 ItemStack grown = cur.copy();
                 grown.grow(n);
@@ -763,7 +763,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     };
 
     /** Sent when the screen opens: the controller and every block, so the client can lay out the fish slots. */
-    public void writeMenu(FriendlyByteBuf buf) {
+    public void writeMenu(RegistryFriendlyByteBuf buf) {
         buf.writeBlockPos(this.worldPosition);
         List<BlockPos> m = members();
         buf.writeVarInt(m.size());
@@ -841,14 +841,14 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
+        super.saveAdditional(tag, regs);
         tag.putInt("Version", 3);
         if (this.extras != 0) tag.putInt("Shape", this.extras);
         if (this.coil) tag.putBoolean("Coil", true);
         tag.putBoolean("Breeding", this.breeding);
-        tag.put("Fish", this.fish.serializeNBT());
-        tag.put("Shared", this.shared.serializeNBT());
+        tag.put("Fish", this.fish.serializeNBT(regs));
+        tag.put("Shared", this.shared.serializeNBT(regs));
         tag.putIntArray("Stress", this.stress);
         tag.putString("Habitat", this.habitat.toString());
         if (this.controller != null) tag.putLong("Controller", this.controller.asLong());
@@ -860,23 +860,23 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         tag.putInt("Burn", this.burn);
         tag.putInt("BurnTotal", this.burnTotal);
         tag.putInt("Bite", this.bite);
-        if (!this.burnItem.isEmpty()) tag.put("BurnItem", this.burnItem.save(new CompoundTag()));
+        if (!this.burnItem.isEmpty()) tag.put("BurnItem", this.burnItem.save(regs));
         tag.putInt("Energy", this.energy);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        if (tag.contains("Fish")) this.fish.deserializeNBT(tag.getCompound("Fish"));
+    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
+        super.loadAdditional(tag, regs);
+        if (tag.contains("Fish")) this.fish.deserializeNBT(regs, tag.getCompound("Fish"));
         int version = tag.getInt("Version");
         if (tag.contains("Shared")) {
             if (version >= 3) {
-                this.shared.deserializeNBT(tag.getCompound("Shared"));
+                this.shared.deserializeNBT(regs, tag.getCompound("Shared"));
             } else {
                 // Before 2.4: food, Love Lattices, a bucket slot, output. Keep the food and output; the old
                 // lattice and bucket slots' items go to the output if there's room.
                 ItemStackHandler old = new ItemStackHandler(OLD_SHARED);
-                old.deserializeNBT(tag.getCompound("Shared"));
+                old.deserializeNBT(regs, tag.getCompound("Shared"));
                 for (int i = 0; i < SHARED; i++) this.shared.setStackInSlot(i, ItemStack.EMPTY);
                 for (int i = 0; i < FOOD && i < old.getSlots(); i++) this.shared.setStackInSlot(FOOD_START + i, old.getStackInSlot(i));
                 for (int i = OLD_OUTPUT_START; i < old.getSlots(); i++) merge(OUTPUT_START, SHARED, old.getStackInSlot(i));
@@ -886,7 +886,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         if (tag.contains("Items") && !tag.contains("Fish")) {
             // A 1.x Fish Tank: [fish, food, output].
             ItemStackHandler old = new ItemStackHandler(3);
-            old.deserializeNBT(tag.getCompound("Items"));
+            old.deserializeNBT(regs, tag.getCompound("Items"));
             if (old.getSlots() > 0) this.fish.setStackInSlot(0, FishData.wrapLegacy(old.getStackInSlot(0)));
             if (old.getSlots() > 1) this.shared.setStackInSlot(FOOD_START, old.getStackInSlot(1));
             if (old.getSlots() > 2) this.shared.setStackInSlot(OUTPUT_START, old.getStackInSlot(2));
@@ -909,7 +909,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         this.burn = tag.getInt("Burn");
         this.burnTotal = tag.getInt("BurnTotal");
         this.bite = tag.getInt("Bite");
-        this.burnItem = tag.contains("BurnItem") ? ItemStack.of(tag.getCompound("BurnItem")) : ItemStack.EMPTY;
+        this.burnItem = tag.contains("BurnItem") ? ItemStack.parseOptional(regs, tag.getCompound("BurnItem")) : ItemStack.EMPTY;
         this.energy = tag.getInt("Energy");
         this.extras = tag.getInt("Shape"); // "Extras" (before 2.25) meant something else: worked out again
         this.coil = tag.getBoolean("Coil");
@@ -917,8 +917,8 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider regs) {
+        return saveWithoutMetadata(regs);
     }
 
     @Nullable

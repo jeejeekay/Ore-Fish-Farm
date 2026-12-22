@@ -3,7 +3,7 @@ package IGoByJake.orefishfarm.menu;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.block.TankBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -87,7 +87,7 @@ public class AquariumMenu extends AbstractContainerMenu {
         addDataSlots(data);
     }
 
-    public static AquariumMenu fromNetwork(int id, Inventory inv, FriendlyByteBuf buf) {
+    public static AquariumMenu fromNetwork(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
         Level level = inv.player.level();
         BlockPos cpos = buf.readBlockPos();
         int n = buf.readVarInt();

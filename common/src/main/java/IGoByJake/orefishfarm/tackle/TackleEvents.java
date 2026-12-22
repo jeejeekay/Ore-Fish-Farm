@@ -72,12 +72,12 @@ public final class TackleEvents {
 
     /** The tackle popup's click, sent to the server: which slot, and whether it clips on or takes off. */
     public record Action(int slot, boolean clip) {
-        public void write(net.minecraft.network.FriendlyByteBuf buf) {
+        public void write(net.minecraft.network.RegistryFriendlyByteBuf buf) {
             buf.writeVarInt(this.slot);
             buf.writeBoolean(this.clip);
         }
 
-        public static Action read(net.minecraft.network.FriendlyByteBuf buf) {
+        public static Action read(net.minecraft.network.RegistryFriendlyByteBuf buf) {
             return new Action(buf.readVarInt(), buf.readBoolean());
         }
 

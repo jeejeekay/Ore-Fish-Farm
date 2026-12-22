@@ -38,7 +38,7 @@ public final class TackleCategory implements IRecipeCategory<RecipeText.TacklePa
 
     TackleCategory(IGuiHelper gui) {
         this.background = gui.createBlankDrawable(W, H);
-        this.icon = gui.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("orefishfarm", "squid_spinner"))));
+        this.icon = gui.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("orefishfarm", "squid_spinner"))));
         this.slot = gui.getSlotDrawable();
         this.arrow = gui.createDrawable(TankCategories.TEX, 176, 62, 22, 15);
     }

@@ -19,7 +19,7 @@ import java.util.stream.Stream;
  *   <li>{@link #BRASS}: the Sea Brass and its brass scale (and spawn egg).</li>
  * </ul>
  * A metal counts as there when some other mod's files have an ingot for it, in tag form (an entry naming an installed
- * mod in {@code forge:ingots/<metal>}, {@code c:ingots/<metal>} or {@code c:<metal>_ingots}) or in item form (a
+ * mod in {@code c:ingots/<metal>}) or in item form (a
  * {@code <metal>_ingot} item model). Tags are not loaded yet at startup, so this reads the mods' own files; an ingot
  * added only by a datapack or script is not seen.
  */
@@ -37,8 +37,7 @@ public final class Metals {
             if (id.equals(OreFishFarm.MODID) || id.equals("minecraft")) continue;
             for (Path root : mod.getValue()) {
                 try {
-                    for (String tag : new String[]{"data/forge/tags/items/ingots/" + metal + ".json",
-                            "data/c/tags/items/ingots/" + metal + ".json", "data/c/tags/items/" + metal + "_ingots.json"}) {
+                    for (String tag : new String[]{"data/c/tags/item/ingots/" + metal + ".json"}) {
                         if (tagHasIngot(root.resolve(tag))) {
                             LOG.info("Ore Fish Farm: {} ingot found in {} ({}): its fish are in", metal, id, tag);
                             return true;

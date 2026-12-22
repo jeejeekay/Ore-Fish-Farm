@@ -34,7 +34,7 @@ public final class FishLook {
     public static Entity mob(ItemStack bucket) {
         var level = Minecraft.getInstance().level;
         if (level == null || bucket.isEmpty()) return null;
-        String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bucket.getItem()) + "|" + bucket.getTag();
+        String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bucket.getItem()) + "|" + IGoByJake.orefishfarm.data.StackData.bucketTag(bucket);
         Entity e = CACHE.get(key);
         if (e != null && e.level() == level) return e;
         if (CACHE.size() > 256) CACHE.clear();
@@ -42,8 +42,8 @@ public final class FishLook {
         if (type == null) return null;
         e = type.create(level);
         if (e == null) return null;
-        CompoundTag tag = bucket.getTag();
-        if (e instanceof Bucketable b && tag != null) b.loadFromBucketTag(tag.copy());
+        CompoundTag tag = IGoByJake.orefishfarm.data.StackData.bucketTag(bucket);
+        if (e instanceof Bucketable b && !tag.isEmpty()) b.loadFromBucketTag(tag);
         // Pufferfish are shown fully puffed (their big model; the hitbox grows with it).
         if (e instanceof net.minecraft.world.entity.animal.Pufferfish p) p.setPuffState(2);
         e.refreshDimensions(); // big species (fish file "scale") are fitted by their scaled hitbox

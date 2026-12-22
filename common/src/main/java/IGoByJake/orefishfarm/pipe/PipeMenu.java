@@ -4,7 +4,7 @@ import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.data.FishData;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -68,7 +68,7 @@ public class PipeMenu extends AbstractContainerMenu {
     }
 
     /** Client side. */
-    public static PipeMenu fromNetwork(int id, Inventory inv, FriendlyByteBuf buf) {
+    public static PipeMenu fromNetwork(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
         return new PipeMenu(id, inv, buf.readBlockPos());
     }
 
@@ -149,7 +149,7 @@ public class PipeMenu extends AbstractContainerMenu {
     void sendSnapshot(boolean force) {
         PipeNet n = net();
         if (n == null || this.level == null) return;
-        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), this.level.registryAccess());
         n.writeSnapshot(this.level, buf);
         byte[] data = new byte[buf.readableBytes()];
         buf.readBytes(data);
@@ -162,8 +162,8 @@ public class PipeMenu extends AbstractContainerMenu {
     }
 
     /** Client: reads a snapshot. */
-    public void applySnapshot(byte[] data) {
-        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.wrappedBuffer(data));
+    public void applySnapshot(byte[] data, net.minecraft.core.RegistryAccess regs) {
+        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(data), regs);
         this.capacity = buf.readVarInt();
         this.pipeCount = buf.readVarInt();
         this.endpoints.clear();
@@ -181,12 +181,12 @@ public class PipeMenu extends AbstractContainerMenu {
         this.commands.clear();
         n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            ItemStack f = buf.readItem();
+            ItemStack f = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
             this.commands.add(new CommandView(f, buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
         }
         for (int i = 0; i < PipeNet.MAX_FISH; i++) {
             byte st = buf.readByte();
-            this.fish[i] = st < 0 ? null : new FishView(st, buf.readItem(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
+            this.fish[i] = st < 0 ? null : new FishView(st, ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
         }
     }
 

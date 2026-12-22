@@ -132,7 +132,7 @@ public final class FishingLoot {
 
     /** All three, in the order Forge's modifiers run (the fish_in_fishing list, tackle, live catch). */
     public static ObjectArrayList<ItemStack> all(@Nullable ResourceLocation table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
-        if (table != null && table.equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING)) loot = addFish(fishInFishing, loot, ctx);
+        if (table != null && table.equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING.location())) loot = addFish(fishInFishing, loot, ctx);
         loot = tackle(table, loot, ctx);
         return liveCatch(table, loot, ctx);
     }

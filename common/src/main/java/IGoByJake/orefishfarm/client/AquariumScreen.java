@@ -28,8 +28,8 @@ import java.util.List;
  * faded (it has no bucket yet), with a yellow asterisk until it is hovered.
  */
 public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
-    private static final ResourceLocation TEX = new ResourceLocation(OreFishFarm.MODID, "textures/gui/aquarium.png");
-    private static final ResourceLocation ICONS = new ResourceLocation(OreFishFarm.MODID, "textures/gui/tank.png");
+    private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/aquarium.png");
+    private static final ResourceLocation ICONS = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank.png");
     private static final int WX = 8, WY = 16, WW = 162, WH = 34;
     private static final int SX = 174;
     /** Texture rows: a plain panel row (for the drawn middle), and where the inventory part starts and ends. */
@@ -149,7 +149,6 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
-        renderBackground(g);
         super.render(g, mx, my, partial);
         renderTooltip(g, mx, my);
         int x = mx - this.leftPos, y = my - this.topPos;
@@ -298,7 +297,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     private static final ItemStack COD_BUCKET = new ItemStack(net.minecraft.world.item.Items.COD_BUCKET);
-    private static final ResourceLocation NEWBORN_BUCKET = new ResourceLocation(OreFishFarm.MODID, "textures/gui/newborn_bucket.png");
+    private static final ResourceLocation NEWBORN_BUCKET = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/newborn_bucket.png");
 
     /**
      * Newborns (drawn after the slots' items): the normal fish-in-a-bucket, with the bucket's lower body faded into
@@ -344,7 +343,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             // modelSizeFixes: a vanilla fish's model is longer than its hitbox, so it would overflow the slot.
             int scale = Math.max(4, Math.round(20 * FishLook.modelFix(mob) / big));
             org.joml.Quaternionf q = new org.joml.Quaternionf().rotateZ((float) Math.PI).mul(new org.joml.Quaternionf().rotateY((float) Math.PI / 2));
-            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y + Math.round(mob.getBbHeight() * scale / 2), scale, q, null, living);
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y + Math.round(mob.getBbHeight() * scale / 2), scale, new org.joml.Vector3f(), q, null, living);
         } else {
             g.renderItem(bucket, x - 8, y - 8);
         }
@@ -405,12 +404,12 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    public boolean mouseScrolled(double mx, double my, double delta) {
+    public boolean mouseScrolled(double mx, double my, double scrollX, double delta) {
         if (this.menu.maxRow() > 0) {
             scrollTo(this.menu.row() - (int) Math.signum(delta));
             return true;
         }
-        return super.mouseScrolled(mx, my, delta);
+        return super.mouseScrolled(mx, my, scrollX, delta);
     }
 
     @Override

@@ -1,0 +1,38 @@
+package IGoByJake.orefishfarm.data;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Consumer;
+
+/**
+ * This mod's own data on an item stack (a fish's species, stats and genes). From Minecraft 1.20.5 on a stack has
+ * components instead of one tag; this is the {@code minecraft:custom_data} component, with the same keys as before.
+ * Copies of a stack share their components, so the data is only ever changed through {@link #edit}, never in place.
+ */
+public final class StackData {
+    private StackData() {}
+
+    /** The stack's data, or null if it has none. For reading only: don't change it. */
+    @Nullable
+    @SuppressWarnings("deprecation") // getUnsafe: no copy, as this is read every tick
+    public static CompoundTag get(ItemStack stack) {
+        CustomData d = stack.get(DataComponents.CUSTOM_DATA);
+        return d == null || d.isEmpty() ? null : d.getUnsafe();
+    }
+
+    /** Changes the stack's data (the component goes away when nothing is left in it). */
+    public static void edit(ItemStack stack, Consumer<CompoundTag> change) {
+        if (!stack.isEmpty()) CustomData.update(DataComponents.CUSTOM_DATA, stack, change);
+    }
+
+    /** What a mob let out of this bucket reads: Minecraft's own bucketed mob data plus this mod's. A fresh copy. */
+    public static CompoundTag bucketTag(ItemStack bucket) {
+        CompoundTag t = bucket.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag();
+        CompoundTag own = get(bucket);
+        return own == null ? t : t.merge(own.copy());
+    }
+}

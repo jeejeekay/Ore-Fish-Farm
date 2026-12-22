@@ -46,7 +46,7 @@ public class FishBucketItem extends MobBucketItem {
     /** A bucket holding a fresh fish of this species. */
     public static ItemStack of(Item species) {
         ItemStack s = new ItemStack(Registry.FISH_BUCKET.get());
-        s.getOrCreateTag().putString(KEY, String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species)));
+        IGoByJake.orefishfarm.data.StackData.edit(s, t -> t.putString(KEY, String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species))));
         return s;
     }
 
@@ -54,7 +54,7 @@ public class FishBucketItem extends MobBucketItem {
     @Nullable
     public static Item species(ItemStack stack) {
         if (!(stack.getItem() instanceof FishBucketItem)) return null;
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = IGoByJake.orefishfarm.data.StackData.get(stack);
         if (tag == null || !tag.contains(KEY)) return null;
         ResourceLocation id = Renamed.fix(ResourceLocation.tryParse(tag.getString(KEY)));
         if (id == null) return null;
@@ -66,7 +66,7 @@ public class FishBucketItem extends MobBucketItem {
     @Nullable
     public static ResourceLocation habitat(ItemStack stack) {
         if (!(stack.getItem() instanceof FishBucketItem)) return null;
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = IGoByJake.orefishfarm.data.StackData.get(stack);
         return tag == null || !tag.contains(HABITAT) ? null : ResourceLocation.tryParse(tag.getString(HABITAT));
     }
 
@@ -75,8 +75,8 @@ public class FishBucketItem extends MobBucketItem {
         if (!(stack.getItem() instanceof FishBucketItem)) return;
         FishData.Fish f = FishData.fish(stack);
         if (habitat == null || f == null || habitat.equals(f.habitat())) {
-            if (stack.getTag() != null) stack.getTag().remove(HABITAT);
-        } else stack.getOrCreateTag().putString(HABITAT, habitat.toString());
+            IGoByJake.orefishfarm.data.StackData.edit(stack, t -> t.remove(HABITAT));
+        } else IGoByJake.orefishfarm.data.StackData.edit(stack, t -> t.putString(HABITAT, habitat.toString()));
     }
 
     /**
@@ -136,7 +136,7 @@ public class FishBucketItem extends MobBucketItem {
         if (type == null) return null;
         Entity e = type.spawn(server, stack, null, pos, MobSpawnType.BUCKET, true, false);
         if (e instanceof Bucketable b) {
-            b.loadFromBucketTag(stack.getOrCreateTag());
+            b.loadFromBucketTag(IGoByJake.orefishfarm.data.StackData.bucketTag(stack));
             b.setFromBucket(true);
         }
         return e;

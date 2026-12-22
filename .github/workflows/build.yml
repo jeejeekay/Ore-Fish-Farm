@@ -30,15 +30,14 @@ jobs:
 
   build:
     needs: check
-    name: ${{ matrix.loader }} 1.20.1
+    name: ${{ matrix.loader }} 1.21.1
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { loader: forge, java: "17" }
-          - { loader: fabric, java: "17" }
+          - { loader: neoforge, java: "21" }
     defaults:
       run:
         working-directory: ${{ matrix.loader }}
@@ -88,7 +87,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: orefishfarmingandpipes-${{ matrix.loader }}-mc1.20.1
+          name: orefishfarmingandpipes-${{ matrix.loader }}-mc1.21.1
           path: |
             ${{ matrix.loader }}/build/libs/*.jar
             !${{ matrix.loader }}/build/libs/*-sources.jar

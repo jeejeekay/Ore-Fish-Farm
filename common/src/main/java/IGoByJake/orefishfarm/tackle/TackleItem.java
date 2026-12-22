@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /** A tackle piece: wears out by one for every fish caught while it's on a rod. */
@@ -35,7 +34,7 @@ public class TackleItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tips, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, List<Component> tips, TooltipFlag flag) {
         tips.add(Component.translatable("item.orefishfarm.tackle.how").withStyle(ChatFormatting.GRAY));
     }
 }

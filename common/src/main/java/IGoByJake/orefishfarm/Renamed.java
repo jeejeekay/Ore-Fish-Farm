@@ -60,10 +60,10 @@ public final class Renamed {
     public static ResourceLocation fix(ResourceLocation id) {
         if (id == null) return null;
         if (id.getNamespace().equals("quicreate") && FROM_QUICREATE.contains(id.getPath()))
-            return new ResourceLocation(OreFishFarm.MODID, path(id.getPath()));
+            return ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, path(id.getPath()));
         if (id.getNamespace().equals(OreFishFarm.MODID)) {
             String p = path(id.getPath());
-            if (!p.equals(id.getPath())) return new ResourceLocation(OreFishFarm.MODID, p);
+            if (!p.equals(id.getPath())) return ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, p);
         }
         return id;
     }

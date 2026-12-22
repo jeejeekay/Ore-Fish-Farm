@@ -56,8 +56,8 @@ public final class TankOutline {
             dx /= len;
             dy /= len;
             dz /= len;
-            vc.vertex(last.pose(), (float) x1, (float) y1, (float) z1).color(0F, 0F, 0F, 0.4F).normal(last.normal(), dx, dy, dz).endVertex();
-            vc.vertex(last.pose(), (float) x2, (float) y2, (float) z2).color(0F, 0F, 0F, 0.4F).normal(last.normal(), dx, dy, dz).endVertex();
+            vc.addVertex(last, (float) x1, (float) y1, (float) z1).setColor(0F, 0F, 0F, 0.4F).setNormal(last, dx, dy, dz);
+            vc.addVertex(last, (float) x2, (float) y2, (float) z2).setColor(0F, 0F, 0F, 0.4F).setNormal(last, dx, dy, dz);
         });
         buffers.endBatch(RenderType.lines());
         pose.popPose();

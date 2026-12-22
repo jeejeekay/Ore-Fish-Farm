@@ -54,7 +54,7 @@ public final class PipeClient {
 
     public static void snapshot(PipePackets.Snapshot msg) {
         var p = Minecraft.getInstance().player;
-        if (p != null && p.containerMenu instanceof PipeMenu m && m.containerId == msg.containerId()) m.applySnapshot(msg.data());
+        if (p != null && p.containerMenu instanceof PipeMenu m && m.containerId == msg.containerId()) m.applySnapshot(msg.data(), p.registryAccess());
     }
 
     public static void leg(PipePackets.Leg msg) {

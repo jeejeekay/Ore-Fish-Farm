@@ -6,7 +6,7 @@ import IGoByJake.orefishfarm.entity.DataFish;
 import IGoByJake.orefishfarm.platform.items.IItemHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -76,10 +76,10 @@ public interface Platform {
     <M extends AbstractContainerMenu> MenuType<M> menuType(MenuFactory<M> factory);
 
     interface MenuFactory<M extends AbstractContainerMenu> {
-        M create(int windowId, net.minecraft.world.entity.player.Inventory inv, FriendlyByteBuf extra);
+        M create(int windowId, net.minecraft.world.entity.player.Inventory inv, RegistryFriendlyByteBuf extra);
     }
 
-    void openMenu(ServerPlayer player, MenuProvider provider, Consumer<FriendlyByteBuf> extra);
+    void openMenu(ServerPlayer player, MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra);
 
     /** The loader's own versions of some of this mod's classes (they hook into loader-only features). */
     TankBlockEntity newTank(BlockPos pos, BlockState state);
@@ -92,10 +92,10 @@ public interface Platform {
     // ------------------------------------------------------------------ networking
 
     /** A message from the server to players; {@code handle} runs on the client's main thread. */
-    <M> void serverToClient(String name, Class<M> type, BiConsumer<M, FriendlyByteBuf> write, Function<FriendlyByteBuf, M> read, Consumer<M> handle);
+    <M> void serverToClient(String name, Class<M> type, BiConsumer<M, RegistryFriendlyByteBuf> write, Function<RegistryFriendlyByteBuf, M> read, Consumer<M> handle);
 
     /** A message from a player to the server; {@code handle} runs on the server's main thread. */
-    <M> void clientToServer(String name, Class<M> type, BiConsumer<M, FriendlyByteBuf> write, Function<FriendlyByteBuf, M> read, BiConsumer<M, ServerPlayer> handle);
+    <M> void clientToServer(String name, Class<M> type, BiConsumer<M, RegistryFriendlyByteBuf> write, Function<RegistryFriendlyByteBuf, M> read, BiConsumer<M, ServerPlayer> handle);
 
     void sendTo(ServerPlayer player, Object message);
 

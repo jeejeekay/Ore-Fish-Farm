@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "orefishfarm:obsidmarlin"
+  },
+  "result": {
+    "id": "minecraft:obsidian"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

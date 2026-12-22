@@ -37,7 +37,7 @@ import java.util.List;
  *   t + breedExtraRolls tries, each won at breedRollChance + breedRollChancePerLevel x t; the result is the
  *   number of wins, at most 10.</li>
  *   <li><b>Genes</b>: up to {@value #MAX_GENES} names, plain data with no effect. Breeding entries and recipes can
- *   ask for them. A gene is any item tag in a {@code genes/} folder ({@code data/<ns>/tags/items/genes/<gene>.json}),
+ *   ask for them. A gene is any item tag in a {@code genes/} folder ({@code data/<ns>/tags/item/genes/<gene>.json}),
  *   listing the species born with it; the gene's id is {@code <ns>:<gene>}. Colour: an optional
  *   {@code orefishfarm_gene/<gene>.json} ({"color": "#C040C0"}), else one picked from the name. Name: lang key
  *   {@code gene.<ns>.<gene>}.</li>
@@ -58,8 +58,8 @@ public final class FishGenes {
 
     /** Copies a fish's stats and genes (and newborn flags) onto another fish, e.g. a baby that turned out a hybrid. */
     public static void copyData(ItemStack from, ItemStack to) {
-        CompoundTag d = from.getTag() == null ? null : from.getTag().getCompound(KEY);
-        if (d != null && !d.isEmpty()) to.getOrCreateTag().put(KEY, d.copy());
+        CompoundTag d = data(from);
+        if (d != null && !d.isEmpty()) StackData.edit(to, t -> t.put(KEY, d.copy()));
     }
 
     /** A display copy of a fish carrying these genes (JEI shows what a parent needs). */
@@ -81,7 +81,7 @@ public final class FishGenes {
 
     @Nullable
     private static CompoundTag data(ItemStack stack) {
-        CompoundTag t = stack.getTag();
+        CompoundTag t = StackData.get(stack);
         return t != null && t.contains(KEY, Tag.TAG_COMPOUND) ? t.getCompound(KEY) : null;
     }
 
@@ -141,11 +141,11 @@ public final class FishGenes {
 
     // ---------------------------------------------------------------- genes with effects (2.28.0)
     /** Hot Blooded: an aquarium with an eating heat fish that carries it heats one Create level higher (at most seething). */
-    public static final ResourceLocation HOT_BLOODED = new ResourceLocation("orefishfarm", "hot_blooded");
+    public static final ResourceLocation HOT_BLOODED = ResourceLocation.fromNamespaceAndPath("orefishfarm", "hot_blooded");
     /** Hardy: lives in a tank of any habitat without being hurt, and needs no habitat food there. */
-    public static final ResourceLocation HARDY = new ResourceLocation("orefishfarm", "hardy");
+    public static final ResourceLocation HARDY = ResourceLocation.fromNamespaceAndPath("orefishfarm", "hardy");
     /** Charged: a power fish makes {@value #CHARGED_POWER}x its FE. */
-    public static final ResourceLocation CHARGED = new ResourceLocation("orefishfarm", "charged");
+    public static final ResourceLocation CHARGED = ResourceLocation.fromNamespaceAndPath("orefishfarm", "charged");
     public static final float CHARGED_POWER = 1.25F;
 
     public static boolean hasAll(ItemStack stack, List<ResourceLocation> genes) {
@@ -166,22 +166,26 @@ public final class FishGenes {
 
     // ---------------------------------------------------------------- writing
 
-    private static CompoundTag write(ItemStack stack) {
-        CompoundTag t = stack.getOrCreateTag();
-        if (!t.contains(KEY, Tag.TAG_COMPOUND)) t.put(KEY, new CompoundTag());
-        return t.getCompound(KEY);
+    /** Changes a fish's data (made if it has none yet). */
+    private static void write(ItemStack stack, java.util.function.Consumer<CompoundTag> change) {
+        StackData.edit(stack, t -> {
+            CompoundTag d = t.getCompound(KEY);
+            change.accept(d);
+            t.put(KEY, d);
+        });
     }
 
     private static void setStats(ItemStack stack, int[] levels, int[] potential) {
-        CompoundTag d = write(stack);
         CompoundTag l = new CompoundTag(), p = new CompoundTag();
         for (int i = 0; i < STATS.size(); i++) {
             l.putInt(STATS.get(i), Mth.clamp(levels[i], 0, MAX_LEVEL));
             p.putInt(STATS.get(i), Mth.clamp(potential[i], 0, MAX_LEVEL));
         }
-        d.put(LEVELS, l);
-        d.put(POTENTIAL, p);
-        d.remove(OLD_STATS);
+        write(stack, d -> {
+            d.put(LEVELS, l);
+            d.put(POTENTIAL, p);
+            d.remove(OLD_STATS);
+        });
     }
 
     /** Adds genes a baby is always born with (a breeding file's result_genes), up to {@value #MAX_GENES}. */
@@ -199,20 +203,20 @@ public final class FishGenes {
     private static void setGenes(ItemStack stack, List<ResourceLocation> genes) {
         ListTag l = new ListTag();
         for (ResourceLocation g : genes) l.add(StringTag.valueOf(g.toString()));
-        write(stack).put("Genes", l);
+        write(stack, d -> d.put("Genes", l));
     }
 
     /** Scooped out of a tank: no longer a newborn. */
     public static void clearNewborn(ItemStack stack) {
-        CompoundTag d = data(stack);
-        if (d == null) return;
-        d.remove("Newborn");
-        d.remove("Unseen");
+        if (data(stack) == null) return;
+        write(stack, d -> {
+            d.remove("Newborn");
+            d.remove("Unseen");
+        });
     }
 
     public static void markSeen(ItemStack stack) {
-        CompoundTag d = data(stack);
-        if (d != null) d.remove("Unseen");
+        if (isUnseen(stack)) write(stack, d -> d.remove("Unseen"));
     }
 
     /**
@@ -238,17 +242,22 @@ public final class FishGenes {
                     p[i] = wildPotential(l[i], random);
                 }
                 setStats(stack, l, p);
+                d = data(stack);
             }
             // A stat added after this fish got its stats (Haul in 2.23.0): roll it wild now, once.
-            CompoundTag lv = d.getCompound(LEVELS), pt = d.getCompound(POTENTIAL);
+            CompoundTag lv = d.getCompound(LEVELS).copy(), pt = d.getCompound(POTENTIAL).copy();
+            boolean added = false;
             if (d.contains(LEVELS)) for (String stat : STATS) {
                 if (lv.contains(stat)) continue;
                 int l = wildLevel(random);
                 lv.putInt(stat, l);
                 pt.putInt(stat, wildPotential(l, random));
-                d.put(LEVELS, lv);
-                d.put(POTENTIAL, pt);
+                added = true;
             }
+            if (added) write(stack, w -> {
+                w.put(LEVELS, lv);
+                w.put(POTENTIAL, pt);
+            });
             return;
         }
         Item species = species(stack);
@@ -347,9 +356,10 @@ public final class FishGenes {
         while (genes.size() > MAX_GENES) genes.remove(0);
         setStats(baby, l, p);
         setGenes(baby, genes);
-        CompoundTag d = write(baby);
-        d.putBoolean("Newborn", true);
-        d.putBoolean("Unseen", true);
+        write(baby, d -> {
+            d.putBoolean("Newborn", true);
+            d.putBoolean("Unseen", true);
+        });
     }
 
     // ---------------------------------------------------------------- genes from tags
@@ -359,7 +369,7 @@ public final class FishGenes {
         List<ResourceLocation> out = new ArrayList<>();
         BuiltInRegistries.ITEM.wrapAsHolder(species).tags().forEach(tag -> {
             ResourceLocation id = tag.location();
-            if (id.getPath().startsWith(GENE_FOLDER)) out.add(new ResourceLocation(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
+            if (id.getPath().startsWith(GENE_FOLDER)) out.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
         });
         out.sort(java.util.Comparator.comparing(ResourceLocation::toString));
         while (out.size() > MAX_GENES) out.remove(out.size() - 1);
@@ -371,7 +381,7 @@ public final class FishGenes {
         List<ResourceLocation> out = new ArrayList<>();
         BuiltInRegistries.ITEM.getTagNames().forEach(tag -> {
             ResourceLocation id = tag.location();
-            if (id.getPath().startsWith(GENE_FOLDER)) out.add(new ResourceLocation(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
+            if (id.getPath().startsWith(GENE_FOLDER)) out.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
         });
         out.sort(java.util.Comparator.comparing(ResourceLocation::toString));
         return out;

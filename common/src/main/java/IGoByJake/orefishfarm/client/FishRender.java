@@ -52,15 +52,15 @@ public final class FishRender {
         CACHE.clear();
         rm.listResources("models/item/fish_bucket", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
             String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
-            add.accept(new ResourceLocation(file.getNamespace(), path));
+            add.accept(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path));
         });
         rm.listResources("models/item/fish_bucket_fish", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
             String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
-            add.accept(new ResourceLocation(file.getNamespace(), path));
+            add.accept(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path));
         });
         rm.listResources("models/fish", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
             String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
-            add.accept(new ResourceLocation(file.getNamespace(), path));
+            add.accept(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path));
         });
     }
 
@@ -76,7 +76,7 @@ public final class FishRender {
         if (joints != null) return joints;
         Map<String, float[]> out = new HashMap<>();
         var rm = Minecraft.getInstance().getResourceManager();
-        rm.getResource(new ResourceLocation("orefishfarm", "fish_joints.json")).ifPresent(res -> {
+        rm.getResource(ResourceLocation.fromNamespaceAndPath("orefishfarm", "fish_joints.json")).ifPresent(res -> {
             try (var reader = res.openAsReader()) {
                 var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
                 for (var e : json.entrySet()) {
@@ -98,7 +98,7 @@ public final class FishRender {
         String own = fishModel.getNamespace() + ":fish/" + fishModel.getPath();
         if (all.containsKey(own)) return all.get(own);
         var rm = Minecraft.getInstance().getResourceManager();
-        var file = new ResourceLocation(fishModel.getNamespace(), "models/fish/" + fishModel.getPath() + ".json");
+        var file = ResourceLocation.fromNamespaceAndPath(fishModel.getNamespace(), "models/fish/" + fishModel.getPath() + ".json");
         try (var reader = rm.getResource(file).map(r -> { try { return r.openAsReader(); } catch (Exception e) { return null; } }).orElse(null)) {
             if (reader == null) return null;
             var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
@@ -119,19 +119,19 @@ public final class FishRender {
     private static Fish lookup(ItemStack stack, String suffix) {
         ResourceLocation item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (item == null) return NONE;
-        ResourceLocation id = new ResourceLocation(item.getNamespace(), item.getPath() + suffix);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(item.getNamespace(), item.getPath() + suffix);
         return CACHE.computeIfAbsent(id, k -> {
             var models = Minecraft.getInstance().getModelManager();
             BakedModel missing = models.getMissingModel();
-            BakedModel body = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(k.getNamespace(), "fish/" + k.getPath()));
+            BakedModel body = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath()));
             if (body == null || body == missing) return NONE;
-            BakedModel tail = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(k.getNamespace(), "fish/" + k.getPath() + "_tail"));
+            BakedModel tail = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_tail"));
             if (tail == missing && !suffix.isEmpty()) // a variant without its own tail uses the plain one
-                tail = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(item.getNamespace(), "fish/" + item.getPath() + "_tail"));
+                tail = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_tail"));
             if (tail == missing) tail = null;
-            BakedModel front = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(k.getNamespace(), "fish/" + k.getPath() + "_front"));
+            BakedModel front = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_front"));
             if (front == missing && !suffix.isEmpty())
-                front = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new ResourceLocation(item.getNamespace(), "fish/" + item.getPath() + "_front"));
+                front = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_front"));
             if (front == missing) front = null;
             float[] y = {1, 0};
             for (BakedModel part : new BakedModel[]{body, tail, front}) if (part != null) yRange(part, y);

@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
  * bobber's texture is swapped.
  */
 public class TackleBobberRenderer extends FishingHookRenderer {
-    private static final RenderType VANILLA = RenderType.entityCutout(new ResourceLocation("textures/entity/fishing_hook.png"));
+    private static final RenderType VANILLA = RenderType.entityCutout(ResourceLocation.parse("textures/entity/fishing_hook.png"));
 
     public TackleBobberRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -41,6 +41,6 @@ public class TackleBobberRenderer extends FishingHookRenderer {
         ItemStack tackle = Tackle.get(Tackle.rodOf(player));
         if (tackle.isEmpty() || !tackle.is(Tackle.CUSTOM_BOBBER)) return null;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(tackle.getItem());
-        return new ResourceLocation(id.getNamespace(), "textures/entity/bobber/" + id.getPath() + ".png");
+        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "textures/entity/bobber/" + id.getPath() + ".png");
     }
 }

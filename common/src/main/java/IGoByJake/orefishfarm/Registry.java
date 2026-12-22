@@ -125,6 +125,13 @@ public final class Registry {
                     .build(OreFishFarm.MODID + ":fishing_hook"));
 
 
+    /** The tackle piece clipped on a rod (see tackle/Tackle): a whole item, so its wear and enchantments stay with it. */
+    public static final Reg<net.minecraft.core.component.DataComponentType<net.minecraft.world.item.component.ItemContainerContents>> ROD_TACKLE =
+            Platform.get().register(Registries.DATA_COMPONENT_TYPE, "tackle",
+                    () -> net.minecraft.core.component.DataComponentType.<net.minecraft.world.item.component.ItemContainerContents>builder()
+                            .persistent(net.minecraft.world.item.component.ItemContainerContents.CODEC)
+                            .networkSynchronized(net.minecraft.world.item.component.ItemContainerContents.STREAM_CODEC).build());
+
     // The void habitat's bucket (no liquid in it; see VoidBucket).
     public static final Reg<Item> VOID_BUCKET = Registry.<Item>item("void_bucket", () -> new Item(VoidBucket.properties()));
 
@@ -197,7 +204,7 @@ public final class Registry {
                 // Every stack once: the tab throws on a repeat (same item and tag).
                 java.util.Set<String> seen = new java.util.HashSet<>();
                 java.util.function.Consumer<ItemStack> add = st -> {
-                    if (!st.isEmpty() && seen.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()) + String.valueOf(st.getTag()))) out.accept(st);
+                    if (!st.isEmpty() && seen.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()) + String.valueOf(st.getComponentsPatch()))) out.accept(st);
                 };
                 TAB_ORDER.forEach(r -> add.accept(new ItemStack(r.get())));
                 add.accept(new ItemStack(VOID_BUCKET.get()));

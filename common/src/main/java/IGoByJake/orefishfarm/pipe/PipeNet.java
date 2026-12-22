@@ -12,7 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.LongArrayTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -55,7 +55,7 @@ public final class PipeNet {
     /** Most slots of one inventory looked through per command per look (big storage blocks stay cheap). */
     private static final int MAX_SLOTS_SCANNED = 256;
     private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FAST_SWIMMERS =
-            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation("orefishfarm", "fast_swimmers"));
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("orefishfarm", "fast_swimmers"));
     public static final byte IDLE = 0, TO_SOURCE = 1, TO_TARGET = 2, RETURNING = 3, HOLDING = 4;
 
     public final int id;
@@ -536,7 +536,7 @@ public final class PipeNet {
         int n = 0, slots = Math.min(h.getSlots(), MAX_SLOTS_SCANNED), max = item.getMaxStackSize();
         for (int i = 0; i < slots && n < 4096; i++) {
             ItemStack s = h.getStackInSlot(i);
-            if (!s.isEmpty() && !ItemStack.isSameItemSameTags(s, item)) continue;
+            if (!s.isEmpty() && !ItemStack.isSameItemSameComponents(s, item)) continue;
             ItemStack rest = h.insertItem(i, item.copyWithCount(max), true);
             n += max - rest.getCount();
         }
@@ -547,7 +547,7 @@ public final class PipeNet {
         int got = 0, slots = Math.min(h.getSlots(), MAX_SLOTS_SCANNED);
         for (int i = 0; i < slots && got < want; i++) {
             ItemStack s = h.getStackInSlot(i);
-            if (s.isEmpty() || !ItemStack.isSameItemSameTags(s, item)) continue;
+            if (s.isEmpty() || !ItemStack.isSameItemSameComponents(s, item)) continue;
             got += h.extractItem(i, want - got, false).getCount();
         }
         return got;
@@ -870,7 +870,7 @@ public final class PipeNet {
     // ================================================================== screen snapshot
 
     /** Everything the network screen shows, written for {@link PipePackets.Snapshot}. */
-    void writeSnapshot(ServerLevel level, FriendlyByteBuf buf) {
+    void writeSnapshot(ServerLevel level, RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(capacity());
         buf.writeVarInt(this.pipes.size());
         buf.writeVarInt(this.endpoints.size());
@@ -894,7 +894,7 @@ public final class PipeNet {
         }
         buf.writeVarInt(this.commands.size());
         for (Command c : this.commands) {
-            buf.writeItem(c.filter);
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, c.filter);
             buf.writeVarInt(c.from);
             buf.writeVarInt(c.to);
             buf.writeVarInt(c.keep);
@@ -904,7 +904,7 @@ public final class PipeNet {
             HaulFish f = this.fish[i];
             buf.writeByte(f == null ? -1 : f.state);
             if (f == null) continue;
-            buf.writeItem(f.cargo);
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, f.cargo);
             buf.writeVarInt(f.amount);
             buf.writeVarInt(f.state == TO_SOURCE ? f.src : f.dst);
             buf.writeVarInt(f.moving() ? f.command : -1);
@@ -913,7 +913,7 @@ public final class PipeNet {
 
     // ================================================================== saving
 
-    CompoundTag save() {
+    CompoundTag save(net.minecraft.core.HolderLookup.Provider regs) {
         CompoundTag t = new CompoundTag();
         t.putInt("Id", this.id);
         t.put("Pipes", new LongArrayTag(this.pipes.toLongArray()));
@@ -940,7 +940,7 @@ public final class PipeNet {
         ListTag cmds = new ListTag();
         for (Command c : this.commands) {
             CompoundTag x = new CompoundTag();
-            if (!c.filter.isEmpty()) x.put("Filter", c.filter.save(new CompoundTag()));
+            if (!c.filter.isEmpty()) x.put("Filter", c.filter.save(regs));
             x.putInt("From", c.from);
             x.putInt("To", c.to);
             x.putInt("Keep", c.keep);
@@ -954,14 +954,14 @@ public final class PipeNet {
             if (f == null) continue;
             CompoundTag x = new CompoundTag();
             x.putInt("Slot", i);
-            x.put("Bucket", f.bucket.save(new CompoundTag()));
+            x.put("Bucket", f.bucket.save(regs));
             x.putLong("Uid", f.uid);
             x.putByte("State", f.state);
             x.putLong("From", f.from);
             x.putLong("At", f.at);
             x.putLong("LegStart", f.legStart);
             x.putLong("LegEnd", f.legEnd);
-            if (!f.cargo.isEmpty()) x.put("Cargo", f.cargo.save(new CompoundTag()));
+            if (!f.cargo.isEmpty()) x.put("Cargo", f.cargo.save(regs));
             x.putInt("Amount", f.amount);
             x.putInt("Src", f.src);
             x.putInt("Dst", f.dst);
@@ -972,7 +972,7 @@ public final class PipeNet {
         return t;
     }
 
-    static PipeNet load(CompoundTag t) {
+    static PipeNet load(CompoundTag t, net.minecraft.core.HolderLookup.Provider regs) {
         PipeNet n = new PipeNet(t.getInt("Id"));
         n.pipes = new LongOpenHashSet(t.getLongArray("Pipes"));
         n.nextEndpointId = Math.max(1, t.getInt("NextEndpoint"));
@@ -991,7 +991,7 @@ public final class PipeNet {
         for (Tag tag : t.getList("Commands", Tag.TAG_COMPOUND)) {
             CompoundTag x = (CompoundTag) tag;
             Command c = new Command();
-            c.filter = x.contains("Filter") ? ItemStack.of(x.getCompound("Filter")) : ItemStack.EMPTY;
+            c.filter = x.contains("Filter") ? ItemStack.parseOptional(regs, x.getCompound("Filter")) : ItemStack.EMPTY;
             c.from = x.getInt("From");
             c.to = x.getInt("To");
             c.keep = x.getInt("Keep");
@@ -1003,7 +1003,7 @@ public final class PipeNet {
             int slot = x.getInt("Slot");
             if (slot < 0 || slot >= MAX_FISH) continue;
             HaulFish f = new HaulFish();
-            f.bucket = ItemStack.of(x.getCompound("Bucket"));
+            f.bucket = ItemStack.parseOptional(regs, x.getCompound("Bucket"));
             if (f.bucket.isEmpty()) continue;
             f.uid = x.getLong("Uid");
             f.state = x.getByte("State");
@@ -1011,7 +1011,7 @@ public final class PipeNet {
             f.at = x.getLong("At");
             f.legStart = x.getLong("LegStart");
             f.legEnd = x.getLong("LegEnd");
-            f.cargo = x.contains("Cargo") ? ItemStack.of(x.getCompound("Cargo")) : ItemStack.EMPTY;
+            f.cargo = x.contains("Cargo") ? ItemStack.parseOptional(regs, x.getCompound("Cargo")) : ItemStack.EMPTY;
             f.amount = x.getInt("Amount");
             f.src = x.getInt("Src");
             f.dst = x.getInt("Dst");

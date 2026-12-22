@@ -52,6 +52,13 @@ public class TankBlock extends BaseEntityBlock {
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
 
+    public static final com.mojang.serialization.MapCodec<TankBlock> CODEC = simpleCodec(TankBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     public TankBlock(Properties props) {
         super(props);
         registerDefaultState(this.stateDefinition.any().setValue(ROLE, TankRole.FISH).setValue(LOOK, TankLook.WATER)
@@ -189,7 +196,17 @@ public class TankBlock extends BaseEntityBlock {
     // ---- right-click
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return switch (use(state, level, pos, player, hand, hit)) {
+            case SUCCESS, SUCCESS_NO_ITEM_USED -> net.minecraft.world.ItemInteractionResult.SUCCESS;
+            case CONSUME, CONSUME_PARTIAL -> net.minecraft.world.ItemInteractionResult.CONSUME;
+            case FAIL -> net.minecraft.world.ItemInteractionResult.FAIL;
+            case PASS -> net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        };
+    }
+
+    /** Every right-click, with or without an item in the hand. */
+    private InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof TankBlockEntity be)) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
         TankBlockEntity c = be.controllerOrSelf();

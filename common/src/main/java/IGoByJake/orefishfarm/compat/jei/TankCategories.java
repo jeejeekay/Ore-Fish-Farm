@@ -28,7 +28,7 @@ import IGoByJake.orefishfarm.compat.TankRecipes;
 public final class TankCategories {
     private TankCategories() {}
 
-    static final ResourceLocation TEX = new ResourceLocation(OreFishFarm.MODID, "textures/gui/tank.png");
+    static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank.png");
     static final int W = 130, H = 52;
 
     abstract static class Base<T> implements IRecipeCategory<T> {

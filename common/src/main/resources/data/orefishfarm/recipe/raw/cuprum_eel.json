@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "orefishfarm:fish",
+      "fabric:type": "orefishfarm:fish",
+      "species": "orefishfarm:cuprum_eel"
+    }
+  ],
+  "result": {
+    "id": "minecraft:raw_copper"
+  }
+}

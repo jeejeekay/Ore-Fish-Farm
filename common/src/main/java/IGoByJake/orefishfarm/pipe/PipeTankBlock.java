@@ -46,6 +46,13 @@ public class PipeTankBlock extends Block {
     private static final Map<BlockState, VoxelShape> SHAPES = new HashMap<>();
     private static final VoxelShape CORE = Block.box(5, 5, 5, 11, 11, 11); // the 6 px tube
 
+    public static final com.mojang.serialization.MapCodec<PipeTankBlock> CODEC = simpleCodec(PipeTankBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends Block> codec() {
+        return CODEC;
+    }
+
     public PipeTankBlock(Properties props) {
         super(props);
         BlockState s = this.stateDefinition.any();
@@ -225,7 +232,17 @@ public class PipeTankBlock extends Block {
     // ------------------------------------------------------------------ right-click
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return switch (use(state, level, pos, player, hand, hit)) {
+            case SUCCESS, SUCCESS_NO_ITEM_USED -> net.minecraft.world.ItemInteractionResult.SUCCESS;
+            case CONSUME, CONSUME_PARTIAL -> net.minecraft.world.ItemInteractionResult.CONSUME;
+            case FAIL -> net.minecraft.world.ItemInteractionResult.FAIL;
+            case PASS -> net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        };
+    }
+
+    /** Every right-click, with or without an item in the hand. */
+    private InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
         PipeNetworks nets = PipeNetworks.get(sl);

@@ -56,20 +56,20 @@ public final class LiveCatch {
     private static boolean capturing;
 
     public static void mark(ItemStack stack) {
-        stack.getOrCreateTag().putBoolean(TAG, true);
+        IGoByJake.orefishfarm.data.StackData.edit(stack, t -> t.putBoolean(TAG, true));
     }
 
     public static boolean marked(ItemStack stack) {
-        return stack.getTag() != null && stack.getTag().getBoolean(TAG);
+        CompoundTag t = IGoByJake.orefishfarm.data.StackData.get(stack);
+        return t != null && t.getBoolean(TAG);
     }
 
     /** Takes the mark and the stats off: a catch that stays an item is dead, an ordinary fish item. */
     public static void unmark(ItemStack stack) {
-        CompoundTag t = stack.getTag();
-        if (t == null) return;
-        t.remove(TAG);
-        t.remove(FishGenes.KEY);
-        if (t.isEmpty()) stack.setTag(null);
+        IGoByJake.orefishfarm.data.StackData.edit(stack, t -> {
+            t.remove(TAG);
+            t.remove(FishGenes.KEY);
+        });
     }
 
     /** Whether this fish's bucket holds a living mob. */
@@ -121,8 +121,7 @@ public final class LiveCatch {
         if (f == null) return null;
         ItemStack bucket = FishData.bucketOf(f);
         if (!(bucket.getItem() instanceof MobBucketItem mb)) return null;
-        FishGenes.copyData(fish, bucket);
-        unmark(bucket);
+        FishGenes.copyData(fish, bucket); // its stats and genes only, not the mark
         FishBucketItem.setHabitat(bucket, FishData.habitats(f).isEmpty() ? null : FishData.habitats(f).get(0));
         BlockPos at = BlockPos.containing(pos);
         if (mb instanceof FishBucketItem) return FishBucketItem.release(level, bucket, at);

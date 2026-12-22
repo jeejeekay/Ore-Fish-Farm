@@ -94,11 +94,11 @@ public final class SelfTest {
 
         // recipes, including the loader-specific keys (conditions, the partial-NBT ingredient, c:/forge: tags)
         for (String id : new String[]{"raw/ironpaima", "fish/glass_from_glass_eel_bucket", "squid_spinner", "iron_ingot_from_nuggets", "pipe_tank"}) {
-            Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(OreFishFarm.id(id));
+            Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(OreFishFarm.id(id)).map(h -> h.value());
             check("recipe orefishfarm:" + id, r.isPresent(), "");
         }
         server.getRecipeManager().byKey(OreFishFarm.id("fish/glass_from_glass_eel_bucket")).ifPresent(r -> {
-            var ing = r.getIngredients().get(0);
+            var ing = r.value().getIngredients().get(0);
             check("fish bucket ingredient matches its fish", ing.test(FishBucketItem.of(Registry.GLASS_EEL.get())), "");
             check("fish bucket ingredient refuses other fish", !ing.test(FishBucketItem.of(Registry.IRONPAIMA.get())), "");
         });
@@ -134,11 +134,12 @@ public final class SelfTest {
         angler.getInventory().clearContent();
         angler.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.FISHING_ROD));
         FishingHook hook = new FishingHook(angler, level, 0, 0);
-        var table = server.getLootData().getLootTable(BuiltInLootTables.FISHING);
+        var table = server.reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, hook.position())
                 .withParameter(LootContextParams.TOOL, angler.getMainHandItem())
                 .withParameter(LootContextParams.THIS_ENTITY, hook)
+                .withParameter(LootContextParams.ATTACKING_ENTITY, angler)
                 .withLuck(0)
                 .create(LootContextParamSets.FISHING);
         int ours = 0, marked = 0;
@@ -170,22 +171,41 @@ public final class SelfTest {
         if (level.getBlockEntity(tank) instanceof TankBlockEntity tbe && h != null) {
             ItemStack baby = new ItemStack(Items.COD);
             IGoByJake.orefishfarm.data.FishGenes.ensure(baby, level.random);
-            baby.getOrCreateTag().getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY).putBoolean("Newborn", true);
+            ItemStack untouched = baby.copy();
+            IGoByJake.orefishfarm.data.StackData.edit(baby, t -> t.getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY).putBoolean("Newborn", true));
+            check("changing a fish leaves its copies alone", IGoByJake.orefishfarm.data.FishGenes.isNewborn(baby) && !IGoByJake.orefishfarm.data.FishGenes.isNewborn(untouched), "");
             check("tank refuses a plain fish item from outside", !h.insertItem(0, new ItemStack(Items.COD), true).isEmpty(), "");
             boolean in = tbe.controllerOrSelf().insertFishAnywhere(baby.copy());
             check("newborn fish item sits in the tank", in, "");
             ItemStack outBaby = tbe.pipeTakeFish(new ItemStack(Items.COD), false);
-            check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && !outBaby.hasTag(), String.valueOf(outBaby.getTag()));
+            check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && outBaby.getComponentsPatch().isEmpty(), String.valueOf(outBaby.getComponentsPatch()));
             ItemStack adult = new ItemStack(Items.COD_BUCKET);
             IGoByJake.orefishfarm.data.FishGenes.ensure(adult, level.random);
             check("bucket of cod filter matches any bucket of cod", FishData.sameKind(adult, new ItemStack(Items.COD_BUCKET)), "");
             check("raw cod filter doesn't match a bucket of cod", !FishData.sameKind(adult, new ItemStack(Items.COD)), "");
             boolean put = tbe.controllerOrSelf().insertFishAnywhere(adult.copy());
+            // the world save: the tank read back from its own data keeps the fish and its stats
+            var regs = server.registryAccess();
+            TankBlockEntity again = Platform.get().newTank(tank, level.getBlockState(tank));
+            again.loadWithComponents(tbe.saveWithoutMetadata(regs), regs);
+            boolean kept = false;
+            for (int i = 0; i < TankBlockEntity.FISH; i++) kept |= ItemStack.matches(again.fishStack(i), adult);
+            check("tank keeps its fish and their stats through a save", kept, "");
             ItemStack outAdult = tbe.pipeTakeFish(new ItemStack(Items.COD_BUCKET), false);
             check("pipe takes a bucketed fish out with its stats", put && outAdult.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(outAdult), String.valueOf(outAdult));
         }
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
+
+        // tackle on a rod: its wear stays with it through a save
+        ItemStack rod = new ItemStack(Items.FISHING_ROD), piece = new ItemStack(Registry.SQUID_SPINNER.get());
+        piece.setDamageValue(5);
+        IGoByJake.orefishfarm.tackle.Tackle.set(rod, piece);
+        ItemStack rodAgain = ItemStack.parseOptional(server.registryAccess(), (net.minecraft.nbt.CompoundTag) rod.save(server.registryAccess()));
+        ItemStack back = IGoByJake.orefishfarm.tackle.Tackle.get(rodAgain);
+        check("tackle stays on the rod through a save", back.is(Registry.SQUID_SPINNER.get()) && back.getDamageValue() == 5, String.valueOf(back));
+        IGoByJake.orefishfarm.tackle.Tackle.set(rodAgain, ItemStack.EMPTY);
+        check("tackle comes off the rod clean", rodAgain.getComponentsPatch().isEmpty(), String.valueOf(rodAgain.getComponentsPatch()));
 
         // config values read back
         check("config read", IGoByJake.orefishfarm.Config.GROWTH_TICKS.get() > 0, String.valueOf(IGoByJake.orefishfarm.Config.GROWTH_TICKS.get()));
@@ -209,6 +229,15 @@ public final class SelfTest {
         check(name + " caught alive flies out as the mob", mob != null && noItem && mob.getDeltaMovement().x > 0.1 && mob.getDeltaMovement().y > 0.5,
                 mob == null ? "no flying fish mob" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
         if (mob == null) return;
+        if (mob instanceof IGoByJake.orefishfarm.entity.OreFish && IGoByJake.orefishfarm.data.FishGenes.has(fishItem)) {
+            ItemStack scooped = mob.getBucketItemStack();
+            mob.saveToBucketTag(scooped);
+            boolean same = IGoByJake.orefishfarm.data.FishGenes.genes(scooped).equals(IGoByJake.orefishfarm.data.FishGenes.genes(fishItem));
+            for (String stat : IGoByJake.orefishfarm.data.FishGenes.STATS)
+                same &= IGoByJake.orefishfarm.data.FishGenes.level(scooped, stat) == IGoByJake.orefishfarm.data.FishGenes.level(fishItem, stat)
+                        && IGoByJake.orefishfarm.data.FishGenes.potential(scooped, stat) == IGoByJake.orefishfarm.data.FishGenes.potential(fishItem, stat);
+            check(name + " keeps the stats it was caught with when scooped", same, "");
+        }
         // Fly it like the server would: no player near, so it aims where the item was going (3 blocks on, same height),
         // goes up high and comes down there.
         double top = y;

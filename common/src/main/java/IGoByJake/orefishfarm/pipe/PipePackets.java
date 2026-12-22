@@ -2,7 +2,7 @@ package IGoByJake.orefishfarm.pipe;
 
 import IGoByJake.orefishfarm.Network;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -20,29 +20,29 @@ public final class PipePackets {
 
     /** The screen's lists, as written by {@link PipeNet#writeSnapshot}. */
     public record Snapshot(int containerId, byte[] data) {
-        void write(FriendlyByteBuf buf) {
+        void write(RegistryFriendlyByteBuf buf) {
             buf.writeVarInt(this.containerId);
             buf.writeByteArray(this.data);
         }
 
-        static Snapshot read(FriendlyByteBuf buf) {
+        static Snapshot read(RegistryFriendlyByteBuf buf) {
             return new Snapshot(buf.readVarInt(), buf.readByteArray());
         }
     }
 
     /** A change made in the screen. a: endpoint id or command index; b: a step, a delta or a number. */
     public record Edit(int containerId, int op, int a, int b, String text, ItemStack item) {
-        void write(FriendlyByteBuf buf) {
+        void write(RegistryFriendlyByteBuf buf) {
             buf.writeVarInt(this.containerId);
             buf.writeVarInt(this.op);
             buf.writeVarInt(this.a);
             buf.writeVarInt(this.b);
             buf.writeUtf(this.text, 64);
-            buf.writeItem(this.item);
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, this.item);
         }
 
-        static Edit read(FriendlyByteBuf buf) {
-            return new Edit(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readUtf(64), buf.readItem());
+        static Edit read(RegistryFriendlyByteBuf buf) {
+            return new Edit(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readUtf(64), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
         }
 
         void handle(@Nullable ServerPlayer player) {
@@ -52,17 +52,17 @@ public final class PipePackets {
 
     /** A fish starts a leg: swims along {@code path} (pipe positions) from game time start to end. Empty path = it's gone. */
     public record Leg(long uid, long[] path, long start, long end, ItemStack fish, ItemStack cargo) {
-        void write(FriendlyByteBuf buf) {
+        void write(RegistryFriendlyByteBuf buf) {
             buf.writeLong(this.uid);
             buf.writeLongArray(this.path);
             buf.writeVarLong(this.start);
             buf.writeVarLong(this.end);
-            buf.writeItem(this.fish);
-            buf.writeItem(this.cargo);
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, this.fish);
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, this.cargo);
         }
 
-        static Leg read(FriendlyByteBuf buf) {
-            return new Leg(buf.readLong(), buf.readLongArray(), buf.readVarLong(), buf.readVarLong(), buf.readItem(), buf.readItem());
+        static Leg read(RegistryFriendlyByteBuf buf) {
+            return new Leg(buf.readLong(), buf.readLongArray(), buf.readVarLong(), buf.readVarLong(), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
         }
     }
 

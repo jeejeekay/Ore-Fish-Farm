@@ -58,8 +58,8 @@ import java.util.List;
  */
 public class OreFishingHook extends FishingHook {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
-    public static final ResourceLocation LAVA_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/lava_fishing");
-    public static final ResourceLocation VOID_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/void_fishing");
+    public static final ResourceLocation LAVA_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/lava_fishing");
+    public static final ResourceLocation VOID_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/void_fishing");
     /** Persistent-data flag on a vanilla bobber this hook handed over to, so it isn't swapped again. */
     public static final String VANILLA_TAG = "orefishfarm_vanilla";
     /** How far below the cast a void bobber falls before it settles. */
@@ -97,10 +97,10 @@ public class OreFishingHook extends FishingHook {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(BITING, false);
-        this.entityData.define(MODE, FLYING);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(BITING, false);
+        builder.define(MODE, FLYING);
     }
 
     private byte mode() { return this.entityData.get(MODE); }
@@ -277,7 +277,7 @@ public class OreFishingHook extends FishingHook {
                 level.sendParticles(trail, this.getX(), this.getY() + 0.3, this.getZ(), 1, 0.2, 0, 0.2, 0.01D);
             }
         } else {
-            this.timeUntilLured = Math.max(20, Mth.nextInt(this.random, 100, 600) - this.lure * 20 * 5);
+            this.timeUntilLured = Math.max(20, Mth.nextInt(this.random, 100, 600) - this.lure);
         }
     }
 
@@ -293,10 +293,11 @@ public class OreFishingHook extends FishingHook {
                     .withParameter(LootContextParams.ORIGIN, this.position())
                     .withParameter(LootContextParams.TOOL, rod)
                     .withParameter(LootContextParams.THIS_ENTITY, this)
+                    .withParameter(LootContextParams.ATTACKING_ENTITY, player) // required for fishing tables from 1.20.2
                     .withLuck(this.luck + player.getLuck())
                     .create(LootContextParamSets.FISHING);
             ResourceLocation tableId = tableId(level, mode == LAVA ? LAVA_TABLE : VOID_TABLE);
-            LootTable table = level.getServer().getLootData().getLootTable(tableId);
+            LootTable table = table(level, tableId);
             List<ItemStack> loot = IGoByJake.orefishfarm.platform.Platform.get().afterFishingRoll(tableId, table.getRandomItems(params), params);
             int cancelled = IGoByJake.orefishfarm.platform.Platform.get().fished(loot, this.onGround() ? 2 : 1, this);
             if (cancelled >= 0) {
@@ -330,7 +331,11 @@ public class OreFishingHook extends FishingHook {
     /** The table to roll: {@code <base>/<dimension namespace>/<dimension path>} when it exists, else the base table. */
     private static ResourceLocation tableId(ServerLevel level, ResourceLocation base) {
         ResourceLocation dim = level.dimension().location();
-        ResourceLocation own = new ResourceLocation(base.getNamespace(), base.getPath() + "/" + dim.getNamespace() + "/" + dim.getPath());
-        return level.getServer().getLootData().getLootTable(own) != LootTable.EMPTY ? own : base;
+        ResourceLocation own = ResourceLocation.fromNamespaceAndPath(base.getNamespace(), base.getPath() + "/" + dim.getNamespace() + "/" + dim.getPath());
+        return table(level, own) != LootTable.EMPTY ? own : base;
+    }
+
+    private static LootTable table(ServerLevel level, ResourceLocation id) {
+        return level.getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, id));
     }
 }

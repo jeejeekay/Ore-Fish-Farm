@@ -51,7 +51,7 @@ public class FishBucketRenderer extends BlockEntityWithoutLevelRenderer {
             // species' bucket sprite laid on top ({@code <ns>:models/item/fish_bucket_fish/<fish>.json}).
             FishData.Fish known = FishData.fish(stack);
             if (known != null && !FishData.bucketHabitat(stack).equals(known.habitat())) {
-                var part = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new net.minecraft.resources.ResourceLocation(id.getNamespace(), "item/fish_bucket_fish/" + id.getPath()));
+                var part = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "item/fish_bucket_fish/" + id.getPath()));
                 if (part != null && part != models.getMissingModel()) {
                     pose.pushPose();
                     pose.translate(0.5, 0.5, 0.5);
@@ -62,7 +62,7 @@ public class FishBucketRenderer extends BlockEntityWithoutLevelRenderer {
                     return;
                 }
             }
-            var own = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(new net.minecraft.resources.ResourceLocation(id.getNamespace(), "item/fish_bucket/" + id.getPath()));
+            var own = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "item/fish_bucket/" + id.getPath()));
             if (own != null && own != models.getMissingModel()) {
                 pose.pushPose();
                 pose.translate(0.5, 0.5, 0.5);

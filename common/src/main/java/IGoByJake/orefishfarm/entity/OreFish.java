@@ -33,9 +33,9 @@ public class OreFish extends AbstractFish {
     }
 
     @Override
-    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
         float s = sizeScale();
-        return s == 1F ? super.getDimensions(pose) : super.getDimensions(pose).scale(s);
+        return s == 1F ? super.getDefaultDimensions(pose) : super.getDefaultDimensions(pose).scale(s);
     }
 
     // ---------------------------------------------------------------- lava and void fish
@@ -132,19 +132,19 @@ public class OreFish extends AbstractFish {
         protected net.minecraft.world.level.pathfinder.PathFinder createPathFinder(int maxNodes) {
             this.nodeEvaluator = new net.minecraft.world.level.pathfinder.SwimNodeEvaluator(false) {
                 @Override
-                public net.minecraft.world.level.pathfinder.BlockPathTypes getBlockPathType(net.minecraft.world.level.BlockGetter level, int x, int y, int z, net.minecraft.world.entity.Mob mob) {
-                    if (!(mob instanceof OreFish fish) || !fish.lavaFish()) return super.getBlockPathType(level, x, y, z, mob);
+                public net.minecraft.world.level.pathfinder.PathType getPathTypeOfMob(net.minecraft.world.level.pathfinder.PathfindingContext context, int x, int y, int z, net.minecraft.world.entity.Mob mob) {
+                    if (!(mob instanceof OreFish fish) || !fish.lavaFish()) return super.getPathTypeOfMob(context, x, y, z, mob);
                     net.minecraft.core.BlockPos.MutableBlockPos pos = new net.minecraft.core.BlockPos.MutableBlockPos();
                     for (int i = x; i < x + this.entityWidth; i++) {
                         for (int j = y; j < y + this.entityHeight; j++) {
                             for (int k = z; k < z + this.entityDepth; k++) {
-                                net.minecraft.world.level.material.FluidState fluid = level.getFluidState(pos.set(i, j, k));
+                                net.minecraft.world.level.material.FluidState fluid = context.level().getFluidState(pos.set(i, j, k));
                                 if (!fish.livesIn(fluid))
-                                    return net.minecraft.world.level.pathfinder.BlockPathTypes.BLOCKED;
+                                    return net.minecraft.world.level.pathfinder.PathType.BLOCKED;
                             }
                         }
                     }
-                    return net.minecraft.world.level.pathfinder.BlockPathTypes.WATER;
+                    return net.minecraft.world.level.pathfinder.PathType.WATER;
                 }
             };
             return new net.minecraft.world.level.pathfinder.PathFinder(this.nodeEvaluator, maxNodes);
@@ -232,7 +232,7 @@ public class OreFish extends AbstractFish {
     @Override
     public void saveToBucketTag(ItemStack bucket) {
         super.saveToBucketTag(bucket);
-        if (this.genes != null) bucket.getOrCreateTag().put(IGoByJake.orefishfarm.data.FishGenes.KEY, this.genes.copy());
+        if (this.genes != null) IGoByJake.orefishfarm.data.StackData.edit(bucket, t -> t.put(IGoByJake.orefishfarm.data.FishGenes.KEY, this.genes.copy()));
         IGoByJake.orefishfarm.data.FishGenes.ensure(bucket, getRandom());
     }
 
