@@ -659,6 +659,22 @@ public final class FishData {
         return stack.getItem() == filter.getItem() && (IGoByJake.orefishfarm.data.FishGenes.has(stack) || IGoByJake.orefishfarm.data.FishGenes.has(filter));
     }
 
+    /** The live fish a newborn is, in its bucket with its stats and genes: what scooping it gives. */
+    public static ItemStack scooped(ItemStack newborn) {
+        Fish f = fish(newborn);
+        if (f == null) return newborn.copy();
+        ItemStack out = isBucketed(newborn) ? newborn.copy() : bucketOf(f);
+        if (!isBucketed(newborn)) FishGenes.copyData(newborn, out);
+        FishGenes.clearNewborn(out);
+        return out;
+    }
+
+    /** A fish that left its tank without a bucket: dead, so the plain fish item with none of a live fish's data. */
+    public static ItemStack deadItem(ItemStack fish) {
+        Fish f = fish(fish);
+        return f == null ? ItemStack.EMPTY : new ItemStack(f.item());
+    }
+
     /** A fish carried one at a time by pipes, as it is: a bucketed fish, or a newborn (with its stats). */
     public static boolean isSingleFish(ItemStack stack) {
         return loaded && !stack.isEmpty() && fish(stack) != null && (isBucketed(stack) || IGoByJake.orefishfarm.data.FishGenes.has(stack));

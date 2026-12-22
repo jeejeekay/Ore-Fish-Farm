@@ -149,8 +149,9 @@ public class AquariumMenu extends AbstractContainerMenu {
     public int foodEnd() { return this.sharedStart + this.foodCount; }
 
     /**
-     * A newborn only comes out when scooped: click its slot holding the bucket of a habitat it can live in (a water
-     * bucket, a lava bucket, or a Void Bucket for void fish). The bucket becomes the fish in that bucket.
+     * A newborn comes out alive when scooped: click its slot holding the bucket of a habitat it can live in (a water
+     * bucket, a lava bucket, or a Void Bucket for void fish). The bucket becomes the fish in that bucket. Taken like
+     * any other item (click, shift-click, number keys, drop) it is a plain fish item, with nothing of the live fish.
      */
     @Override
     public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
@@ -161,9 +162,7 @@ public class AquariumMenu extends AbstractContainerMenu {
                 net.minecraft.resources.ResourceLocation into = FishData.scoopHabitat(fish, carried);
                 if (type == net.minecraft.world.inventory.ClickType.PICKUP && into != null) {
                     // A newborn is the plain fish item until now: here it becomes the fish in that bucket.
-                    ItemStack out = FishData.isBucketed(fish) ? fish.copy() : FishData.bucketOf(FishData.fish(fish));
-                    if (!FishData.isBucketed(fish)) FishGenes.copyData(fish, out);
-                    FishGenes.clearNewborn(out);
+                    ItemStack out = FishData.scooped(fish);
                     IGoByJake.orefishfarm.FishBucketItem.setHabitat(out, into);
                     fs.set(ItemStack.EMPTY);
                     if (carried.getCount() == 1) {
@@ -172,8 +171,19 @@ public class AquariumMenu extends AbstractContainerMenu {
                         carried.shrink(1);
                         give(player, out);
                     }
+                    return;
                 }
-                return; // no other way out for a newborn
+                // These two copy the slot's stack as it is, instead of taking it through FishSlot.remove.
+                if (type == net.minecraft.world.inventory.ClickType.SWAP) {
+                    if ((button >= 0 && button < 9 || button == 40) && player.getInventory().getItem(button).isEmpty()) {
+                        player.getInventory().setItem(button, fs.remove(1));
+                    }
+                    return;
+                }
+                if (type == net.minecraft.world.inventory.ClickType.CLONE) {
+                    if (player.getAbilities().instabuild && carried.isEmpty()) setCarried(FishData.deadItem(fish));
+                    return;
+                }
             }
         }
         super.clicked(slotId, button, type, player);
@@ -190,7 +200,10 @@ public class AquariumMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
         if (index < this.playerStart) {
-            if (index < VISIBLE && FishGenes.isNewborn(stack)) return ItemStack.EMPTY;
+            if (index < VISIBLE && FishGenes.isNewborn(stack)) {
+                if (moveItemStackTo(FishData.deadItem(stack), this.playerStart, this.slots.size(), true)) slot.set(ItemStack.EMPTY);
+                return ItemStack.EMPTY;
+            }
             if (!moveItemStackTo(stack, this.playerStart, this.slots.size(), true)) return ItemStack.EMPTY;
             if (index < VISIBLE) {
                 // Fish slots aren't backed by a Container: write the change through.
@@ -261,7 +274,7 @@ public class AquariumMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPickup(Player player) {
-            return target() != null && !FishGenes.isNewborn(getItem());
+            return target() != null;
         }
 
         @Override
@@ -273,7 +286,9 @@ public class AquariumMenu extends AbstractContainerMenu {
         @Override
         public ItemStack remove(int amount) {
             FishRef r = target();
-            return r == null ? ItemStack.EMPTY : r.be().fishHandler().extractItem(r.slot(), amount, false);
+            if (r == null) return ItemStack.EMPTY;
+            ItemStack out = r.be().fishHandler().extractItem(r.slot(), amount, false);
+            return FishGenes.isNewborn(out) ? FishData.deadItem(out) : out; // out of the tank without a bucket: dead
         }
 
         @Override

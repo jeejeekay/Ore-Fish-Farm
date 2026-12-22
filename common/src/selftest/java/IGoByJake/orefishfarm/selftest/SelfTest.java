@@ -177,6 +177,9 @@ public final class SelfTest {
             check("tank refuses a plain fish item from outside", !h.insertItem(0, new ItemStack(Items.COD), true).isEmpty(), "");
             boolean in = tbe.controllerOrSelf().insertFishAnywhere(baby.copy());
             check("newborn fish item sits in the tank", in, "");
+            // by hand: a click, a shift-click and a number key each give a plain fish item; the right bucket keeps it alive
+            FakeHands.newbornByHand(level, angler, tbe, baby);
+            tbe.controllerOrSelf().insertFishAnywhere(baby.copy());
             ItemStack outBaby = tbe.pipeTakeFish(new ItemStack(Items.COD), false);
             check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && outBaby.getComponentsPatch().isEmpty(), String.valueOf(outBaby.getComponentsPatch()));
             ItemStack adult = new ItemStack(Items.COD_BUCKET);
@@ -300,5 +303,47 @@ public final class SelfTest {
                 String.format(java.util.Locale.ROOT, "top +%.1f, at x %.2f y %+.2f after %d ticks", top - y, mob.getX(), mob.getY() - y, ticks));
         check(name + " takes no fall damage", mob.getHealth() == mob.getMaxHealth() && mob.fallDistance < 3F, mob.getHealth() + "/" + mob.getMaxHealth() + ", fall " + mob.fallDistance);
         mob.discard();
+    }
+
+    /** Takes a newborn out through the tank's screen in every way a player can. */
+    private static final class FakeHands {
+        static void newbornByHand(net.minecraft.server.level.ServerLevel level, ServerPlayer player, TankBlockEntity tank, ItemStack baby) {
+            TankBlockEntity c = tank.controllerOrSelf();
+            tank.pipeTakeFish(new ItemStack(Items.COD), false);
+            for (String how : new String[]{"click", "shift-click", "number key", "drop", "bucket"}) {
+                player.getInventory().clearContent();
+                c.insertFishAnywhere(baby.copy());
+                var menu = (IGoByJake.orefishfarm.menu.AquariumMenu) c.createMenu(1, player.getInventory(), player);
+                int slot = -1;
+                for (int i = 0; i < menu.slots.size() && slot < 0; i++)
+                    if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(menu.slots.get(i).getItem())) slot = i;
+                if (slot < 0) {
+                    check("newborn shows in the tank screen", false, how);
+                    return;
+                }
+                if (how.equals("bucket")) menu.setCarried(new ItemStack(Items.WATER_BUCKET));
+                menu.clicked(slot, how.equals("number key") ? 3 : 0, switch (how) {
+                    case "shift-click" -> net.minecraft.world.inventory.ClickType.QUICK_MOVE;
+                    case "number key" -> net.minecraft.world.inventory.ClickType.SWAP;
+                    case "drop" -> net.minecraft.world.inventory.ClickType.THROW;
+                    default -> net.minecraft.world.inventory.ClickType.PICKUP;
+                }, player);
+                ItemStack got = menu.getCarried();
+                if (how.equals("drop")) {
+                    var box = player.getBoundingBox().inflate(4);
+                    for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) {
+                        if (e.getItem().is(Items.COD)) got = e.getItem();
+                        e.discard();
+                    }
+                }
+                for (int i = 0; i < player.getInventory().getContainerSize() && got.isEmpty(); i++) got = player.getInventory().getItem(i);
+                boolean gone = !menu.slots.get(slot).hasItem();
+                boolean ok = how.equals("bucket")
+                        ? got.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(got) && !IGoByJake.orefishfarm.data.FishGenes.isNewborn(got)
+                        : ItemStack.matches(got, new ItemStack(Items.COD));
+                check("newborn out of the tank by " + how, gone && ok, got + (gone ? "" : ", still in the tank"));
+            }
+            player.getInventory().clearContent();
+        }
     }
 }

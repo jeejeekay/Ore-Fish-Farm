@@ -46,7 +46,7 @@ import java.util.List;
  * potential) the next time they are bucketed or put in a tank.
  *
  * <p>Newborns: a fish bred in a tank is flagged {@code Newborn} until someone scoops it out with its habitat's
- * bucket, and {@code Unseen} (the screen shows an asterisk) until a player hovers it.
+ * bucket (taken out any other way it is a plain, dead fish item), and {@code Unseen} (the screen shows an asterisk) until a player hovers it.
  */
 public final class FishGenes {
     public static final String KEY = "OreFishGenes";

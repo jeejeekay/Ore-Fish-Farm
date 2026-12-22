@@ -24,8 +24,8 @@ import java.util.List;
  * fish slots (only as many as the aquarium has, at most three rows, a scroll bar only when there are more), then one
  * line with the food slots, the breeding heart and the output slots. The middle of the screen is drawn here, so it
  * fits any row count; the top (title, window, food meter, energy) and the inventory come from the texture.
- * Empty fish slots show a faded bucket of cod, empty food slots a faded fish food. A newborn's bucket body is drawn
- * faded (it has no bucket yet), with a yellow asterisk until it is hovered.
+ * Empty fish slots show a faded bucket of cod, empty food slots a faded fish food. A newborn is
+ * the plain fish item, with a yellow asterisk until it is hovered.
  */
 public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/aquarium.png");
@@ -297,25 +297,6 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     private static final ItemStack COD_BUCKET = new ItemStack(net.minecraft.world.item.Items.COD_BUCKET);
-    private static final ResourceLocation NEWBORN_BUCKET = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/newborn_bucket.png");
-
-    /**
-     * Newborns (drawn after the slots' items): the normal fish-in-a-bucket, with the bucket's lower body faded into
-     * the slot grey (the rim and the fish stay clear), for the bucket it doesn't have yet. Below tooltips (z 400).
-     */
-    private void drawNewborns(GuiGraphics g) {
-        for (Slot slot : this.menu.slots) {
-            if (!(slot instanceof AquariumMenu.FishSlot fs) || !fs.isActive() || !IGoByJake.orefishfarm.data.FishGenes.isNewborn(slot.getItem())
-                    || !IGoByJake.orefishfarm.data.FishData.isBucketed(slot.getItem())) continue; // only old newborns still in buckets
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 380);
-            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-            com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
-            g.blit(NEWBORN_BUCKET, slot.x, slot.y, 0, 0, 16, 16, 16, 16);
-            com.mojang.blaze3d.systems.RenderSystem.disableBlend();
-            g.pose().popPose();
-        }
-    }
 
     /** An item drawn faded into a slot, as a hint of what goes there. */
     private static void ghost(GuiGraphics g, ItemStack stack, int x, int y) {
@@ -335,13 +316,13 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         g.fill(x + w - 1, y + 1, x + w, y + h, 0xFFFFFFFF);
     }
 
-    /** The mob from the bucket, side-on, its model about 20 pixels long (via modelSizeFixes), centred on (x, y); the bucket if it has no mob. */
+    /** The mob from the bucket, side-on, its model about 20 pixels long (via modelSizeFixes; a newborn 10), centred on (x, y); the bucket if it has no mob. */
     private static void drawFish(GuiGraphics g, ItemStack bucket, int x, int y) {
         net.minecraft.world.entity.Entity mob = FishLook.mob(bucket);
         if (mob instanceof net.minecraft.world.entity.LivingEntity living) {
             float big = Math.max(0.2F, Math.max(mob.getBbWidth(), mob.getBbHeight()));
             // modelSizeFixes: a vanilla fish's model is longer than its hitbox, so it would overflow the slot.
-            int scale = Math.max(4, Math.round(20 * FishLook.modelFix(mob) / big));
+            int scale = Math.max(4, Math.round(20 * FishLook.ageSize(bucket) * FishLook.modelFix(mob) / big));
             org.joml.Quaternionf q = new org.joml.Quaternionf().rotateZ((float) Math.PI).mul(new org.joml.Quaternionf().rotateY((float) Math.PI / 2));
             net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y + Math.round(mob.getBbHeight() * scale / 2), scale, new org.joml.Vector3f(), q, null, living);
         } else {
@@ -358,7 +339,6 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        drawNewborns(g);
         // Newborns not yet looked at: a yellow asterisk in the slot's corner.
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);

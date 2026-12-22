@@ -184,6 +184,13 @@ public final class NeoDemo {
         for (Item i : new Item[]{Registry.IRONPAIMA.get(), Registry.DORADO.get(), Registry.CUPRUM_EEL.get(), Registry.FUR_BEARING_TROUT.get()})
             LINES.add((big.insertFishAnywhere(bucket(l, i)) ? "PASS " : "FAIL ") + i + " into the tank");
         big.insertFishAnywhere(new ItemStack(Items.TROPICAL_FISH_BUCKET));
+        // newborns: plain fish items, drawn as the live fish at half size
+        for (Item i : new Item[]{Registry.DORADO.get(), Items.COD}) {
+            ItemStack baby = new ItemStack(i);
+            FishGenes.ensure(baby, l.random);
+            IGoByJake.orefishfarm.data.StackData.edit(baby, t -> t.getCompound(FishGenes.KEY).putBoolean("Newborn", true));
+            LINES.add((FishGenes.isNewborn(baby) && big.insertFishAnywhere(baby) ? "PASS " : "FAIL ") + i + " newborn into the tank");
+        }
         big.insertShared(new ItemStack(Registry.FISH_FOOD.get(), 16));
         BlockPos lava = new BlockPos(9, Y, 9), empty = new BlockPos(11, Y, 9), power = new BlockPos(13, Y, 9);
         Aquarium.convert(l, tank(l, lava), OreFishFarm.id("heated"), null);
