@@ -209,6 +209,15 @@ public final class SelfTest {
         check(name + " caught alive flies out as the mob", mob != null && noItem && mob.getDeltaMovement().x > 0.1 && mob.getDeltaMovement().y > 0.5,
                 mob == null ? "no flying fish mob" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
         if (mob == null) return;
+        if (mob instanceof IGoByJake.orefishfarm.entity.OreFish && IGoByJake.orefishfarm.data.FishGenes.has(fishItem)) {
+            ItemStack scooped = mob.getBucketItemStack();
+            mob.saveToBucketTag(scooped);
+            boolean same = IGoByJake.orefishfarm.data.FishGenes.genes(scooped).equals(IGoByJake.orefishfarm.data.FishGenes.genes(fishItem));
+            for (String stat : IGoByJake.orefishfarm.data.FishGenes.STATS)
+                same &= IGoByJake.orefishfarm.data.FishGenes.level(scooped, stat) == IGoByJake.orefishfarm.data.FishGenes.level(fishItem, stat)
+                        && IGoByJake.orefishfarm.data.FishGenes.potential(scooped, stat) == IGoByJake.orefishfarm.data.FishGenes.potential(fishItem, stat);
+            check(name + " keeps the stats it was caught with when scooped", same, "");
+        }
         // Fly it like the server would: no player near, so it aims where the item was going (3 blocks on, same height),
         // goes up high and comes down there.
         double top = y;

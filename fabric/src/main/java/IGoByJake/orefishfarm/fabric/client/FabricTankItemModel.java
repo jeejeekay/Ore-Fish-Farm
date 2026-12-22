@@ -14,7 +14,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -22,8 +21,10 @@ import java.util.function.Supplier;
  * and water translucent (drawn after, over them). One translucent layer for all of it drew parts in the wrong order.
  */
 public class FabricTankItemModel extends ForwardingBakedModel {
-    private static final Set<ResourceLocation> SEE_THROUGH = Set.of(
-            new ResourceLocation("orefishfarm", "block/tank_glass"), new ResourceLocation("minecraft", "block/water_still"));
+    /** The water and any of the tank's glass textures (tank_glass_<edges>). */
+    private static boolean seeThrough(ResourceLocation sprite) {
+        return sprite.getPath().startsWith("block/tank_glass") || sprite.getPath().equals("block/water_still");
+    }
 
     /** Every quad translucent (the Pipe Tank item, like its Forge model's render_type). */
     private final boolean allTranslucent;
@@ -53,6 +54,6 @@ public class FabricTankItemModel extends ForwardingBakedModel {
     }
 
     private static void emit(QuadEmitter out, BakedQuad q, RenderMaterial cutout, RenderMaterial translucent) {
-        out.fromVanilla(q, SEE_THROUGH.contains(q.getSprite().contents().name()) ? translucent : cutout, null).emit();
+        out.fromVanilla(q, seeThrough(q.getSprite().contents().name()) ? translucent : cutout, null).emit();
     }
 }
