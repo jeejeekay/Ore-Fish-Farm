@@ -162,9 +162,7 @@ public class AquariumMenu extends AbstractContainerMenu {
                 net.minecraft.resources.ResourceLocation into = FishData.scoopHabitat(fish, carried);
                 if (type == net.minecraft.world.inventory.ClickType.PICKUP && into != null) {
                     // A newborn is the plain fish item until now: here it becomes the fish in that bucket.
-                    ItemStack out = FishData.isBucketed(fish) ? fish.copy() : FishData.bucketOf(FishData.fish(fish));
-                    if (!FishData.isBucketed(fish)) FishGenes.copyData(fish, out);
-                    FishGenes.clearNewborn(out);
+                    ItemStack out = FishData.scooped(fish);
                     IGoByJake.orefishfarm.FishBucketItem.setHabitat(out, into);
                     fs.set(ItemStack.EMPTY);
                     if (carried.getCount() == 1) {

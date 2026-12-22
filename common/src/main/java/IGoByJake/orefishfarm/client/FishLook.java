@@ -29,7 +29,15 @@ public final class FishLook {
 
     private FishLook() {}
 
-    /** The mob in this bucket, posed and ready to draw; null if there is none. */
+    /** A newborn is drawn at this part of its species' size. */
+    public static final float NEWBORN_SIZE = 0.5F;
+
+    /** How big this fish is drawn next to a grown one: newborns are half size. */
+    public static float ageSize(ItemStack fish) {
+        return IGoByJake.orefishfarm.data.FishGenes.isNewborn(fish) ? NEWBORN_SIZE : 1F;
+    }
+
+    /** The mob in this bucket (or the mob a newborn, still a plain fish item, will be), posed and ready to draw; null if there is none. */
     @Nullable
     public static Entity mob(ItemStack bucket) {
         var level = Minecraft.getInstance().level;
@@ -38,6 +46,7 @@ public final class FishLook {
         Entity e = CACHE.get(key);
         if (e != null && e.level() == level) return e;
         if (CACHE.size() > 256) CACHE.clear();
+        if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(bucket)) bucket = IGoByJake.orefishfarm.data.FishData.scooped(bucket);
         EntityType<?> type = typeOf(bucket);
         if (type == null) return null;
         e = type.create(level);
