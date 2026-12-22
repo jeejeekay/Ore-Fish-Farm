@@ -53,7 +53,7 @@ import java.util.Set;
  * Yield and Charge scale each fish's products and FE. Breeding counts down on the aquarium's bite ({@link #BITE}).
  *
  * <p>Breeding (while switched on): pairs sometimes breed on a bite. A baby needs a free fish slot; it swims in the
- * tank as a newborn and only comes out when scooped with its habitat's bucket (see FishGenes).
+ * tank as a newborn and comes out alive when scooped with its habitat's bucket, or by hand as a plain fish item (see FishGenes).
  *
  * <p>Habitats: a fish in a tank of another habitat gets a grace period (the tank reaches for that habitat's food
  * at once). With the habitat food being eaten, it is fine. Without, after the grace it is hurt a few times and
@@ -288,7 +288,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             for (int s = 0; s < FISH; s++) {
                 ItemStack st = t.fish.getStackInSlot(s);
                 if (st.isEmpty() || !FishData.sameKind(st, filter)) continue;
-                ItemStack out = FishData.isBucketed(st) && !FishGenes.isNewborn(st) ? st.copy() : new ItemStack(FishData.fish(st).item());
+                ItemStack out = FishData.isBucketed(st) && !FishGenes.isNewborn(st) ? st.copy() : FishData.deadItem(st);
                 if (!simulate) t.fish.setStackInSlot(s, ItemStack.EMPTY);
                 return out;
             }
