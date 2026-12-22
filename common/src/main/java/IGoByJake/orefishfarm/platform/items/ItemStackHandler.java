@@ -87,8 +87,7 @@ public class ItemStackHandler implements IItemHandlerModifiable {
             if (this.stacks.get(i).isEmpty()) continue;
             CompoundTag t = new CompoundTag();
             t.putInt("Slot", i);
-            this.stacks.get(i).save(regs, t);
-            items.add(t);
+            items.add(this.stacks.get(i).save(regs, t)); // the slot number and the stack, in a new tag
         }
         CompoundTag nbt = new CompoundTag();
         nbt.put("Items", items);
