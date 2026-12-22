@@ -193,7 +193,7 @@ public final class SelfTest {
         check("tank_fish tag", BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag)).isPresent(), "");
     }
 
-    /** A marked catch's item entity becomes its fish mob, flies the item's arc and lands unhurt. */
+    /** A marked catch's item entity becomes its fish mob, is lobbed high to where the item was going and lands unhurt. */
     private static void flingCheck(net.minecraft.server.level.ServerLevel level, ItemStack fishItem, String name) {
         ItemStack thrown = fishItem.copy();
         thrown.setCount(1);
@@ -206,17 +206,23 @@ public final class SelfTest {
         var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box, IGoByJake.orefishfarm.fishing.LiveCatch::flying);
         net.minecraft.world.entity.animal.AbstractFish mob = mobs.isEmpty() ? null : mobs.get(0);
         boolean noItem = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).isEmpty();
-        check(name + " caught alive flies out as the mob", mob != null && noItem && mob.getDeltaMovement().x > 0.2,
+        check(name + " caught alive flies out as the mob", mob != null && noItem && mob.getDeltaMovement().x > 0.1 && mob.getDeltaMovement().y > 0.5,
                 mob == null ? "no flying fish mob" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
         if (mob == null) return;
-        // Fly it like the server would for a while: it follows the item's speed (gravity 0.04, drag 0.98).
-        double vx = 0.3 * 0.98;
-        for (int t = 0; t < 30; t++) {
+        // Fly it like the server would: no player near, so it aims where the item was going (3 blocks on, same height),
+        // goes up high and comes down there.
+        double top = y;
+        int ticks = 0;
+        for (int t = 0; t < 60 && IGoByJake.orefishfarm.fishing.LiveCatch.flying(mob); t++) {
             IGoByJake.orefishfarm.fishing.LiveCatch.tick(level);
-            if (t == 0) vx = mob.getDeltaMovement().x;
+            if (!IGoByJake.orefishfarm.fishing.LiveCatch.flying(mob)) break;
             mob.tick();
+            top = Math.max(top, mob.getY());
+            ticks++;
+            if (mob.getY() <= y && t > 5) break;
         }
-        check(name + " flies the item's arc", Math.abs(vx - 0.3) < 1.0E-6 && mob.getX() > 7, String.format(java.util.Locale.ROOT, "x %.2f", mob.getX()));
+        check(name + " lobbed high and comes down where it was going", top > y + 2.5 && Math.abs(mob.getX() - 5.5) < 0.5 && Math.abs(mob.getY() - y) < 0.6,
+                String.format(java.util.Locale.ROOT, "top +%.1f, at x %.2f y %+.2f after %d ticks", top - y, mob.getX(), mob.getY() - y, ticks));
         check(name + " takes no fall damage", mob.getHealth() == mob.getMaxHealth() && mob.fallDistance < 3F, mob.getHealth() + "/" + mob.getMaxHealth() + ", fall " + mob.fallDistance);
         mob.discard();
     }

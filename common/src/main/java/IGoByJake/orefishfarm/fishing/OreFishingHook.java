@@ -307,7 +307,7 @@ public class OreFishingHook extends FishingHook {
             for (ItemStack stack : loot) {
                 if (stack.is(ItemTags.FISHES)) player.awardStat(Stats.FISH_CAUGHT, 1);
                 // Caught alive without a bucket: the fish itself flies out of the lava or void to the angler.
-                if (LiveCatch.marked(stack) && LiveCatch.fling(level, stack, this.position(), LiveCatch.arc(this.position(), player))) {
+                if (LiveCatch.marked(stack) && LiveCatch.fling(level, stack, this.position(), player.position())) {
                     level.addFreshEntity(new ExperienceOrb(level, player.getX(), player.getY() + 0.5D, player.getZ() + 0.5D, this.random.nextInt(6) + 1));
                     continue;
                 }
