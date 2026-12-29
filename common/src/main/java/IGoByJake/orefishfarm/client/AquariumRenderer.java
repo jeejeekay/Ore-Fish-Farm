@@ -50,9 +50,9 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
     private static final Map<BlockPos, SwimPaths> CACHE = new HashMap<>();
     private static final Map<SwimPaths, Map<String, SnailPaths>> CRAWLS = new java.util.WeakHashMap<>();
     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> BOTTOM_FEEDERS =
-            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("orefishfarm", "bottom_feeders"));
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("orefishfarm", "bottom_feeders"));
     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FAST_SWIMMERS =
-            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("orefishfarm", "fast_swimmers"));
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("orefishfarm", "fast_swimmers"));
     static final int NORMAL = SwimPaths.NORMAL, BOTTOM = SwimPaths.BOTTOM, FAST = SwimPaths.FAST;
 
     private static ItemStack species(ItemStack bucket) {

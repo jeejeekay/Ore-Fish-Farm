@@ -45,7 +45,7 @@ public class FabricLayerModel extends ForwardingBakedModel {
                 JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
                 if (!o.has("render_type")) return;
                 String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
-                out.put(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path), o.get("render_type").getAsString());
+                out.put(new ResourceLocation(file.getNamespace(), path), o.get("render_type").getAsString());
             } catch (Exception ignored) {
             }
         });

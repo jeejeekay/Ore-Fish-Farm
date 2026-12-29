@@ -51,7 +51,7 @@ public class NeoTankModel extends BakedModelWrapper<BakedModel> {
         List<BakedQuad> base = super.getQuads(state, side, rand, data, renderType);
         if (state == null) return base;
         if ((renderType == null || renderType == RenderType.cutout()) && Boolean.TRUE.equals(data.get(COIL))) {
-            BakedModel coil = Minecraft.getInstance().getModelManager().getModel(net.minecraft.client.resources.model.ModelResourceLocation.standalone(TankExtrasModel.COIL));
+            BakedModel coil = Minecraft.getInstance().getModelManager().getModel(TankExtrasModel.COIL);
             base = TankExtrasModel.concat(base, coil.getQuads(state, side, rand, ModelData.EMPTY, RenderType.cutout()));
         }
         boolean glass = renderType == null || renderType == RenderType.tripwire(), liquid = renderType == null || renderType == RenderType.translucent();

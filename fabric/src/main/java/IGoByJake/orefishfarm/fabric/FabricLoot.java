@@ -64,7 +64,7 @@ public final class FabricLoot {
                 if (!o.has("fish")) return out;
                 for (JsonElement e : GsonHelper.getAsJsonArray(o, "fish")) {
                     JsonObject f = e.getAsJsonObject();
-                    Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(f, "item")));
+                    Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(GsonHelper.getAsString(f, "item")));
                     if (item == Items.AIR) continue;
                     out.add(new FishingLoot.Entry(item, GsonHelper.getAsFloat(f, "chance")));
                 }

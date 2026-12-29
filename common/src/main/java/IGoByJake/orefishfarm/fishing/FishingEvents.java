@@ -30,8 +30,8 @@ public final class FishingEvents {
         ItemStack piece = IGoByJake.orefishfarm.tackle.Tackle.get(rod);
         boolean lava = piece.is(IGoByJake.orefishfarm.tackle.Tackle.LAVA_TACKLE), voidOk = piece.is(IGoByJake.orefishfarm.tackle.Tackle.VOID_TACKLE);
         if (!lava && !voidOk) return null;
-        int lure = (int) (EnchantmentHelper.getFishingTimeReduction(level, rod, player) * 20F); // ticks off the wait (Lure), as vanilla
-        int luck = EnchantmentHelper.getFishingLuckBonus(level, rod, player);
+        int lure = EnchantmentHelper.getFishingSpeedBonus(rod); // ticks off the wait (Lure), as vanilla
+        int luck = EnchantmentHelper.getFishingLuckBonus(rod);
         LOGGER.debug("{} cast with {} tackle in {} from y {}", player.getName().getString(), lava ? "lava" : "void",
                 entity.level().dimension().location(), player.getY());
         return new OreFishingHook(player, hook, luck, lure, lava, voidOk);
@@ -48,7 +48,7 @@ public final class FishingEvents {
             if (hook == null || hook.getClass() != FishingHook.class || hook.isRemoved()) continue;
             if (!OreFishingHook.isAcid(level.getFluidState(hook.blockPosition()))) continue;
             ItemStack rod = rodOf(player);
-            int luck = EnchantmentHelper.getFishingLuckBonus(level, rod, player), lure = (int) (EnchantmentHelper.getFishingTimeReduction(level, rod, player) * 20F);
+            int luck = EnchantmentHelper.getFishingLuckBonus(rod), lure = EnchantmentHelper.getFishingSpeedBonus(rod);
             hook.discard(); // first: letting go of the old bobber clears the player's line
             level.addFreshEntity(OreFishingHook.inAcid(player, hook, luck, lure));
         }

@@ -96,10 +96,10 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
                         tankStates.add(BlockModelShaper.stateToModelLocation(s));
                     plugin.modifyModelAfterBake().register((model, ctx) -> {
                         if (model == null) return null;
-                        if (ctx.topLevelId() != null && tankStates.contains(ctx.topLevelId()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
-                        if (TANK_ITEM.equals(ctx.topLevelId())) return new FabricTankItemModel(model, false);
-                        if (PIPE_ITEM.equals(ctx.topLevelId())) return new FabricTankItemModel(model, true);
-                        String layer = ctx.resourceId() == null ? null : models.layers().get(ctx.resourceId());
+                        if (ctx.id() instanceof ModelResourceLocation && tankStates.contains(ctx.id()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
+                        if (TANK_ITEM.equals(ctx.id())) return new FabricTankItemModel(model, false);
+                        if (PIPE_ITEM.equals(ctx.id())) return new FabricTankItemModel(model, true);
+                        String layer = ctx.id() instanceof ModelResourceLocation ? null : models.layers().get(ctx.id());
                         if (layer == null) return model;
                         LAYERED.incrementAndGet();
                         return new FabricLayerModel(model, layer);
@@ -108,7 +108,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new AfterModels());
 
         // Pipes' fish, the tank outline.
-        WorldRenderEvents.AFTER_ENTITIES.register(ctx -> PipeClient.render(ctx.matrixStack(), ctx.camera().getPosition(), ctx.tickCounter().getGameTimeDeltaPartialTick(false)));
+        WorldRenderEvents.AFTER_ENTITIES.register(ctx -> PipeClient.render(ctx.matrixStack(), ctx.camera().getPosition(), ctx.tickDelta()));
         ClientPlayConnectionEvents.DISCONNECT.register((listener, mc) -> PipeClient.logout());
         WorldRenderEvents.BLOCK_OUTLINE.register((world, outline) -> !TankOutline.skipVanilla(outline.blockPos()));
         WorldRenderEvents.AFTER_TRANSLUCENT.register(ctx -> TankOutline.render(ctx.matrixStack(), ctx.camera().getPosition()));
@@ -123,12 +123,12 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
     }
 
     private static final net.minecraft.client.resources.model.ModelResourceLocation TANK_ITEM =
-            new net.minecraft.client.resources.model.ModelResourceLocation(ResourceLocation.fromNamespaceAndPath("orefishfarm", "fish_tank"), "inventory");
+            new net.minecraft.client.resources.model.ModelResourceLocation(new ResourceLocation("orefishfarm", "fish_tank"), "inventory");
 
     private static final java.util.concurrent.atomic.AtomicInteger LAYERED = new java.util.concurrent.atomic.AtomicInteger();
 
     private static final net.minecraft.client.resources.model.ModelResourceLocation PIPE_ITEM =
-            new net.minecraft.client.resources.model.ModelResourceLocation(ResourceLocation.fromNamespaceAndPath("orefishfarm", "pipe_tank"), "inventory");
+            new net.minecraft.client.resources.model.ModelResourceLocation(new ResourceLocation("orefishfarm", "pipe_tank"), "inventory");
 
     private record Models(Collection<ResourceLocation> extras, java.util.Map<ResourceLocation, String> layers) {}
 

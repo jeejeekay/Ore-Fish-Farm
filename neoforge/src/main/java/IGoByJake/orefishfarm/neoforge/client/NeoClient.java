@@ -48,7 +48,7 @@ public final class NeoClient {
                 e.registerBlockEntityRenderer(type, provider);
             }
         }));
-        modBus.addListener((ModelEvent.RegisterAdditional e) -> ClientSetup.extraModels(Minecraft.getInstance().getResourceManager(), id -> e.register(net.minecraft.client.resources.model.ModelResourceLocation.standalone(id))));
+        modBus.addListener((ModelEvent.RegisterAdditional e) -> ClientSetup.extraModels(Minecraft.getInstance().getResourceManager(), e::register));
         modBus.addListener(NeoTankModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> {
@@ -67,7 +67,7 @@ public final class NeoClient {
         });
         bus.addListener((RenderLevelStageEvent e) -> {
             var stage = e.getStage();
-            if (stage == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) PipeClient.render(e.getPoseStack(), e.getCamera().getPosition(), e.getPartialTick().getGameTimeDeltaPartialTick(false));
+            if (stage == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) PipeClient.render(e.getPoseStack(), e.getCamera().getPosition(), e.getPartialTick());
             else if (stage == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) TankOutline.render(e.getPoseStack(), e.getCamera().getPosition());
         });
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PipeClient.logout());

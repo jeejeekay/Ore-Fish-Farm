@@ -12,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 public final class NeoClientPlatform implements ClientPlatform {
     @Override
     public BakedModel model(ResourceLocation id) {
-        return Minecraft.getInstance().getModelManager().getModel(net.minecraft.client.resources.model.ModelResourceLocation.standalone(id));
+        return Minecraft.getInstance().getModelManager().getModel(id);
     }
 
     @Override

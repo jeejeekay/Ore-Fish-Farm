@@ -28,8 +28,8 @@ import java.util.List;
  * the plain fish item, with a yellow asterisk until it is hovered.
  */
 public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
-    private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/aquarium.png");
-    private static final ResourceLocation ICONS = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank.png");
+    private static final ResourceLocation TEX = new ResourceLocation(OreFishFarm.MODID, "textures/gui/aquarium.png");
+    private static final ResourceLocation ICONS = new ResourceLocation(OreFishFarm.MODID, "textures/gui/tank.png");
     private static final int WX = 8, WY = 16, WW = 162, WH = 34;
     private static final int SX = 174;
     /** Texture rows: a plain panel row (for the drawn middle), and where the inventory part starts and ends. */

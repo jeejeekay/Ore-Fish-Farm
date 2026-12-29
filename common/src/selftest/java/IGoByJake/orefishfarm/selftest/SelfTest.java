@@ -290,7 +290,7 @@ public final class SelfTest {
             check("snails crawl and feed on the bottom", FishData.crawls(new ItemStack(snail.item())) && new ItemStack(slime.item()).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, OreFishFarm.id("bottom_feeders"))), "");
         }
         check("the acid tank needs its mod", FishData.habitatIds().contains(FishData.ACID) == Platform.get().isModLoaded("alexscaves"), "");
-        check("quicreate's acid is this acid", FishData.habitatId(ResourceLocation.fromNamespaceAndPath("quicreate", "acid")).equals(FishData.ACID), "");
+        check("quicreate's acid is this acid", FishData.habitatId(new ResourceLocation("quicreate", "acid")).equals(FishData.ACID), "");
 
         // a snail let out of its bucket: creeps over dry stone, never drowns, and goes up a wall it meets
         BlockPos at = new BlockPos(40, level.getMinBuildHeight() + 40, 40);

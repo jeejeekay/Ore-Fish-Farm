@@ -36,7 +36,7 @@ public class OreFishJei implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "tanks");
+        return new ResourceLocation(OreFishFarm.MODID, "tanks");
     }
 
     @Override

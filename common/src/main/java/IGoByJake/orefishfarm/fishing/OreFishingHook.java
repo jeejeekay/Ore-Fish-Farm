@@ -58,10 +58,10 @@ import java.util.List;
  */
 public class OreFishingHook extends FishingHook {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
-    public static final ResourceLocation LAVA_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/lava_fishing");
-    public static final ResourceLocation VOID_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/void_fishing");
+    public static final ResourceLocation LAVA_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/lava_fishing");
+    public static final ResourceLocation VOID_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/void_fishing");
     /** Alex's Caves' acid: any rod fishes it (see {@link FishingEvents#acidCasts}). Its fish and scraps come from tags, so the table is empty without that mod. */
-    public static final ResourceLocation ACID_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/acid_fishing");
+    public static final ResourceLocation ACID_TABLE = new ResourceLocation(OreFishFarm.MODID, "gameplay/acid_fishing");
 
     /** The details a fishing table is rolled with. NeoForge wants the angler too (from 1.20.2); vanilla's fishing tables refuse to be told. */
     public static LootParams fishingParams(ServerLevel level, FishingHook hook, ItemStack rod, Player player, float luck) {
@@ -70,7 +70,7 @@ public class OreFishingHook extends FishingHook {
                 .withParameter(LootContextParams.TOOL, rod)
                 .withParameter(LootContextParams.THIS_ENTITY, hook)
                 .withLuck(luck);
-        if (LootContextParamSets.FISHING.isAllowed(LootContextParams.ATTACKING_ENTITY)) b.withParameter(LootContextParams.ATTACKING_ENTITY, player);
+        if (LootContextParamSets.FISHING.isAllowed(LootContextParams.KILLER_ENTITY)) b.withParameter(LootContextParams.KILLER_ENTITY, player);
         return b.create(LootContextParamSets.FISHING);
     }
 
@@ -356,7 +356,7 @@ public class OreFishingHook extends FishingHook {
     /** The table to roll: {@code <base>/<dimension namespace>/<dimension path>} when it exists, else the base table. */
     private static ResourceLocation tableId(ServerLevel level, ResourceLocation base) {
         ResourceLocation dim = level.dimension().location();
-        ResourceLocation own = ResourceLocation.fromNamespaceAndPath(base.getNamespace(), base.getPath() + "/" + dim.getNamespace() + "/" + dim.getPath());
+        ResourceLocation own = new ResourceLocation(base.getNamespace(), base.getPath() + "/" + dim.getNamespace() + "/" + dim.getPath());
         return table(level, own) != LootTable.EMPTY ? own : base;
     }
 

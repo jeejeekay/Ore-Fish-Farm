@@ -40,12 +40,12 @@ import java.util.Map;
  * {@code #orefishfarm:void_tackle} makes its rod fish lava or the void instead of water (see FishingEvents).
  */
 public final class Tackle {
-    public static final TagKey<Item> TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "tackle"));
-    public static final TagKey<Item> CUSTOM_BOBBER = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "custom_bobber"));
+    public static final TagKey<Item> TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "tackle"));
+    public static final TagKey<Item> CUSTOM_BOBBER = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "custom_bobber"));
     /** Tackle that makes its rod fish lava, and only lava (the Obsidian Sinker). */
-    public static final TagKey<Item> LAVA_TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "lava_tackle"));
+    public static final TagKey<Item> LAVA_TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "lava_tackle"));
     /** Tackle that makes its rod fish the void, and only the void (the Chorus Float). */
-    public static final TagKey<Item> VOID_TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "void_tackle"));
+    public static final TagKey<Item> VOID_TACKLE = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "void_tackle"));
     private static final Logger LOG = LogUtils.getLogger();
 
     public record Bonus(Item fish, float chance, @Nullable String liquid, @Nullable ResourceLocation dimension) {
@@ -102,6 +102,14 @@ public final class Tackle {
     /** The server's tackle data, sent to clients so JEI can show it. */
     public record Synced(Map<Item, List<Bonus>> data) {}
 
+    /**
+     * The message for a joining player. It carries the real list: some loaders hand a message straight to the client in
+     * singleplayer, where an empty one wiped the list the server itself reads (NeoForge 1.20.4, up to 1.10.1).
+     */
+    public static Synced synced() {
+        return new Synced(bonuses);
+    }
+
     public static void write(net.minecraft.network.RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(bonuses.size());
         bonuses.forEach((item, list) -> {
@@ -127,7 +135,7 @@ public final class Tackle {
                 Item fish = BuiltInRegistries.ITEM.get(buf.readResourceLocation());
                 float chance = buf.readFloat();
                 String liquid = buf.readUtf(), dim = buf.readUtf();
-                list.add(new Bonus(fish, chance, liquid.isEmpty() ? null : liquid, dim.isEmpty() ? null : ResourceLocation.parse(dim)));
+                list.add(new Bonus(fish, chance, liquid.isEmpty() ? null : liquid, dim.isEmpty() ? null : new ResourceLocation(dim)));
             }
             out.put(item, List.copyOf(list));
         }
@@ -163,7 +171,7 @@ public final class Tackle {
     }
 
     public static void reloadListeners(java.util.function.BiConsumer<ResourceLocation, net.minecraft.server.packs.resources.PreparableReloadListener> add) {
-        add.accept(ResourceLocation.fromNamespaceAndPath(IGoByJake.orefishfarm.OreFishFarm.MODID, "tackle"), new Listener());
+        add.accept(new ResourceLocation(IGoByJake.orefishfarm.OreFishFarm.MODID, "tackle"), new Listener());
     }
 
     private static final class Listener extends SimpleJsonResourceReloadListener {
@@ -177,15 +185,15 @@ public final class Tackle {
             files.forEach((id, json) -> {
                 try {
                     JsonObject o = json.getAsJsonObject();
-                    Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(o, "item")));
+                    Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(GsonHelper.getAsString(o, "item")));
                     List<Bonus> list = new ArrayList<>();
                     for (JsonElement e : GsonHelper.getAsJsonArray(o, "bonuses", new com.google.gson.JsonArray())) {
                         JsonObject b = e.getAsJsonObject();
-                        ResourceLocation fishId = ResourceLocation.parse(GsonHelper.getAsString(b, "fish"));
+                        ResourceLocation fishId = new ResourceLocation(GsonHelper.getAsString(b, "fish"));
                         if (!BuiltInRegistries.ITEM.containsKey(fishId)) continue; // a fish from a mod that isn't here
                         if (GsonHelper.getAsBoolean(b, "planet_liquid", false) && !IGoByJake.orefishfarm.Config.PLANET_LIQUIDS.get()) continue;
                         String liquid = b.has("liquid") ? GsonHelper.getAsString(b, "liquid") : null;
-                        ResourceLocation dim = b.has("dimension") ? ResourceLocation.parse(GsonHelper.getAsString(b, "dimension")) : null;
+                        ResourceLocation dim = b.has("dimension") ? new ResourceLocation(GsonHelper.getAsString(b, "dimension")) : null;
                         list.add(new Bonus(BuiltInRegistries.ITEM.get(fishId), GsonHelper.getAsFloat(b, "chance"), liquid, dim));
                     }
                     out.put(item, List.copyOf(list));

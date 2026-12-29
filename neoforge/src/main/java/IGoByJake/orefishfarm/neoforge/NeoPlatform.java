@@ -40,7 +40,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ToolActions;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -248,7 +248,7 @@ public final class NeoPlatform implements Platform {
 
     @Override
     public boolean isFishingRod(ItemStack stack) {
-        return stack.canPerformAction(ItemAbilities.FISHING_ROD_CAST);
+        return stack.canPerformAction(ToolActions.FISHING_ROD_CAST);
     }
 
     @Override

@@ -143,14 +143,14 @@ public final class FishGenes {
 
     // ---------------------------------------------------------------- genes with effects (2.28.0)
     /** Hot Blooded: an aquarium with an eating heat fish that carries it heats one Create level higher (at most seething). */
-    public static final ResourceLocation HOT_BLOODED = ResourceLocation.fromNamespaceAndPath("orefishfarm", "hot_blooded");
+    public static final ResourceLocation HOT_BLOODED = new ResourceLocation("orefishfarm", "hot_blooded");
     /** Mutagenic: every roll of a baby swings by up to {@link #MUTAGENIC_SWING} tries either way, whichever parent has it. */
-    public static final ResourceLocation MUTAGENIC = ResourceLocation.fromNamespaceAndPath("orefishfarm", "mutagenic");
+    public static final ResourceLocation MUTAGENIC = new ResourceLocation("orefishfarm", "mutagenic");
     public static final int MUTAGENIC_SWING = 3;
     /** Hardy: lives in a tank of any habitat without being hurt, and needs no habitat food there. */
-    public static final ResourceLocation HARDY = ResourceLocation.fromNamespaceAndPath("orefishfarm", "hardy");
+    public static final ResourceLocation HARDY = new ResourceLocation("orefishfarm", "hardy");
     /** Charged: a power fish makes {@value #CHARGED_POWER}x its FE. */
-    public static final ResourceLocation CHARGED = ResourceLocation.fromNamespaceAndPath("orefishfarm", "charged");
+    public static final ResourceLocation CHARGED = new ResourceLocation("orefishfarm", "charged");
     public static final float CHARGED_POWER = 1.25F;
 
     public static boolean hasAll(ItemStack stack, List<ResourceLocation> genes) {
@@ -407,7 +407,7 @@ public final class FishGenes {
         List<ResourceLocation> out = new ArrayList<>();
         BuiltInRegistries.ITEM.wrapAsHolder(species).tags().forEach(tag -> {
             ResourceLocation id = tag.location();
-            if (id.getPath().startsWith(GENE_FOLDER)) out.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
+            if (id.getPath().startsWith(GENE_FOLDER)) out.add(new ResourceLocation(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
         });
         out.sort(java.util.Comparator.comparing(ResourceLocation::toString));
         while (out.size() > MAX_GENES) out.remove(out.size() - 1);
@@ -419,7 +419,7 @@ public final class FishGenes {
         List<ResourceLocation> out = new ArrayList<>();
         BuiltInRegistries.ITEM.getTagNames().forEach(tag -> {
             ResourceLocation id = tag.location();
-            if (id.getPath().startsWith(GENE_FOLDER)) out.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
+            if (id.getPath().startsWith(GENE_FOLDER)) out.add(new ResourceLocation(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
         });
         out.sort(java.util.Comparator.comparing(ResourceLocation::toString));
         return out;

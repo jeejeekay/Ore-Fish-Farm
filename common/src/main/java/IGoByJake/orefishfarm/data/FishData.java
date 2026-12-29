@@ -103,10 +103,10 @@ public final class FishData {
     private static final Logger LOG = LogUtils.getLogger();
     private static final Gson GSON = new GsonBuilder().create();
 
-    public static final TagKey<Item> TANK_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "tank_fish"));
-    public static final TagKey<Item> FISH_FOOD = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "fish_food"));
+    public static final TagKey<Item> TANK_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "tank_fish"));
+    public static final TagKey<Item> FISH_FOOD = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "fish_food"));
     /** Fish that live in Pipe Tanks and carry items (species items, e.g. minecraft:cod). */
-    public static final TagKey<Item> HAULING_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "hauling_fish"));
+    public static final TagKey<Item> HAULING_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "hauling_fish"));
 
     /** Fish file "haul": this species' multiplier on what it carries (default 1). Read where the files are (server). */
     private static Map<Item, Float> hauls = Map.of();
@@ -125,9 +125,9 @@ public final class FishData {
     }
 
     /** Every fish lives here unless its file says otherwise. */
-    public static final ResourceLocation WATER = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "water");
+    public static final ResourceLocation WATER = new ResourceLocation(OreFishFarm.MODID, "water");
     /** Alex's Caves' acid (only with that mod). */
-    public static final ResourceLocation ACID = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "acid");
+    public static final ResourceLocation ACID = new ResourceLocation(OreFishFarm.MODID, "acid");
 
     /**
      * bucket: the filled container that carries a fish of this habitat (water bucket, lava bucket, or a plain
@@ -155,7 +155,7 @@ public final class FishData {
         public boolean fedBy(ItemStack eating) {
             if (food == null) return true;
             if (eating == null || eating.isEmpty()) return false;
-            if (food.startsWith("#")) return eating.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse(food.substring(1))));
+            if (food.startsWith("#")) return eating.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(food.substring(1))));
             return String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(eating.getItem())).equals(food);
         }
     }
@@ -244,7 +244,7 @@ public final class FishData {
         return fish.is(CRAWLERS);
     }
 
-    public static final net.minecraft.tags.TagKey<Item> CRAWLERS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "crawlers"));
+    public static final net.minecraft.tags.TagKey<Item> CRAWLERS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(OreFishFarm.MODID, "crawlers"));
 
     /** How many times longer than usual this species takes to drop, breed and grow ("slow" in its file; 1 = normal). Its appetite is not slowed. */
     public static float slow(Item species) {
@@ -539,7 +539,7 @@ public final class FishData {
             List<ResourceLocation> more = readIds(buf);
             if (item != null && !more.isEmpty()) moreIn.put(item, more);
             String pt = buf.readUtf();
-            if (item != null && !pt.isEmpty()) tagsIn.put(item, ResourceLocation.parse(pt));
+            if (item != null && !pt.isEmpty()) tagsIn.put(item, new ResourceLocation(pt));
             int nd = buf.readVarInt();
             List<Drop> dl = new ArrayList<>();
             for (int k = 0; k < nd; k++) {
@@ -651,7 +651,7 @@ public final class FishData {
     public static Item vanillaBucket(Item species) {
         ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
         if (id == null) return null;
-        Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_bucket"));
+        Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new ResourceLocation(id.getNamespace(), id.getPath() + "_bucket"));
         return b instanceof net.minecraft.world.item.MobBucketItem && !(b instanceof IGoByJake.orefishfarm.FishBucketItem) ? b : null;
     }
 
@@ -660,7 +660,7 @@ public final class FishData {
     private static Item speciesOfBucket(Item bucket) {
         ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bucket);
         if (id == null || !id.getPath().endsWith("_bucket")) return null;
-        Item sp = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(0, id.getPath().length() - 7)));
+        Item sp = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new ResourceLocation(id.getNamespace(), id.getPath().substring(0, id.getPath().length() - 7)));
         return sp != null && sp != net.minecraft.world.item.Items.AIR && vanillaBucket(sp) == bucket ? sp : null;
     }
 
@@ -817,11 +817,11 @@ public final class FishData {
 
     /** The data files this class reads, by listener id (each loader adds them to the server's reloads). */
     public static void reloadListeners(java.util.function.BiConsumer<ResourceLocation, net.minecraft.server.packs.resources.PreparableReloadListener> add) {
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "fish"), new Listener("orefishfarm_fish", FishData::loadFish));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "breeding"), new Listener("orefishfarm_breeding", FishData::loadCrosses));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "food"), new Listener("orefishfarm_food", FishData::loadFoods));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "habitat"), new Listener("orefishfarm_habitat", FishData::loadHabitats));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gene"), new Listener("orefishfarm_gene", FishData::loadGenes));
+        add.accept(new ResourceLocation(OreFishFarm.MODID, "fish"), new Listener("orefishfarm_fish", FishData::loadFish));
+        add.accept(new ResourceLocation(OreFishFarm.MODID, "breeding"), new Listener("orefishfarm_breeding", FishData::loadCrosses));
+        add.accept(new ResourceLocation(OreFishFarm.MODID, "food"), new Listener("orefishfarm_food", FishData::loadFoods));
+        add.accept(new ResourceLocation(OreFishFarm.MODID, "habitat"), new Listener("orefishfarm_habitat", FishData::loadHabitats));
+        add.accept(new ResourceLocation(OreFishFarm.MODID, "gene"), new Listener("orefishfarm_gene", FishData::loadGenes));
         IGoByJake.orefishfarm.tackle.Tackle.reloadListeners(add);
     }
 
@@ -887,7 +887,7 @@ public final class FishData {
                         hab = all.get(0);
                         if (all.size() > 1) moreOut.put(f, List.copyOf(all.subList(1, all.size())));
                     }
-                } else if (o.has("habitat")) hab = habitatId(ResourceLocation.parse(GsonHelper.getAsString(o, "habitat")));
+                } else if (o.has("habitat")) hab = habitatId(new ResourceLocation(GsonHelper.getAsString(o, "habitat")));
                 Item bucket = o.has("bucket") ? item(GsonHelper.getAsString(o, "bucket")) : null;
                 out.put(f, new Fish(f, product, 0,
                         breedTime(o) * Math.max(0.01F, GsonHelper.getAsFloat(o, "slow", 1F)), GsonHelper.getAsInt(o, "power", 0), hab, bucket,
@@ -901,7 +901,7 @@ public final class FishData {
                     if (!g.isEmpty()) wildOut.put(f, new WildGenes(Mth.clamp(GsonHelper.getAsFloat(w, "chance", 1F), 0F, 1F), g,
                             w.has("liquid") ? GsonHelper.getAsString(w, "liquid") : null));
                 }
-                if (o.has("product_tag")) tagOut.put(f, ResourceLocation.parse(GsonHelper.getAsString(o, "product_tag")));
+                if (o.has("product_tag")) tagOut.put(f, new ResourceLocation(GsonHelper.getAsString(o, "product_tag")));
                 if (o.has("products")) {
                     List<Drop> dl = new ArrayList<>();
                     for (JsonElement e : GsonHelper.getAsJsonArray(o, "products")) {
@@ -999,7 +999,7 @@ public final class FishData {
 
     private static List<ResourceLocation> ids(JsonArray a) {
         List<ResourceLocation> out = new ArrayList<>();
-        for (JsonElement e : a) out.add(ResourceLocation.parse(e.getAsString()));
+        for (JsonElement e : a) out.add(new ResourceLocation(e.getAsString()));
         return out;
     }
 
@@ -1022,7 +1022,7 @@ public final class FishData {
             try {
                 JsonObject o = json.getAsJsonObject();
                 Item i = item(GsonHelper.getAsString(o, "item"));
-                ResourceLocation hab = o.has("habitat") ? habitatId(ResourceLocation.parse(GsonHelper.getAsString(o, "habitat"))) : null;
+                ResourceLocation hab = o.has("habitat") ? habitatId(new ResourceLocation(GsonHelper.getAsString(o, "habitat"))) : null;
                 if (i != null) out.put(i, new Food(Math.max(1, GsonHelper.getAsInt(o, "ticks", 4800)), hab));
             } catch (Exception ex) {
                 LOG.error("Bad fish food file {}: {}", id, ex.getMessage());
