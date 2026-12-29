@@ -80,8 +80,8 @@ public final class Demo {
                 p.getAbilities().flying = true;
                 p.onUpdateAbilities();
                 p.teleportTo(l, 6.5, Y + 0.5, -0.5, java.util.Set.of(), 0F, 12F, true);
-                l.setDayTime(6000);
-                l.setWeatherParameters(100000, 0, false, false);
+                l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack(), "time set 6000");
+                l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack(), "weather clear 5000s");
             });
             case 40 -> run.accept(Demo::build);
             case 60 -> run.accept(Demo::fill);
