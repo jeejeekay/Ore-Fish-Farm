@@ -31,8 +31,8 @@ public class AddFishModifier extends LootModifier {
 
     private final List<FishingLoot.Entry> fish;
 
-    public AddFishModifier(LootItemCondition[] conditions, int priority, List<FishingLoot.Entry> fish) {
-        super(conditions, priority);
+    public AddFishModifier(java.util.Optional<net.minecraft.core.Holder<LootItemCondition>> condition, int priority, List<FishingLoot.Entry> fish) {
+        super(condition, priority);
         this.fish = fish;
     }
 

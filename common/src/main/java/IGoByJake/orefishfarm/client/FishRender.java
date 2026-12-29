@@ -184,7 +184,7 @@ public final class FishRender {
             draw(fish.front, pose, buffers, light, cull);
             pose.pushPose();
             pose.translate(fish.bodyJoint, 0.5F, 0.5F);
-            pose.mulPose(Axis.YP.rotationDegrees(tailDeg * BODY_SWING));
+            pose.rotate(Axis.YP.rotationDegrees(tailDeg * BODY_SWING));
             pose.translate(-fish.bodyJoint, -0.5F, -0.5F);
             tailOwn = tailDeg * TAIL_SWING;
         }
@@ -192,7 +192,7 @@ public final class FishRender {
         if (fish.tail != null) {
             pose.pushPose();
             pose.translate(fish.jointX, 0.5F, 0.5F);
-            pose.mulPose(Axis.YP.rotationDegrees(tailOwn));
+            pose.rotate(Axis.YP.rotationDegrees(tailOwn));
             pose.translate(-fish.jointX, -0.5F, -0.5F);
             draw(fish.tail, pose, buffers, light, cull);
             pose.popPose();
@@ -204,6 +204,6 @@ public final class FishRender {
     /** One piece, drawn with its own texture file. */
     private static void draw(FishMesh mesh, PoseStack pose, Brush buffers, int light, boolean cull) {
         for (FishMesh.Part part : mesh.parts)
-            buffers.out().submitCustomGeometry(pose, cull ? RenderTypes.entityTranslucentCullItemTarget(part.texture()) : RenderTypes.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
+            buffers.out().submitCustomGeometry(pose, cull ? RenderTypes.entityTranslucentCull(part.texture()) : RenderTypes.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
     }
 }

@@ -211,7 +211,7 @@ public final class Registry {
     // Tanks
     private static BlockBehaviour.Properties tankProps() {
         return blockProps().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.GLASS).noOcclusion()
-                .isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false);
+                .isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, view) -> false);
     }
 
     public static final Reg<Block> FISH_TANK = Registry.<Block>block("fish_tank",
@@ -231,7 +231,7 @@ public final class Registry {
     // Pipe Tanks: glass tubes of water that hauling fish carry items through (see pipe/PipeNetworks).
     public static final Reg<Block> PIPE_TANK = Registry.<Block>block("pipe_tank", () -> new IGoByJake.orefishfarm.pipe.PipeTankBlock(
             blockProps().mapColor(MapColor.WATER).strength(0.5F).sound(SoundType.GLASS).noOcclusion()
-                    .isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)));
+                    .isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, view) -> false)));
     public static final Reg<Item> PIPE_TANK_ITEM = tabbed("pipe_tank", () -> new BlockItem(PIPE_TANK.get(), props().useBlockDescriptionPrefix()));
     public static final Reg<MenuType<IGoByJake.orefishfarm.pipe.PipeMenu>> PIPE_MENU = Platform.get().register(Registries.MENU, "pipe_network",
             () -> Platform.get().menuType(IGoByJake.orefishfarm.pipe.PipeMenu::fromNetwork));

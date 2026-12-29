@@ -104,8 +104,8 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
     public static FishMatch read(FriendlyByteBuf buf) {
         Item species = buf.readBoolean() ? BuiltInRegistries.ITEM.getValue(buf.readIdentifier()) : null;
         TagKey<Item> tag = buf.readBoolean() ? TagKey.create(Registries.ITEM, buf.readIdentifier()) : null;
-        List<Identifier> g = buf.readList(FriendlyByteBuf::readIdentifier);
-        List<Identifier> n = buf.readList(FriendlyByteBuf::readIdentifier);
+        List<Identifier> g = readIds(buf);
+        List<Identifier> n = readIds(buf);
         Identifier hab = buf.readBoolean() ? buf.readIdentifier() : null;
         return new FishMatch(species, tag, g, n, hab);
     }
@@ -115,8 +115,8 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
         if (this.species != null) buf.writeIdentifier(BuiltInRegistries.ITEM.getKey(this.species));
         buf.writeBoolean(this.speciesTag != null);
         if (this.speciesTag != null) buf.writeIdentifier(this.speciesTag.location());
-        buf.writeCollection(this.genes, FriendlyByteBuf::writeIdentifier);
-        buf.writeCollection(this.noneOf, FriendlyByteBuf::writeIdentifier);
+        writeIds(buf, this.genes);
+        writeIds(buf, this.noneOf);
         buf.writeBoolean(this.habitat != null);
         if (this.habitat != null) buf.writeIdentifier(this.habitat);
     }
@@ -137,5 +137,17 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
     public net.minecraft.world.item.crafting.display.SlotDisplay display() {
         return new net.minecraft.world.item.crafting.display.SlotDisplay.Composite(items().stream()
                 .<net.minecraft.world.item.crafting.display.SlotDisplay>map(s -> new net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay(net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(s))).toList());
+    }
+
+    private static List<Identifier> readIds(FriendlyByteBuf buf) {
+        int n = buf.readVarInt();
+        List<Identifier> out = new ArrayList<>();
+        for (int i = 0; i < n; i++) out.add(buf.readIdentifier());
+        return out;
+    }
+
+    private static void writeIds(FriendlyByteBuf buf, java.util.Collection<Identifier> ids) {
+        buf.writeVarInt(ids.size());
+        for (Identifier id : ids) buf.writeIdentifier(id);
     }
 }

@@ -252,7 +252,7 @@ public class PipeTankBlock extends Block {
                 ItemStack empty = new ItemStack(FishData.habitat(FishData.bucketHabitat(held)).empty());
                 held.shrink(1);
                 if (held.isEmpty()) player.setItemInHand(hand, empty);
-                else if (!player.getInventory().add(empty)) player.drop(empty, false);
+                else if (!player.getInventory().add(empty)) player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;

@@ -9,16 +9,16 @@ import org.jetbrains.annotations.Nullable;
 public final class NeoClientPlatform implements ClientPlatform {
     @Override
     public int guiLeft(AbstractContainerScreen<?> screen) {
-        return screen.getGuiLeft();
+        return screen.getLeftPos();
     }
 
     @Override
     public int guiTop(AbstractContainerScreen<?> screen) {
-        return screen.getGuiTop();
+        return screen.getTopPos();
     }
 
     @Override
     public @Nullable Slot hoveredSlot(AbstractContainerScreen<?> screen) {
-        return screen.getSlotUnderMouse();
+        return screen.getHoveredSlot();
     }
 }

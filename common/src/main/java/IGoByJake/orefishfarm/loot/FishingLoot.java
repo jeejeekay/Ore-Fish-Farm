@@ -75,7 +75,7 @@ public final class FishingLoot {
     public static ObjectArrayList<ItemStack> tackle(@Nullable Identifier table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
         String liquid = liquidOf(table);
         if (liquid == null) return loot;
-        if (!(ctx.getOptionalParameter(LootContextParams.TOOL) instanceof ItemStack rod)) return loot;
+        if (!(ctx.getOptional(LootContextParams.TOOL) instanceof ItemStack rod)) return loot;
         Identifier dim = ctx.getLevel().dimension().identifier();
         for (Tackle.Bonus b : Tackle.bonusesAt(Tackle.get(rod), liquid, dim)) {
             if (ctx.getRandom().nextFloat() < b.chance()) {
@@ -95,7 +95,7 @@ public final class FishingLoot {
      * of. Without one it is a plain fish. Only does anything when a fishing bobber is the one looting.
      */
     public static ObjectArrayList<ItemStack> liveCatch(@Nullable Identifier table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
-        Entity e = ctx.getOptionalParameter(LootContextParams.THIS_ENTITY);
+        Entity e = ctx.getOptional(LootContextParams.THIS_ENTITY);
         if (!(e instanceof FishingHook hook)) return loot;
         Player player = hook.getPlayerOwner();
         if (player == null) return loot;

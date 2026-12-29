@@ -190,7 +190,7 @@ public class AquariumMenu extends AbstractContainerMenu {
     }
 
     private static void give(Player player, ItemStack s) {
-        if (!player.getInventory().add(s)) player.drop(s, false);
+        if (!player.getInventory().add(s)) player.drop(s, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     @Override

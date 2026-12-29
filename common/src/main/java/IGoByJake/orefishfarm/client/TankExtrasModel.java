@@ -160,7 +160,8 @@ public final class TankExtrasModel {
             at[i] = net.minecraft.client.model.geom.builders.UVPair.pack(sprite.getU((i < 2 ? uv[0] : uv[2]) / 16F), sprite.getV((i == 0 || i == 3 ? uv[1] : uv[3]) / 16F));
         }
         return new BakedQuad(p[0], p[1], p[2], p[3], at[0], at[1], at[2], at[3], dir,
-                new BakedQuad.MaterialInfo(sprite, net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRANSLUCENT, net.minecraft.client.renderer.Sheets.translucentBlockItemSheet(), tint, shade, 0));
+                BakedQuad.MaterialInfo.of(new net.minecraft.client.resources.model.sprite.Material.Baked(sprite, true), com.mojang.blaze3d.platform.Transparency.TRANSLUCENT, tint,
+                        shade ? null : Direction.UP /* lit like a top face: not darkened */, 0));
     }
 
     /** The colour each loader draws a tank's quad with: lava is see-through like the tanks always had it, the rest as it is. */

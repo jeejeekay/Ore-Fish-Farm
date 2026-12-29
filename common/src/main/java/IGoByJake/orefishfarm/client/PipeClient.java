@@ -119,8 +119,8 @@ public final class PipeClient {
             int light = net.minecraft.util.LightCoordsUtil.getLightCoords(level, BlockPos.containing(p));
             pose.pushPose();
             pose.translate(p.x - cam.x, p.y - cam.y + wob, p.z - cam.z);
-            pose.mulPose(Axis.YP.rotation(yaw));
-            pose.mulPose(Axis.ZP.rotation(pitch));
+            pose.rotate(Axis.YP.rotation(yaw));
+            pose.rotate(Axis.ZP.rotation(pitch));
             Entity mob = FishLook.mob(t.fish);
             float size = mob == null ? SIZE : FishLook.pipeSize(mob, SIZE);
             // How long the model really is (the hitbox size undone by its modelSizeFixes entry): where its nose is.

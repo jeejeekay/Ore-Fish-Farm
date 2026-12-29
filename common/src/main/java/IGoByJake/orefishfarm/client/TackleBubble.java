@@ -337,7 +337,7 @@ public final class TackleBubble {
                     ownTooltip = true;
                     g.nextStratum();
                     g.tooltip(font, tip.stream().map(c -> net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent.create(c.getVisualOrderText())).toList(),
-                            (int) mx, (int) my, net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE, null);
+                            (int) mx, (int) my, net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE, null, false);
                     ownTooltip = false;
                 }
             }

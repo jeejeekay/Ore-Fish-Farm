@@ -65,16 +65,16 @@ public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.Sta
         // Lifted so the model fills its hitbox and never pokes below it (into the ground or a tank's floor).
         pose.translate(0, s.crawls ? FishRender.stand(s.fish, s.big) : FishRender.lift(s.fish, s.variant, s.big, s.height), 0);
         // Entity yaw 0 faces +z; the model's head is +x, so turn it a quarter.
-        pose.mulPose(Axis.YP.rotationDegrees(-s.yaw - 90F));
+        pose.rotate(Axis.YP.rotationDegrees(-s.yaw - 90F));
         if (s.climb > 0) { // up a wall: nose up, its foot against the wall
             float foot = FishRender.stand(s.fish, s.big);
             pose.translate(s.climb * s.boundingBoxWidth / 2, s.climb * s.halfLength - foot, 0);
-            pose.mulPose(Axis.ZP.rotationDegrees(90F * s.climb));
+            pose.rotate(Axis.ZP.rotationDegrees(90F * s.climb));
             pose.translate(0, foot, 0);
         }
         if (!s.wet) {
             pose.translate(0, -0.05F, 0);
-            pose.mulPose(Axis.XP.rotationDegrees(90)); // flopping on its side
+            pose.rotate(Axis.XP.rotationDegrees(90)); // flopping on its side
         }
         pose.scale(s.big, s.big, s.big);
         FishRender.render(s.fish, s.variant, pose, new Brush(out, camera), s.lightCoords, s.wag, !s.shown);

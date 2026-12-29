@@ -1,11 +1,9 @@
 {
   "type": "orefishfarm:add_fish",
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:gameplay/fishing"
-    }
-  ],
+  "condition": {
+    "condition": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:gameplay/fishing"
+  },
   "fish": [
     {
       "item": "orefishfarm:glass_eel",

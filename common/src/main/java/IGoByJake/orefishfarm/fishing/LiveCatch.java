@@ -193,7 +193,7 @@ public final class LiveCatch {
             // The mob moves by this speed this tick; its own gravity and drag act after the move and are replaced
             // next tick, so it follows the lob exactly.
             e.setDeltaMovement(f.speed);
-            e.hurtMarked = true;
+            e.syncVelocity = true;
             f.speed = f.speed.add(0, -GRAVITY, 0);
         }
     }

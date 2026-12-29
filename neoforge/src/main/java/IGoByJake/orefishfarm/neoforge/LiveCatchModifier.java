@@ -18,8 +18,8 @@ public class LiveCatchModifier extends LootModifier {
     public static final Supplier<MapCodec<LiveCatchModifier>> CODEC = Suppliers.memoize(() -> RecordCodecBuilder.mapCodec(i ->
             codecStart(i).apply(i, LiveCatchModifier::new)));
 
-    public LiveCatchModifier(LootItemCondition[] conditions, int priority) {
-        super(conditions, priority);
+    public LiveCatchModifier(java.util.Optional<net.minecraft.core.Holder<LootItemCondition>> condition, int priority) {
+        super(condition, priority);
     }
 
     @Override

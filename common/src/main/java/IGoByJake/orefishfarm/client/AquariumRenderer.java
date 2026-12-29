@@ -69,7 +69,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
         // model x = forward, y = up from the surface, z = forward x up
         org.joml.Matrix3f m = new org.joml.Matrix3f((float) a[3], (float) a[4], (float) a[5], (float) a[6], (float) a[7], (float) a[8],
                 (float) (a[4] * a[8] - a[5] * a[7]), (float) (a[5] * a[6] - a[3] * a[8]), (float) (a[3] * a[7] - a[4] * a[6]));
-        pose.mulPose(m.getNormalizedRotation(new org.joml.Quaternionf()));
+        pose.rotate(m.getNormalizedRotation(new org.joml.Quaternionf()));
         pose.translate(0, mob.getBbHeight() * sc / 2, 0); // draw() centres the hitbox; a crawler's foot is at its bottom
         draw(bucket, mob, size, level, phase, partial, pose, buffers, lit);
         pose.popPose();
@@ -166,9 +166,9 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
                 float phase = phase(members.get(m), s);
                 pose.pushPose();
                 pose.translate(p.x - origin.getX(), p.y - origin.getY(), p.z - origin.getZ());
-                pose.mulPose(Axis.YP.rotation(yaw));
-                pose.mulPose(Axis.ZP.rotation(pitch));
-                pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin((float) time * 1.1F + phase) * 4F));
+                pose.rotate(Axis.YP.rotation(yaw));
+                pose.rotate(Axis.ZP.rotation(pitch));
+                pose.rotate(Axis.ZP.rotationDegrees(Mth.sin((float) time * 1.1F + phase) * 4F));
                 draw(bucket, mob, size, level, phase, partial, pose, buffers, lit);
                 pose.popPose();
                 drawn++;

@@ -142,7 +142,7 @@ public final class FishLook {
         pose.scale(sc, sc, sc);
         pose.translate(0, -e.getBbHeight() / 2, 0);
         // Mobs face +z at yaw 0; turn them side-on.
-        pose.mulPose(Axis.YP.rotationDegrees(90));
+        pose.rotate(Axis.YP.rotationDegrees(90));
         var look = d.extractEntity(e, partial);
         plain(look, light);
         d.submit(look, buffers.camera(), 0, 0, 0, pose, buffers.out());

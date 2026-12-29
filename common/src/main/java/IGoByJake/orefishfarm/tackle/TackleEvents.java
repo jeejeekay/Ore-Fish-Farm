@@ -44,7 +44,7 @@ public final class TackleEvents {
             menu.setCarried(old);
         } else {
             menu.setCarried(rest);
-            if (!old.isEmpty() && !player.getInventory().add(old)) player.drop(old, false);
+            if (!old.isEmpty() && !player.getInventory().add(old)) player.drop(old, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         slot.set(newRod);
         slot.setChanged();
