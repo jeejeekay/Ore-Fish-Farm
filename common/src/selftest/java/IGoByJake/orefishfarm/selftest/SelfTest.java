@@ -59,7 +59,21 @@ public final class SelfTest {
         void run(ServerLevel level, BlockPos tank);
     }
 
+    private static int waited;
+
+    /** An empty server keeps no chunks loaded since 1.21.9: the ones used here are held first (mobs and drops are only found in loaded ones). */
+    private static boolean ready(MinecraftServer server) {
+        var level = server.overworld();
+        boolean all = true;
+        for (int x = -1; x <= 3; x++) for (int z = -1; z <= 3; z++) {
+            if (waited == 0) level.setChunkForced(x, z, true);
+            all &= level.isPositionEntityTicking(new BlockPos(x * 16 + 8, 64, z * 16 + 8));
+        }
+        return waited++ > 5 && all || waited > 1200;
+    }
+
     public static void run(MinecraftServer server, ServerPlayer angler, TankCheck loaderChecks) {
+        if (!ready(server)) return;
         ran = true;
         try {
             checks(server, angler, loaderChecks);
