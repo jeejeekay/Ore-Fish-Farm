@@ -9,7 +9,6 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -117,7 +116,7 @@ public final class PipeClient {
             float yaw = Math.abs(dir.x) + Math.abs(dir.z) < 1.0E-6 ? 0F : (float) Math.atan2(-dir.z, dir.x);
             float pitch = dir.y == 0 ? 0F : (float) Math.copySign(Math.toRadians(70), dir.y);
             float wob = (float) Math.sin(now * 0.35 + (entry.getLongKey() & 0xFF)) * 0.02F;
-            int light = LevelRenderer.getLightCoords(level, BlockPos.containing(p));
+            int light = net.minecraft.util.LightCoordsUtil.getLightCoords(level, BlockPos.containing(p));
             pose.pushPose();
             pose.translate(p.x - cam.x, p.y - cam.y + wob, p.z - cam.z);
             pose.mulPose(Axis.YP.rotation(yaw));

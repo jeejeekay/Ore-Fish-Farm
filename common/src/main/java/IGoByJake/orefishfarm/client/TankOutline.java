@@ -31,7 +31,7 @@ public final class TankOutline {
     /** When Minecraft collects what to draw: asks for the outline after the translucent blocks. */
     public static void render(PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector out, Vec3 cam) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.options.hideGui || mc.getCameraEntity() == null) return;
+        if (mc.level == null || mc.gui.hud.isHidden() || mc.getCameraEntity() == null) return;
         HitResult hit = mc.hitResult;
         if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return;
         BlockPos pos = bh.getBlockPos();

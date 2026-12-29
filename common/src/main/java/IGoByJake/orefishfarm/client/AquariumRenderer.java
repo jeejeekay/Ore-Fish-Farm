@@ -4,7 +4,6 @@ import IGoByJake.orefishfarm.block.TankBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
@@ -151,7 +150,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
                 float size = mob == null ? base : FishLook.tankSize(mob, base, lone);
                 size *= FishLook.ageSize(bucket);
                 if (mob != null && IGoByJake.orefishfarm.data.FishData.crawls(species(bucket))) {
-                    int lit = LevelRenderer.getLightCoords(level, members.get(m));
+                    int lit = net.minecraft.util.LightCoordsUtil.getLightCoords(level, members.get(m));
                     crawl(paths, m * TankBlockEntity.FISH + s, m, bucket, mob, size, level, phase(members.get(m), s), time, partial, origin, pose, buffers, lit);
                     drawn++;
                     continue;
@@ -163,7 +162,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
                 Vec3 p = new Vec3(at[0], at[1], at[2]);
                 float yaw = (float) Math.atan2(-h[2], h[0]);
                 float pitch = (float) Math.asin(Mth.clamp(h[1], -1, 1));
-                int lit = LevelRenderer.getLightCoords(level, BlockPos.containing(p));
+                int lit = net.minecraft.util.LightCoordsUtil.getLightCoords(level, BlockPos.containing(p));
                 float phase = phase(members.get(m), s);
                 pose.pushPose();
                 pose.translate(p.x - origin.getX(), p.y - origin.getY(), p.z - origin.getZ());
