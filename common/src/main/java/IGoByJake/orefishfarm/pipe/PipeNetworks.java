@@ -42,8 +42,20 @@ public final class PipeNetworks extends SavedData {
     private int nextId = 1;
     private ServerLevel level;
 
-    private static final net.minecraft.world.level.saveddata.SavedDataType<PipeNetworks> TYPE = new net.minecraft.world.level.saveddata.SavedDataType<>(NAME, ctx -> new PipeNetworks(),
-            ctx -> CompoundTag.CODEC.xmap(tag -> load(tag, ctx.levelOrThrow().registryAccess()), n -> n.save(new CompoundTag(), ctx.levelOrThrow().registryAccess())), null);
+    private static final com.mojang.serialization.Codec<PipeNetworks> CODEC = new com.mojang.serialization.Codec<>() {
+        @Override
+        @SuppressWarnings("unchecked") // saved data is always tags
+        public <T> com.mojang.serialization.DataResult<T> encode(PipeNetworks nets, com.mojang.serialization.DynamicOps<T> ops, T prefix) {
+            return CompoundTag.CODEC.encode(nets.save(new CompoundTag(), (com.mojang.serialization.DynamicOps<Tag>) ops), ops, prefix);
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public <T> com.mojang.serialization.DataResult<com.mojang.datafixers.util.Pair<PipeNetworks, T>> decode(com.mojang.serialization.DynamicOps<T> ops, T saved) {
+            return CompoundTag.CODEC.decode(ops, saved).map(p -> p.mapFirst(t -> load(t, (com.mojang.serialization.DynamicOps<Tag>) ops)));
+        }
+    };
+    private static final net.minecraft.world.level.saveddata.SavedDataType<PipeNetworks> TYPE = new net.minecraft.world.level.saveddata.SavedDataType<>(NAME, PipeNetworks::new, CODEC, null);
 
     private PipeNetworks() {
         this.index.defaultReturnValue(0);
@@ -197,21 +209,21 @@ public final class PipeNetworks extends SavedData {
 
     // ================================================================== saving
 
-    public CompoundTag save(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
+    public CompoundTag save(CompoundTag tag, com.mojang.serialization.DynamicOps<net.minecraft.nbt.Tag> ops) {
         tag.putInt("NextId", this.nextId);
         ListTag list = new ListTag();
-        for (PipeNet n : this.nets.values()) list.add(n.save(regs));
+        for (PipeNet n : this.nets.values()) list.add(n.save(ops));
         tag.put("Networks", list);
         long[] d = this.dirty.toLongArray();
         if (d.length > 0) tag.putLongArray("Dirty", d);
         return tag;
     }
 
-    private static PipeNetworks load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
+    private static PipeNetworks load(CompoundTag tag, com.mojang.serialization.DynamicOps<net.minecraft.nbt.Tag> ops) {
         PipeNetworks n = new PipeNetworks();
         n.nextId = Math.max(1, tag.getIntOr("NextId", 0));
         for (Tag t : tag.getListOrEmpty("Networks")) {
-            PipeNet net = PipeNet.load((CompoundTag) t, regs);
+            PipeNet net = PipeNet.load((CompoundTag) t, ops);
             n.nets.put(net.id, net);
             for (long p : net.pipes) n.index.put(p, net.id);
             n.nextId = Math.max(n.nextId, net.id + 1);

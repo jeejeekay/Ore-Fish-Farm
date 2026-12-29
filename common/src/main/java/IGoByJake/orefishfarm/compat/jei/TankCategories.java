@@ -81,7 +81,7 @@ public final class TankCategories {
             // fish -> product, centred across the page
             b.addSlot(RecipeIngredientRole.INPUT, 28, 8).setBackground(this.slot, -1, -1).addItemStack(r.fish());
             var out = b.addSlot(RecipeIngredientRole.OUTPUT, 86, 8).setBackground(this.slot, -1, -1).addItemStacks(r.product());
-            if (r.drop() != null && !dropNotes(r).isEmpty()) out.addTooltipCallback((view, tips) -> tips.addAll(dropNotes(r)));
+            if (r.drop() != null && !dropNotes(r).isEmpty()) out.addRichTooltipCallback((view, tips) -> tips.addAll(dropNotes(r)));
         }
 
         @Override

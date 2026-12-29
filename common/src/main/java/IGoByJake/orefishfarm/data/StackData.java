@@ -38,12 +38,20 @@ public final class StackData {
 
     /** A stack (not an empty one) as saved data. */
     public static CompoundTag save(ItemStack stack, net.minecraft.core.HolderLookup.Provider regs) {
-        return (CompoundTag) ItemStack.CODEC.encodeStart(regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), stack).getOrThrow();
+        return save(stack, regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE));
+    }
+
+    public static CompoundTag save(ItemStack stack, com.mojang.serialization.DynamicOps<net.minecraft.nbt.Tag> ops) {
+        return (CompoundTag) ItemStack.CODEC.encodeStart(ops, stack).getOrThrow();
     }
 
     /** A stack from {@link #save}'s data; empty if there is none or its item is gone. */
     public static ItemStack load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
-        return tag.isEmpty() ? ItemStack.EMPTY : ItemStack.CODEC.parse(regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), tag).result().orElse(ItemStack.EMPTY);
+        return load(tag, regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE));
+    }
+
+    public static ItemStack load(CompoundTag tag, com.mojang.serialization.DynamicOps<net.minecraft.nbt.Tag> ops) {
+        return tag.isEmpty() ? ItemStack.EMPTY : ItemStack.CODEC.parse(ops, tag).result().orElse(ItemStack.EMPTY);
     }
 
     private static final com.mojang.serialization.MapCodec<CompoundTag> WHOLE = com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC);

@@ -104,7 +104,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         }
 
         @Override
-        protected void renderWidget(GuiGraphics g, int mx, int my, float partial) {
+        protected void renderContents(GuiGraphics g, int mx, int my, float partial) {
             int x = getX(), y = getY();
             boolean hot = this.active && isHoveredOrFocused();
             // A raised slot-sized button.

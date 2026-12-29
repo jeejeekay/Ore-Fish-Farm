@@ -44,7 +44,7 @@ public record LayeredItemModel(List<Baked> cutout, List<Baked> translucent, int 
         static Baked of(ModelBaker baker, Identifier id) {
             ResolvedModel m = baker.getModel(id);
             var textures = m.getTopTextureSlots();
-            List<BakedQuad> quads = m.bakeTopGeometry(textures, baker, BlockModelRotation.X0_Y0).getAll();
+            List<BakedQuad> quads = m.bakeTopGeometry(textures, baker, BlockModelRotation.IDENTITY).getAll();
             Vector3fc[] extents = BlockModelWrapper.computeExtents(quads);
             return new Baked(quads, ModelRenderProperties.fromResolvedModel(baker, m, textures), () -> extents);
         }
