@@ -62,7 +62,7 @@ jobs:
       - name: Build (compile + jar)
         run: |
           chmod +x gradlew
-          bash ../.github/scripts/gradle-run.sh build build
+          bash ../.github/scripts/gradle-run.sh build build compileSelftestJava
 
       - name: Self-test on a dedicated server
         run: bash ../.github/scripts/selftest.sh
