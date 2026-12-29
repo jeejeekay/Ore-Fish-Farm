@@ -10,6 +10,12 @@ public final class FabricDemo implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> Demo.tick());
-        ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> ScreenEvents.afterRender(screen).register((s, g, mx, my, delta) -> Demo.drawn(s, g)));
+        // last of all: Fabric shuffles the order of mods in development, and drawn before the real mouse the popup would close again each frame
+        var last = IGoByJake.orefishfarm.OreFishFarm.id("last");
+        ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
+            var drawn = ScreenEvents.afterRender(screen);
+            drawn.addPhaseOrdering(net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE, last);
+            drawn.register(last, (s, g, mx, my, delta) -> Demo.drawn(s, g));
+        });
     }
 }
