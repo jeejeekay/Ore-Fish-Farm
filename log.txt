@@ -1,0 +1,85 @@
+Downloading https://services.gradle.org/distributions/gradle-8.9-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.9!
+
+Here are the highlights of this release:
+ - Enhanced Error and Warning Messages
+ - IDE Integration Improvements
+ - Daemon JVM Information
+
+For more details see https://docs.gradle.org/8.9/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Task :createMinecraftArtifacts
+Loaded 122 artifacts from /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/p/1.21.10/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadJson[0m[0m
+  ↓ https://launchermeta.mojang.com/mc/game/version_manifest_v2.json
+  ↓ https://piston-meta.mojang.com/v1/packages/922b73bf70b2c48275524f8e92afbd089e4d08d8/1.21.10.json
+ [1m[92m✓[0m Completed [4mdownloadJson[0m in 0.45s
+[1m*** Started working on [4mdownloadClientMappings[0m[0m
+[1m*** Started working on [4mdownloadClient[0m[0m
+[1m*** Started working on [4mdownloadServer[0m[0m
+  ↓ https://piston-data.mojang.com/v1/objects/95495a7f485eedd84ce928cef5e223b757d2f764/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/7e62354a697f95cf5e7d5981face0583676a9ef7/client.txt
+  ↓ https://piston-data.mojang.com/v1/objects/d3bdf582a7fa723ce199f3665588dcfe6bf9aca8/client.jar
+ [1m[92m✓[0m Completed [4mdownloadClientMappings[0m in 0.53s
+[1m*** Started working on [4mmergeMappings[0m[0m
+ ↳ Running external tool net.neoforged.installertools:installertools:3.0.13:fatjar
+ [1m[92m✓[0m Completed [4mdownloadClient[0m in 0.93s
+ [1m[92m✓[0m Completed [4mdownloadServer[0m in 1.13s
+[1m*** Started working on [4mextractServer[0m[0m
+ ↳ Running external tool net.neoforged.installertools:installertools:3.0.13:fatjar
+ [1m[92m✓[0m Completed [4mextractServer[0m in 0.58s
+ [1m[92m✓[0m Completed [4mmergeMappings[0m in 3.15s
+[1m*** Started working on [4mstripClient[0m[0m
+[1m*** Started working on [4mstripServer[0m[0m
+ [1m[92m✓[0m Completed [4mstripServer[0m in 3.12s
+ [1m[92m✓[0m Completed [4mstripClient[0m in 4.02s
+[1m*** Started working on [4mmerge[0m[0m
+ ↳ Running external tool net.neoforged:mergetool:2.0.7:fatjar
+ [1m[92m✓[0m Completed [4mmerge[0m in 3.61s
+[1m*** Started working on [4mrename[0m[0m
+  [33mWARNING: [0morg.ow2.asm:asm:9.6 is not present in the artifact manifest
+  ↓ https://libraries.minecraft.net/org/ow2/asm/asm/9.6/asm-9.6.jar
+ ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.15:all
+ [1m[92m✓[0m Completed [4mrename[0m in 6.72s
+[1m*** Started working on [4mdecompile[0m[0m
+  [33mWARNING: [0morg.ow2.asm:asm:9.6 is not present in the artifact manifest
+ ↳ Running external tool org.vineflower:vineflower:1.11.1
+ [1m[92m✓[0m Completed [4mdecompile[0m in 78.71s
+[1m*** Started working on [4minject[0m[0m
+ [1m[92m✓[0m Completed [4minject[0m in 3.71s
+[1m*** Started working on [4mpatch[0m[0m
+ ↳ Running external tool io.codechicken:DiffPatch:2.0.0.36:all
+ [1m[92m✓[0m Completed [4mpatch[0m in 3.05s
+[1m*** Started working on [4mapplyNeoforgePatches[0m[0m
+ ↳ Running external tool io.codechicken:DiffPatch:2.0.0.36:all
+ [1m[92m✓[0m Completed [4mapplyNeoforgePatches[0m in 2.45s
+[1m*** Started working on [4mtransformSources[0m[0m
+  [33mWARNING: [0morg.ow2.asm:asm:9.6 is not present in the artifact manifest
+ ↳ Running external tool net.neoforged.jst:jst-cli-bundle:1.0.74
+ [1m[92m✓[0m Completed [4mtransformSources[0m in 9.22s
+[1m*** Started working on [4mrecompile[0m[0m
+ 102 items on the compile classpath
+ 0 items on the sourcepath
+[1m*** Started working on [4msourcesWithNeoForge[0m[0m
+ Compiling 6387 source files
+ [1m[92m✓[0m Completed [4msourcesWithNeoForge[0m in 5.91s
+Copied 0 resource files
+ [1m[92m✓[0m Completed [4mrecompile[0m in 43.09s
+[1m*** Started working on [4mcompiledWithNeoForge[0m[0m
+ [1m[92m✓[0m Completed [4mcompiledWithNeoForge[0m in 9.88s
+[1m*** Started working on [4msourcesAndCompiledWithNeoForge[0m[0m
+ [1m[92m✓[0m Completed [4msourcesAndCompiledWithNeoForge[0m in 3.04s
+Total runtime: 172.64s
+
+
+BUILD SUCCESSFUL in 3m 21s
+1 actionable task: 1 executed
+build/moddev/artifacts/neoforge-21.10.64-sources.jar
+build/moddev/artifacts/neoforge-21.10.64-merged.jar
+build/moddev/artifacts/neoforge-21.10.64-client-extra-aka-minecraft-resources.jar
+build/moddev/artifacts/neoforge-21.10.64.jar
+using build/moddev/artifacts/neoforge-21.10.64-merged.jar
