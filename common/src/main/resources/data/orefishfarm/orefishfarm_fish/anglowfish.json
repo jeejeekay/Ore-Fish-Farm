@@ -1,0 +1,9 @@
+{
+  "fish": "orefishfarm:anglowfish",
+  "product": {
+    "item": "minecraft:glowstone_dust",
+    "count": 1
+  },
+  "habitat": "orefishfarm:heated",
+  "scale": 1.5
+}

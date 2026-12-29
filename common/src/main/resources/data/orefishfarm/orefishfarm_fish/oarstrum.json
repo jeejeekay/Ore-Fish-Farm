@@ -1,0 +1,13 @@
+{
+  "fish": "orefishfarm:oarstrum",
+  "product": {
+    "item": "ad_astra:ostrum_nugget",
+    "count": 1
+  },
+  "habitat": [
+    "orefishfarm:void",
+    "orefishfarm:water",
+    "orefishfarm:heated"
+  ],
+  "scale": 2.5
+}

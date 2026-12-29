@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "orefishfarm:sturganium"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "alexscaves"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "orefishfarm:fish",
+      "fabric:type": "orefishfarm:fish",
+      "species": "orefishfarm:sturganium"
+    }
+  ],
+  "result": {
+    "id": "alexscaves:uranium"
+  }
+}

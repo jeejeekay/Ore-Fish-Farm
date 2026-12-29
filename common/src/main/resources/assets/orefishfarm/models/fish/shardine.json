@@ -1,0 +1,7 @@
+{
+  "parent": "orefishfarm:fish_category/shardine",
+  "textures": {
+    "t": "orefishfarm:item/fish/shardine",
+    "particle": "orefishfarm:item/fish/shardine"
+  }
+}

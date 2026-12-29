@@ -1,0 +1,7 @@
+{
+  "parent": "orefishfarm:fish_category/snail_tail",
+  "textures": {
+    "t": "orefishfarm:item/fish/debris_snail",
+    "particle": "orefishfarm:item/fish/debris_snail"
+  }
+}

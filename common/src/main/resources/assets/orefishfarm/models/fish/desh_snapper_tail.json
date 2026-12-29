@@ -1,0 +1,7 @@
+{
+  "parent": "orefishfarm:fish_category/desh_snapper_tail",
+  "textures": {
+    "t": "orefishfarm:item/fish/desh_snapper",
+    "particle": "orefishfarm:item/fish/desh_snapper"
+  }
+}

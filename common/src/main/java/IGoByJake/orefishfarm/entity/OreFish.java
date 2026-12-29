@@ -41,7 +41,7 @@ public class OreFish extends AbstractFish {
     // ---------------------------------------------------------------- lava and void fish
 
     private int homeCheckedAt = -1000;
-    private boolean lava, voidFish;
+    private boolean lava, voidFish, acid, crawler;
 
     /** Looks the species' habitats up again every two seconds (fish data can change). */
     private void checkHome() {
@@ -50,6 +50,8 @@ public class OreFish extends AbstractFish {
             ItemStack fish = fishItem();
             this.lava = !fish.isEmpty() && IGoByJake.orefishfarm.data.FishData.lavaFish(fish.getItem());
             this.voidFish = !fish.isEmpty() && IGoByJake.orefishfarm.data.FishData.voidFish(fish.getItem());
+            this.acid = !fish.isEmpty() && IGoByJake.orefishfarm.data.FishData.acidFish(fish.getItem());
+            this.crawler = !fish.isEmpty() && IGoByJake.orefishfarm.data.FishData.crawls(fish);
         }
     }
 
@@ -65,17 +67,30 @@ public class OreFish extends AbstractFish {
         return this.voidFish;
     }
 
-    /** Whether it can live in this liquid: water always, lava if a lava fish. */
+    /** An acid fish (Alex's Caves): acid is as good as water to it. */
+    public boolean acidFish() {
+        checkHome();
+        return this.acid;
+    }
+
+    /** A snail: creeps along the ground and up walls, in or out of its liquid, instead of swimming. */
+    public boolean crawls() {
+        checkHome();
+        return this.crawler;
+    }
+
+    /** Whether it can live in this liquid: water always, lava if a lava fish, acid if an acid fish. */
     public boolean livesIn(net.minecraft.world.level.material.FluidState fluid) {
         if (fluid.isEmpty()) return false;
         if (fluid.is(net.minecraft.tags.FluidTags.WATER)) return true;
+        if (IGoByJake.orefishfarm.fishing.OreFishingHook.isAcid(fluid)) return acidFish();
         return fluid.is(net.minecraft.tags.FluidTags.LAVA) && lavaFish();
     }
 
     /** In a liquid of its own other than water (lava for a lava fish); water wins where both touch it. */
     private boolean inHomeLiquid() {
         if (isInWater()) return false;
-        return isInLava() && lavaFish();
+        return isInLava() && lavaFish() || acidFish() && IGoByJake.orefishfarm.fishing.OreFishingHook.isAcid(level().getFluidState(blockPosition()));
     }
 
     /** In a liquid it swims in: water, or lava for a lava fish. */
@@ -91,14 +106,15 @@ public class OreFish extends AbstractFish {
     /** Its own liquid (lava) is as good as water to it: no drowning in it. */
     @Override
     protected void handleAirSupply(int air) {
-        if (isAlive() && inHomeLiquid()) setAirSupply(getMaxAirSupply());
+        if (isAlive() && (crawls() || inHomeLiquid())) setAirSupply(getMaxAirSupply());
         else super.handleAirSupply(air);
     }
 
     /** Swims through its own liquid the way a fish swims through water (vanilla's fish travel, minus the slow sinking). */
     @Override
     public void travel(net.minecraft.world.phys.Vec3 input) {
-        if (isEffectiveAi() && inHomeLiquid()) {
+        if (isEffectiveAi() && crawls()) creep();
+        else if (isEffectiveAi() && inHomeLiquid()) {
             moveRelative(0.01F, input);
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(0.9D));
@@ -107,8 +123,51 @@ public class OreFish extends AbstractFish {
 
     @Override
     public void aiStep() {
-        if (inHomeLiquid()) setOnGround(false); // resting on the floor of its own liquid is not being stranded: no flopping
+        if (crawls()) getNavigation().stop();
+        if (crawls() || inHomeLiquid()) setOnGround(false); // resting on the floor of its own liquid is not being stranded: no flopping
         super.aiStep();
+    }
+
+    // ---------------------------------------------------------------- crawling
+
+    /** Blocks a tick; a slow species (fish file "slow") creeps slower. */
+    private static final double CREEP = 0.012;
+    private float creepYaw;
+    private int creepFor, climbLeft;
+    private boolean creeping;
+    private float tilt, tiltO;
+
+    /** Creeps one way for a while, stops for a while, turns and goes on; up any wall it meets, then lets go. */
+    private void creep() {
+        double pace = CREEP / Math.sqrt(IGoByJake.orefishfarm.data.FishData.slow(fishItem().getItem()));
+        if (--this.creepFor <= 0) {
+            this.creeping = !this.creeping || this.random.nextInt(3) > 0;
+            this.creepFor = 60 + this.random.nextInt(this.creeping ? 200 : 100);
+            if (this.creeping) this.creepYaw = getYRot() + (this.random.nextFloat() - 0.5F) * 240F;
+            this.climbLeft = 40 + this.random.nextInt(200);
+        }
+        net.minecraft.world.phys.Vec3 v = getDeltaMovement();
+        double x = v.x * 0.6, z = v.z * 0.6, y = swimming() ? Math.max(-0.08, v.y * 0.8 - 0.02) : (v.y - 0.08) * 0.98;
+        if (this.creeping) {
+            setYRot(net.minecraft.util.Mth.approachDegrees(getYRot(), this.creepYaw, 3F));
+            double a = Math.toRadians(getYRot());
+            x -= Math.sin(a) * pace * 0.4;
+            z += Math.cos(a) * pace * 0.4;
+            if (this.horizontalCollision && this.climbLeft-- > 0) y = pace;
+        }
+        this.yBodyRot = this.yHeadRot = getYRot();
+        setDeltaMovement(x, y, z);
+        move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+    }
+
+    /** How far it has tipped up a wall: 0 flat, 1 straight up (client). */
+    public float climbTilt(float partial) {
+        return net.minecraft.util.Mth.lerp(partial, this.tiltO, this.tilt);
+    }
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return !crawls() && super.causeFallDamage(distance, multiplier, source);
     }
 
     @Override
@@ -133,7 +192,7 @@ public class OreFish extends AbstractFish {
             this.nodeEvaluator = new net.minecraft.world.level.pathfinder.SwimNodeEvaluator(false) {
                 @Override
                 public net.minecraft.world.level.pathfinder.PathType getPathTypeOfMob(net.minecraft.world.level.pathfinder.PathfindingContext context, int x, int y, int z, net.minecraft.world.entity.Mob mob) {
-                    if (!(mob instanceof OreFish fish) || !fish.lavaFish()) return super.getPathTypeOfMob(context, x, y, z, mob);
+                    if (!(mob instanceof OreFish fish) || !fish.lavaFish() && !fish.acidFish()) return super.getPathTypeOfMob(context, x, y, z, mob);
                     net.minecraft.core.BlockPos.MutableBlockPos pos = new net.minecraft.core.BlockPos.MutableBlockPos();
                     for (int i = x; i < x + this.entityWidth; i++) {
                         for (int j = y; j < y + this.entityHeight; j++) {
@@ -162,7 +221,7 @@ public class OreFish extends AbstractFish {
 
         @Override
         public boolean canUse() {
-            return this.fish.inHomeLiquid() && super.canUse();
+            return !this.fish.crawls() && this.fish.inHomeLiquid() && super.canUse();
         }
 
         @Override
@@ -210,6 +269,10 @@ public class OreFish extends AbstractFish {
         // Fish data (and so the scale) can arrive after the mob was made, or change on /reload.
         if (this.tickCount % 40 == 1 && Math.abs(getBbWidth() - getType().getWidth() * sizeScale()) > 1.0E-3) refreshDimensions();
         super.tick();
+        if (this.level().isClientSide) {
+            this.tiltO = this.tilt;
+            if (crawls()) this.tilt = net.minecraft.util.Mth.approach(this.tilt, getY() - this.yo > 1.0E-3 ? 1F : 0F, 0.08F);
+        }
     }
 
     /** The fish item with this mob's id. */

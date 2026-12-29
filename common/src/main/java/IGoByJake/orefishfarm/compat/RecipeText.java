@@ -117,7 +117,10 @@ public final class RecipeText {
         Map<Item, List<Component>> lines = new java.util.LinkedHashMap<>();
         for (TacklePage p : pages)
             lines.computeIfAbsent(p.bonus().fish(), k -> new ArrayList<>(List.of(Component.translatable("jei.orefishfarm.info.fishing"))))
-                    .add(Component.translatable("jei.orefishfarm.info.needs_tackle", p.tackle().getHoverName(), where(p.bonus())));
+                    .add(p.tackle().is(Items.FISHING_ROD) ? Component.translatable("jei.orefishfarm.info.any_rod", where(p.bonus()))
+                            : Component.translatable("jei.orefishfarm.info.needs_tackle", p.tackle().getHoverName(), where(p.bonus())));
+        for (TacklePage p : pages) // the planets' fish: void fishing takes a Chorus Float or another mod
+            if ("void".equals(p.bonus().liquid()) && p.tackle().is(Items.FISHING_ROD)) lines.get(p.bonus().fish()).add(Component.translatable("jei.orefishfarm.info.void_fishing"));
         return lines;
     }
 }

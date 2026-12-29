@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "orefishfarm:sturgzinc",
+      "required": false
+    },
+    {
+      "id": "orefishfarm:sturganium",
+      "required": false
+    }
+  ]
+}

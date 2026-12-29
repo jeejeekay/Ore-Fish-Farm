@@ -97,7 +97,7 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
             if (s.startsWith("#")) tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(s.substring(1)));
             else species = BuiltInRegistries.ITEM.get(ResourceLocation.parse(s));
         }
-        ResourceLocation hab = o.has("habitat") ? ResourceLocation.parse(GsonHelper.getAsString(o, "habitat")) : null;
+        ResourceLocation hab = o.has("habitat") ? FishData.habitatId(ResourceLocation.parse(GsonHelper.getAsString(o, "habitat"))) : null;
         return new FishMatch(species, tag, ids(o, "genes"), ids(o, "none_of"), hab);
     }
 

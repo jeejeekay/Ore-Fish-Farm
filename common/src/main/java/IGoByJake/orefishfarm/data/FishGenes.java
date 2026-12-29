@@ -144,6 +144,9 @@ public final class FishGenes {
     // ---------------------------------------------------------------- genes with effects (2.28.0)
     /** Hot Blooded: an aquarium with an eating heat fish that carries it heats one Create level higher (at most seething). */
     public static final ResourceLocation HOT_BLOODED = ResourceLocation.fromNamespaceAndPath("orefishfarm", "hot_blooded");
+    /** Mutagenic: every roll of a baby swings by up to {@link #MUTAGENIC_SWING} tries either way, whichever parent has it. */
+    public static final ResourceLocation MUTAGENIC = ResourceLocation.fromNamespaceAndPath("orefishfarm", "mutagenic");
+    public static final int MUTAGENIC_SWING = 3;
     /** Hardy: lives in a tank of any habitat without being hurt, and needs no habitat food there. */
     public static final ResourceLocation HARDY = ResourceLocation.fromNamespaceAndPath("orefishfarm", "hardy");
     /** Charged: a power fish makes {@value #CHARGED_POWER}x its FE. */
@@ -177,7 +180,7 @@ public final class FishGenes {
         });
     }
 
-    private static void setStats(ItemStack stack, int[] levels, int[] potential) {
+    public static void setStats(ItemStack stack, int[] levels, int[] potential) {
         CompoundTag l = new CompoundTag(), p = new CompoundTag();
         for (int i = 0; i < STATS.size(); i++) {
             l.putInt(STATS.get(i), Mth.clamp(levels[i], 0, MAX_LEVEL));
@@ -202,7 +205,7 @@ public final class FishGenes {
         setGenes(stack, g);
     }
 
-    private static void setGenes(ItemStack stack, List<ResourceLocation> genes) {
+    public static void setGenes(ItemStack stack, List<ResourceLocation> genes) {
         ListTag l = new ListTag();
         for (ResourceLocation g : genes) l.add(StringTag.valueOf(g.toString()));
         write(stack, d -> d.put("Genes", l));
@@ -322,6 +325,11 @@ public final class FishGenes {
         return wins;
     }
 
+    /** A whole number from -most to +most. */
+    private static int swing(int most, RandomSource random) {
+        return most == 0 ? 0 : random.nextInt(2 * most + 1) - most;
+    }
+
     /**
      * A baby's stats and genes, written onto its bucket. Each stat: potential from the parents' potentials, then
      * level from the parents' levels, capped at that potential (see {@link #roll}).
@@ -332,10 +340,12 @@ public final class FishGenes {
         int[] l = new int[STATS.size()], p = new int[STATS.size()];
         // A cross between two species comes out CROSS_PENALTY levels lower in every stat (potential unchanged).
         boolean cross = species(a) != species(b);
+        // A mutagenic parent makes every roll swing: up to MUTAGENIC_SWING tries more or fewer.
+        int swing = hasGene(a, MUTAGENIC) || hasGene(b, MUTAGENIC) ? MUTAGENIC_SWING : 0;
         for (int i = 0; i < l.length; i++) {
             String stat = STATS.get(i);
-            p[i] = roll(potential(a, stat) + potential(b, stat), Config.BREED_POTENTIAL_BONUS_ROLLS.get(), random);
-            l[i] = Math.min(p[i], roll(level(a, stat) + level(b, stat), random));
+            p[i] = roll(potential(a, stat) + potential(b, stat), Config.BREED_POTENTIAL_BONUS_ROLLS.get() + swing(swing, random), random);
+            l[i] = Math.min(p[i], roll(level(a, stat) + level(b, stat), Config.BREED_EXTRA_ROLLS.get() + swing(swing, random), random));
             if (cross) l[i] = Math.max(0, l[i] - CROSS_PENALTY);
         }
         Item species = species(baby);
@@ -377,7 +387,7 @@ public final class FishGenes {
         List<String> below = new ArrayList<>();
         for (String stat : shownStats(f)) if (level(stack, stat) < potential(stack, stat)) below.add(stat);
         if (below.isEmpty()) return false;
-        int need = Math.max(1, (int) Math.round(minutes * 1200)), lived = d.getInt("Growth") + ticks;
+        int need = Math.max(1, (int) Math.round(minutes * 1200 * FishData.slow(f.item()))), lived = d.getInt("Growth") + ticks;
         String stat = lived < need ? null : below.get(random.nextInt(below.size()));
         int next = stat == null ? 0 : level(stack, stat) + 1;
         write(stack, w -> {

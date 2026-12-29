@@ -60,6 +60,23 @@ public class OreFishingHook extends FishingHook {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     public static final ResourceLocation LAVA_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/lava_fishing");
     public static final ResourceLocation VOID_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/void_fishing");
+    /** Alex's Caves' acid: any rod fishes it (see {@link FishingEvents#acidCasts}). Its fish and scraps come from tags, so the table is empty without that mod. */
+    public static final ResourceLocation ACID_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/acid_fishing");
+
+    /** Whether this is Alex's Caves' acid (still or flowing). */
+    public static boolean isAcid(FluidState fluid) {
+        if (fluid.isEmpty()) return false;
+        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getType());
+        return id.getNamespace().equals("alexscaves") && (id.getPath().equals("acid") || id.getPath().endsWith("_acid") || id.getPath().startsWith("acid_"));
+    }
+
+    /** Takes over a bobber that has just landed in acid. */
+    public static OreFishingHook inAcid(Player player, FishingHook from, int luck, int lure) {
+        OreFishingHook hook = new OreFishingHook(player, from, luck, lure, false, false);
+        hook.entityData.set(MODE, ACID);
+        return hook;
+    }
+
     /** Persistent-data flag on a vanilla bobber this hook handed over to, so it isn't swapped again. */
     public static final String VANILLA_TAG = "orefishfarm_vanilla";
     /** How far below the cast a void bobber falls before it settles. */
@@ -69,7 +86,7 @@ public class OreFishingHook extends FishingHook {
 
     private static final EntityDataAccessor<Boolean> BITING = SynchedEntityData.defineId(OreFishingHook.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Byte> MODE = SynchedEntityData.defineId(OreFishingHook.class, EntityDataSerializers.BYTE);
-    private static final byte FLYING = 0, LAVA = 1, VOID = 2;
+    private static final byte FLYING = 0, LAVA = 1, VOID = 2, ACID = 3;
 
     private boolean lavaOk, voidOk;
     private int luck, lure;
@@ -175,25 +192,25 @@ public class OreFishingHook extends FishingHook {
             }
         }
 
-        if (mode == LAVA) {
-            float height = fluid.is(FluidTags.LAVA) ? fluid.getHeight(this.level(), pos) : 0.0F;
+        if (mode == LAVA || mode == ACID) {
+            float height = (mode == ACID ? isAcid(fluid) : fluid.is(FluidTags.LAVA)) ? fluid.getHeight(this.level(), pos) : 0.0F;
             Vec3 v = this.getDeltaMovement();
             double d = this.getY() + v.y - pos.getY() - height;
             if (Math.abs(d) < 0.01D) d += Math.signum(d) * 0.1D;
             this.setDeltaMovement(v.x * 0.9D, v.y - d * this.random.nextFloat() * 0.2D, v.z * 0.9D);
             if (height > 0.0F) {
                 if (biting()) this.setDeltaMovement(this.getDeltaMovement().add(0, -0.1D * this.random.nextFloat() * this.random.nextFloat(), 0));
-                if (!this.level().isClientSide) catching(true);
+                if (!this.level().isClientSide) catching(mode == LAVA, mode == ACID);
             }
         } else if (mode == VOID) {
             // Hover at the settle height with a slow bob; a bite tugs it down.
             Vec3 v = this.getDeltaMovement();
             double target = this.anchorY + Mth.sin(this.tickCount * 0.08F) * 0.08 - (biting() ? 0.25 : 0);
             this.setDeltaMovement(v.x * 0.8D, (target - this.getY()) * 0.2D, v.z * 0.8D);
-            if (!this.level().isClientSide) catching(false);
+            if (!this.level().isClientSide) catching(false, false);
         }
 
-        boolean floats = (mode == LAVA && fluid.is(FluidTags.LAVA)) || mode == VOID;
+        boolean floats = (mode == LAVA && fluid.is(FluidTags.LAVA)) || (mode == ACID && isAcid(fluid)) || mode == VOID;
         if (!floats) this.setDeltaMovement(this.getDeltaMovement().add(0, -0.03D, 0));
         this.move(MoverType.SELF, this.getDeltaMovement());
         this.updateRotation();
@@ -235,11 +252,11 @@ public class OreFishingHook extends FishingHook {
         return this.entityData.get(BITING);
     }
 
-    /** Vanilla's bite timer, with lava or void particles. */
-    private void catching(boolean lava) {
+    /** Vanilla's bite timer, with lava, acid or void particles. */
+    private void catching(boolean lava, boolean acid) {
         ServerLevel level = (ServerLevel) this.level();
-        ParticleOptions trail = lava ? ParticleTypes.SMOKE : ParticleTypes.PORTAL;
-        ParticleOptions spark = lava ? ParticleTypes.LAVA : ParticleTypes.REVERSE_PORTAL;
+        ParticleOptions trail = acid ? ParticleTypes.ITEM_SLIME : lava ? ParticleTypes.SMOKE : ParticleTypes.PORTAL;
+        ParticleOptions spark = acid ? ParticleTypes.SNEEZE : lava ? ParticleTypes.LAVA : ParticleTypes.REVERSE_PORTAL;
         if (this.nibble > 0) {
             if (--this.nibble <= 0) {
                 this.timeUntilLured = 0;
@@ -253,12 +270,15 @@ public class OreFishingHook extends FishingHook {
                 double r = this.timeUntilHooked * 0.1F;
                 double x = this.getX() + Mth.sin(a) * r;
                 double z = this.getZ() + Mth.cos(a) * r;
-                double y = lava ? this.blockPosition().getY() + 1.0D : this.getY();
+                double y = lava || acid ? this.blockPosition().getY() + 1.0D : this.getY();
                 if (this.random.nextFloat() < 0.15F) level.sendParticles(trail, x, y, z, 1, 0, 0, 0, 0.0D);
                 if (this.random.nextFloat() < 0.05F) level.sendParticles(spark, x, y, z, 1, 0, 0, 0, 0.0D);
             } else {
                 double y = this.getY() + 0.5D;
-                if (lava) {
+                if (acid) {
+                    this.playSound(SoundEvents.FISHING_BOBBER_SPLASH, 0.4F, 0.8F + this.random.nextFloat() * 0.4F);
+                    level.sendParticles(ParticleTypes.ITEM_SLIME, this.getX(), y, this.getZ(), 10, 0.2, 0, 0.2, 0.05D);
+                } else if (lava) {
                     this.playSound(SoundEvents.LAVA_POP, 1.0F, 0.8F + this.random.nextFloat() * 0.4F);
                     level.sendParticles(ParticleTypes.LAVA, this.getX(), y, this.getZ(), 4, 0.1, 0, 0.1, 0.0D);
                     level.sendParticles(ParticleTypes.FLAME, this.getX(), y, this.getZ(), 8, 0.2, 0, 0.2, 0.02D);
@@ -287,7 +307,7 @@ public class OreFishingHook extends FishingHook {
         if (this.level().isClientSide || player == null || shouldStop(player)) return 0;
         int damage = 0;
         byte mode = mode();
-        if (this.nibble > 0 && (mode == LAVA || mode == VOID)) {
+        if (this.nibble > 0 && (mode == LAVA || mode == VOID || mode == ACID)) {
             ServerLevel level = (ServerLevel) this.level();
             LootParams params = new LootParams.Builder(level)
                     .withParameter(LootContextParams.ORIGIN, this.position())
@@ -296,7 +316,7 @@ public class OreFishingHook extends FishingHook {
                     .withParameter(LootContextParams.ATTACKING_ENTITY, player) // required for fishing tables from 1.20.2
                     .withLuck(this.luck + player.getLuck())
                     .create(LootContextParamSets.FISHING);
-            ResourceLocation tableId = tableId(level, mode == LAVA ? LAVA_TABLE : VOID_TABLE);
+            ResourceLocation tableId = tableId(level, mode == LAVA ? LAVA_TABLE : mode == ACID ? ACID_TABLE : VOID_TABLE);
             LootTable table = table(level, tableId);
             List<ItemStack> loot = IGoByJake.orefishfarm.platform.Platform.get().afterFishingRoll(tableId, table.getRandomItems(params), params);
             int cancelled = IGoByJake.orefishfarm.platform.Platform.get().fished(loot, this.onGround() ? 2 : 1, this);

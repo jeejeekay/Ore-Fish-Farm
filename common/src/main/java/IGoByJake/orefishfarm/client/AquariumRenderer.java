@@ -39,6 +39,7 @@ import java.util.Map;
  *   <li>{@code #orefishfarm:fast_swimmers}: quick laps round the outside (or, where a lap won't fit, a quick
  *       wander).</li>
  * </ul>
+ * {@code #orefishfarm:crawlers} (snails) don't swim: they creep over the floor and glass along {@link SnailPaths}.
  * Loops are cached per aquarium shape, so a frame only evaluates a spline per fish. At most 24 fish are drawn per
  * aquarium, and none past 32 blocks.
  */
@@ -47,16 +48,39 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
     private static final int MAX_FISH = 24;
     private static final double MAX_DIST = 32;
     private static final Map<BlockPos, SwimPaths> CACHE = new HashMap<>();
+    private static final Map<SwimPaths, Map<String, SnailPaths>> CRAWLS = new java.util.WeakHashMap<>();
     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> BOTTOM_FEEDERS =
             net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("orefishfarm", "bottom_feeders"));
     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FAST_SWIMMERS =
             net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("orefishfarm", "fast_swimmers"));
     static final int NORMAL = SwimPaths.NORMAL, BOTTOM = SwimPaths.BOTTOM, FAST = SwimPaths.FAST;
 
+    private static ItemStack species(ItemStack bucket) {
+        IGoByJake.orefishfarm.data.FishData.Fish d = IGoByJake.orefishfarm.data.FishData.fish(bucket);
+        return d == null ? bucket : new ItemStack(d.item());
+    }
+
+    /** A snail: its foot flat on the floor or glass, whichever way up that is. Slow species crawl slower too. */
+    private static void crawl(SwimPaths tank, int fish, int home, ItemStack bucket, Entity mob, float size, Level level, float phase, double time, float partial, BlockPos origin, PoseStack pose, MultiBufferSource buffers, int lit) {
+        float sc = size / Math.max(0.2F, Math.max(mob.getBbWidth(), mob.getBbHeight()));
+        double half = mob instanceof IGoByJake.orefishfarm.entity.OreFish f ? OreFishRenderer.halfLength(f) * sc : size / 2;
+        double fit = Math.max(0.05, Math.round(half * 100) / 100.0);
+        SnailPaths path = CRAWLS.computeIfAbsent(tank, k -> new HashMap<>()).computeIfAbsent(fish + "/" + home + "/" + fit, k -> new SnailPaths(tank, fish, home, fit));
+        double[] a = path.at(time / Math.sqrt(IGoByJake.orefishfarm.data.FishData.slow(species(bucket).getItem())));
+        pose.pushPose();
+        pose.translate(a[0] - origin.getX(), a[1] - origin.getY(), a[2] - origin.getZ());
+        // model x = forward, y = up from the surface, z = forward x up
+        org.joml.Matrix3f m = new org.joml.Matrix3f((float) a[3], (float) a[4], (float) a[5], (float) a[6], (float) a[7], (float) a[8],
+                (float) (a[4] * a[8] - a[5] * a[7]), (float) (a[5] * a[6] - a[3] * a[8]), (float) (a[3] * a[7] - a[4] * a[6]));
+        pose.mulPose(m.getNormalizedRotation(new org.joml.Quaternionf()));
+        pose.translate(0, mob.getBbHeight() * sc / 2, 0); // draw() centres the hitbox; a crawler's foot is at its bottom
+        draw(bucket, mob, size, level, phase, partial, pose, buffers, lit);
+        pose.popPose();
+    }
+
     /** The swim style for the fish in this bucket, from its species' tags. */
     private static int style(ItemStack bucket) {
-        IGoByJake.orefishfarm.data.FishData.Fish d = IGoByJake.orefishfarm.data.FishData.fish(bucket);
-        ItemStack species = d == null ? bucket : new ItemStack(d.item());
+        ItemStack species = species(bucket);
         if (species.is(BOTTOM_FEEDERS)) return BOTTOM;
         if (species.is(FAST_SWIMMERS)) return FAST;
         return NORMAL;
@@ -106,6 +130,12 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
                 Entity mob = FishLook.mob(bucket);
                 float size = mob == null ? base : FishLook.tankSize(mob, base, lone);
                 size *= FishLook.ageSize(bucket);
+                if (mob != null && IGoByJake.orefishfarm.data.FishData.crawls(species(bucket))) {
+                    int lit = LevelRenderer.getLightColor(level, members.get(m));
+                    crawl(paths, m * TankBlockEntity.FISH + s, m, bucket, mob, size, level, phase(members.get(m), s), time, partial, origin, pose, buffers, lit);
+                    drawn++;
+                    continue;
+                }
                 // built in the background the first time (a new or changed aquarium): drawn from the next frame on
                 SwimPaths.Path path = paths.pathOrNull(m * TankBlockEntity.FISH + s, m, style, body(mob, size));
                 if (path == null) continue;

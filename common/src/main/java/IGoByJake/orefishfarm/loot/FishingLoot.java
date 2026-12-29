@@ -63,6 +63,7 @@ public final class FishingLoot {
         if (p.startsWith("gameplay/fishing")) return "water";
         if (p.contains("lava_fishing") || p.equals("fishing/lava") || p.startsWith("fishing/lava/")) return "lava";
         if (p.contains("void_fishing") || p.equals("fishing/void") || p.startsWith("fishing/void/")) return "void";
+        if (p.contains("acid_fishing") || p.equals("fishing/acid") || p.startsWith("fishing/acid/")) return "acid";
         return null;
     }
 
@@ -77,9 +78,7 @@ public final class FishingLoot {
         ItemStack rod = ctx.getParamOrNull(LootContextParams.TOOL);
         if (rod == null) return loot;
         ResourceLocation dim = ctx.getLevel().dimension().location();
-        for (Tackle.Bonus b : Tackle.bonusesOf(Tackle.get(rod))) {
-            if (b.liquid() != null && !b.liquid().equals(liquid)) continue;
-            if (b.dimension() != null && !b.dimension().equals(dim)) continue;
+        for (Tackle.Bonus b : Tackle.bonusesAt(Tackle.get(rod), liquid, dim)) {
             if (ctx.getRandom().nextFloat() < b.chance()) {
                 ObjectArrayList<ItemStack> out = new ObjectArrayList<>();
                 out.add(new ItemStack(b.fish()));
@@ -109,7 +108,7 @@ public final class FishingLoot {
             String liquid = liquid(table, hook);
             // The buckets it can come up in: the habitat that looks like the liquid being fished first.
             List<ResourceLocation> homes = new java.util.ArrayList<>(FishData.habitats(f));
-            homes.sort(java.util.Comparator.comparingInt(h -> FishData.habitat(h).look().equals(liquid) ? 0 : 1));
+            homes.sort(java.util.Comparator.comparingInt(h -> FishData.habitat(h).look().equals("acid".equals(liquid) ? "water" : liquid) && "acid".equals(liquid) == h.getPath().equals("acid") ? 0 : 1));
             boolean bucketed = false;
             for (ResourceLocation home : homes) {
                 if (!takeOne(player.getInventory(), FishData.habitat(home))) continue;
@@ -150,6 +149,7 @@ public final class FishingLoot {
         for (BlockPos p : new BlockPos[]{pos, pos.below()}) {
             FluidState f = hook.level().getFluidState(p);
             if (f.is(FluidTags.LAVA)) return "lava";
+            if (IGoByJake.orefishfarm.fishing.OreFishingHook.isAcid(f)) return "acid";
             if (f.is(FluidTags.WATER)) return "water";
         }
         return null;

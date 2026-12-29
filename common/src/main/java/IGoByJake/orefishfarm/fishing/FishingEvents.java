@@ -37,6 +37,23 @@ public final class FishingEvents {
         return new OreFishingHook(player, hook, luck, lure, lava, voidOk);
     }
 
+    /**
+     * Vanilla bobbers don't float in Alex's Caves' acid: one that lands in it is swapped for ours, which does and fishes
+     * it. Any rod, any dimension (lava and void tackle still only fish their own). Checked once a tick per angler.
+     */
+    public static void acidCasts(net.minecraft.server.level.ServerLevel level) {
+        if (!IGoByJake.orefishfarm.Metals.ALEXS_CAVES) return;
+        for (Player player : level.players()) {
+            FishingHook hook = player.fishing;
+            if (hook == null || hook.getClass() != FishingHook.class || hook.isRemoved()) continue;
+            if (!OreFishingHook.isAcid(level.getFluidState(hook.blockPosition()))) continue;
+            ItemStack rod = rodOf(player);
+            int luck = EnchantmentHelper.getFishingLuckBonus(level, rod, player), lure = (int) (EnchantmentHelper.getFishingTimeReduction(level, rod, player) * 20F);
+            hook.discard(); // first: letting go of the old bobber clears the player's line
+            level.addFreshEntity(OreFishingHook.inAcid(player, hook, luck, lure));
+        }
+    }
+
     /** The rod being cast: main hand first, like vanilla. */
     private static ItemStack rodOf(Player player) {
         ItemStack main = player.getMainHandItem();

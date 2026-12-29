@@ -142,20 +142,6 @@ public final class FishRender {
         });
     }
 
-    /** The tail's joint is its front edge (largest x). */
-    private static float maxX(BakedModel model) {
-        float[] max = {0};
-        RandomSource r = RandomSource.create(0);
-        Consumer<BakedQuad> scan = q -> {
-            int[] v = q.getVertices();
-            int stride = v.length / 4;
-            for (int i = 0; i < 4; i++) max[0] = Math.max(max[0], Float.intBitsToFloat(v[i * stride]));
-        };
-        model.getQuads(null, null, r).forEach(scan);
-        for (Direction d : Direction.values()) model.getQuads(null, d, r).forEach(scan);
-        return max[0];
-    }
-
     /** Widens {@code y} (min, max) to the model's lowest and highest points. */
     private static void yRange(BakedModel model, float[] y) {
         RandomSource r = RandomSource.create(0);
@@ -182,6 +168,37 @@ public final class FishRender {
         if (fish.body == null) fish = lookup(stack);
         float centred = boxHeight / 2 - ((fish.minY + fish.maxY) / 2 - 0.5F) * scale;
         return Math.max(centred, (0.5F - fish.minY) * scale + 0.01F);
+    }
+
+    /** How high to lift a crawler drawn {@code scale} long so its foot is on the ground. */
+    public static float stand(ItemStack stack, float scale) {
+        return (0.5F - lookup(stack).minY) * scale;
+    }
+
+    /** How long this fish's model is, nose to tail (1 = a full block). */
+    public static float length(ItemStack stack) {
+        Fish fish = lookup(stack);
+        if (fish.body == null) return 1;
+        float lo = minX(fish.body), hi = maxX(fish.body);
+        for (BakedModel part : new BakedModel[]{fish.tail, fish.front}) if (part != null) {
+            lo = Math.min(lo, minX(part));
+            hi = Math.max(hi, maxX(part));
+        }
+        return Math.max(0.1F, hi - lo);
+    }
+
+    /** The tail's joint is its front edge (largest x). */
+    private static float maxX(BakedModel model) {
+        float[] max = {0};
+        RandomSource r = RandomSource.create(0);
+        Consumer<BakedQuad> scan = q -> {
+            int[] v = q.getVertices();
+            int stride = v.length / 4;
+            for (int i = 0; i < 4; i++) max[0] = Math.max(max[0], Float.intBitsToFloat(v[i * stride]));
+        };
+        model.getQuads(null, null, r).forEach(scan);
+        for (Direction d : Direction.values()) model.getQuads(null, d, r).forEach(scan);
+        return max[0];
     }
 
     /** The front's joint is its back edge (smallest x). */

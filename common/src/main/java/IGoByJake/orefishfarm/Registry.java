@@ -77,6 +77,17 @@ public final class Registry {
     public static final Reg<Item> RED_LAMPFISH = fish("red_lampfish");
     public static final Reg<Item> BARKACUDA = fish("barkacuda");
     public static final Reg<Item> PEARL_EYE = fish("pearl_eye"); // a barreleye of the void (void fishing)
+    public static final Reg<Item> ANGLOWFISH = fish("anglowfish");
+    public static final Reg<Item> LAZULIONFISH = fish("lazulionfish");
+    // Snails: crawl along the floor and glass (#orefishfarm:crawlers)
+    public static final Reg<Item> SLIME_SNAIL = fish("slime_snail");
+    public static final Reg<Item> DEBRIS_SNAIL = tabbed("debris_snail", () -> new FishItem(new Item.Properties().fireResistant()));
+    // Only with the mod they belong to; null otherwise.
+    public static final Reg<Item> DESH_SNAPPER = Metals.AD_ASTRA ? fish("desh_snapper") : null;
+    public static final Reg<Item> OARSTRUM = Metals.AD_ASTRA ? fish("oarstrum") : null;
+    public static final Reg<Item> CALORCANTH = Metals.AD_ASTRA ? fish("calorcanth") : null;
+    public static final Reg<Item> SHARDINE = Metals.AD_ASTRA ? fish("shardine") : null;
+    public static final Reg<Item> STURGANIUM = Metals.ALEXS_CAVES ? fish("sturganium") : null;
 
     // Living fish: same ids as the items.
     private static Reg<EntityType<OreFish>> fishMob(String name) {
