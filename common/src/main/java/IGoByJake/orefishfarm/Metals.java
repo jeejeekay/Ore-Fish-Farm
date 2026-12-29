@@ -40,7 +40,7 @@ public final class Metals {
             if (id.equals(OreFishFarm.MODID) || id.equals("minecraft")) continue;
             for (Path root : mod.getValue()) {
                 try {
-                    for (String tag : new String[]{"data/c/tags/item/ingots/" + metal + ".json"}) {
+                    for (String tag : new String[]{"data/c/tags/items/ingots/" + metal + ".json"}) {
                         if (tagHasIngot(root.resolve(tag))) {
                             LOG.info("Ore Fish Farm: {} ingot found in {} ({}): its fish are in", metal, id, tag);
                             return true;

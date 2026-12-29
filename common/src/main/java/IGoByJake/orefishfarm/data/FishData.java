@@ -76,7 +76,7 @@ import java.util.Map;
  *   the most traits wins. How often fish try is each fish's breed_time (see TankBlockEntity.breed).
  *   (Older files: genes on a parent and "requires" are read as traits too.)
  *
- * data/&lt;ns&gt;/tags/item/breeding/&lt;group&gt;.json   breeding groups (hidden from players; recipes are what JEI shows)
+ * data/&lt;ns&gt;/tags/items/breeding/&lt;group&gt;.json   breeding groups (hidden from players; recipes are what JEI shows)
  *   Two fish of different species can breed when they share a breeding group tag (any namespace); the baby is one
  *   of the two species at random, 3 levels lower. Two of the same species can always breed (breed_chance above 0).
  *

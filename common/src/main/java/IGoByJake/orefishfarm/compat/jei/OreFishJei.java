@@ -62,17 +62,7 @@ public class OreFishJei implements IModPlugin {
     /** Each species' Fish Bucket is its own entry in JEI. */
     @Override
     public void registerItemSubtypes(mezz.jei.api.registration.ISubtypeRegistration reg) {
-        reg.registerSubtypeInterpreter(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, Registry.FISH_BUCKET.get(), new mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter<ItemStack>() {
-            @Override
-            public Object getSubtypeData(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext ctx) {
-                return IGoByJake.orefishfarm.FishBucketItem.species(stack);
-            }
-
-            @Override
-            public String getLegacyStringSubtypeInfo(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext ctx) {
-                return speciesId(stack);
-            }
-        });
+        reg.registerSubtypeInterpreter(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, Registry.FISH_BUCKET.get(), (stack, ctx) -> speciesId(stack));
     }
 
     private static String speciesId(ItemStack bucket) {

@@ -39,7 +39,7 @@ import java.util.List;
  *   <li><b>Growing up</b>: a fish living in a tank or pipe gains one level every {@code minutesPerLevel} (config, 30),
  *   in one of its stats that is still below its potential, picked at random (see {@link #grow}).</li>
  *   <li><b>Genes</b>: up to {@value #MAX_GENES} names, plain data with no effect. Breeding entries and recipes can
- *   ask for them. A gene is any item tag in a {@code genes/} folder ({@code data/<ns>/tags/item/genes/<gene>.json}),
+ *   ask for them. A gene is any item tag in a {@code genes/} folder ({@code data/<ns>/tags/items/genes/<gene>.json}),
  *   listing the species born with it; the gene's id is {@code <ns>:<gene>}. Colour: an optional
  *   {@code orefishfarm_gene/<gene>.json} ({"color": "#C040C0"}), else one picked from the name. Name: lang key
  *   {@code gene.<ns>.<gene>}.</li>

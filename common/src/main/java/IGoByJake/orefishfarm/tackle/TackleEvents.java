@@ -49,7 +49,7 @@ public final class TackleEvents {
         slot.set(newRod);
         slot.setChanged();
         menu.broadcastChanges();
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN, SoundSource.PLAYERS, 0.6F, 1.4F);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.6F, 1.4F);
     }
 
     /** Takes the piece off the rod in a menu slot onto the empty cursor (the tackle popup, server side). */
@@ -67,7 +67,7 @@ public final class TackleEvents {
         slot.set(newRod);
         slot.setChanged();
         menu.broadcastChanges();
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN, SoundSource.PLAYERS, 0.6F, 0.9F);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.6F, 0.9F);
     }
 
     /** The tackle popup's click, sent to the server: which slot, and whether it clips on or takes off. */
@@ -107,7 +107,7 @@ public final class TackleEvents {
         Tackle.set(rod, piece);
         ItemStack name = piece.copyWithCount(1);
         if (!player.getAbilities().instabuild) piece.shrink(1);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN, SoundSource.PLAYERS, 0.6F, 1.4F);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.6F, 1.4F);
         player.displayClientMessage(Component.translatable("message.orefishfarm.tackle_clipped", name.getHoverName()).withStyle(ChatFormatting.GRAY), true);
     }
 
