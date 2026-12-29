@@ -1,27 +1,26 @@
 {
-  "render_type": "minecraft:cutout",
-  "ambientocclusion": false,
-  "textures": {
-    "floor": "minecraft:block/soul_soil",
-    "particle": "minecraft:block/soul_soil"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        3.01,
-        0
-      ],
-      "to": [
-        16,
-        3.01,
-        16
-      ],
-      "faces": {
-        "up": {
-          "texture": "#floor"
-        }
-      }
+ "ambientocclusion": false,
+ "textures": {
+  "floor": "minecraft:block/soul_soil",
+  "particle": "minecraft:block/soul_soil"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    3.01,
+    0
+   ],
+   "to": [
+    16,
+    3.01,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#floor"
     }
-  ]
+   }
+  }
+ ]
 }

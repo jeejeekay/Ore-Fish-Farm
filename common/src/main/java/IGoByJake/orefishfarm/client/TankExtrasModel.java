@@ -5,7 +5,7 @@ import IGoByJake.orefishfarm.block.TankBlockEntity;
 import IGoByJake.orefishfarm.block.TankGeometry;
 import IGoByJake.orefishfarm.block.TankLook;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -22,16 +22,15 @@ import java.util.concurrent.ConcurrentHashMap;
  * The fish tank's block model, shared by each loader's own model class: the block state's own parts (the 3 px base,
  * the floor, its decor), the Charge Harvester's tower in the one block of a power aquarium that holds it
  * ({@link TankBlockEntity#modelCoil}), plus all of the glass and liquid, which {@link TankGeometry} works out from the
- * block's shape ({@link TankBlockEntity#modelShape}). The walls' outer faces are on the tripwire layer, which always draws after the
- * translucent layer, so the outside of the glass is over everything behind it from every angle and never hides
- * it. The glass seen from inside or across the tank (inner faces, the top outline, steps' undersides, corner
- * pieces) is on the translucent layer with the liquid. (All on tripwire, the front glass sometimes drew first and
- * hid the far walls' edges, depending on Minecraft's occasional re-sort: 2.26.4.) Outer faces are culled against
- * solid neighbours, so nothing ever shares their plane. Baked once per shape and look.
+ * block's shape ({@link TankBlockEntity#modelShape}). All of it is on the translucent layer (since 26.1 nothing draws
+ * after that one), where Minecraft draws the farthest quads first, going by the middle of each quad. So the outer
+ * glass is cut along the lines of the liquid right behind it ({@link #cut}): glass and liquid then share their middle,
+ * and the glass is always the nearer one. Uncut, the liquid went missing at steep angles. Outer faces are culled
+ * against solid neighbours, so nothing ever shares their plane. Baked once per shape and look.
  */
 public final class TankExtrasModel {
-    /** Per shape and look: [layer 0 = tripwire (outer glass), 1 = translucent (liquid, inner glass)][cull side, 6 = none] */
-    private static final Map<Long, List<BakedQuad>[][]> CACHE = new ConcurrentHashMap<>();
+    /** Per shape and look: [cull side, 6 = none] */
+    private static final Map<Long, List<BakedQuad>[]> CACHE = new ConcurrentHashMap<>();
     private static final Direction[] DIRS = Direction.values();
 
     private TankExtrasModel() {}
@@ -45,10 +44,9 @@ public final class TankExtrasModel {
 
     /**
      * The glass and liquid quads for a block of this shape ({@link TankBlockEntity#modelShape}, or a lone block's
-     * from its state when unknown): {@code [0]} the outer glass (tripwire layer), {@code [1]} the liquid and inner
-     * glass (translucent layer); each by cull side, index 6 for none. Shared: don't change the lists.
+     * from its state when unknown), by cull side, index 6 for none. Shared: don't change the lists.
      */
-    public static List<BakedQuad>[][] quads(BlockState state, @org.jetbrains.annotations.Nullable Integer shape) {
+    public static List<BakedQuad>[] quads(BlockState state, @org.jetbrains.annotations.Nullable Integer shape) {
         int s = shape == null || (shape & TankGeometry.KNOWN) == 0 ? lone(state) : shape;
         TankLook look = state.getValue(TankBlock.LOOK);
         return CACHE.computeIfAbsent(((long) look.ordinal() << 32) | (s & 0xFFFFFFFFL), k -> bake(s, look));
@@ -71,16 +69,17 @@ public final class TankExtrasModel {
     }
 
     @SuppressWarnings("unchecked")
-    private static List<BakedQuad>[][] bake(int shape, TankLook look) {
-        List<BakedQuad>[][] out = new List[2][7];
-        for (int l = 0; l < 2; l++) for (int k = 0; k < 7; k++) out[l][k] = new ArrayList<>();
+    private static List<BakedQuad>[] bake(int shape, TankLook look) {
+        List<BakedQuad>[] out = new List[7];
+        for (int k = 0; k < 7; k++) out[k] = new ArrayList<>();
         String liquid = switch (look) {
             case LAVA -> "minecraft:block/lava_still";
             case VOID -> "orefishfarm:block/tank_void";
             default -> "minecraft:block/water_still";
         };
         TextureAtlasSprite fill = sprite(liquid);
-        for (TankGeometry.Face f : TankGeometry.faces(shape)) {
+        List<TankGeometry.Face> faces = TankGeometry.faces(shape);
+        for (TankGeometry.Face f : faces) {
             Direction dir = DIRS[f.dir];
             float[] uv = defaultUv(dir, f.from, f.to);
             TextureAtlasSprite sp;
@@ -96,10 +95,11 @@ public final class TankExtrasModel {
                 if (look == TankLook.LAVA) shade = false;
             }
             Direction cull = f.cull ? dir : null;
-            BakedQuad q = quad(f.from, f.to, uv, sp, dir, tint, shade);
-            out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
+            List<BakedQuad> to = out[cull == null ? 6 : cull.ordinal()];
+            if (f.glass && f.cull) cut(f, faces, uv, sp, dir, to);
+            else to.add(quad(f.from, f.to, uv, sp, dir, tint, shade));
         }
-        for (int l = 0; l < 2; l++) for (int k = 0; k < 7; k++) out[l][k] = List.copyOf(out[l][k]);
+        for (int k = 0; k < 7; k++) out[k] = List.copyOf(out[k]);
         return out;
     }
 
@@ -123,6 +123,34 @@ public final class TankExtrasModel {
         }
     }
 
+    /** An outer glass face, cut where the liquid faces behind it (same direction) begin and end. */
+    private static void cut(TankGeometry.Face f, List<TankGeometry.Face> faces, float[] uv, TextureAtlasSprite sprite, Direction dir, List<BakedQuad> out) {
+        int flat = dir.getAxis().ordinal(), a = flat == 0 ? 2 : 0, b = 1; // walls only: a = along the wall, b = up
+        java.util.TreeSet<Float> as = new java.util.TreeSet<>(List.of(f.from[a], f.to[a])), bs = new java.util.TreeSet<>(List.of(f.from[b], f.to[b]));
+        for (TankGeometry.Face w : faces) {
+            if (w.glass || w.dir != f.dir) continue;
+            for (float x : new float[]{w.from[a], w.to[a]}) if (x > f.from[a] && x < f.to[a]) as.add(x);
+            for (float x : new float[]{w.from[b], w.to[b]}) if (x > f.from[b] && x < f.to[b]) bs.add(x);
+        }
+        float[] whole = defaultUv(dir, f.from, f.to);
+        for (float a0 = as.first(); a0 < as.last(); a0 = as.higher(a0)) {
+            for (float b0 = bs.first(); b0 < bs.last(); b0 = bs.higher(b0)) {
+                float[] from = f.from.clone(), to = f.to.clone();
+                from[a] = a0;
+                to[a] = as.higher(a0);
+                from[b] = b0;
+                to[b] = bs.higher(b0);
+                // the same part of the texture this piece had on the whole face
+                float[] own = defaultUv(dir, from, to), at = new float[4];
+                for (int i = 0; i < 4; i++) {
+                    int x = i & 1;
+                    at[i] = uv[x] + (own[i] - whole[x]) / (whole[x + 2] - whole[x]) * (uv[x + 2] - uv[x]);
+                }
+                out.add(quad(from, to, at, sprite, dir, -1, true));
+            }
+        }
+    }
+
     private static BakedQuad quad(float[] from, float[] to, float[] uv, TextureAtlasSprite sprite, Direction dir, int tint, boolean shade) {
         Vector3f f = new Vector3f(from[0], from[1], from[2]), t = new Vector3f(to[0], to[1], to[2]);
         Vector3f[] p = new Vector3f[4];
@@ -131,12 +159,13 @@ public final class TankExtrasModel {
             p[i] = FishMesh.corner(dir, i, f, t).div(16F);
             at[i] = net.minecraft.client.model.geom.builders.UVPair.pack(sprite.getU((i < 2 ? uv[0] : uv[2]) / 16F), sprite.getV((i == 0 || i == 3 ? uv[1] : uv[3]) / 16F));
         }
-        return new BakedQuad(p[0], p[1], p[2], p[3], at[0], at[1], at[2], at[3], tint, dir, sprite, shade, 0);
+        return new BakedQuad(p[0], p[1], p[2], p[3], at[0], at[1], at[2], at[3], dir,
+                new BakedQuad.MaterialInfo(sprite, net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRANSLUCENT, net.minecraft.client.renderer.Sheets.translucentBlockItemSheet(), tint, shade, 0));
     }
 
     /** The colour each loader draws a tank's quad with: lava is see-through like the tanks always had it, the rest as it is. */
     public static int color(BakedQuad q) {
-        return q.sprite().contents().name().getPath().equals("block/lava_still") ? 0xB4FFFFFF : 0xFFFFFFFF;
+        return q.materialInfo().sprite().contents().name().getPath().equals("block/lava_still") ? 0xB4FFFFFF : 0xFFFFFFFF;
     }
 
     /** Minecraft's own uv for a face of a box (what a JSON model gets when it gives none). */

@@ -150,7 +150,7 @@ public class FishBucketItem extends MobBucketItem {
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, net.minecraft.world.entity.Entity holder, @Nullable net.minecraft.world.entity.EquipmentSlot slot) {
         if (FishData.loaded() && !IGoByJake.orefishfarm.data.FishGenes.has(stack) && FishData.fish(stack) != null)
-            IGoByJake.orefishfarm.data.FishGenes.ensure(stack, level.random);
+            IGoByJake.orefishfarm.data.FishGenes.ensure(stack, level.getRandom());
     }
 
     /** Crafting with a fish bucket (into its raw ore, say) leaves the empty bucket of its habitat. */

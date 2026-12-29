@@ -204,6 +204,6 @@ public final class FishRender {
     /** One piece, drawn with its own texture file. */
     private static void draw(FishMesh mesh, PoseStack pose, Brush buffers, int light, boolean cull) {
         for (FishMesh.Part part : mesh.parts)
-            buffers.out().submitCustomGeometry(pose, cull ? RenderTypes.itemEntityTranslucentCull(part.texture()) : RenderTypes.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
+            buffers.out().submitCustomGeometry(pose, cull ? RenderTypes.entityTranslucentCullItemTarget(part.texture()) : RenderTypes.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
     }
 }

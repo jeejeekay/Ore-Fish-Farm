@@ -194,14 +194,6 @@
   },
   {
    "when": {
-    "north": "none"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_core_north"
-   }
-  },
-  {
-   "when": {
     "south": "none",
     "west": "none",
     "east": "none",
@@ -390,14 +382,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/core_south_15"
-   }
-  },
-  {
-   "when": {
-    "south": "none"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_core_south"
    }
   },
   {
@@ -594,14 +578,6 @@
   },
   {
    "when": {
-    "west": "none"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_core_west"
-   }
-  },
-  {
-   "when": {
     "east": "none",
     "north": "none",
     "south": "none",
@@ -790,14 +766,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/core_east_15"
-   }
-  },
-  {
-   "when": {
-    "east": "none"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_core_east"
    }
   },
   {
@@ -994,14 +962,6 @@
   },
   {
    "when": {
-    "up": "none"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_core_up"
-   }
-  },
-  {
-   "when": {
     "down": "none",
     "north": "none",
     "south": "none",
@@ -1194,14 +1154,6 @@
   },
   {
    "when": {
-    "down": "none"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_core_down"
-   }
-  },
-  {
-   "when": {
     "north": "pipe|rim|cap",
     "west": "none"
    },
@@ -1216,14 +1168,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_north_west_inner"
-   }
-  },
-  {
-   "when": {
-    "north": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_north_west"
    }
   },
   {
@@ -1246,14 +1190,6 @@
   },
   {
    "when": {
-    "north": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_north_east"
-   }
-  },
-  {
-   "when": {
     "north": "pipe|rim|cap",
     "up": "none"
    },
@@ -1268,14 +1204,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_north_up_inner"
-   }
-  },
-  {
-   "when": {
-    "north": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_north_up"
    }
   },
   {
@@ -1298,14 +1226,6 @@
   },
   {
    "when": {
-    "north": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_north_down"
-   }
-  },
-  {
-   "when": {
     "south": "pipe|rim|cap",
     "west": "none"
    },
@@ -1320,14 +1240,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_south_west_inner"
-   }
-  },
-  {
-   "when": {
-    "south": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_south_west"
    }
   },
   {
@@ -1350,14 +1262,6 @@
   },
   {
    "when": {
-    "south": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_south_east"
-   }
-  },
-  {
-   "when": {
     "south": "pipe|rim|cap",
     "up": "none"
    },
@@ -1372,14 +1276,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_south_up_inner"
-   }
-  },
-  {
-   "when": {
-    "south": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_south_up"
    }
   },
   {
@@ -1402,14 +1298,6 @@
   },
   {
    "when": {
-    "south": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_south_down"
-   }
-  },
-  {
-   "when": {
     "west": "pipe|rim|cap",
     "north": "none"
    },
@@ -1424,14 +1312,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_west_north_inner"
-   }
-  },
-  {
-   "when": {
-    "west": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_west_north"
    }
   },
   {
@@ -1454,14 +1334,6 @@
   },
   {
    "when": {
-    "west": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_west_south"
-   }
-  },
-  {
-   "when": {
     "west": "pipe|rim|cap",
     "up": "none"
    },
@@ -1476,14 +1348,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_west_up_inner"
-   }
-  },
-  {
-   "when": {
-    "west": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_west_up"
    }
   },
   {
@@ -1506,14 +1370,6 @@
   },
   {
    "when": {
-    "west": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_west_down"
-   }
-  },
-  {
-   "when": {
     "east": "pipe|rim|cap",
     "north": "none"
    },
@@ -1528,14 +1384,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_east_north_inner"
-   }
-  },
-  {
-   "when": {
-    "east": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_east_north"
    }
   },
   {
@@ -1558,14 +1406,6 @@
   },
   {
    "when": {
-    "east": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_east_south"
-   }
-  },
-  {
-   "when": {
     "east": "pipe|rim|cap",
     "up": "none"
    },
@@ -1580,14 +1420,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_east_up_inner"
-   }
-  },
-  {
-   "when": {
-    "east": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_east_up"
    }
   },
   {
@@ -1610,14 +1442,6 @@
   },
   {
    "when": {
-    "east": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_east_down"
-   }
-  },
-  {
-   "when": {
     "up": "pipe|rim|cap",
     "north": "none"
    },
@@ -1632,14 +1456,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_up_north_inner"
-   }
-  },
-  {
-   "when": {
-    "up": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_up_north"
    }
   },
   {
@@ -1662,14 +1478,6 @@
   },
   {
    "when": {
-    "up": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_up_south"
-   }
-  },
-  {
-   "when": {
     "up": "pipe|rim|cap",
     "west": "none"
    },
@@ -1684,14 +1492,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_up_west_inner"
-   }
-  },
-  {
-   "when": {
-    "up": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_up_west"
    }
   },
   {
@@ -1714,14 +1514,6 @@
   },
   {
    "when": {
-    "up": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_up_east"
-   }
-  },
-  {
-   "when": {
     "down": "pipe|rim|cap",
     "north": "none"
    },
@@ -1736,14 +1528,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_down_north_inner"
-   }
-  },
-  {
-   "when": {
-    "down": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_down_north"
    }
   },
   {
@@ -1766,14 +1550,6 @@
   },
   {
    "when": {
-    "down": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_down_south"
-   }
-  },
-  {
-   "when": {
     "down": "pipe|rim|cap",
     "west": "none"
    },
@@ -1792,14 +1568,6 @@
   },
   {
    "when": {
-    "down": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_down_west"
-   }
-  },
-  {
-   "when": {
     "down": "pipe|rim|cap",
     "east": "none"
    },
@@ -1814,14 +1582,6 @@
    },
    "apply": {
     "model": "orefishfarm:block/pipe/arm_down_east_inner"
-   }
-  },
-  {
-   "when": {
-    "down": "pipe|rim|cap"
-   },
-   "apply": {
-    "model": "orefishfarm:block/pipe/water_arm_down_east"
    }
   },
   {

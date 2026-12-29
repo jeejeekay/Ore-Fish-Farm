@@ -88,7 +88,7 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
         }
 
         @Override
-        public void submit(@Nullable ItemStack fish, ItemDisplayContext ctx, PoseStack pose, SubmitNodeCollector out, int light, int overlay, boolean foil, int outline) {
+        public void submit(@Nullable ItemStack fish, PoseStack pose, SubmitNodeCollector out, int light, int overlay, boolean foil, int outline) {
             if (fish == null) return;
             pose.pushPose();
             pose.translate(0.64, 0.38, 0.54);
@@ -113,7 +113,7 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
         }
 
         @Override
-        public ItemModel bake(BakingContext context) {
+        public ItemModel bake(BakingContext context, org.joml.Matrix4fc turn) {
             var baker = context.blockModelBaker();
             var model = baker.getModel(FLAT);
             return new FishBucketModel(ModelRenderProperties.fromResolvedModel(baker, model, model.getTopTextureSlots()));

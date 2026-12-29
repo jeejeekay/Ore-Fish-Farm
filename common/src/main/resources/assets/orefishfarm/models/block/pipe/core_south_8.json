@@ -1,15 +1,136 @@
 {
- "render_type": "minecraft:tripwire",
  "ambientocclusion": false,
  "textures": {
-  "g7": "orefishfarm:block/pipe_glass_7",
-  "particle": "orefishfarm:block/pipe_rim"
+  "g7": {
+   "sprite": "orefishfarm:block/pipe_glass_7",
+   "force_translucent": true
+  },
+  "particle": "orefishfarm:block/pipe_rim",
+  "fill": {
+   "sprite": "minecraft:block/water_still",
+   "force_translucent": true
+  }
  },
  "elements": [
   {
    "from": [
     5,
     5,
+    11
+   ],
+   "to": [
+    6,
+    10,
+    11
+   ],
+   "faces": {
+    "south": {
+     "texture": "#g7",
+     "uv": [
+      0,
+      1,
+      1,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    10,
+    11
+   ],
+   "to": [
+    6,
+    11,
+    11
+   ],
+   "faces": {
+    "south": {
+     "texture": "#g7",
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    5,
+    11
+   ],
+   "to": [
+    10,
+    10,
+    11
+   ],
+   "faces": {
+    "south": {
+     "texture": "#g7",
+     "uv": [
+      1,
+      1,
+      5,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    10,
+    11
+   ],
+   "to": [
+    10,
+    11,
+    11
+   ],
+   "faces": {
+    "south": {
+     "texture": "#g7",
+     "uv": [
+      1,
+      0,
+      5,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    5,
+    11
+   ],
+   "to": [
+    11,
+    10,
+    11
+   ],
+   "faces": {
+    "south": {
+     "texture": "#g7",
+     "uv": [
+      5,
+      1,
+      6,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    10,
     11
    ],
    "to": [
@@ -21,11 +142,29 @@
     "south": {
      "texture": "#g7",
      "uv": [
-      0,
+      5,
       0,
       6,
-      6
+      1
      ]
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    5,
+    10
+   ],
+   "to": [
+    10,
+    10,
+    10
+   ],
+   "faces": {
+    "south": {
+     "texture": "#fill",
+     "tintindex": 0
     }
    }
   }

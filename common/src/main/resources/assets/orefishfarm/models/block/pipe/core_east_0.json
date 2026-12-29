@@ -1,9 +1,15 @@
 {
- "render_type": "minecraft:tripwire",
  "ambientocclusion": false,
  "textures": {
-  "g15": "orefishfarm:block/pipe_glass_15",
-  "particle": "orefishfarm:block/pipe_rim"
+  "g15": {
+   "sprite": "orefishfarm:block/pipe_glass_15",
+   "force_translucent": true
+  },
+  "particle": "orefishfarm:block/pipe_rim",
+  "fill": {
+   "sprite": "minecraft:block/water_still",
+   "force_translucent": true
+  }
  },
  "elements": [
   {
@@ -11,6 +17,190 @@
     11,
     5,
     5
+   ],
+   "to": [
+    11,
+    6,
+    6
+   ],
+   "faces": {
+    "east": {
+     "texture": "#g15",
+     "uv": [
+      5,
+      5,
+      6,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    5,
+    6
+   ],
+   "to": [
+    11,
+    6,
+    10
+   ],
+   "faces": {
+    "east": {
+     "texture": "#g15",
+     "uv": [
+      1,
+      5,
+      5,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    5,
+    10
+   ],
+   "to": [
+    11,
+    6,
+    11
+   ],
+   "faces": {
+    "east": {
+     "texture": "#g15",
+     "uv": [
+      0,
+      5,
+      1,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    6,
+    5
+   ],
+   "to": [
+    11,
+    10,
+    6
+   ],
+   "faces": {
+    "east": {
+     "texture": "#g15",
+     "uv": [
+      5,
+      1,
+      6,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    6,
+    6
+   ],
+   "to": [
+    11,
+    10,
+    10
+   ],
+   "faces": {
+    "east": {
+     "texture": "#g15",
+     "uv": [
+      1,
+      1,
+      5,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    6,
+    10
+   ],
+   "to": [
+    11,
+    10,
+    11
+   ],
+   "faces": {
+    "east": {
+     "texture": "#g15",
+     "uv": [
+      0,
+      1,
+      1,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    10,
+    5
+   ],
+   "to": [
+    11,
+    11,
+    6
+   ],
+   "faces": {
+    "east": {
+     "texture": "#g15",
+     "uv": [
+      5,
+      0,
+      6,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    10,
+    6
+   ],
+   "to": [
+    11,
+    11,
+    10
+   ],
+   "faces": {
+    "east": {
+     "texture": "#g15",
+     "uv": [
+      1,
+      0,
+      5,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    10,
+    10
    ],
    "to": [
     11,
@@ -23,9 +213,27 @@
      "uv": [
       0,
       0,
-      6,
-      6
+      1,
+      1
      ]
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    6,
+    6
+   ],
+   "to": [
+    10,
+    10,
+    10
+   ],
+   "faces": {
+    "east": {
+     "texture": "#fill",
+     "tintindex": 0
     }
    }
   }

@@ -3,7 +3,7 @@ package IGoByJake.orefishfarm.client;
 import IGoByJake.orefishfarm.data.FishGenes;
 import IGoByJake.orefishfarm.data.StatBars;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 
@@ -38,12 +38,12 @@ public class StatBarsTooltip implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, int width, int height, GuiGraphics g) {
+    public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor g) {
         int lw = labelWidth(font);
         for (int i = 0; i < this.bars.rows().size(); i++) {
             StatBars.Row r = this.bars.rows().get(i);
             int ry = y + i * ROW;
-            g.drawString(font, label(r.stat()), x, ry, LABEL, false);
+            g.text(font, label(r.stat()), x, ry, LABEL, false);
             int color = 0xFF000000 | FishGenes.statColor(r.stat());
             for (int c = 0; c < FishGenes.MAX_LEVEL; c++) {
                 int bx = x + lw + c * STEP, by = ry;
@@ -55,7 +55,7 @@ public class StatBarsTooltip implements ClientTooltipComponent {
                     g.fill(bx, by, bx + BOX_W, by + BOX_H, fill);
                 }
             }
-            g.drawString(font, r.level() + "/" + r.potential(), x + lw + FishGenes.MAX_LEVEL * STEP + 3, ry, NUMBER, false);
+            g.text(font, r.level() + "/" + r.potential(), x + lw + FishGenes.MAX_LEVEL * STEP + 3, ry, NUMBER, false);
         }
     }
 }

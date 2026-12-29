@@ -71,8 +71,8 @@ public final class PipeClient {
         tripsLevel = null;
     }
 
-    /** After the block entities are drawn (pose turned to the camera, at the camera). */
-    public static void render(PoseStack pose, net.minecraft.client.renderer.state.CameraRenderState camera, float partial) {
+    /** When Minecraft collects what to draw (pose at the camera). */
+    public static void render(PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector out, net.minecraft.client.renderer.state.level.CameraRenderState camera, float partial) {
         Vec3 cam = camera.pos;
         if (TRIPS.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
@@ -82,8 +82,7 @@ public final class PipeClient {
             return;
         }
         double now = level.getGameTime() + partial;
-        var level3d = mc.gameRenderer;
-        Brush buffers = new Brush(level3d.getSubmitNodeStorage(), camera);
+        Brush buffers = new Brush(out, camera);
         int drawn = 0;
         for (Iterator<Long2ObjectMap.Entry<Trip>> it = TRIPS.long2ObjectEntrySet().fastIterator(); it.hasNext(); ) {
             var entry = it.next();
@@ -118,7 +117,7 @@ public final class PipeClient {
             float yaw = Math.abs(dir.x) + Math.abs(dir.z) < 1.0E-6 ? 0F : (float) Math.atan2(-dir.z, dir.x);
             float pitch = dir.y == 0 ? 0F : (float) Math.copySign(Math.toRadians(70), dir.y);
             float wob = (float) Math.sin(now * 0.35 + (entry.getLongKey() & 0xFF)) * 0.02F;
-            int light = LevelRenderer.getLightColor(level, BlockPos.containing(p));
+            int light = LevelRenderer.getLightCoords(level, BlockPos.containing(p));
             pose.pushPose();
             pose.translate(p.x - cam.x, p.y - cam.y + wob, p.z - cam.z);
             pose.mulPose(Axis.YP.rotation(yaw));
@@ -151,10 +150,6 @@ public final class PipeClient {
             pose.popPose();
             drawn++;
         }
-        if (drawn == 0) return;
-        // draw them now, before the pipes' own water and glass
-        level3d.getFeatureRenderDispatcher().renderAllFeatures();
-        mc.renderBuffers().bufferSource().endBatch();
     }
 
     /** A block-shaped item, not a flat picture. */

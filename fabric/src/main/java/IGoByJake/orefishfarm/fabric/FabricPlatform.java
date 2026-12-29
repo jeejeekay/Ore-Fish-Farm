@@ -8,11 +8,11 @@ import IGoByJake.orefishfarm.platform.Platform;
 import IGoByJake.orefishfarm.platform.Reg;
 import IGoByJake.orefishfarm.platform.items.IItemHandler;
 import IGoByJake.orefishfarm.tackle.TackleEvents;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
@@ -124,7 +124,7 @@ public final class FabricPlatform implements Platform {
 
     @Override
     public CreativeModeTab.Builder creativeTab() {
-        return FabricItemGroup.builder();
+        return FabricCreativeModeTab.builder();
     }
 
     @Override
@@ -139,13 +139,13 @@ public final class FabricPlatform implements Platform {
 
     @Override
     public <M extends AbstractContainerMenu> MenuType<M> menuType(MenuFactory<M> factory) {
-        return new ExtendedScreenHandlerType<>((id, inv, data) -> factory.create(id, inv, new RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.wrappedBuffer(data), inv.player.registryAccess())),
+        return new ExtendedMenuType<>((id, inv, data) -> factory.create(id, inv, new RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.wrappedBuffer(data), inv.player.registryAccess())),
                 net.minecraft.network.codec.ByteBufCodecs.BYTE_ARRAY.cast());
     }
 
     @Override
     public void openMenu(ServerPlayer player, MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
-        player.openMenu(new ExtendedScreenHandlerFactory<byte[]>() {
+        player.openMenu(new ExtendedMenuProvider<byte[]>() {
             @Override
             public byte[] getScreenOpeningData(ServerPlayer p) {
                 RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), p.registryAccess());
@@ -193,7 +193,7 @@ public final class FabricPlatform implements Platform {
     @Override
     public <M> void serverToClient(String name, Class<M> type, BiConsumer<M, RegistryFriendlyByteBuf> write, Function<RegistryFriendlyByteBuf, M> read, Consumer<M> handle) {
         Message<M> m = message(name, type, write, read, handle);
-        PayloadTypeRegistry.playS2C().register(m.type(), m.codec());
+        PayloadTypeRegistry.clientboundPlay().register(m.type(), m.codec());
         TO_CLIENT.add(m);
     }
 
@@ -201,7 +201,7 @@ public final class FabricPlatform implements Platform {
     @SuppressWarnings("unchecked")
     public <M> void clientToServer(String name, Class<M> type, BiConsumer<M, RegistryFriendlyByteBuf> write, Function<RegistryFriendlyByteBuf, M> read, BiConsumer<M, ServerPlayer> handle) {
         Message<M> m = message(name, type, write, read, null);
-        PayloadTypeRegistry.playC2S().register(m.type(), m.codec());
+        PayloadTypeRegistry.serverboundPlay().register(m.type(), m.codec());
         // (handlers run on the server's own thread)
         ServerPlayNetworking.registerGlobalReceiver(m.type(), (p, ctx) -> handle.accept((M) p.message(), ctx.player()));
     }

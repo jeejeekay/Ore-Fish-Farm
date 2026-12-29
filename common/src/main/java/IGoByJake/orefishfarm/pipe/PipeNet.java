@@ -194,10 +194,10 @@ public final class PipeNet {
 
     void setFish(ServerLevel level, int slot, ItemStack bucket) {
         ItemStack b = bucket.copyWithCount(1);
-        FishGenes.ensure(b, level.random);
+        FishGenes.ensure(b, level.getRandom());
         HaulFish f = new HaulFish();
         f.bucket = b;
-        f.uid = level.random.nextLong();
+        f.uid = level.getRandom().nextLong();
         f.at = f.from = anyPipe();
         this.fish[slot] = f;
         changed(level);
@@ -234,7 +234,7 @@ public final class PipeNet {
     boolean growFish(ServerLevel level, int ticks) {
         boolean any = false;
         for (HaulFish f : this.fish)
-            if (f != null && level.isLoaded(BlockPos.of(f.at)) && FishGenes.grow(f.bucket, ticks, level.random)) any = true;
+            if (f != null && level.isLoaded(BlockPos.of(f.at)) && FishGenes.grow(f.bucket, ticks, level.getRandom())) any = true;
         return any;
     }
 
@@ -297,7 +297,7 @@ public final class PipeNet {
                 long srcPipe = s.accessPipe(this.pipes);
                 BlockPos sp = BlockPos.of(srcPipe);
                 HaulFish f = java.util.Collections.min(idle, java.util.Comparator.comparingDouble(x -> BlockPos.of(x.at).distSqr(sp)));
-                int haul = rollHaul(f.bucket, level.random);
+                int haul = rollHaul(f.bucket, level.getRandom());
                 int amount = Math.min(Math.min(haul, avail), Math.min(room, need));
                 if (FishData.isSingleFish(item) || (FishData.loaded() && FishData.fish(item) != null && tankAt(level, s) != null)) amount = Math.min(amount, 1);
                 if (amount <= 0) continue; // rolled nothing this time: it tries again next look
@@ -310,7 +310,7 @@ public final class PipeNet {
                 f.command = ci;
                 // Sets off after a short random wait, so fish given jobs in the same look spread out (startDelay).
                 int delay = Config.PIPE_START_DELAY.get();
-                startLeg(level, f, srcPipe, TO_SOURCE, now + (delay > 0 ? level.random.nextInt(delay + 1) : 0), s);
+                startLeg(level, f, srcPipe, TO_SOURCE, now + (delay > 0 ? level.getRandom().nextInt(delay + 1) : 0), s);
                 this.nextCommand = ci + 1;
                 did = progress = true;
             }

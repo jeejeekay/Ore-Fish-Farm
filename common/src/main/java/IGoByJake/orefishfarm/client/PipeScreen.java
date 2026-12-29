@@ -4,7 +4,7 @@ import IGoByJake.orefishfarm.pipe.PipeMenu;
 import IGoByJake.orefishfarm.pipe.PipeNet;
 import IGoByJake.orefishfarm.pipe.PipePackets;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Direction;
@@ -35,9 +35,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     private int editKind = EDIT_NONE, editTarget;
 
     public PipeScreen(PipeMenu menu, Inventory inv, Component title) {
-        super(menu, inv, title);
-        this.imageWidth = PipeMenu.W;
-        this.imageHeight = PipeMenu.H;
+        super(menu, inv, title, PipeMenu.W, PipeMenu.H);
         this.titleLabelX = LIST_X;
         this.titleLabelY = 6;
         this.inventoryLabelX = PipeMenu.INV_X;
@@ -56,14 +54,14 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     // ================================================================== drawing
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float partial) {
-        super.render(g, mx, my, partial);
-        if (this.edit.isVisible()) this.edit.render(g, mx, my, partial);
-        renderTooltip(g, mx, my);
+    public void extractContents(GuiGraphicsExtractor g, int mx, int my, float partial) {
+        super.extractContents(g, mx, my, partial);
+        if (this.edit.isVisible()) this.edit.extractRenderState(g, mx, my, partial);
     }
 
     @Override
-    protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
+    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
+        super.extractBackground(g, mx, my, partial);
         int x = this.leftPos, y = this.topPos;
         panel(g, x, y, this.imageWidth, this.imageHeight);
         sunken(g, x + LIST_X - 1, y + LIST_Y - 1, LIST_W + 2, LIST_ROWS * ROW_H + 2);
@@ -80,7 +78,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         drawCommands(g, mx, my);
     }
 
-    private void drawList(GuiGraphics g, int mx, int my) {
+    private void drawList(GuiGraphicsExtractor g, int mx, int my) {
         List<PipeMenu.EndpointView> eps = this.menu.endpoints;
         this.listScroll = Mth.clamp(this.listScroll, 0, Math.max(0, eps.size() - LIST_ROWS));
         int x = this.leftPos + LIST_X, y0 = this.topPos + LIST_Y;
@@ -97,11 +95,11 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             g.fill(x, y, x + LIST_W, y + ROW_H, hover ? 0xFFA8A8A8 : (r % 2 == 0 ? 0xFF8F8F8F : 0xFF969696));
             badge(g, x + 2, y + 2, e.letter());
             Block block = e.block() == null ? null : net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(e.block());
-            if (block != null) g.renderItem(new ItemStack(block), x + 18, y + 1);
+            if (block != null) g.item(new ItemStack(block), x + 18, y + 1);
             String name = e.name().isEmpty() ? (block == null ? "?" : block.getName().getString()) : e.name();
             int color = e.missing() ? 0xFFFF6060 : e.name().isEmpty() ? 0xFFE0E0E0 : 0xFFFFFFFF;
             if (!(this.editKind == EDIT_NAME && this.editTarget == e.id()))
-                g.drawString(this.font, this.font.plainSubstrByWidth(name, LIST_W - 40), x + 36, y + 5, color, true);
+                g.text(this.font, this.font.plainSubstrByWidth(name, LIST_W - 40), x + 36, y + 5, color, true);
         }
         scrollbar(g, x + LIST_W - 3, y0, LIST_ROWS * ROW_H, this.listScroll, eps.size(), LIST_ROWS);
     }
@@ -115,9 +113,9 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         return ItemStack.EMPTY;
     }
 
-    private void drawCommands(GuiGraphics g, int mx, int my) {
+    private void drawCommands(GuiGraphicsExtractor g, int mx, int my) {
         int x = this.leftPos + CMD_X, y0 = this.topPos + CMD_Y;
-        g.drawString(this.font, Component.translatable("screen.orefishfarm.pipe.commands"), x, this.topPos + 6, 0xFF404040, false);
+        g.text(this.font, Component.translatable("screen.orefishfarm.pipe.commands"), x, this.topPos + 6, 0xFF404040, false);
         button(g, x + CMD_W - 14, this.topPos + 4, 14, 11, "+", in(mx, my, x + CMD_W - 14, this.topPos + 4, 14, 11), 0xFF60C060);
         List<PipeMenu.CommandView> cmds = this.menu.commands;
         this.cmdScroll = Mth.clamp(this.cmdScroll, 0, Math.max(0, cmds.size() - CMD_ROWS));
@@ -133,18 +131,18 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             g.fill(x, y, x + CMD_W, y + CMD_ROW, r % 2 == 0 ? 0xFF8F8F8F : 0xFF969696);
             // item
             slot(g, x + 1, y + 1);
-            if (c.filter().isEmpty()) g.drawCenteredString(this.font, "*", x + 10, y + 6, 0xFFD0D0D0);
-            else g.renderItem(c.filter(), x + 2, y + 2);
+            if (c.filter().isEmpty()) g.centeredText(this.font, "*", x + 10, y + 6, 0xFFD0D0D0);
+            else g.item(c.filter(), x + 2, y + 2);
             // from -> to
             button(g, x + 24, y + 3, 20, 14, letter(c.from()), in(mx, my, x + 24, y + 3, 20, 14), 0);
             ItemStack worker = workerOn(i);
-            if (worker.isEmpty()) g.drawString(this.font, "→", x + 47, y + 6, 0xFFFFFFFF, true);
+            if (worker.isEmpty()) g.text(this.font, "→", x + 47, y + 6, 0xFFFFFFFF, true);
             else { // the fish doing this job, small, bobbing along the arrow
                 g.pose().pushMatrix();
                 float bob = (float) Math.sin((System.currentTimeMillis() % 2000) / 2000.0 * Math.PI * 2) * 1.5F;
                 g.pose().translate(x + 45, y + 5 + bob);
                 g.pose().scale(0.6F, 0.6F);
-                g.renderItem(worker, 0, 0);
+                g.item(worker, 0, 0);
                 g.pose().popMatrix();
             }
             button(g, x + 56, y + 3, 20, 14, letter(c.to()), in(mx, my, x + 56, y + 3, 20, 14), 0);
@@ -164,15 +162,15 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     }
 
     @Override
-    protected void renderLabels(GuiGraphics g, int mx, int my) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFF404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
-        g.drawString(this.font, Component.translatable("screen.orefishfarm.pipe.fish", this.menu.capacity, this.menu.pipeCount),
+    protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
+        g.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFF404040, false);
+        g.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
+        g.text(this.font, Component.translatable("screen.orefishfarm.pipe.fish", this.menu.capacity, this.menu.pipeCount),
                 PipeMenu.FISH_X, PipeMenu.FISH_Y - 10, 0xFF404040, false);
     }
 
     @Override
-    protected void renderTooltip(GuiGraphics g, int mx, int my) {
+    protected void extractTooltip(GuiGraphicsExtractor g, int mx, int my) {
         // Fish slots: what the fish is doing.
         if (this.hoveredSlot != null && this.hoveredSlot.index < PipeNet.MAX_FISH && this.hoveredSlot.hasItem() && this.menu.getCarried().isEmpty()) {
             List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(this.hoveredSlot.getItem()));
@@ -213,7 +211,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                 }
             }
         }
-        super.renderTooltip(g, mx, my);
+        super.extractTooltip(g, mx, my);
     }
 
     private List<Component> endpointTooltip(PipeMenu.EndpointView e) {
@@ -400,7 +398,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     }
 
     /** A vanilla-style raised window. */
-    private static void panel(GuiGraphics g, int x, int y, int w, int h) {
+    private static void panel(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         g.fill(x + 1, y, x + w - 1, y + h, 0xFF000000);
         g.fill(x, y + 1, x + w, y + h - 1, 0xFF000000);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFFC6C6C6);
@@ -412,23 +410,23 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     }
 
     /** A sunken box, like a slot. */
-    private static void sunken(GuiGraphics g, int x, int y, int w, int h) {
+    private static void sunken(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         g.fill(x, y, x + w, y + h, 0xFF373737);
         g.fill(x + 1, y + 1, x + w, y + h, 0xFFFFFFFF);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF8B8B8B);
     }
 
-    private static void slot(GuiGraphics g, int x, int y) {
+    private static void slot(GuiGraphicsExtractor g, int x, int y) {
         sunken(g, x, y, 18, 18);
     }
 
-    private void button(GuiGraphics g, int x, int y, int w, int h, String text, boolean hover, int tint) {
+    private void button(GuiGraphicsExtractor g, int x, int y, int w, int h, String text, boolean hover, int tint) {
         int top = hover ? 0xFFFFFFFF : 0xFFDDDDDD, face = tint != 0 ? tint : (hover ? 0xFFB8B8DC : 0xFFAAAAAA), bottom = 0xFF555555;
         g.fill(x, y, x + w, y + h, 0xFF000000);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, bottom);
         g.fill(x + 1, y + 1, x + w - 2, y + h - 2, top);
         g.fill(x + 2, y + 2, x + w - 2, y + h - 2, hover && tint != 0 ? brighter(face) : face);
-        g.drawCenteredString(this.font, text, x + w / 2, y + (h - 8) / 2, 0xFFFFFFFF);
+        g.centeredText(this.font, text, x + w / 2, y + (h - 8) / 2, 0xFFFFFFFF);
     }
 
     private static int brighter(int c) {
@@ -437,15 +435,15 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     }
 
     /** The inventory's letter in a little coloured box. */
-    private void badge(GuiGraphics g, int x, int y, String letter) {
+    private void badge(GuiGraphicsExtractor g, int x, int y, String letter) {
         float hue = ((letter.hashCode() * 0x9E3779B9) >>> 8 & 0xFFFF) / 65535F;
         int c = 0xFF000000 | Mth.hsvToRgb(hue, 0.55F, 0.75F);
         g.fill(x, y, x + 14, y + 14, 0xFF202020);
         g.fill(x + 1, y + 1, x + 13, y + 13, c);
-        g.drawCenteredString(this.font, letter.length() > 2 ? letter.substring(0, 2) : letter, x + 7, y + 3, 0xFFFFFFFF);
+        g.centeredText(this.font, letter.length() > 2 ? letter.substring(0, 2) : letter, x + 7, y + 3, 0xFFFFFFFF);
     }
 
-    private static void scrollbar(GuiGraphics g, int x, int y, int h, int scroll, int total, int shown) {
+    private static void scrollbar(GuiGraphicsExtractor g, int x, int y, int h, int scroll, int total, int shown) {
         if (total <= shown) return;
         int bar = Math.max(8, h * shown / total);
         int top = y + (h - bar) * scroll / Math.max(1, total - shown);

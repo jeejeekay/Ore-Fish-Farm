@@ -1,5 +1,4 @@
 {
- "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
   "rim": "orefishfarm:block/pipe_rim",

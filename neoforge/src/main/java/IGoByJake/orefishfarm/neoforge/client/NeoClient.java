@@ -51,9 +51,9 @@ public final class NeoClient {
         modBus.addListener(NeoTankModel::register);
         modBus.addListener(NeoTankModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
-        modBus.addListener((RegisterColorHandlersEvent.Block e) -> {
-            e.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
-            e.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
+        modBus.addListener((RegisterColorHandlersEvent.BlockTintSources e) -> {
+            e.register(java.util.List.of(ClientSetup.tankTint()), Registry.FISH_TANK.get());
+            e.register(java.util.List.of(ClientSetup.waterTint()), Registry.PIPE_TANK.get());
         });
 
         IEventBus bus = NeoForge.EVENT_BUS;
@@ -62,7 +62,7 @@ public final class NeoClient {
         bus.addListener((net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent e) -> {
             if (TankOutline.skipVanilla(e.getBlockPos())) e.setCanceled(true);
         });
-        bus.addListener((RenderLevelStageEvent.AfterEntities e) -> PipeClient.render(e.getPoseStack(), e.getLevelRenderState().cameraRenderState, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
+        bus.addListener((net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent e) -> PipeClient.render(e.getPoseStack(), e.getSubmitNodeCollector(), e.getLevelRenderState().cameraRenderState, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
         bus.addListener((RenderLevelStageEvent.AfterTranslucentBlocks e) -> TankOutline.render(e.getPoseStack(), e.getLevelRenderState().cameraRenderState.pos));
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PipeClient.logout());
         bus.addListener((ScreenEvent.Render.Post e) -> TackleBubble.render(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY()));

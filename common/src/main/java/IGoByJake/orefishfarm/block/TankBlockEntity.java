@@ -87,7 +87,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             breedTimer[slot] = -1; // a fish just put in starts its breeding timer from the top
             shedTimer[slot] = -1;  // and its shedding timer somewhere random, so fish shed staggered
             // A fish without stats or genes yet (made in a recipe, from creative) gets them on the way in.
-            if (level != null && !level.isClientSide()) FishGenes.ensure(getStackInSlot(slot), level.random);
+            if (level != null && !level.isClientSide()) FishGenes.ensure(getStackInSlot(slot), level.getRandom());
             setChanged();
             if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
@@ -471,7 +471,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             // Each fish drops on its own growth timer (give or take the jitter), started at a random point.
             if (!power) for (FishRef f : eaters) {
                 int[] t = f.be.shedTimer;
-                if (t[f.slot] < 0) t[f.slot] = 1 + this.level.random.nextInt(growthLength(f));
+                if (t[f.slot] < 0) t[f.slot] = 1 + this.level.getRandom().nextInt(growthLength(f));
                 if (--t[f.slot] <= 0) {
                     t[f.slot] = growthLength(f);
                     shed(f);
@@ -596,7 +596,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     /** One aquarium bite: fish grow towards their potential, and pairs may breed (while breeding is on). elapsed: ticks since the last bite. */
     private void takeBite(List<FishRef> eaters, boolean power, int elapsed) {
         if (this.level == null) return;
-        for (FishRef f : eaters) if (FishGenes.grow(f.stack(), elapsed, this.level.random)) f.be().setChanged();
+        for (FishRef f : eaters) if (FishGenes.grow(f.stack(), elapsed, this.level.getRandom())) f.be().setChanged();
         List<TankBlockEntity> mem = memberBEs();
         if (this.breeding && mem != null && mem.size() >= BREED_MIN_BLOCKS) breed(eaters, elapsed);
     }
@@ -609,9 +609,9 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         FishData.Fish d = FishData.fish(f.stack());
         if (d == null || !d.makesProduct()) return;
         double expected = FishGenes.factor(f.stack(), FishGenes.YIELD);
-        int count = (int) Math.floor(expected) + (this.level.random.nextDouble() < expected - Math.floor(expected) ? 1 : 0);
+        int count = (int) Math.floor(expected) + (this.level.getRandom().nextDouble() < expected - Math.floor(expected) ? 1 : 0);
         for (int k = 0; k < count; k++) {
-            if (!addOutput(FishData.productFor(d, this.level.random, f.stack(), this.burnItem)).isEmpty()) return;
+            if (!addOutput(FishData.productFor(d, this.level.getRandom(), f.stack(), this.burnItem)).isEmpty()) return;
         }
     }
 
@@ -635,7 +635,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     private int jitter(int ticks) {
         int j = Config.TIMER_JITTER.get();
-        return Math.max(1, ticks + (j <= 0 || this.level == null ? 0 : this.level.random.nextInt(2 * j + 1) - j));
+        return Math.max(1, ticks + (j <= 0 || this.level == null ? 0 : this.level.getRandom().nextInt(2 * j + 1) - j));
     }
 
     /** Ticks left on each fish slot's breeding timer (-1 = not started; not saved, so it restarts on a reload). */
@@ -663,7 +663,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             t[f.slot()] = Math.max(0, t[f.slot()] - bite);
             if (t[f.slot()] == 0) ready.add(f);
         }
-        for (int i = ready.size() - 1; i > 0; i--) java.util.Collections.swap(ready, i, this.level.random.nextInt(i + 1));
+        for (int i = ready.size() - 1; i > 0; i--) java.util.Collections.swap(ready, i, this.level.getRandom().nextInt(i + 1));
         Set<FishRef> done = new HashSet<>();
         for (FishRef me : ready) {
             if (done.contains(me)) continue;
@@ -675,7 +675,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
                 if (fo != null && FishData.canPair(fm, fo)) mates.add(o);
             }
             if (mates.isEmpty()) continue;
-            FishRef mate = mates.get(this.level.random.nextInt(mates.size()));
+            FishRef mate = mates.get(this.level.getRandom().nextInt(mates.size()));
             done.add(me);
             done.add(mate);
             me.be().breedTimer[me.slot()] = FishData.breedTicks(fm);
@@ -692,8 +692,8 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     private void breedPair(FishData.Fish fa, FishData.Fish fb, ItemStack a, ItemStack b) {
         if (this.level == null) return;
         // A baby is the plain fish item, its stats in its data, until it is scooped out with a bucket (AquariumMenu).
-        ItemStack baby = new ItemStack((fa.item() == fb.item() || this.level.random.nextBoolean() ? fa : fb).item());
-        FishGenes.inherit(baby, a, b, this.level.random);
+        ItemStack baby = new ItemStack((fa.item() == fb.item() || this.level.getRandom().nextBoolean() ? fa : fb).item());
+        FishGenes.inherit(baby, a, b, this.level.getRandom());
         float chance = fa.item() == fb.item() ? FishData.sameSpeciesChance() : FishData.crossChance();
         for (FishData.Cross c : FishData.hybridsFor(fa.item(), fb.item())) {
             if (!FishGenes.hasAll(baby, c.traits())) continue;
@@ -706,7 +706,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             chance = FishData.hybridChance(c);
             break;
         }
-        if (this.level.random.nextFloat() >= chance) return;
+        if (this.level.getRandom().nextFloat() >= chance) return;
         if (insertFishAnywhere(baby)) this.level.playSound(null, this.worldPosition, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.6F, 1.4F);
     }
 

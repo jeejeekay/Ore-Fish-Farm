@@ -7,7 +7,7 @@ import IGoByJake.orefishfarm.data.FishData;
 import IGoByJake.orefishfarm.menu.AquariumMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.util.Util;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -42,9 +42,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     private final java.util.Set<Integer> seenSent = new java.util.HashSet<>();
 
     public AquariumScreen(AquariumMenu menu, Inventory inv, Component title) {
-        super(menu, inv, title);
-        this.imageWidth = 194;
-        this.imageHeight = menu.invY + (TEX_H - TEX_INV_Y);
+        super(menu, inv, title, 194, menu.invY + (TEX_H - TEX_INV_Y));
         this.inventoryLabelY = menu.invY + 2;
         this.titleLabelY = 5;
     }
@@ -104,7 +102,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         }
 
         @Override
-        protected void renderContents(GuiGraphics g, int mx, int my, float partial) {
+        protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float partial) {
             int x = getX(), y = getY();
             boolean hot = this.active && isHoveredOrFocused();
             // A raised slot-sized button.
@@ -148,9 +146,8 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float partial) {
-        super.render(g, mx, my, partial);
-        renderTooltip(g, mx, my);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
+        super.extractRenderState(g, mx, my, partial);
         int x = mx - this.leftPos, y = my - this.topPos;
         List<Component> tips = new ArrayList<>();
         if (in(x, y, MX, MY, 14, 14)) tips.add(Component.translatable("gui.orefishfarm.food_left", this.menu.get(TankBlockEntity.D_FOOD) / 10));
@@ -202,7 +199,8 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
+    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
+        super.extractBackground(g, mx, my, partial);
         int l = this.leftPos, t = this.topPos;
         // Background: the top down to the window's last row, that row repeated for a taller window, the window's
         // bottom edge, then a plain panel down to the inventory, which comes from the texture's bottom part.
@@ -299,13 +297,13 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     private static final ItemStack COD_BUCKET = new ItemStack(net.minecraft.world.item.Items.COD_BUCKET);
 
     /** An item drawn faded into a slot, as a hint of what goes there. */
-    private static void ghost(GuiGraphics g, ItemStack stack, int x, int y) {
-        g.renderFakeItem(stack, x, y);
+    private static void ghost(GuiGraphicsExtractor g, ItemStack stack, int x, int y) {
+        g.fakeItem(stack, x, y);
         g.fill(x, y, x + 16, y + 16, 0xB08B8B8B);
     }
 
     /** A vanilla-style slot frame: dark top-left, white bottom-right, grey inside. */
-    private static void slotFrame(GuiGraphics g, int x, int y, int w, int h) {
+    private static void slotFrame(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         g.fill(x, y, x + w, y + h, 0xFF8B8B8B);
         g.fill(x, y, x + w - 1, y + 1, 0xFF373737);
         g.fill(x, y, x + 1, y + h - 1, 0xFF373737);
@@ -314,7 +312,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     /** The mob from the bucket, side-on, its model about 20 pixels long (via modelSizeFixes; a newborn 10), centred on (x, y); the bucket if it has no mob. */
-    private static void drawFish(GuiGraphics g, ItemStack bucket, int x, int y) {
+    private static void drawFish(GuiGraphicsExtractor g, ItemStack bucket, int x, int y) {
         net.minecraft.world.entity.Entity mob = FishLook.mob(bucket);
         if (mob instanceof net.minecraft.world.entity.LivingEntity living) {
             float big = Math.max(0.2F, Math.max(mob.getBbWidth(), mob.getBbHeight()));
@@ -323,22 +321,22 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             org.joml.Quaternionf q = new org.joml.Quaternionf().rotateZ((float) Math.PI).mul(new org.joml.Quaternionf().rotateY((float) Math.PI / 2));
             submit(g, living, x, y, scale, q);
         } else {
-            g.renderItem(bucket, x - 8, y - 8);
+            g.item(bucket, x - 8, y - 8);
         }
     }
 
     /** Each fish with a drawing state of its own: Minecraft shares one between all mobs of a type, and draws them only at the end. */
     @SuppressWarnings("unchecked")
-    private static <T extends net.minecraft.world.entity.LivingEntity, S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submit(GuiGraphics g, T mob, int x, int y, int scale, org.joml.Quaternionf turn) {
+    private static <T extends net.minecraft.world.entity.LivingEntity, S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submit(GuiGraphicsExtractor g, T mob, int x, int y, int scale, org.joml.Quaternionf turn) {
         var renderer = (net.minecraft.client.renderer.entity.EntityRenderer<T, S>) net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(mob);
         S state = renderer.createRenderState();
         renderer.extractRenderState(mob, state, 1F);
-        FishLook.plain(state, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
-        g.submitEntityRenderState(state, scale, new org.joml.Vector3f(0, mob.getBbHeight() / 2, 0), turn, null, x - 20, y - 20, x + 20, y + 20);
+        FishLook.plain(state, net.minecraft.util.LightCoordsUtil.FULL_BRIGHT);
+        g.entity(state, scale, new org.joml.Vector3f(0, mob.getBbHeight() / 2, 0), turn, null, x - 20, y - 20, x + 20, y + 20);
     }
 
     /** Part of a 256x256 picture. */
-    private static void pic(GuiGraphics g, Identifier tex, int x, int y, int u, int v, int w, int h) {
+    private static void pic(GuiGraphicsExtractor g, Identifier tex, int x, int y, int u, int v, int w, int h) {
         g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, x, y, (float) u, (float) v, w, h, 256, 256);
     }
 
@@ -350,19 +348,19 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    protected void renderLabels(GuiGraphics g, int mx, int my) {
+    protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
         // Newborns not yet looked at: a yellow asterisk in the slot's corner.
         for (Slot s : this.menu.slots) {
             if (s instanceof AquariumMenu.FishSlot fs && fs.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(fs.getItem()) && !this.seenSent.contains(fs.index())) {
-                g.drawString(this.font, "*", s.x + 11, s.y - 1, 0xFFFFFF55, true);
+                g.text(this.font, "*", s.x + 11, s.y - 1, 0xFFFFFF55, true);
             }
         }
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFF404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
+        g.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFF404040, false);
+        g.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
         Component s = statusText();
         if (s != null) {
             int w = this.font.width(s);
-            g.drawString(this.font, s, WX + (WW - w) / 2, WY + wh() - 12, 0xFFFFFFFF, true);
+            g.text(this.font, s, WX + (WW - w) / 2, WY + wh() - 12, 0xFFFFFFFF, true);
         }
     }
 

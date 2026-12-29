@@ -520,7 +520,7 @@ public final class FishGenes {
             net.minecraft.world.entity.player.Inventory inv = p.getInventory();
             for (int i = 0; i < inv.getContainerSize(); i++) {
                 ItemStack s = inv.getItem(i);
-                if (!s.isEmpty() && !has(s) && FishData.isBucketed(s)) ensure(s, level.random);
+                if (!s.isEmpty() && !has(s) && FishData.isBucketed(s)) ensure(s, level.getRandom());
             }
         }
     }

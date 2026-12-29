@@ -12,7 +12,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -54,13 +54,13 @@ public final class TankCategories {
         @Override
         public IDrawable getIcon() { return this.icon; }
 
-        protected void text(GuiGraphics g, Component c, int x, int y) {
-            g.drawString(Minecraft.getInstance().font, c, x, y, 0xFF404040, false);
+        protected void text(GuiGraphicsExtractor g, Component c, int x, int y) {
+            g.text(Minecraft.getInstance().font, c, x, y, 0xFF404040, false);
         }
 
-        protected void centred(GuiGraphics g, Component c, int cx, int y) {
+        protected void centred(GuiGraphicsExtractor g, Component c, int cx, int y) {
             var font = Minecraft.getInstance().font;
-            g.drawString(font, c, cx - font.width(c) / 2, y, 0xFF404040, false);
+            g.text(font, c, cx - font.width(c) / 2, y, 0xFF404040, false);
         }
 
         protected static String pct(float chance) { return RecipeText.pct(chance); }
@@ -85,7 +85,7 @@ public final class TankCategories {
         }
 
         @Override
-        public void draw(TankRecipes.Product r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
+        public void draw(TankRecipes.Product r, IRecipeSlotsView v, GuiGraphicsExtractor g, double mx, double my) {
             this.arrow.draw(g, 54, 8);
             centred(g, RecipeText.growth(r), W / 2, 30);
             if (r.drop() != null) { // the first condition on the page; all of them in the tooltip
@@ -113,8 +113,8 @@ public final class TankCategories {
         }
 
         @Override
-        public void draw(TankRecipes.Breeding r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
-            g.drawString(net.minecraft.client.Minecraft.getInstance().font, "+", 27, 12, 0xFF404040, false);
+        public void draw(TankRecipes.Breeding r, IRecipeSlotsView v, GuiGraphicsExtractor g, double mx, double my) {
+            g.text(net.minecraft.client.Minecraft.getInstance().font, "+", 27, 12, 0xFF404040, false);
             this.arrow.draw(g, 58, 8);
             centred(g, RecipeText.breedLine(r), W / 2, 30);
             if (!r.genes().isEmpty()) centred(g, RecipeText.genes(r.genes()), W / 2, 42); // the genes the baby must inherit
@@ -135,7 +135,7 @@ public final class TankCategories {
         }
 
         @Override
-        public void draw(TankRecipes.Power r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
+        public void draw(TankRecipes.Power r, IRecipeSlotsView v, GuiGraphicsExtractor g, double mx, double my) {
             this.arrow.draw(g, 54, 8);
             text(g, Component.literal("⚡ " + r.fePerTick() + " FE/t"), 82, 12);
             centred(g, Component.translatable("jei.orefishfarm.while_eating"), W / 2, 30);

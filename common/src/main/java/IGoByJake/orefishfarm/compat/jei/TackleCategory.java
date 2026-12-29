@@ -13,7 +13,7 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.constants.VanillaTypes;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -70,10 +70,10 @@ public final class TackleCategory implements IRecipeCategory<RecipeText.TacklePa
     static Component where(Tackle.Bonus b) { return RecipeText.where(b); }
 
     @Override
-    public void draw(RecipeText.TacklePage p, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
+    public void draw(RecipeText.TacklePage p, IRecipeSlotsView v, GuiGraphicsExtractor g, double mx, double my) {
         this.arrow.draw(g, 56, 6);
         var font = Minecraft.getInstance().font;
         Component line = where(p.bonus());
-        g.drawString(font, line, W / 2 - font.width(line) / 2, 30, 0xFF404040, false);
+        g.text(font, line, W / 2 - font.width(line) / 2, 30, 0xFF404040, false);
     }
 }

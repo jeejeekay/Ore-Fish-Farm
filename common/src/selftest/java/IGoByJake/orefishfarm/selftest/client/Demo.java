@@ -248,7 +248,7 @@ public final class Demo {
 
     private static ItemStack bucket(ServerLevel l, Item species) {
         ItemStack s = FishBucketItem.of(species);
-        FishGenes.ensure(s, l.random);
+        FishGenes.ensure(s, l.getRandom());
         return s;
     }
 
@@ -264,7 +264,7 @@ public final class Demo {
         // newborns: plain fish items, drawn as the live fish at half size
         for (Item i : new Item[]{Registry.DORADO.get(), Items.COD}) {
             ItemStack baby = new ItemStack(i);
-            FishGenes.ensure(baby, l.random);
+            FishGenes.ensure(baby, l.getRandom());
             IGoByJake.orefishfarm.data.StackData.edit(baby, t -> t.getCompoundOrEmpty(FishGenes.KEY).putBoolean("Newborn", true));
             LINES.add((FishGenes.isNewborn(baby) && big.insertFishAnywhere(baby) ? "PASS " : "FAIL ") + i + " newborn into the tank");
         }
@@ -285,7 +285,7 @@ public final class Demo {
         nets.flush();
         PipeNet n = nets.netAt(new BlockPos(3, Y, 5));
         ItemStack cod = new ItemStack(Items.COD_BUCKET);
-        FishGenes.ensure(cod, l.random);
+        FishGenes.ensure(cod, l.getRandom());
         LINES.add((n != null && n.addFish(l, cod) ? "PASS" : "FAIL") + " cod into the pipes");
 
         // fish mobs, held still
@@ -312,7 +312,7 @@ public final class Demo {
     }
 
     /** After a screen is drawn (each loader calls this): the tooltip of one item, as if the mouse was on it, and the tackle popup. */
-    public static void drawn(net.minecraft.client.gui.screens.Screen screen, net.minecraft.client.gui.GuiGraphics g) {
+    public static void drawn(net.minecraft.client.gui.screens.Screen screen, net.minecraft.client.gui.GuiGraphicsExtractor g) {
         if (ON && bubble && screen instanceof InventoryScreen s) { // as if the mouse was carrying a piece over the rod
             var slot = s.getMenu().slots.get(44);
             var cp = IGoByJake.orefishfarm.platform.ClientPlatform.get();
@@ -323,7 +323,7 @@ public final class Demo {
         }
         if (ON && !tooltip.isEmpty()) {
             g.setTooltipForNextFrame(Minecraft.getInstance().font, tooltip, 20, 40);
-            g.renderDeferredElements();
+            g.extractDeferredElements(0, 0, 0F);
         }
     }
 

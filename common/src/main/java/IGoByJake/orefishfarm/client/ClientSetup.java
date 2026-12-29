@@ -10,11 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 
 
 /** The client's setup, called by each loader's own client entry point at the matching moment. */
@@ -63,14 +62,22 @@ public final class ClientSetup {
     }
 
     /** The fish tank's tint: the water-look fill takes its colour from the tank's habitat file. */
-    public static int tankColor(BlockState state, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, int tint) {
-        if (tint != 0) return -1;
-        if (level != null && pos != null && level.getBlockEntity(pos) instanceof TankBlockEntity t) return FishData.habitat(t.habitat()).color();
-        return WATER;
+    public static net.minecraft.client.color.block.BlockTintSource tankTint() {
+        return new net.minecraft.client.color.block.BlockTintSource() {
+            @Override
+            public int color(BlockState state) {
+                return 0xFF000000 | WATER;
+            }
+
+            @Override
+            public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+                return level.getBlockEntity(pos) instanceof TankBlockEntity t ? 0xFF000000 | FishData.habitat(t.habitat()).color() : color(state);
+            }
+        };
     }
 
     /** The pipe tank's water. */
-    public static int waterColor(int tint) {
-        return tint == 0 ? WATER : -1;
+    public static net.minecraft.client.color.block.BlockTintSource waterTint() {
+        return state -> 0xFF000000 | WATER;
     }
 }

@@ -154,13 +154,13 @@ public class AquariumMenu extends AbstractContainerMenu {
      * any other item (click, shift-click, number keys, drop) it is a plain fish item, with nothing of the live fish.
      */
     @Override
-    public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
+    public void clicked(int slotId, int button, net.minecraft.world.inventory.ContainerInput type, Player player) {
         if (slotId >= 0 && slotId < VISIBLE && this.slots.get(slotId) instanceof FishSlot fs) {
             ItemStack fish = fs.getItem();
             if (FishGenes.isNewborn(fish)) {
                 ItemStack carried = getCarried();
                 net.minecraft.resources.Identifier into = FishData.scoopHabitat(fish, carried);
-                if (type == net.minecraft.world.inventory.ClickType.PICKUP && into != null) {
+                if (type == net.minecraft.world.inventory.ContainerInput.PICKUP && into != null) {
                     // A newborn is the plain fish item until now: here it becomes the fish in that bucket.
                     ItemStack out = FishData.scooped(fish);
                     IGoByJake.orefishfarm.FishBucketItem.setHabitat(out, into);
@@ -174,13 +174,13 @@ public class AquariumMenu extends AbstractContainerMenu {
                     return;
                 }
                 // These two copy the slot's stack as it is, instead of taking it through FishSlot.remove.
-                if (type == net.minecraft.world.inventory.ClickType.SWAP) {
+                if (type == net.minecraft.world.inventory.ContainerInput.SWAP) {
                     if ((button >= 0 && button < 9 || button == 40) && player.getInventory().getItem(button).isEmpty()) {
                         player.getInventory().setItem(button, fs.remove(1));
                     }
                     return;
                 }
-                if (type == net.minecraft.world.inventory.ClickType.CLONE) {
+                if (type == net.minecraft.world.inventory.ContainerInput.CLONE) {
                     if (player.getAbilities().instabuild && carried.isEmpty()) setCarried(FishData.deadItem(fish));
                     return;
                 }

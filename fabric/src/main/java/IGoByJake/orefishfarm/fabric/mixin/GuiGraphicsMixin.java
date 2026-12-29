@@ -4,7 +4,7 @@ import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
 import IGoByJake.orefishfarm.data.StatBars;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
@@ -21,14 +21,14 @@ import java.util.List;
 import java.util.Optional;
 
 /** Tooltips on Fabric: a fish's stat line drawn as bars (Forge: GatherComponents), and none over the tackle bubble (Forge: RenderTooltipEvent.Pre). */
-@Mixin(GuiGraphics.class)
+@Mixin(GuiGraphicsExtractor.class)
 public abstract class GuiGraphicsMixin {
     @Shadow
     private void setTooltipForNextFrameInternal(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.Identifier style, boolean replace) {
         throw new AssertionError();
     }
 
-    @Inject(method = "renderTooltip", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "tooltip", at = @At("HEAD"), cancellable = true)
     private void orefishfarm$tackleBubble(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.Identifier style, CallbackInfo ci) {
         if (TackleBubble.hideTooltip(x, y)) ci.cancel();
     }

@@ -1,4 +1,4 @@
-accessWidener v2 named
+accessWidener v2 official
 # Fish pictures (screens, Patchouli): a fish drawn outside a world counts as in water
 accessible field net/minecraft/world/entity/Entity wasTouchingWater Z
 # The liquid a bucket empties; the mob in another mod's mob bucket

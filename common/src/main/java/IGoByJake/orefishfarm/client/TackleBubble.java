@@ -6,7 +6,7 @@ import IGoByJake.orefishfarm.tackle.Tackle;
 import IGoByJake.orefishfarm.tackle.TackleEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.network.chat.Component;
@@ -188,7 +188,7 @@ public final class TackleBubble {
     }
 
     /** The arrows either side of the fish, and a dot per page under them. */
-    private static void pageMarks(GuiGraphics g, double mx, double my) {
+    private static void pageMarks(GuiGraphicsExtractor g, double mx, double my) {
         int half = PER_PAGE * 9, c = bx + bw / 2, y = sy + 22 + 9, on = fadeStart < 0 ? arrowAt(mx, my) : 0;
         for (int i = 0; i < 4; i++) {
             g.fill(c - half - 7 + i, y - i, c - half - 6 + i, y + i + 1, on < 0 ? 0xFFFFFFFF : 0xFF404040);
@@ -203,7 +203,7 @@ public final class TackleBubble {
         return ((int) ((argb >>> 24) * alpha) << 24) | (argb & 0xFFFFFF);
     }
 
-    private static void panel(GuiGraphics g, float alpha) {
+    private static void panel(GuiGraphicsExtractor g, float alpha) {
         int x1 = bx, y1 = by, x2 = bx + bw, y2 = by + bh;
         int px = Math.max(x1 + 4, Math.min(x2 - 10, sx + 6)); // pointer toward the rod
         int black = fade(0xFF000000, alpha), bg = fade(0xFFC6C6C6, alpha), hi = fade(0xFFFFFFFF, alpha), lo = fade(0xFF555555, alpha);
@@ -225,7 +225,7 @@ public final class TackleBubble {
         }
     }
 
-    private static void frame(GuiGraphics g, int x, int y, float alpha) {
+    private static void frame(GuiGraphicsExtractor g, int x, int y, float alpha) {
         g.fill(x, y, x + 17, y + 1, fade(0xFF373737, alpha));
         g.fill(x, y + 1, x + 1, y + 17, fade(0xFF373737, alpha));
         g.fill(x + 1, y + 17, x + 18, y + 18, fade(0xFFFFFFFF, alpha));
@@ -234,15 +234,15 @@ public final class TackleBubble {
     }
 
     /** The item on the cursor, drawn again over the bubble (the screen drew it before the bubble). */
-    private static void drawCarried(GuiGraphics g, ItemStack carried, double mx, double my) {
+    private static void drawCarried(GuiGraphicsExtractor g, ItemStack carried, double mx, double my) {
         if (carried.isEmpty()) return;
         g.nextStratum();
-        g.renderItem(carried, (int) mx - 8, (int) my - 8);
-        g.renderItemDecorations(Minecraft.getInstance().font, carried, (int) mx - 8, (int) my - 8);
+        g.item(carried, (int) mx - 8, (int) my - 8);
+        g.itemDecorations(Minecraft.getInstance().font, carried, (int) mx - 8, (int) my - 8);
     }
 
     /** After a screen is drawn. */
-    public static void render(net.minecraft.client.gui.screens.Screen scr, GuiGraphics g, double mx, double my) {
+    public static void render(net.minecraft.client.gui.screens.Screen scr, GuiGraphicsExtractor g, double mx, double my) {
         if (!(scr instanceof AbstractContainerScreen<?> s)) {
             target = null;
             return;
@@ -289,15 +289,15 @@ public final class TackleBubble {
         panel(g, ease);
         if (ease > 0.08F) {
             Component t = title(carried, on);
-            g.drawString(font, t, bx + bw / 2 - font.width(t) / 2, by + PAD, fade(0xFF404040, ease), false);
+            g.text(font, t, bx + bw / 2 - font.width(t) / 2, by + PAD, fade(0xFF404040, ease), false);
         }
         frame(g, sx, sy, ease);
         if (ease > 0.55F) {
             boolean carrying = Tackle.isTackle(carried);
             boolean hoverSlot = fadeStart < 0 && over(mx, my, sx, sy, 18, 18);
             if (!on.isEmpty()) {
-                g.renderItem(on, sx + 1, sy + 1);
-                g.renderItemDecorations(font, on, sx + 1, sy + 1);
+                g.item(on, sx + 1, sy + 1);
+                g.itemDecorations(font, on, sx + 1, sy + 1);
             } else if (carrying) {
                 // an empty slot waiting for the piece: a pulsing outline
                 int a = 0x60 + (int) (0x50 * (0.5 + 0.5 * Math.sin(net.minecraft.util.Util.getMillis() / 180.0)));
@@ -313,7 +313,7 @@ public final class TackleBubble {
             if (settled && pages > 1) pageMarks(g, mx, my);
             Tackle.Bonus hovered = null;
             for (int i = 0; settled && i < fish.size(); i++) {
-                g.renderItem(new ItemStack(fish.get(i).fish()), ix + i * 18 + 1, iy + 1);
+                g.item(new ItemStack(fish.get(i).fish()), ix + i * 18 + 1, iy + 1);
                 if (fadeStart < 0 && over(mx, my, ix + i * 18, iy, 18, 18)) hovered = fish.get(i);
             }
             g.pose().popMatrix();
@@ -336,7 +336,7 @@ public final class TackleBubble {
                 if (!tip.isEmpty()) {
                     ownTooltip = true;
                     g.nextStratum();
-                    g.renderTooltip(font, tip.stream().map(c -> net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent.create(c.getVisualOrderText())).toList(),
+                    g.tooltip(font, tip.stream().map(c -> net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent.create(c.getVisualOrderText())).toList(),
                             (int) mx, (int) my, net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE, null);
                     ownTooltip = false;
                 }

@@ -48,8 +48,8 @@ public class OreFishFarmFabric implements ModInitializer {
 
         // The data files: fish, foods, crossbreeds, habitats, genes, tackle; and the fish_in_fishing list.
         var data = net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.SERVER_DATA);
-        FishData.reloadListeners((id, listener) -> data.registerReloader(id, listener));
-        data.registerReloader(OreFishFarm.id("fish_in_fishing"), new FabricLoot.FishList());
+        FishData.reloadListeners((id, listener) -> data.registerReloadListener(id, listener));
+        data.registerReloadListener(OreFishFarm.id("fish_in_fishing"), new FabricLoot.FishList());
 
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> Network.datapackSync(player.level().getServer(), player));
         ServerLifecycleEvents.SERVER_STARTED.register(FabricLoot::indexTables);

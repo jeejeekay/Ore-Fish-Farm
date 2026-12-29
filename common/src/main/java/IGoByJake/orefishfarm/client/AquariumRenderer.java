@@ -120,7 +120,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
     }
 
     @Override
-    public void submit(State state, PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector out, net.minecraft.client.renderer.state.CameraRenderState camera) {
+    public void submit(State state, PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector out, net.minecraft.client.renderer.state.level.CameraRenderState camera) {
         if (state.tank != null) fish(state.tank, state.partial, pose, new Brush(out, camera));
     }
 
@@ -151,7 +151,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
                 float size = mob == null ? base : FishLook.tankSize(mob, base, lone);
                 size *= FishLook.ageSize(bucket);
                 if (mob != null && IGoByJake.orefishfarm.data.FishData.crawls(species(bucket))) {
-                    int lit = LevelRenderer.getLightColor(level, members.get(m));
+                    int lit = LevelRenderer.getLightCoords(level, members.get(m));
                     crawl(paths, m * TankBlockEntity.FISH + s, m, bucket, mob, size, level, phase(members.get(m), s), time, partial, origin, pose, buffers, lit);
                     drawn++;
                     continue;
@@ -163,7 +163,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
                 Vec3 p = new Vec3(at[0], at[1], at[2]);
                 float yaw = (float) Math.atan2(-h[2], h[0]);
                 float pitch = (float) Math.asin(Mth.clamp(h[1], -1, 1));
-                int lit = LevelRenderer.getLightColor(level, BlockPos.containing(p));
+                int lit = LevelRenderer.getLightCoords(level, BlockPos.containing(p));
                 float phase = phase(members.get(m), s);
                 pose.pushPose();
                 pose.translate(p.x - origin.getX(), p.y - origin.getY(), p.z - origin.getZ());

@@ -1,9 +1,15 @@
 {
- "render_type": "minecraft:tripwire",
  "ambientocclusion": false,
  "textures": {
-  "g3": "orefishfarm:block/pipe_glass_3",
-  "particle": "orefishfarm:block/pipe_rim"
+  "g3": {
+   "sprite": "orefishfarm:block/pipe_glass_3",
+   "force_translucent": true
+  },
+  "particle": "orefishfarm:block/pipe_rim",
+  "fill": {
+   "sprite": "minecraft:block/water_still",
+   "force_translucent": true
+  }
  },
  "elements": [
   {
@@ -26,6 +32,24 @@
       6,
       5
      ]
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    11,
+    6
+   ],
+   "to": [
+    10,
+    16,
+    10
+   ],
+   "faces": {
+    "east": {
+     "texture": "#fill",
+     "tintindex": 0
     }
    }
   }

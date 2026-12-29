@@ -33,7 +33,8 @@ public final class PipeNetworks extends SavedData {
     /** How often fish in pipes add up the time they have lived there (see FishGenes.grow). */
     private static final int GROW_TICKS = 1200;
 
-    private static final String NAME = "orefishfarm_pipes";
+    /** The name of its file up to Minecraft 1.21.11. */
+    private static final String OLD_NAME = "orefishfarm_pipes";
 
     private final Int2ObjectOpenHashMap<PipeNet> nets = new Int2ObjectOpenHashMap<>();
     /** Pipe position to network id. */
@@ -55,13 +56,49 @@ public final class PipeNetworks extends SavedData {
             return CompoundTag.CODEC.decode(ops, saved).map(p -> p.mapFirst(t -> load(t, (com.mojang.serialization.DynamicOps<Tag>) ops)));
         }
     };
-    private static final net.minecraft.world.level.saveddata.SavedDataType<PipeNetworks> TYPE = new net.minecraft.world.level.saveddata.SavedDataType<>(NAME, PipeNetworks::new, CODEC, null);
+    private static final net.minecraft.world.level.saveddata.SavedDataType<PipeNetworks> TYPE = new net.minecraft.world.level.saveddata.SavedDataType<>(IGoByJake.orefishfarm.OreFishFarm.id("pipes"), PipeNetworks::new, CODEC, null);
 
     private PipeNetworks() {
         this.index.defaultReturnValue(0);
     }
 
+    /** Levels already looked at for a file from an older Minecraft. */
+    private static final java.util.Set<ServerLevel> LOOKED = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    /** A world from Minecraft 1.21.11 or older: saved data has moved and got new names since, so its pipes (and the fish in them) are read from the old file, once. */
+    private static void carryOver(ServerLevel level) {
+        if (!LOOKED.add(level) || level.getDataStorage().get(TYPE) != null) return;
+        java.nio.file.Path file = oldFile(level);
+        if (file == null) return;
+        try {
+            CompoundTag saved = net.minecraft.nbt.NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.unlimitedHeap()).getCompoundOrEmpty("data");
+            PipeNetworks n = load(saved, level.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE));
+            n.setDirty();
+            level.getDataStorage().set(TYPE, n);
+            org.slf4j.LoggerFactory.getLogger("orefishfarm").info("Read this world's pipe networks from {}", file);
+        } catch (java.io.IOException e) {
+            org.slf4j.LoggerFactory.getLogger("orefishfarm").error("Couldn't read this world's older pipe networks from {}", file, e);
+        }
+    }
+
+    /** Where the old file can be: the dimension's own folder (Minecraft may have moved it there), or where it was before. */
+    @Nullable
+    private static java.nio.file.Path oldFile(ServerLevel level) {
+        java.nio.file.Path world = level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT);
+        var id = level.dimension().identifier();
+        List<java.nio.file.Path> folders = new ArrayList<>(List.of(world.resolve("dimensions").resolve(id.getNamespace()).resolve(id.getPath())));
+        if (level.dimension() == net.minecraft.world.level.Level.OVERWORLD) folders.add(world);
+        if (level.dimension() == net.minecraft.world.level.Level.NETHER) folders.add(world.resolve("DIM-1"));
+        if (level.dimension() == net.minecraft.world.level.Level.END) folders.add(world.resolve("DIM1"));
+        for (var folder : folders) for (String at : new String[]{"data/" + OLD_NAME + ".dat", "data/minecraft/" + OLD_NAME + ".dat"}) {
+            var file = folder.resolve(at);
+            if (java.nio.file.Files.isRegularFile(file)) return file;
+        }
+        return null;
+    }
+
     public static PipeNetworks get(ServerLevel level) {
+        carryOver(level);
         PipeNetworks n = level.getDataStorage().computeIfAbsent(TYPE);
         n.level = level;
         return n;
@@ -86,6 +123,7 @@ public final class PipeNetworks extends SavedData {
 
     /** At the end of each server level's tick. */
     public static void levelTick(ServerLevel sl) {
+        carryOver(sl);
         PipeNetworks n = sl.getDataStorage().get(TYPE);
         if (n == null) return;
         n.level = sl;

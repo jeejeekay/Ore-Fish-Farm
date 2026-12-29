@@ -21,7 +21,7 @@ public record NeoFishIngredient(FishMatch match) implements ICustomIngredient {
 
     @Override
     public Stream<net.minecraft.core.Holder<net.minecraft.world.item.Item>> items() {
-        return this.match.items().stream().map(ItemStack::getItemHolder).distinct();
+        return this.match.items().stream().map(ItemStack::typeHolder).distinct();
     }
 
     @Override

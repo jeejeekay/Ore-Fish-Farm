@@ -180,7 +180,7 @@ public final class SelfTest {
         check("tank placed again for the baby checks", level.getBlockEntity(tank) instanceof TankBlockEntity && h != null, "");
         if (level.getBlockEntity(tank) instanceof TankBlockEntity tbe && h != null) {
             ItemStack baby = new ItemStack(Items.COD);
-            IGoByJake.orefishfarm.data.FishGenes.ensure(baby, level.random);
+            IGoByJake.orefishfarm.data.FishGenes.ensure(baby, level.getRandom());
             ItemStack untouched = baby.copy();
             IGoByJake.orefishfarm.data.StackData.edit(baby, t -> t.getCompoundOrEmpty(IGoByJake.orefishfarm.data.FishGenes.KEY).putBoolean("Newborn", true));
             check("changing a fish leaves its copies alone", IGoByJake.orefishfarm.data.FishGenes.isNewborn(baby) && !IGoByJake.orefishfarm.data.FishGenes.isNewborn(untouched), "");
@@ -193,21 +193,21 @@ public final class SelfTest {
             ItemStack outBaby = tbe.pipeTakeFish(new ItemStack(Items.COD), false);
             check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && outBaby.getComponentsPatch().isEmpty(), String.valueOf(outBaby.getComponentsPatch()));
             ItemStack adult = new ItemStack(Items.COD_BUCKET);
-            IGoByJake.orefishfarm.data.FishGenes.ensure(adult, level.random);
+            IGoByJake.orefishfarm.data.FishGenes.ensure(adult, level.getRandom());
             {
                 // growing up: 29 minutes do nothing, the 30th gives 1 level, and it stops at the potential
                 ItemStack g = new ItemStack(Items.COD_BUCKET);
                 String haul = IGoByJake.orefishfarm.data.FishGenes.HAUL;
                 do {
                     g = new ItemStack(Items.COD_BUCKET);
-                    IGoByJake.orefishfarm.data.FishGenes.ensure(g, level.random);
+                    IGoByJake.orefishfarm.data.FishGenes.ensure(g, level.getRandom());
                 } while (IGoByJake.orefishfarm.data.FishGenes.potential(g, haul) < IGoByJake.orefishfarm.data.FishGenes.level(g, haul) + 2);
                 int was = IGoByJake.orefishfarm.data.FishGenes.level(g, haul), top = IGoByJake.orefishfarm.data.FishGenes.potential(g, haul);
-                IGoByJake.orefishfarm.data.FishGenes.grow(g, 29 * 1200, level.random);
+                IGoByJake.orefishfarm.data.FishGenes.grow(g, 29 * 1200, level.getRandom());
                 int at29 = IGoByJake.orefishfarm.data.FishGenes.level(g, haul);
-                IGoByJake.orefishfarm.data.FishGenes.grow(g, 1200, level.random);
+                IGoByJake.orefishfarm.data.FishGenes.grow(g, 1200, level.getRandom());
                 int at30 = IGoByJake.orefishfarm.data.FishGenes.level(g, haul);
-                for (int i = 0; i < 12; i++) IGoByJake.orefishfarm.data.FishGenes.grow(g, 30 * 1200, level.random);
+                for (int i = 0; i < 12; i++) IGoByJake.orefishfarm.data.FishGenes.grow(g, 30 * 1200, level.getRandom());
                 int end = IGoByJake.orefishfarm.data.FishGenes.level(g, haul);
                 check("fish grow 1 level per half hour up to their potential", at29 == was && at30 == was + 1 && end == top, was + " " + at29 + " " + at30 + " " + end + "/" + top);
             }
@@ -409,10 +409,10 @@ public final class SelfTest {
                 }
                 if (how.equals("bucket")) menu.setCarried(new ItemStack(Items.WATER_BUCKET));
                 menu.clicked(slot, how.equals("number key") ? 3 : 0, switch (how) {
-                    case "shift-click" -> net.minecraft.world.inventory.ClickType.QUICK_MOVE;
-                    case "number key" -> net.minecraft.world.inventory.ClickType.SWAP;
-                    case "drop" -> net.minecraft.world.inventory.ClickType.THROW;
-                    default -> net.minecraft.world.inventory.ClickType.PICKUP;
+                    case "shift-click" -> net.minecraft.world.inventory.ContainerInput.QUICK_MOVE;
+                    case "number key" -> net.minecraft.world.inventory.ContainerInput.SWAP;
+                    case "drop" -> net.minecraft.world.inventory.ContainerInput.THROW;
+                    default -> net.minecraft.world.inventory.ContainerInput.PICKUP;
                 }, player);
                 ItemStack got = menu.getCarried();
                 if (how.equals("drop")) {

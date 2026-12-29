@@ -23,7 +23,7 @@ public final class FishingEvents {
     public static OreFishingHook replaceHook(net.minecraft.world.entity.Entity entity) {
         if (!(entity.level() instanceof net.minecraft.server.level.ServerLevel level) || entity.getClass() != FishingHook.class) return null;
         FishingHook hook = (FishingHook) entity;
-        if (hook.getTags().contains(OreFishingHook.VANILLA_TAG)) return null;
+        if (hook.entityTags().contains(OreFishingHook.VANILLA_TAG)) return null;
         Player player = hook.getPlayerOwner();
         if (player == null) return null;
         ItemStack rod = rodOf(player);

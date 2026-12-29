@@ -9,9 +9,7 @@ import java.util.List;
  * TankExtrasModel bakes what this returns. The server works out each block's shape bits ({@link #shape}).
  *
  * <h2>Layers</h2>
- * Outer glass faces ({@link Face#cull}) go on Minecraft's tripwire layer, which always draws after the translucent
- * layer: the outside of the glass is over the liquid from any angle and never hides what's behind it. Everything
- * else (liquid, inner glass, outlines, undersides, corner pieces) is on the translucent layer.
+ * All of it is on Minecraft's translucent layer (26.1 took away the layer that drew after it), sorted by Minecraft.
  *
  * <h2>Layout, in pixels of the block</h2>
  * <ul>

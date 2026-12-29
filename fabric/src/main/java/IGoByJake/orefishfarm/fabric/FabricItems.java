@@ -2,7 +2,7 @@ package IGoByJake.orefishfarm.fabric;
 
 import IGoByJake.orefishfarm.platform.items.IItemHandler;
 import IGoByJake.orefishfarm.platform.items.IItemHandlerModifiable;
-import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;

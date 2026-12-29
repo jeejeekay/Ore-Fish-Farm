@@ -22,7 +22,7 @@ public record FabricFishIngredient(FishMatch match) implements CustomIngredient 
 
     @Override
     public java.util.stream.Stream<net.minecraft.core.Holder<net.minecraft.world.item.Item>> getMatchingItems() {
-        return this.match.items().stream().map(ItemStack::getItemHolder).distinct();
+        return this.match.items().stream().map(ItemStack::typeHolder).distinct();
     }
 
     @Override

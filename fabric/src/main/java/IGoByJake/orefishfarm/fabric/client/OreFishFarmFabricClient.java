@@ -11,15 +11,14 @@ import IGoByJake.orefishfarm.client.TankOutline;
 import IGoByJake.orefishfarm.data.StatBars;
 import IGoByJake.orefishfarm.fabric.FabricPlatform;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -58,37 +57,33 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
             }
         });
         ClientSetup.itemModels(net.minecraft.client.renderer.item.ItemModels.ID_MAPPER::put);
-        TooltipComponentCallback.EVENT.register(data -> data instanceof StatBars bars ? new StatBarsTooltip(bars) : null);
+        ClientTooltipComponentCallback.EVENT.register(data -> data instanceof StatBars bars ? new StatBarsTooltip(bars) : null);
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> TooltipEvents.addLines(stack, lines));
 
-        // The tank: glass outside on the tripwire layer (drawn after the translucent one), the rest set per quad.
-        BlockRenderLayerMap.putBlock(Registry.FISH_TANK.get(), net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRIPWIRE);
-        BlockRenderLayerMap.putBlock(Registry.PIPE_TANK.get(), net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRIPWIRE);
-        ColorProviderRegistry.BLOCK.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
-        ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
+        BlockColorRegistry.register(List.of(ClientSetup.tankTint()), Registry.FISH_TANK.get());
+        BlockColorRegistry.register(List.of(ClientSetup.waterTint()), Registry.PIPE_TANK.get());
 
-        // Models: the coil baked as an extra; the tank's and pipe's states wrapped.
+        // Models: the coil baked as an extra; the tank's states wrapped.
         net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(plugin -> {
             plugin.addModel(FabricTankModel.COIL, net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel.blockStateModel(IGoByJake.orefishfarm.client.TankExtrasModel.COIL));
             plugin.modifyBlockModelAfterBake().register((model, ctx) -> {
                 if (ctx.state().is(Registry.FISH_TANK.get()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
-                if (ctx.state().is(Registry.PIPE_TANK.get()) && !(model instanceof FabricPipeModel)) return new FabricPipeModel(model);
                 return model;
             });
         });
         var assets = net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.CLIENT_RESOURCES);
-        assets.registerReloader(OreFishFarm.id("after_models"), (ResourceManagerReloadListener) resources -> ClientSetup.modelsBaked());
-        assets.addReloaderOrdering(net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys.Client.MODELS, OreFishFarm.id("after_models"));
+        assets.registerReloadListener(OreFishFarm.id("after_models"), (ResourceManagerReloadListener) resources -> ClientSetup.modelsBaked());
+        assets.addListenerOrdering(net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys.Client.MODELS, OreFishFarm.id("after_models"));
 
         // Pipes' fish, the tank outline.
-        WorldRenderEvents.AFTER_ENTITIES.register(ctx -> PipeClient.render(ctx.matrices(), ctx.worldState().cameraRenderState, net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
+        LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> PipeClient.render(ctx.poseStack(), ctx.submitNodeCollector(), ctx.levelState().cameraRenderState, net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
         ClientPlayConnectionEvents.DISCONNECT.register((listener, mc) -> PipeClient.logout());
-        WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((ctx, outline) -> !TankOutline.skipVanilla(outline.pos()));
-        WorldRenderEvents.END_MAIN.register(ctx -> TankOutline.render(ctx.matrices(), ctx.worldState().cameraRenderState.pos));
+        LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((ctx, outline) -> !TankOutline.skipVanilla(outline.pos()));
+        LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(ctx -> TankOutline.render(ctx.poseStack(), ctx.levelState().cameraRenderState.pos));
 
         // The tackle bubble on container screens.
         ScreenEvents.AFTER_INIT.register((mc, screen, width, height) -> {
-            ScreenEvents.afterRender(screen).register((s, graphics, mx, my, delta) -> TackleBubble.render(s, graphics, mx, my));
+            ScreenEvents.afterExtract(screen).register((s, graphics, mx, my, delta) -> TackleBubble.render(s, graphics, mx, my));
             ScreenMouseEvents.allowMouseClick(screen).register((s, click) -> !TackleBubble.click(s, click.x(), click.y()));
             ScreenMouseEvents.allowMouseScroll(screen).register((s, mx, my, across, delta) -> !TackleBubble.scroll(s, mx, my, delta));
             ScreenMouseEvents.allowMouseRelease(screen).register((s, click) -> !TackleBubble.release(s, click.x(), click.y()));

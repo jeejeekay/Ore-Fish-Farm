@@ -42,7 +42,7 @@ public class TackleBobberRenderer extends FishingHookRenderer {
     }
 
     @Override
-    public void submit(net.minecraft.client.renderer.entity.state.FishingHookRenderState state, PoseStack pose, SubmitNodeCollector out, net.minecraft.client.renderer.state.CameraRenderState camera) {
+    public void submit(net.minecraft.client.renderer.entity.state.FishingHookRenderState state, PoseStack pose, SubmitNodeCollector out, net.minecraft.client.renderer.state.level.CameraRenderState camera) {
         super.submit(state, pose, state instanceof State s && s.bobber != null ? swapped(out, RenderTypes.entityCutout(s.bobber)) : out, camera);
     }
 
