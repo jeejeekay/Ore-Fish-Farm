@@ -62,7 +62,7 @@ public final class TackleCategory implements IRecipeCategory<RecipeText.TacklePa
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder b, RecipeText.TacklePage p, IFocusGroup focuses) {
-        b.addSlot(RecipeIngredientRole.CATALYST, 6, 6).setBackground(this.slot, -1, -1).addItemStacks(rods(p.bonus().liquid()));
+        b.addSlot(RecipeIngredientRole.CRAFTING_STATION, 6, 6).setBackground(this.slot, -1, -1).addItemStacks(rods(p.bonus().liquid()));
         b.addSlot(RecipeIngredientRole.INPUT, 26, 6).setBackground(this.slot, -1, -1).addItemStack(p.tackle());
         b.addSlot(RecipeIngredientRole.OUTPUT, 98, 6).setBackground(this.slot, -1, -1).addItemStack(new ItemStack(p.bonus().fish()));
     }

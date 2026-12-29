@@ -22,7 +22,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -64,7 +64,7 @@ public class OreFishFarmNeo {
                 e.enqueueWork(() -> IGoByJake.orefishfarm.compat.CreateHeat.registerBoilerHeater(Registry.FISH_TANK.get())));
 
         IEventBus bus = NeoForge.EVENT_BUS;
-        bus.addListener((AddReloadListenerEvent e) -> FishData.reloadListeners((id, listener) -> e.addListener(listener)));
+        bus.addListener((AddServerReloadListenersEvent e) -> FishData.reloadListeners(e::addListener));
         bus.addListener((OnDatapackSyncEvent e) -> Network.datapackSync(e.getPlayerList().getServer(), e.getPlayer()));
         bus.addListener((EntityJoinLevelEvent e) -> {
             if (IGoByJake.orefishfarm.fishing.LiveCatch.replaceItem(e.getEntity())) {

@@ -68,10 +68,6 @@ public class OreFishJei implements IModPlugin {
                 return IGoByJake.orefishfarm.FishBucketItem.species(stack);
             }
 
-            @Override
-            public String getLegacyStringSubtypeInfo(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext ctx) {
-                return speciesId(stack);
-            }
         });
     }
 

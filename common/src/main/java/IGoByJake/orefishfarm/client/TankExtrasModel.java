@@ -85,7 +85,7 @@ public final class TankExtrasModel {
     // ------------------------------------------------------------------ baking
 
     private static TextureAtlasSprite sprite(String id) {
-        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ResourceLocation.parse(id));
+        return Minecraft.getInstance().getTextureAtlas(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS).apply(ResourceLocation.parse(id));
     }
 
     @SuppressWarnings("unchecked")
