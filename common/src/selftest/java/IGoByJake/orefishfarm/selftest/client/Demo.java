@@ -331,6 +331,13 @@ public final class Demo {
     }
 
     private static void finish(Minecraft mc) {
+        if (mc.player != null) { // resting on a rod: nothing for a third of a second, then its bubble; another rod starts over
+            var a = mc.player.inventoryMenu.getSlot(44);
+            var b = mc.player.inventoryMenu.getSlot(43);
+            boolean ok = IGoByJake.orefishfarm.client.TackleBubble.lingered(a, false, 1000) == null && IGoByJake.orefishfarm.client.TackleBubble.lingered(a, false, 1300) == null && IGoByJake.orefishfarm.client.TackleBubble.lingered(a, false, 1340) == a
+                    && IGoByJake.orefishfarm.client.TackleBubble.lingered(b, false, 1350) == null && IGoByJake.orefishfarm.client.TackleBubble.lingered(b, true, 1351) == b;
+            LINES.add((ok ? "PASS " : "FAIL ") + "the tackle popup waits a third of a second");
+        }
         LINES.add(LINES.stream().anyMatch(s -> s.startsWith("FAIL")) ? "RESULT FAIL" : "RESULT PASS");
         try {
             Files.write(Path.of("demo.txt"), LINES);
