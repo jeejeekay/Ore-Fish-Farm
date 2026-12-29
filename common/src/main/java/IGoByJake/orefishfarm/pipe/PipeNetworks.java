@@ -30,6 +30,9 @@ import java.util.Map;
  * <p>Each tick: one pass over the networks comparing a number ({@link PipeNet#wake}); only due ones do anything.
  */
 public final class PipeNetworks extends SavedData {
+    /** How often fish in pipes add up the time they have lived there (see FishGenes.grow). */
+    private static final int GROW_TICKS = 1200;
+
     private static final String NAME = "orefishfarm_pipes";
 
     private final Int2ObjectOpenHashMap<PipeNet> nets = new Int2ObjectOpenHashMap<>();
@@ -75,6 +78,7 @@ public final class PipeNetworks extends SavedData {
         if (n.nets.isEmpty()) return;
         long now = sl.getGameTime();
         for (PipeNet net : n.nets.values()) if (net.wake <= now) net.update(sl, now);
+        if (now % GROW_TICKS == 13) for (PipeNet net : n.nets.values()) if (net.growFish(sl, GROW_TICKS)) n.setDirty();
     }
 
     // ================================================================== rebuilding
