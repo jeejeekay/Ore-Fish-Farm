@@ -143,19 +143,6 @@ public final class FishRender {
     }
 
     /** The tail's joint is its front edge (largest x). */
-    private static float maxX(BakedModel model) {
-        float[] max = {0};
-        RandomSource r = RandomSource.create(0);
-        Consumer<BakedQuad> scan = q -> {
-            int[] v = q.getVertices();
-            int stride = v.length / 4;
-            for (int i = 0; i < 4; i++) max[0] = Math.max(max[0], Float.intBitsToFloat(v[i * stride]));
-        };
-        model.getQuads(null, null, r).forEach(scan);
-        for (Direction d : Direction.values()) model.getQuads(null, d, r).forEach(scan);
-        return max[0];
-    }
-
     /** Widens {@code y} (min, max) to the model's lowest and highest points. */
     private static void yRange(BakedModel model, float[] y) {
         RandomSource r = RandomSource.create(0);

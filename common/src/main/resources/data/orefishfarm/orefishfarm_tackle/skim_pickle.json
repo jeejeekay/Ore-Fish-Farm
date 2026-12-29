@@ -1,10 +1,4 @@
 {
   "item": "orefishfarm:skim_pickle",
-  "bonuses": [
-    {
-      "fish": "orefishfarm:lazulionfish",
-      "chance": 0.06,
-      "liquid": "water"
-    }
-  ]
+  "bonuses": []
 }

@@ -28,7 +28,7 @@ public final class Network {
 
     /** After a reload, or when a player joins (player given): sends the fish and tackle data to that player, or to everyone. */
     public static void datapackSync(MinecraftServer server, @Nullable ServerPlayer player) {
-        FishData.Synced msg = new FishData.Synced(java.util.Map.of(), java.util.List.of(), java.util.Map.of(), java.util.Map.of(), java.util.Map.of(), java.util.Map.of()); // contents are written from FishData directly
+        FishData.Synced msg = new FishData.Synced(java.util.Map.of(), java.util.List.of(), java.util.Map.of(), java.util.Map.of(), java.util.Map.of(), java.util.Map.of(), java.util.Map.of()); // contents are written from FishData directly
         var tackle = new IGoByJake.orefishfarm.tackle.Tackle.Synced(java.util.Map.of()); // written from Tackle directly
         Platform p = Platform.get();
         if (player != null) {

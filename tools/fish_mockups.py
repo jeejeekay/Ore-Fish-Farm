@@ -9,7 +9,7 @@ def nz(p, a=.14, b=.06): return (n1(*p, sc=1.4) - .5) * a + (n2(*p, sc=.5) - .5)
 def fleck(p, sc=2.4, th=.76, seed=0): return n3(p[0] * sc + seed, p[1] * sc, p[2] * sc, sc=.8) > th
 
 
-LIGHT_EYE = {'calorcanth': (232, 190, 110), 'red_lampfish': (240, 200, 170), 'red_lampfish_a': (240, 200, 170), 'anglowfish': (232, 190, 110)}
+LIGHT_EYE = {'stonefish': (26, 22, 22), 'calorcanth': (232, 190, 110), 'red_lampfish': (240, 200, 170), 'red_lampfish_a': (240, 200, 170), 'anglowfish': (232, 190, 110)}
 def paint(f, ramp, fin, eye, masks, extra=None, tones=(.2, .75), back=.14, belly=.95, rays=.2, ring=None, fintone=.6, dark=(20, 16, 26)):
     """The usual fish paint: dark back to pale belly, rayed fins cut out by masks {part: keep(p)}, one big eye, extras."""
     def go(p, n, part, s, t):
@@ -596,6 +596,43 @@ def angler(shape):
     return paint(f, DK, FN, eye, masks, ex, tones=(.3, .55), back=.22, belly=.8, dark=(12, 10, 16) if len(eye) < 4 else (232, 190, 110))
 
 
+# --- Stonefish, streamlined: smooth boxes, the cobble only in the paint
+STONE = hexes('#3c3a39', '#504e4b', '#64615d', '#797670', '#8e8a82', '#a29d93', '#b7b1a5', '#cbc5b7')
+STONEF = hexes('#5a4a40', '#7c5f4c', '#9c7354', '#b98a62')
+def bump(f, part, p, n):
+    """Painted lumps, 3 texels wide in staggered rows: lit along the top, shaded underneath. Some are left out, so it stays calm."""
+    c, r, W, H = cell(f, part, p, n); k = c // 4 if (r // 3) % 2 == 0 else (c + 2) // 4
+    c = c % 4 if (r // 3) % 2 == 0 else (c + 2) % 4
+    if (k * 7 + r // 3 * 5 + len(part) * 3 + (n[2] > 0) * 2) % 5 < 2: return 0
+    if c == 3: return -.07
+    return (.2 if c < 2 else .1, .03, -.17)[r % 3]
+
+
+def stonefish(shape):
+    f = Fish('stonefish', 7.6, 3.4); f.centre, f.scale = (7.4, 7.0, 8), 21
+    if shape == 'plain':      # today's outline without the lumps, cubes and stuck-on eyes
+        f.box('head', 9.8, 13.4, 4.8, 8.0, 2.3, 'front'); f.box('jaw', 13.4, 14.4, 5.2, 7.4, 1.6, 'front')
+        f.box('body', 5.2, 9.8, 4.8, 8.8, 2.0, 'body'); f.box('rear', 3.0, 5.2, 5.4, 7.8, 1.2, 'body')
+        f.fin('tail', .6, 3.0, 4.6, 8.6, 'tail'); f.fin('dorsal', 4.8, 9.8, 8.4, 10.0, 'body'); f.wings('pectoral', 7.2, 10.2, 5.6, 2.0, 4.6, 'body', -22.5)
+        masks = {'tail': disc(3.0, 6.6, 2.3), 'dorsal': lambda p: p[1] < 9.0 + .9 * (int(p[0] * 2) % 3 != 0) - max(0, 6 - p[0]) * .6, 'pectoral': wing(8.7, 2.5, 2.0)}; eye, mr = ('head', 1, 1, 1), 1
+    elif shape == 'wedge':    # low and wide at the front, sloping in one line to a narrow tail
+        f.box('head', 9.4, 13.6, 4.6, 7.8, 2.9, 'front'); f.box('jaw', 13.6, 14.4, 4.9, 7.2, 2.1, 'front')
+        f.box('body', 6.2, 9.4, 4.6, 8.4, 2.3, 'body'); f.box('rear', 3.8, 6.2, 4.9, 7.6, 1.5, 'body'); f.box('stalk', 2.6, 3.8, 5.2, 6.8, .8, 'body')
+        f.fin('tail', .4, 2.6, 4.4, 7.8, 'tail'); f.fin('dorsal', 3.6, 9.4, 7.4, 9.4, 'body'); f.wings('pectoral', 6.8, 10.0, 5.2, 2.3, 5.0, 'body', 0)
+        masks = {'tail': disc(2.8, 6.1, 2.3), 'dorsal': lambda p: p[1] < 7.2 + (p[0] - 3.4) * .33 + .5 * (int(p[0] * 2) % 2), 'pectoral': wing(8.6, 2.7, 2.3)}; eye, mr = ('head', 1, 1, 1), 1
+    else:                      # 'round': a chubby boulder of a fish, rounded by steps, tiny fins
+        f.box('head', 10.2, 13.0, 4.8, 8.6, 2.4, 'front'); f.box('jaw', 13.0, 14.0, 5.0, 7.6, 1.8, 'front')
+        f.box('body', 5.8, 10.2, 4.4, 9.6, 2.6, 'body'); f.box('rear', 4.2, 5.8, 5.2, 8.8, 1.8, 'body'); f.box('stalk', 2.8, 4.2, 5.8, 7.6, .9, 'body')
+        f.fin('tail', .6, 2.8, 4.8, 8.6, 'tail'); f.fin('dorsal', 5.4, 9.4, 9.4, 10.6, 'body'); f.wings('pectoral', 7.4, 9.8, 5.8, 2.6, 4.6, 'body', -22.5)
+        masks = {'tail': disc(2.8, 6.7, 2.2), 'dorsal': lambda p: p[1] < 9.8 + .7 * (int(p[0] * 2) % 2), 'pectoral': wing(8.6, 2.1, 2.6)}; eye, mr = ('head', 0, 2, 1), 2
+    def ex(p, n, part, h, z):
+        if part == 'jaw' and line(f, part, p, n, mr): return pick(STONE, 0)
+        if part in masks: return None
+        return pick(STONE, (.92 if n[1] < 0 else .5 if n[1] > 0 else .42 + .3 * (1 - h)) + (0 if n[1] < 0 else bump(f, part, p, n)))
+    paint(f, STONE, STONEF, eye, masks, ex); f.name = 'stonefish'
+    return f
+
+
 SETS = {
     'glowstone': [(glowfish, 'Glowfish', 'blowfish'), (anglowfish, 'Anglowfish', 'anglerfish, glowstone lure'), (glowfin, 'Glowfin Tuna', 'yellowfin tuna')],
     'lapis': [(lapistang, 'Lapistang', 'blue tang, pyrite-gold tail'), (lazulionfish, 'Lazulionfish', 'lionfish'), (betta, 'Betta Lazuli', 'betta')],
@@ -614,4 +651,5 @@ SETS = {
                    (lambda: anglowfish('belly'), 'Texture 5', 'blue-grey, glowing belly')],
     'snail_3': [(lambda k=k, x=x: snail_d3(k, x), f'Face {a}: {k.title()}', t if k == 'slime' else 'same model') for a, x, t in (('1', 'bead', 'thin stalks, dark beads, no mouth'), ('2', 'feelers', 'dark beads, two short feelers, small mouth'), ('3', 'knob', 'stalk ends in a knob, one dark pixel'), ('4', 'lid', 'skin-coloured eyes, half closed')) for k in ('slime', 'debris')],
     'anglowfish_2': [(lambda x=x: angler(x), f'Model {i}', t) for i, (x, t) in enumerate((('first', 'the first shape, dark skin, no cracks'), ('ball', 'footballfish: round, small lamp'), ('gape', 'black seadevil: open mouth, long teeth'), ('frog', 'monkfish: wide and flat, underbite')), 1)],
+    'stonefish': [(lambda x=x: stonefish(x), f'Stonefish {a}', t) for a, x, t in (('A', 'plain', 'the same outline, smooth'), ('B', 'wedge', 'low, wide head, one sloping line to the tail'), ('C', 'round', 'round like a boulder, small fins'))],
 }
