@@ -142,7 +142,6 @@ public final class FishRender {
         });
     }
 
-    /** The tail's joint is its front edge (largest x). */
     /** Widens {@code y} (min, max) to the model's lowest and highest points. */
     private static void yRange(BakedModel model, float[] y) {
         RandomSource r = RandomSource.create(0);
@@ -188,6 +187,7 @@ public final class FishRender {
         return Math.max(0.1F, hi - lo);
     }
 
+    /** The tail's joint is its front edge (largest x). */
     private static float maxX(BakedModel model) {
         float[] max = {0};
         RandomSource r = RandomSource.create(0);

@@ -117,6 +117,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         ScreenEvents.AFTER_INIT.register((mc, screen, width, height) -> {
             ScreenEvents.afterRender(screen).register((s, graphics, mx, my, delta) -> TackleBubble.render(s, graphics, mx, my));
             ScreenMouseEvents.allowMouseClick(screen).register((s, mx, my, button) -> !TackleBubble.click(s, mx, my));
+            ScreenMouseEvents.allowMouseScroll(screen).register((s, mx, my, across, delta) -> !TackleBubble.scroll(s, mx, my, delta));
             ScreenMouseEvents.allowMouseRelease(screen).register((s, mx, my, button) -> !TackleBubble.release(s, mx, my));
         });
     }

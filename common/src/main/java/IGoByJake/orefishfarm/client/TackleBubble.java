@@ -28,6 +28,7 @@ import java.util.List;
  *   <li>Empty cursor over a rod: the bubble shows the piece on it, its uses left and what it catches. Click the
  *       piece to take it off.</li>
  * </ul>
+ * More than three fish turn into pages: the mouse wheel over the bubble, or the arrows beside the fish, turn them.
  * The bubble pops in (fades in while rising a few pixels), stays while the mouse is over the rod, the bubble or the
  * gap between, and otherwise fades out quickly while sinking back. The server does the swap ({@link TackleEvents#clipOn}); in the creative inventory, which keeps
  * its cursor on the client, it is done here and sent as creative slot changes.
@@ -41,6 +42,9 @@ public final class TackleBubble {
     private static int bx, by, bw, bh, sx, sy;
     private static boolean below;
     private static boolean ownTooltip;
+    /** Fish shown at once, the page shown, and how many pages there are. */
+    private static final int PER_PAGE = 3, ARROW = 10;
+    private static int page, pages = 1;
 
     private TackleBubble() {}
 
@@ -116,9 +120,11 @@ public final class TackleBubble {
     private static void layout(AbstractContainerScreen<?> s, Slot slot, ItemStack carried) {
         Font font = Minecraft.getInstance().font;
         ItemStack on = Tackle.get(slot.getItem());
-        int icons = catches(carried, on).size();
-        int tw = Math.max(Math.max(font.width(title(carried, on)) + 2 * PAD, icons * 18 + 2 * PAD), 44);
-        int th = PAD + 10 + 18 + (icons > 0 ? 4 + 18 : 0) + PAD;
+        int all = catches(carried, on).size(), icons = Math.min(PER_PAGE, all);
+        pages = Math.max(1, (all + PER_PAGE - 1) / PER_PAGE);
+        if (page >= pages) page = 0;
+        int tw = Math.max(Math.max(font.width(title(carried, on)) + 2 * PAD, icons * 18 + (pages > 1 ? 2 * ARROW : 0) + 2 * PAD), 44);
+        int th = PAD + 10 + 18 + (icons > 0 ? 4 + 18 : 0) + (pages > 1 ? 5 : 0) + PAD;
         long now = net.minecraft.Util.getMillis();
         if (snapSize) {
             curW = tw;
@@ -141,6 +147,36 @@ public final class TackleBubble {
         by = below ? ry + 16 + 6 : ry - bh - 6;
         sx = bx + bw / 2 - 9;
         sy = by + PAD + 10;
+    }
+
+    /** -1 or 1 with the mouse on the left or right page arrow, else 0. */
+    private static int arrowAt(double mx, double my) {
+        if (pages <= 1 || !settled) return 0;
+        int half = PER_PAGE * 9, c = bx + bw / 2, y = sy + 22;
+        return over(mx, my, c - half - ARROW, y, ARROW, 18) ? -1 : over(mx, my, c + half, y, ARROW, 18) ? 1 : 0;
+    }
+
+    private static void turn(int by) {
+        page = Math.floorMod(page + by, pages);
+        Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.4F, 0.12F));
+    }
+
+    /** The mouse wheel on a screen; true when the bubble takes it (over the bubble it turns the page). */
+    public static boolean scroll(net.minecraft.client.gui.screens.Screen scr, double mx, double my, double delta) {
+        if (target == null || fadeStart >= 0 || scr != screen || !over(mx, my, bx, by, bw, bh)) return false;
+        if (pages > 1 && delta != 0) turn(delta > 0 ? -1 : 1);
+        return true;
+    }
+
+    /** The arrows either side of the fish, and a dot per page under them. */
+    private static void pageMarks(GuiGraphics g, double mx, double my) {
+        int half = PER_PAGE * 9, c = bx + bw / 2, y = sy + 22 + 9, on = fadeStart < 0 ? arrowAt(mx, my) : 0;
+        for (int i = 0; i < 4; i++) {
+            g.fill(c - half - 7 + i, y - i, c - half - 6 + i, y + i + 1, on < 0 ? 0xFFFFFFFF : 0xFF404040);
+            g.fill(c + half + 6 - i, y - i, c + half + 7 - i, y + i + 1, on > 0 ? 0xFFFFFFFF : 0xFF404040);
+        }
+        int x = c - (pages * 5 - 2) / 2;
+        for (int i = 0; i < pages; i++) g.fill(x + i * 5, y + 11, x + i * 5 + 3, y + 14, i == page ? 0xFF404040 : 0xFF999999);
     }
 
     /** {@code rgb} with the bubble's current opacity. */
@@ -200,6 +236,7 @@ public final class TackleBubble {
         if (want != null) {
             if (target == null || screen != s || want != target) {
                 if (target == null || screen != s) showStart = now;
+                page = 0;
                 snapSize = true; // a new rod: its bubble opens at its own size
             }
             else if (fadeStart >= 0) {
@@ -231,7 +268,7 @@ public final class TackleBubble {
         com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
         Font font = Minecraft.getInstance().font;
         ItemStack on = Tackle.get(target.getItem());
-        List<Tackle.Bonus> fish = catches(carried, on);
+        List<Tackle.Bonus> every = catches(carried, on), fish = every.subList(Math.min(every.size(), page * PER_PAGE), Math.min(every.size(), (page + 1) * PER_PAGE));
         g.pose().pushPose();
         // pops in rising RISE px into place, sinks RISE px as it fades out. z 360: slot item counts sit at
         // 100 (slot) + 200 (decorations) + a hair for the text, so 300 would tie with them.
@@ -258,7 +295,9 @@ public final class TackleBubble {
                 g.fill(sx + 16, sy + 2, sx + 17, sy + 16, c);
             }
             if (hoverSlot) g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x80FFFFFF);
-            int ix = bx + bw / 2 - fish.size() * 9, iy = sy + 18 + 4;
+            // a short last page starts from the left, so fish don't shift about between pages
+            int ix = bx + bw / 2 - (pages > 1 ? PER_PAGE : fish.size()) * 9, iy = sy + 18 + 4;
+            if (settled && pages > 1) pageMarks(g, mx, my);
             Tackle.Bonus hovered = null;
             for (int i = 0; settled && i < fish.size(); i++) {
                 g.renderItem(new ItemStack(fish.get(i).fish()), ix + i * 18 + 1, iy + 1);
@@ -317,6 +356,8 @@ public final class TackleBubble {
     public static boolean click(net.minecraft.client.gui.screens.Screen scr, double mx, double my) {
         if (target == null || fadeStart >= 0 || !(scr instanceof AbstractContainerScreen<?> s) || s != screen) return false;
         if (!over(mx, my, bx, by, bw, bh)) return false;
+        int arrow = arrowAt(mx, my);
+        if (arrow != 0) turn(arrow);
         // the bubble swallows its own clicks, so nothing under it is picked up
         if (!over(mx, my, sx, sy, 18, 18)) return true;
         ItemStack carried = s.getMenu().getCarried();

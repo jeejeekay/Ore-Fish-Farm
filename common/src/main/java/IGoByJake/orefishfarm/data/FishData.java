@@ -636,7 +636,7 @@ public final class FishData {
     }
 
     @Nullable
-    private static Fish byItem(Item item) {
+    public static Fish byItem(Item item) {
         Fish f = fish.get(item);
         if (f != null) return f;
         if (new ItemStack(item).is(TANK_FISH)) return new Fish(item, ItemStack.EMPTY, 0, Config.DEFAULT_BREED_TIME.get().floatValue(), 0, WATER, vanillaBucket(item), 0);
