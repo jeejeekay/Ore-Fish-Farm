@@ -21,7 +21,7 @@ public final class StackData {
     @SuppressWarnings("deprecation") // getUnsafe: no copy, as this is read every tick
     public static CompoundTag get(ItemStack stack) {
         CustomData d = stack.get(DataComponents.CUSTOM_DATA);
-        return d == null || d.isEmpty() ? null : d.getUnsafe();
+        return d == null || d.isEmpty() ? null : d.copyTag();
     }
 
     /** Changes the stack's data (the component goes away when nothing is left in it). */

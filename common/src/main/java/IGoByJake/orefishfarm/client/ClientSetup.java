@@ -39,7 +39,7 @@ public final class ClientSetup {
     public interface Renderers {
         <E extends Entity> void entity(EntityType<? extends E> type, EntityRendererProvider<E> provider);
 
-        <B extends BlockEntity> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B> provider);
+        <B extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B, S> provider);
     }
 
     public static void renderers(Renderers r) {

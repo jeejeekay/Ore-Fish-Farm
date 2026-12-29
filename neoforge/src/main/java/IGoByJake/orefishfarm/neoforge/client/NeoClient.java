@@ -44,7 +44,7 @@ public final class NeoClient {
             }
 
             @Override
-            public <B extends BlockEntity> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B> provider) {
+            public <B extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B, S> provider) {
                 e.registerBlockEntityRenderer(type, provider);
             }
         }));

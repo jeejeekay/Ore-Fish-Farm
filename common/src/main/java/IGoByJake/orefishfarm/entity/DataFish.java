@@ -86,7 +86,7 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
             if (!this.level().isClientSide()) {
                 for (ItemStack s : shearOff(net.minecraft.sounds.SoundSource.PLAYERS)) drop(s);
                 this.gameEvent(net.minecraft.world.level.gameevent.GameEvent.SHEAR, player);
-                held.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+                held.hurtAndBreak(1, player, hand.asEquipmentSlot());
                 return net.minecraft.world.InteractionResult.SUCCESS;
             }
             return net.minecraft.world.InteractionResult.CONSUME;
