@@ -65,6 +65,7 @@ public class OreFishFarmNeo {
 
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener((AddServerReloadListenersEvent e) -> FishData.reloadListeners(e::addListener));
+        bus.addListener((net.neoforged.neoforge.event.DefaultDataComponentsBoundEvent e) -> IGoByJake.orefishfarm.data.JsonReload.ready());
         bus.addListener((OnDatapackSyncEvent e) -> Network.datapackSync(e.getPlayerList().getServer(), e.getPlayer()));
         bus.addListener((EntityJoinLevelEvent e) -> {
             if (IGoByJake.orefishfarm.fishing.LiveCatch.replaceItem(e.getEntity())) {
