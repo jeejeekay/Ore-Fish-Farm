@@ -38,13 +38,13 @@ public record LayeredItemModel(List<Baked> cutout, List<Baked> translucent, int 
     }
 
     /** One model's quads and how it is held and lit. */
-    record Baked(List<BakedQuad> quads, ModelRenderProperties look, Supplier<Vector3fc[]> extents) {
+    record Baked(net.minecraft.client.resources.model.geometry.ItemQuads quads, ModelRenderProperties look, Supplier<Vector3fc[]> extents) {
         static Baked of(ModelBaker baker, Identifier id) {
             ResolvedModel m = baker.getModel(id);
             var textures = m.getTopTextureSlots();
             List<BakedQuad> quads = m.bakeTopGeometry(textures, baker, BlockModelRotation.IDENTITY).getAll();
             Vector3fc[] extents = corners(quads);
-            return new Baked(quads, ModelRenderProperties.fromResolvedModel(baker, m, textures), () -> extents);
+            return new Baked(net.minecraft.client.resources.model.geometry.ItemQuads.split(quads), ModelRenderProperties.fromResolvedModel(baker, m, textures), () -> extents);
         }
     }
 
@@ -60,7 +60,7 @@ public record LayeredItemModel(List<Baked> cutout, List<Baked> translucent, int 
         layer.tintLayers().add(0xFF000000 | this.tint);
         model.look.applyToLayer(layer, ctx);
         layer.setExtents(model.extents);
-        layer.prepareQuadList().addAll(model.quads);
+        layer.setQuads(model.quads);
     }
 
     public record Unbaked(List<Identifier> cutout, List<Identifier> translucent, int tint) implements ItemModel.Unbaked {

@@ -400,7 +400,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent click, boolean twice) {
         double mx = click.x(), my = click.y();
         int button = click.button();
-        if (button == 0 && in((int) mx - this.leftPos, (int) my - this.topPos, SX, sy(), 14, sh()) && this.menu.maxRow() > 0) {
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && in((int) mx - this.leftPos, (int) my - this.topPos, SX, sy(), 14, sh()) && this.menu.maxRow() > 0) {
             this.dragging = true;
             dragTo(my);
             return true;

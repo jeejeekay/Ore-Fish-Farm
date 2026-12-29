@@ -14,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -289,7 +288,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             int i = (my - cy) / CMD_ROW + this.cmdScroll;
             if (i >= 0 && i < this.menu.commands.size()) {
                 int rx = mx - cx, ry = cy + (i - this.cmdScroll) * CMD_ROW;
-                int step = button == GLFW.GLFW_MOUSE_BUTTON_RIGHT ? -1 : 1;
+                int step = button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT ? -1 : 1;
                 if (rx < 20) PipePackets.edit(this.menu.containerId, PipePackets.FILTER, i, 0, "", this.menu.getCarried().copyWithCount(Math.min(1, this.menu.getCarried().getCount())));
                 else if (rx >= 24 && rx < 44) send(PipePackets.FROM, i, step);
                 else if (rx >= 56 && rx < 76) send(PipePackets.TO, i, step);
@@ -327,11 +326,11 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     public boolean keyPressed(net.minecraft.client.input.KeyEvent press) {
         int key = press.key();
         if (this.edit.isVisible() && this.edit.isFocused()) {
-            if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
+            if (key == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN || key == com.mojang.blaze3d.platform.InputConstants.KEY_NUMPADENTER) {
                 commitEdit();
                 return true;
             }
-            if (key == GLFW.GLFW_KEY_ESCAPE) {
+            if (key == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) {
                 stopEdit();
                 return true;
             }

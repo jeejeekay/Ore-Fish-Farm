@@ -52,13 +52,6 @@ public class TankBlock extends BaseEntityBlock {
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
 
-    public static final com.mojang.serialization.MapCodec<TankBlock> CODEC = simpleCodec(TankBlock::new);
-
-    @Override
-    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
-
     public TankBlock(Properties props) {
         super(props);
         registerDefaultState(this.stateDefinition.any().setValue(ROLE, TankRole.FISH).setValue(LOOK, TankLook.WATER)
