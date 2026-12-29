@@ -35,4 +35,14 @@ public final class StackData {
         CompoundTag own = get(bucket);
         return own == null ? t : t.merge(own.copy());
     }
+
+    /** A stack (not an empty one) as saved data. */
+    public static CompoundTag save(ItemStack stack, net.minecraft.core.HolderLookup.Provider regs) {
+        return (CompoundTag) ItemStack.CODEC.encodeStart(regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), stack).getOrThrow();
+    }
+
+    /** A stack from {@link #save}'s data; empty if there is none or its item is gone. */
+    public static ItemStack load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
+        return tag.isEmpty() ? ItemStack.EMPTY : ItemStack.CODEC.parse(regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), tag).result().orElse(ItemStack.EMPTY);
+    }
 }

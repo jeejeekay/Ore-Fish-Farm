@@ -948,7 +948,7 @@ public final class PipeNet {
         ListTag cmds = new ListTag();
         for (Command c : this.commands) {
             CompoundTag x = new CompoundTag();
-            if (!c.filter.isEmpty()) x.put("Filter", c.filter.save(regs));
+            if (!c.filter.isEmpty()) x.put("Filter", IGoByJake.orefishfarm.data.StackData.save(c.filter, regs));
             x.putInt("From", c.from);
             x.putInt("To", c.to);
             x.putInt("Keep", c.keep);
@@ -962,14 +962,14 @@ public final class PipeNet {
             if (f == null) continue;
             CompoundTag x = new CompoundTag();
             x.putInt("Slot", i);
-            x.put("Bucket", f.bucket.save(regs));
+            x.put("Bucket", IGoByJake.orefishfarm.data.StackData.save(f.bucket, regs));
             x.putLong("Uid", f.uid);
             x.putByte("State", f.state);
             x.putLong("From", f.from);
             x.putLong("At", f.at);
             x.putLong("LegStart", f.legStart);
             x.putLong("LegEnd", f.legEnd);
-            if (!f.cargo.isEmpty()) x.put("Cargo", f.cargo.save(regs));
+            if (!f.cargo.isEmpty()) x.put("Cargo", IGoByJake.orefishfarm.data.StackData.save(f.cargo, regs));
             x.putInt("Amount", f.amount);
             x.putInt("Src", f.src);
             x.putInt("Dst", f.dst);
@@ -999,7 +999,7 @@ public final class PipeNet {
         for (Tag tag : t.getListOrEmpty("Commands")) {
             CompoundTag x = (CompoundTag) tag;
             Command c = new Command();
-            c.filter = x.contains("Filter") ? ItemStack.parseOptional(regs, x.getCompoundOrEmpty("Filter")) : ItemStack.EMPTY;
+            c.filter = x.contains("Filter") ? IGoByJake.orefishfarm.data.StackData.load(x.getCompoundOrEmpty("Filter"), regs) : ItemStack.EMPTY;
             c.from = x.getIntOr("From", 0);
             c.to = x.getIntOr("To", 0);
             c.keep = x.getIntOr("Keep", 0);
@@ -1011,7 +1011,7 @@ public final class PipeNet {
             int slot = x.getIntOr("Slot", 0);
             if (slot < 0 || slot >= MAX_FISH) continue;
             HaulFish f = new HaulFish();
-            f.bucket = ItemStack.parseOptional(regs, x.getCompoundOrEmpty("Bucket"));
+            f.bucket = IGoByJake.orefishfarm.data.StackData.load(x.getCompoundOrEmpty("Bucket"), regs);
             if (f.bucket.isEmpty()) continue;
             f.uid = x.getLongOr("Uid", 0L);
             f.state = x.getByteOr("State", (byte) 0);
@@ -1019,7 +1019,7 @@ public final class PipeNet {
             f.at = x.getLongOr("At", 0L);
             f.legStart = x.getLongOr("LegStart", 0L);
             f.legEnd = x.getLongOr("LegEnd", 0L);
-            f.cargo = x.contains("Cargo") ? ItemStack.parseOptional(regs, x.getCompoundOrEmpty("Cargo")) : ItemStack.EMPTY;
+            f.cargo = x.contains("Cargo") ? IGoByJake.orefishfarm.data.StackData.load(x.getCompoundOrEmpty("Cargo"), regs) : ItemStack.EMPTY;
             f.amount = x.getIntOr("Amount", 0);
             f.src = x.getIntOr("Src", 0);
             f.dst = x.getIntOr("Dst", 0);

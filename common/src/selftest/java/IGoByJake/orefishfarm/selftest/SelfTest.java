@@ -220,7 +220,7 @@ public final class SelfTest {
         ItemStack rod = new ItemStack(Items.FISHING_ROD), piece = new ItemStack(Registry.SQUID_SPINNER.get());
         piece.setDamageValue(5);
         IGoByJake.orefishfarm.tackle.Tackle.set(rod, piece);
-        ItemStack rodAgain = ItemStack.parseOptional(server.registryAccess(), (net.minecraft.nbt.CompoundTag) rod.save(server.registryAccess()));
+        ItemStack rodAgain = IGoByJake.orefishfarm.data.StackData.load(IGoByJake.orefishfarm.data.StackData.save(rod, server.registryAccess()), server.registryAccess());
         ItemStack back = IGoByJake.orefishfarm.tackle.Tackle.get(rodAgain);
         check("tackle stays on the rod through a save", back.is(Registry.SQUID_SPINNER.get()) && back.getDamageValue() == 5, String.valueOf(back));
         IGoByJake.orefishfarm.tackle.Tackle.set(rodAgain, ItemStack.EMPTY);

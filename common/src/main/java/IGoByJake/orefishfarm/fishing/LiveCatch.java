@@ -61,7 +61,7 @@ public final class LiveCatch {
 
     public static boolean marked(ItemStack stack) {
         CompoundTag t = IGoByJake.orefishfarm.data.StackData.get(stack);
-        return t != null && t.getBoolean(TAG);
+        return t != null && t.getBooleanOr(TAG, false);
     }
 
     /** Takes the mark and the stats off: a catch that stays an item is dead, an ordinary fish item. */

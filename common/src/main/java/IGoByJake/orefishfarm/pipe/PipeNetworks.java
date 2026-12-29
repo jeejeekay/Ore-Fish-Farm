@@ -43,7 +43,7 @@ public final class PipeNetworks extends SavedData {
     private ServerLevel level;
 
     private static final net.minecraft.world.level.saveddata.SavedDataType<PipeNetworks> TYPE = new net.minecraft.world.level.saveddata.SavedDataType<>(NAME, ctx -> new PipeNetworks(),
-            ctx -> CompoundTag.CODEC.xmap(tag -> load(tag, ctx.levelOrThrow().registryAccess()), n -> n.save(new CompoundTag(), ctx.levelOrThrow().registryAccess())));
+            ctx -> CompoundTag.CODEC.xmap(tag -> load(tag, ctx.levelOrThrow().registryAccess()), n -> n.save(new CompoundTag(), ctx.levelOrThrow().registryAccess())), null);
 
     private PipeNetworks() {
         this.index.defaultReturnValue(0);

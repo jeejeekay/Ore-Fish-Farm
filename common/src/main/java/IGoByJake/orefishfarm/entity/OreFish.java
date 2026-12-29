@@ -105,9 +105,9 @@ public class OreFish extends AbstractFish {
 
     /** Its own liquid (lava) is as good as water to it: no drowning in it. */
     @Override
-    protected void handleAirSupply(int air) {
+    protected void handleAirSupply(net.minecraft.server.level.ServerLevel level, int air) {
         if (isAlive() && (crawls() || inHomeLiquid())) setAirSupply(getMaxAirSupply());
-        else super.handleAirSupply(air);
+        else super.handleAirSupply(level, air);
     }
 
     /** Swims through its own liquid the way a fish swims through water (vanilla's fish travel, minus the slow sinking). */

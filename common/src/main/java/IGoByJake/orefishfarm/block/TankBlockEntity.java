@@ -861,7 +861,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         tag.putInt("Burn", this.burn);
         tag.putInt("BurnTotal", this.burnTotal);
         tag.putInt("Bite", this.bite);
-        if (!this.burnItem.isEmpty()) tag.put("BurnItem", this.burnItem.save(regs));
+        if (!this.burnItem.isEmpty()) tag.put("BurnItem", IGoByJake.orefishfarm.data.StackData.save(this.burnItem, regs));
         tag.putInt("Energy", this.energy);
     }
 
@@ -910,7 +910,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         this.burn = tag.getIntOr("Burn", 0);
         this.burnTotal = tag.getIntOr("BurnTotal", 0);
         this.bite = tag.getIntOr("Bite", 0);
-        this.burnItem = tag.contains("BurnItem") ? ItemStack.parseOptional(regs, tag.getCompoundOrEmpty("BurnItem")) : ItemStack.EMPTY;
+        this.burnItem = tag.contains("BurnItem") ? IGoByJake.orefishfarm.data.StackData.load(tag.getCompoundOrEmpty("BurnItem"), regs) : ItemStack.EMPTY;
         this.energy = tag.getIntOr("Energy", 0);
         this.extras = tag.getIntOr("Shape", 0); // "Extras" (before 2.25) meant something else: worked out again
         this.coil = tag.getBooleanOr("Coil", false);

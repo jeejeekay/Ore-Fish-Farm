@@ -87,7 +87,8 @@ public class ItemStackHandler implements IItemHandlerModifiable {
             if (this.stacks.get(i).isEmpty()) continue;
             CompoundTag t = new CompoundTag();
             t.putInt("Slot", i);
-            items.add(this.stacks.get(i).save(regs, t)); // the slot number and the stack, in a new tag
+            t.merge(IGoByJake.orefishfarm.data.StackData.save(this.stacks.get(i), regs));
+            items.add(t); // the slot number and the stack, in a new tag
         }
         CompoundTag nbt = new CompoundTag();
         nbt.put("Items", items);
@@ -101,7 +102,7 @@ public class ItemStackHandler implements IItemHandlerModifiable {
         for (int i = 0; i < items.size(); i++) {
             CompoundTag t = items.getCompoundOrEmpty(i);
             int slot = t.getIntOr("Slot", 0);
-            if (slot >= 0 && slot < this.stacks.size()) this.stacks.set(slot, ItemStack.parseOptional(regs, t));
+            if (slot >= 0 && slot < this.stacks.size()) this.stacks.set(slot, IGoByJake.orefishfarm.data.StackData.load(t, regs));
         }
         onLoad();
     }
