@@ -2,6 +2,7 @@ package IGoByJake.orefishfarm.pipe;
 
 import IGoByJake.orefishfarm.data.FishData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Prediction;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -252,7 +253,7 @@ public class PipeTankBlock extends Block {
                 ItemStack empty = new ItemStack(FishData.habitat(FishData.bucketHabitat(held)).empty());
                 held.shrink(1);
                 if (held.isEmpty()) player.setItemInHand(hand, empty);
-                else if (!player.getInventory().add(empty)) player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                else if (!player.getInventory().add(empty)) player.drop(empty, false, Prediction.SERVER_ONLY);
             }
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;

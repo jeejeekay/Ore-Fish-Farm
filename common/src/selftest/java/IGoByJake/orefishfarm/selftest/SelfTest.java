@@ -113,6 +113,17 @@ public final class SelfTest {
             check("pipes of a world from an older Minecraft are read", false, e.toString());
         }
 
+        // drop tables (their format changed in 26.3)
+        for (var b : List.of(Registry.FISH_TANK.get(), Registry.PIPE_TANK.get())) {
+            var drops = net.minecraft.world.level.block.Block.getDrops(b.defaultBlockState(), level, net.minecraft.core.BlockPos.ZERO, null);
+            check("breaking " + BuiltInRegistries.BLOCK.getKey(b).getPath() + " drops it", drops.size() == 1 && drops.get(0).is(b.asItem()), drops.toString());
+        }
+        var voids = server.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, OreFishFarm.id("gameplay/void_fishing/minecraft/the_end")));
+        int most = 0;
+        for (int i = 0; i < 300; i++)
+            for (var got : voids.getRandomItems(new net.minecraft.world.level.storage.loot.LootParams.Builder(level).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.EMPTY))) most = Math.max(most, got.getCount());
+        check("void fishing in the End gives up to several of an item", most > 1, "most " + most);
+
         // recipes, including the loader-specific keys (conditions, the partial-NBT ingredient, c:/forge: tags)
         for (String id : new String[]{"raw/ironpaima", "fish/glass_from_glass_eel_bucket", "squid_spinner", "iron_ingot_from_nuggets", "pipe_tank"}) {
             Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(recipe(id)).map(h -> h.value());

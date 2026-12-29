@@ -1,7 +1,7 @@
 {
   "type": "orefishfarm:add_fish",
   "condition": {
-    "condition": "neoforge:loot_table_id",
+    "type": "neoforge:loot_table_id",
     "loot_table_id": "minecraft:gameplay/fishing"
   },
   "fish": [
