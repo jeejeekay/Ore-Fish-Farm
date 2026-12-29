@@ -9,6 +9,7 @@ Minecraft 1.20.4, NeoForge (Fabric for 1.20.4 not made yet). Ore fish you keep i
 - **Pearl-eye** (`orefishfarm:pearl_eye`): a barreleye of the void, the first void fish. Caught over the void with the Chorus Float (6%), lives in void tanks and the Void Bucket, drops ender pearls in a tank.
 - **Void fishing**: a rod with void tackle (Chorus Float) fishes the open void in any dimension: cast off an edge, and once the bobber is 4 blocks below you with nothing at all below it, it hangs there and fishes. A cast that lands on something says so and reels in.
 - **Stats** (each 0-1, shown as bars once a fish is in a bucket): Yield (product chance), Hunger (how fast it eats; the tank eats at all its fish's combined rate), Charge (FE). 0.5 is normal; 0 = half, 1 = 1.5x. Babies take each stat from a parent, nudged a little.
+- **Growing up** (1.9.0): every 30 minutes in a tank or pipe (config `minutesPerLevel`, 0 = off) a fish gains 1 level in one random stat it uses that is below its potential. Fish that eat only grow while fed. The time is kept on the fish.
 - **Genes** (at most 3, just names): only breeding files and recipes read them. A baby starts with its species' genes, then gets the parents' in turn (A1, B1, A2, B2, A3, B3) at 50% each until it has 3.
 - **Power Tank**: one power fish (e.g. Cuprum Eel) + food -> Forge Energy every tick it eats, on every side.
 - Hoppers, pipes and funnels: fish and food go in, only the output comes out.
