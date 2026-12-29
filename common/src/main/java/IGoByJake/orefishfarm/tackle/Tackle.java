@@ -102,6 +102,14 @@ public final class Tackle {
     /** The server's tackle data, sent to clients so JEI can show it. */
     public record Synced(Map<Item, List<Bonus>> data) {}
 
+    /**
+     * The message for a joining player. It carries the real list: some loaders hand a message straight to the client in
+     * singleplayer, where an empty one wiped the list the server itself reads (NeoForge 1.20.4, up to 1.10.1).
+     */
+    public static Synced synced() {
+        return new Synced(bonuses);
+    }
+
     public static void write(net.minecraft.network.RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(bonuses.size());
         bonuses.forEach((item, list) -> {
