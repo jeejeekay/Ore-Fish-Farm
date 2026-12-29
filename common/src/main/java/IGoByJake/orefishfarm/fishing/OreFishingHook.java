@@ -63,6 +63,17 @@ public class OreFishingHook extends FishingHook {
     /** Alex's Caves' acid: any rod fishes it (see {@link FishingEvents#acidCasts}). Its fish and scraps come from tags, so the table is empty without that mod. */
     public static final ResourceLocation ACID_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/acid_fishing");
 
+    /** The details a fishing table is rolled with. NeoForge wants the angler too (from 1.20.2); vanilla's fishing tables refuse to be told. */
+    public static LootParams fishingParams(ServerLevel level, FishingHook hook, ItemStack rod, Player player, float luck) {
+        LootParams.Builder b = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, hook.position())
+                .withParameter(LootContextParams.TOOL, rod)
+                .withParameter(LootContextParams.THIS_ENTITY, hook)
+                .withLuck(luck);
+        if (LootContextParamSets.FISHING.isAllowed(LootContextParams.ATTACKING_ENTITY)) b.withParameter(LootContextParams.ATTACKING_ENTITY, player);
+        return b.create(LootContextParamSets.FISHING);
+    }
+
     /** Whether this is Alex's Caves' acid (still or flowing). */
     public static boolean isAcid(FluidState fluid) {
         if (fluid.isEmpty()) return false;
@@ -309,13 +320,7 @@ public class OreFishingHook extends FishingHook {
         byte mode = mode();
         if (this.nibble > 0 && (mode == LAVA || mode == VOID || mode == ACID)) {
             ServerLevel level = (ServerLevel) this.level();
-            LootParams params = new LootParams.Builder(level)
-                    .withParameter(LootContextParams.ORIGIN, this.position())
-                    .withParameter(LootContextParams.TOOL, rod)
-                    .withParameter(LootContextParams.THIS_ENTITY, this)
-                    .withParameter(LootContextParams.ATTACKING_ENTITY, player) // required for fishing tables from 1.20.2
-                    .withLuck(this.luck + player.getLuck())
-                    .create(LootContextParamSets.FISHING);
+            LootParams params = fishingParams(level, this, rod, player, this.luck + player.getLuck());
             ResourceLocation tableId = tableId(level, mode == LAVA ? LAVA_TABLE : mode == ACID ? ACID_TABLE : VOID_TABLE);
             LootTable table = table(level, tableId);
             List<ItemStack> loot = IGoByJake.orefishfarm.platform.Platform.get().afterFishingRoll(tableId, table.getRandomItems(params), params);

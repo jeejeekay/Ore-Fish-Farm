@@ -136,13 +136,7 @@ public final class SelfTest {
         angler.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.FISHING_ROD));
         FishingHook hook = new FishingHook(angler, level, 0, 0);
         var table = server.reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
-        LootParams params = new LootParams.Builder(level)
-                .withParameter(LootContextParams.ORIGIN, hook.position())
-                .withParameter(LootContextParams.TOOL, angler.getMainHandItem())
-                .withParameter(LootContextParams.THIS_ENTITY, hook)
-                .withParameter(LootContextParams.ATTACKING_ENTITY, angler)
-                .withLuck(0)
-                .create(LootContextParamSets.FISHING);
+        LootParams params = IGoByJake.orefishfarm.fishing.OreFishingHook.fishingParams(level, hook, angler.getMainHandItem(), angler, 0);
         int ours = 0, marked = 0;
         ItemStack caught = ItemStack.EMPTY;
         for (int i = 0; i < 3000; i++)
