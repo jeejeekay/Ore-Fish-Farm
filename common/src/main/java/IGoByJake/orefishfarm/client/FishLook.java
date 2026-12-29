@@ -36,6 +36,9 @@ public final class FishLook {
         return IGoByJake.orefishfarm.data.FishGenes.isNewborn(fish) ? NEWBORN_SIZE : 1F;
     }
 
+    /** Numbers for the mobs shown in tanks, buckets and pipes: below zero, where the world's own never are. */
+    private static int shownId = -1000;
+
     /** The mob in this bucket (or the mob a newborn, still a plain fish item, will be), posed and ready to draw; null if there is none. */
     @Nullable
     public static Entity mob(ItemStack bucket) {
@@ -50,6 +53,7 @@ public final class FishLook {
         if (type == null) return null;
         e = type.create(level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
         if (e == null) return null;
+        e.setId(--shownId); // it never joins the world, which is what gives a mob its number (since 26.2), and drawing one asks for it
         CompoundTag tag = IGoByJake.orefishfarm.data.StackData.bucketTag(bucket);
         if (e instanceof Bucketable b && !tag.isEmpty()) b.loadFromBucketTag(tag);
         // Pufferfish are shown fully puffed (their big model; the hitbox grows with it).
