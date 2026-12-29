@@ -36,6 +36,8 @@ import java.util.List;
  *   level = {@link #roll} of the parents' two levels added, at most that potential. A roll of a total t makes
  *   t + breedExtraRolls tries, each won at breedRollChance + breedRollChancePerLevel x t; the result is the
  *   number of wins, at most 10.</li>
+ *   <li><b>Growing up</b>: a fish living in a tank or pipe gains one level every {@code minutesPerLevel} (config, 30),
+ *   in one of its stats that is still below its potential, picked at random (see {@link #grow}).</li>
  *   <li><b>Genes</b>: up to {@value #MAX_GENES} names, plain data with no effect. Breeding entries and recipes can
  *   ask for them. A gene is any item tag in a {@code genes/} folder ({@code data/<ns>/tags/item/genes/<gene>.json}),
  *   listing the species born with it; the gene's id is {@code <ns>:<gene>}. Colour: an optional
@@ -360,6 +362,32 @@ public final class FishGenes {
             d.putBoolean("Newborn", true);
             d.putBoolean("Unseen", true);
         });
+    }
+
+    /**
+     * This fish lived in a tank or pipe for this many more ticks. Once they add up to the config's minutesPerLevel it
+     * gains a level in one random stat it uses that is below its potential. The time so far is kept on the fish, so
+     * moving it doesn't lose any. Returns whether anything on it changed.
+     */
+    public static boolean grow(ItemStack stack, int ticks, RandomSource random) {
+        double minutes = Config.MINUTES_PER_LEVEL.get();
+        CompoundTag d = data(stack);
+        FishData.Fish f = d == null || minutes <= 0 ? null : FishData.fish(stack);
+        if (f == null) return false;
+        List<String> below = new ArrayList<>();
+        for (String stat : shownStats(f)) if (level(stack, stat) < potential(stack, stat)) below.add(stat);
+        if (below.isEmpty()) return false;
+        int need = Math.max(1, (int) Math.round(minutes * 1200)), lived = d.getInt("Growth") + ticks;
+        String stat = lived < need ? null : below.get(random.nextInt(below.size()));
+        int next = stat == null ? 0 : level(stack, stat) + 1;
+        write(stack, w -> {
+            w.putInt("Growth", stat == null ? lived : Math.min(lived - need, need - 1));
+            if (stat == null) return;
+            CompoundTag l = w.getCompound(LEVELS);
+            l.putInt(stat, next);
+            w.put(LEVELS, l);
+        });
+        return true;
     }
 
     // ---------------------------------------------------------------- genes from tags

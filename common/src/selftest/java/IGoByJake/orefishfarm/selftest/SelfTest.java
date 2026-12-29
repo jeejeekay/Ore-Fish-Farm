@@ -184,6 +184,23 @@ public final class SelfTest {
             check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && outBaby.getComponentsPatch().isEmpty(), String.valueOf(outBaby.getComponentsPatch()));
             ItemStack adult = new ItemStack(Items.COD_BUCKET);
             IGoByJake.orefishfarm.data.FishGenes.ensure(adult, level.random);
+            {
+                // growing up: 29 minutes do nothing, the 30th gives 1 level, and it stops at the potential
+                ItemStack g = new ItemStack(Items.COD_BUCKET);
+                String haul = IGoByJake.orefishfarm.data.FishGenes.HAUL;
+                do {
+                    g = new ItemStack(Items.COD_BUCKET);
+                    IGoByJake.orefishfarm.data.FishGenes.ensure(g, level.random);
+                } while (IGoByJake.orefishfarm.data.FishGenes.potential(g, haul) < IGoByJake.orefishfarm.data.FishGenes.level(g, haul) + 2);
+                int was = IGoByJake.orefishfarm.data.FishGenes.level(g, haul), top = IGoByJake.orefishfarm.data.FishGenes.potential(g, haul);
+                IGoByJake.orefishfarm.data.FishGenes.grow(g, 29 * 1200, level.random);
+                int at29 = IGoByJake.orefishfarm.data.FishGenes.level(g, haul);
+                IGoByJake.orefishfarm.data.FishGenes.grow(g, 1200, level.random);
+                int at30 = IGoByJake.orefishfarm.data.FishGenes.level(g, haul);
+                for (int i = 0; i < 12; i++) IGoByJake.orefishfarm.data.FishGenes.grow(g, 30 * 1200, level.random);
+                int end = IGoByJake.orefishfarm.data.FishGenes.level(g, haul);
+                check("fish grow 1 level per half hour up to their potential", at29 == was && at30 == was + 1 && end == top, was + " " + at29 + " " + at30 + " " + end + "/" + top);
+            }
             check("bucket of cod filter matches any bucket of cod", FishData.sameKind(adult, new ItemStack(Items.COD_BUCKET)), "");
             check("raw cod filter doesn't match a bucket of cod", !FishData.sameKind(adult, new ItemStack(Items.COD)), "");
             boolean put = tbe.controllerOrSelf().insertFishAnywhere(adult.copy());

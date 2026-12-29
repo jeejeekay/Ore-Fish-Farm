@@ -593,9 +593,10 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         setChanged();
     }
 
-    /** One aquarium bite: pairs may breed (while breeding is on). elapsed: ticks since the last bite. */
+    /** One aquarium bite: fish grow towards their potential, and pairs may breed (while breeding is on). elapsed: ticks since the last bite. */
     private void takeBite(List<FishRef> eaters, boolean power, int elapsed) {
         if (this.level == null) return;
+        for (FishRef f : eaters) if (FishGenes.grow(f.stack(), elapsed, this.level.random)) f.be().setChanged();
         List<TankBlockEntity> mem = memberBEs();
         if (this.breeding && mem != null && mem.size() >= BREED_MIN_BLOCKS) breed(eaters, elapsed);
     }

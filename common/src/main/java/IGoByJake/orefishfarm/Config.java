@@ -25,6 +25,7 @@ public final class Config {
     public static final ConfigSpec.DoubleValue WILD_POTENTIAL_BASE;
     public static final ConfigSpec.DoubleValue WILD_POTENTIAL_PER_LEVEL;
     public static final ConfigSpec.DoubleValue WILD_POTENTIAL_SPREAD;
+    public static final ConfigSpec.DoubleValue MINUTES_PER_LEVEL;
     public static final ConfigSpec.IntValue BREED_EXTRA_ROLLS;
     public static final ConfigSpec.DoubleValue BREED_ROLL_CHANCE;
     public static final ConfigSpec.DoubleValue BREED_ROLL_CHANCE_PER_LEVEL;
@@ -84,6 +85,8 @@ public final class Config {
                 .defineInRange("wildPotentialBase", 9.0, -10.0, 20.0);
         WILD_POTENTIAL_PER_LEVEL = b.comment("How much less potential a wild fish has for each level it already has.").defineInRange("wildPotentialPerLevel", 0.5, -5.0, 5.0);
         WILD_POTENTIAL_SPREAD = b.comment("How much wild potential varies at random.").defineInRange("wildPotentialSpread", 1.5, 0.0, 10.0);
+        MINUTES_PER_LEVEL = b.comment("Minutes a fish lives in a tank or pipe to gain 1 level in one of its stats, until all reach their potential.",
+                "Fish that eat only grow while they are fed. 0 = fish never grow.").defineInRange("minutesPerLevel", 30.0, 0.0, 100000.0);
         BREED_EXTRA_ROLLS = b.comment("Babies' stats. Higher = babies more likely to beat their parents.").defineInRange("breedBonusRolls", 1, 0, 40);
         BREED_ROLL_CHANCE = b.comment("Higher = babies' stats come out higher.").defineInRange("breedRollBaseChance", 0.25, 0.0, 1.0);
         BREED_ROLL_CHANCE_PER_LEVEL = b.comment("Higher = strong parents help more.").defineInRange("breedRollChancePerPoint", 0.025, -1.0, 1.0);

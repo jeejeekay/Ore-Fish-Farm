@@ -230,6 +230,14 @@ public final class PipeNet {
         PipeNetworks.get(level).setDirty();
     }
 
+    /** The fish here (in loaded chunks) have lived this many more ticks; whether any of them changed. */
+    boolean growFish(ServerLevel level, int ticks) {
+        boolean any = false;
+        for (HaulFish f : this.fish)
+            if (f != null && level.isLoaded(BlockPos.of(f.at)) && FishGenes.grow(f.bucket, ticks, level.random)) any = true;
+        return any;
+    }
+
     /** Does whatever is due. Called by {@link PipeNetworks} when {@link #wake} comes round. */
     void update(ServerLevel level, long now) {
         for (HaulFish f : this.fish) if (f != null && f.moving() && f.legEnd <= now) arrive(level, f, now);
