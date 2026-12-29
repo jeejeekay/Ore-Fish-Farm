@@ -86,6 +86,7 @@ public final class Registry {
     public static final Reg<Item> DESH_SNAPPER = Metals.AD_ASTRA ? fish("desh_snapper") : null;
     public static final Reg<Item> OARSTRUM = Metals.AD_ASTRA ? fish("oarstrum") : null;
     public static final Reg<Item> CALORCANTH = Metals.AD_ASTRA ? fish("calorcanth") : null;
+    public static final Reg<Item> SHARDINE = Metals.AD_ASTRA ? fish("shardine") : null;
     public static final Reg<Item> STURGANIUM = Metals.ALEXS_CAVES ? fish("sturganium") : null;
 
     // Living fish: same ids as the items.

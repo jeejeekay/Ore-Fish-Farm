@@ -158,7 +158,7 @@ public final class TackleBubble {
 
     private static void turn(int by) {
         page = Math.floorMod(page + by, pages);
-        Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.4F, 0.12F));
+        Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.4F, 0.12F));
     }
 
     /** The mouse wheel on a screen; true when the bubble takes it (over the bubble it turns the page). */

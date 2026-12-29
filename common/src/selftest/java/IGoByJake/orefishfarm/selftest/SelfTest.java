@@ -220,7 +220,7 @@ public final class SelfTest {
     private static void newIn110(net.minecraft.server.level.ServerLevel level) {
         for (String id : new String[]{"slime_snail", "debris_snail", "anglowfish", "lazulionfish"})
             check(id + " is a fish with a file", FishData.byItem(BuiltInRegistries.ITEM.get(OreFishFarm.id(id))) != null, "");
-        for (String[] m : new String[][]{{"desh_snapper", "ad_astra"}, {"oarstrum", "ad_astra"}, {"calorcanth", "ad_astra"}, {"sturganium", "alexscaves"}})
+        for (String[] m : new String[][]{{"desh_snapper", "ad_astra"}, {"oarstrum", "ad_astra"}, {"calorcanth", "ad_astra"}, {"shardine", "ad_astra"}, {"sturganium", "alexscaves"}})
             check(m[0] + " only with " + m[1], BuiltInRegistries.ITEM.containsKey(OreFishFarm.id(m[0])) == Platform.get().isModLoaded(m[1]), "");
         FishData.Fish snail = FishData.byItem(Registry.DEBRIS_SNAIL.get()), slime = FishData.byItem(Registry.SLIME_SNAIL.get());
         if (snail != null && slime != null) {

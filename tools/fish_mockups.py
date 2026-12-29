@@ -633,6 +633,116 @@ def stonefish(shape):
     return f
 
 
+# --- Stonefish, round two: B with a real stonefish's face; four flat stone greys, hard edges, nothing blended
+COB = hexes('#4f4d4a', '#6d6a66', '#8b8780', '#aca79d')
+def warts(f, part, p, n, z):
+    """Crisp cobbles: 2-3 texel stones with a lit top-left texel and a dark one beneath; flat grey between."""
+    c = math.floor((p[0] if not n[0] else p[2]) * 2); r = 40 - math.floor((p[2] if n[1] else p[1]) * 2)
+    row = r // 2; c += (row % 2) * 2; k = c // 4
+    if (k * 5 + row * 3 + (n[1] != 0)) % 4 == 0: return None
+    if r % 2 == 0: return 3 if c % 4 == 0 else 2 if c % 4 < 3 else None
+    return 0 if c % 4 in (1, 2) else None
+
+
+def stonefish2(shape):
+    f = Fish('stonefish', 7.6, 3.4); f.centre, f.scale = (7.4, 7.0, 8), 21
+    spines = lambda lo, hi, k: (lambda p: p[1] < lo + (hi if int((p[0] - .0) * 2) % 2 else k))
+    if shape == 'b1':          # B, mouth turned up: the lower jaw closes the face and stands above the snout
+        f.box('head', 9.4, 13.0, 4.6, 7.8, 2.8, 'front'); f.box('jaw', 13.0, 14.2, 4.8, 8.0, 2.2, 'front'); f.box('brow', 10.4, 12.0, 7.8, 8.6, 1.9, 'front')
+        f.box('body', 6.2, 9.4, 4.6, 8.4, 2.3, 'body'); f.box('rear', 3.8, 6.2, 4.9, 7.6, 1.5, 'body'); f.box('stalk', 2.6, 3.8, 5.2, 6.8, .8, 'body')
+        f.fin('tail', .4, 2.6, 4.4, 7.8, 'tail'); f.fin('dorsal', 3.8, 9.4, 7.4, 9.6, 'body'); f.wings('pectoral', 7.0, 10.2, 5.2, 2.3, 5.2, 'body', 0)
+        masks = {'tail': disc(2.8, 6.1, 2.3), 'dorsal': spines(8.2, 1.2, .3), 'pectoral': wing(8.8, 2.8, 2.3)}; eye = ('brow', 0, 0, 1)
+    elif shape == 'b2':        # frog-mouthed: head tipped up in two steps, jaw jutting, big round pectoral fans
+        f.box('head', 9.8, 12.6, 4.6, 8.4, 3.0, 'front'); f.box('snout', 12.6, 13.4, 4.6, 7.4, 2.7, 'front'); f.box('jaw', 13.4, 14.4, 5.0, 8.2, 2.3, 'front')
+        f.box('body', 6.4, 9.8, 4.6, 8.0, 2.4, 'body'); f.box('rear', 4.0, 6.4, 4.8, 7.2, 1.6, 'body'); f.box('stalk', 2.8, 4.0, 5.0, 6.6, .8, 'body')
+        f.fin('tail', .4, 2.8, 4.0, 7.8, 'tail'); f.fin('dorsal', 4.0, 9.8, 7.0, 9.2, 'body'); f.wings('pectoral', 6.6, 10.8, 5.4, 2.4, 6.2, 'body', -22.5)
+        masks = {'tail': disc(3.0, 5.9, 2.4), 'dorsal': spines(7.9, 1.2, .4), 'pectoral': wing(9.0, 3.7, 2.4)}; eye = ('head', 1, 0, 1)
+    elif shape == 'b3':        # hunched: the back rises to a lump behind the head, tall stiff spines, mouth straight up
+        f.box('head', 10.0, 13.0, 4.4, 7.4, 2.7, 'front'); f.box('jaw', 13.0, 14.2, 4.6, 7.8, 2.1, 'front'); f.box('brow', 11.2, 12.4, 7.4, 8.2, 2.2, 'front')
+        f.box('hump', 6.8, 10.0, 4.4, 9.0, 2.4, 'body'); f.box('body', 4.8, 6.8, 4.6, 8.0, 1.8, 'body'); f.box('rear', 3.0, 4.8, 5.0, 7.0, 1.1, 'body')
+        f.fin('tail', .8, 3.0, 4.2, 7.8, 'tail'); f.fin('dorsal', 4.8, 10.0, 7.8, 10.6, 'body'); f.wings('pectoral', 7.0, 10.0, 5.4, 2.4, 5.0, 'body', -22.5)
+        masks = {'tail': disc(3.0, 6.0, 2.2), 'dorsal': lambda p: p[1] < (8.8 if p[0] > 6.8 else 7.8) + (1.6 if int(p[0] * 2) % 2 else .2), 'pectoral': wing(8.6, 2.5, 2.4)}; eye = ('brow', 0, 0, 1)
+    else:                       # 'rock': a cobblestone with a face: one block, mouth across its top edge, stubby tail
+        f.box('head', 5.0, 12.2, 4.0, 10.2, 3.2, 'front'); f.box('jaw', 12.2, 13.2, 4.6, 9.0, 2.4, 'front')
+        f.box('body', 3.8, 5.0, 5.0, 8.8, 2.2, 'body'); f.fin('tail', 1.2, 3.8, 5.0, 9.0, 'tail'); f.wings('pectoral', 7.4, 9.8, 4.8, 3.2, 5.0, 'front', -22.5); f.pair('stub', 7.0, 8.2, 10.2, 10.8, .6, 1.8, 'front')
+        masks = {'tail': disc(3.8, 7.0, 2.2), 'pectoral': wing(8.6, 2.2, 3.2)}; eye = ('head', 1, 3, 1)
+    def ex(p, n, part, h, z):
+        if part in masks: return Sharp(STONEF[1 if int((p[1] if part == 'tail' else p[0]) * 2) % 2 else 2])
+        if part == 'jaw':                                               # mouth: dark along the top of the lower jaw, corners turned down
+            if n[1] > 0 or n[0] < 0: return Sharp((38, 32, 32))
+            c, r, W, H = cell(f, part, p, n)
+            if n[2] != 0 and c == 0 and r < 3: return Sharp((38, 32, 32))
+            if r == 0: return Sharp(COB[3])                             # lip
+        if n[1] < 0: return Sharp(COB[2])
+        w = warts(f, part, p, n, z)
+        return Sharp(COB[w] if w is not None else COB[1])
+    paint(f, STONE, STONEF, eye, masks, ex); f.name = 'stonefish'
+    return f
+
+
+# --- Ice Shard fish (Ad Astra: ice shards freeze into cryo fuel). Colours are the Ice Shard item's own.
+ICE = hexes('#4b6174', '#627998', '#7991bc', '#98bad6', '#c6d7f1', '#e8effa', '#ffffff')
+def icefish(kind):
+    f = Fish('ice', 7.6, 3.4); f.centre, f.scale = (7.8, 7.6, 8), 21; crystals = ('shard',)
+    if kind == 'shardine':     # a sardine: slim, silver, a row of spots; shards for a back fin
+        f.box('head', 10.6, 14.0, 6.0, 8.6, 1.1, 'front'); f.box('body', 6.0, 10.6, 5.8, 9.0, 1.2, 'body'); f.box('rear', 3.4, 6.0, 6.4, 8.6, .8, 'body')
+        for i, (x, t) in enumerate(((9.4, 11.0), (8.2, 11.6), (7.0, 10.6))): f.box(f'shard{i}', x - .4, x + .4, 8.6, t, .4, 'body', rot=dict(origin=[x, 9, 8], axis='z', angle=22.5))
+        f.fin('tail', .6, 3.4, 5.4, 9.6, 'tail'); f.fin('anal', 5.0, 7.0, 4.8, 6.0, 'body'); f.wings('pectoral', 9.2, 10.8, 6.4, 1.2, 2.4, 'body', -22.5)
+        masks = {'tail': fork(.6, 7.5, .8, 1.0, 3.4), 'anal': disc(6.2, 6.0, 1.2), 'pectoral': wing(10, 1.2, 1.2)}; eye = ('head', 1, 1, 1); ramp = ICE
+        def ex(p, n, part, h, z):
+            if part in ('body', 'head') and n[2] != 0:
+                c, r, W, H = cell(f, part, p, n)
+                if r == 2 and part == 'body' and c % 2: return Sharp(ICE[0])
+                if r < 2: return Sharp(ICE[1 if r == 0 else 2])
+    elif kind == 'cryodile':   # a crocodile icefish: long flat snout, see-through pale body, big fan fins
+        f.box('head', 9.6, 12.2, 5.8, 8.6, 1.9, 'front'); f.box('snout', 12.2, 15.2, 6.2, 7.4, 1.3, 'front'); f.box('jaw', 12.2, 14.8, 5.6, 6.2, 1.2, 'front')
+        f.box('body', 6.0, 9.6, 5.8, 8.4, 1.5, 'body'); f.box('rear', 2.8, 6.0, 6.2, 7.8, .9, 'body')
+        f.fin('tail', .6, 2.8, 5.4, 8.6, 'tail'); f.fin('dorsal', 6.6, 9.4, 8.4, 11.0, 'body'); f.fin('dorsal2', 3.0, 6.0, 7.8, 9.0, 'body'); f.fin('anal', 3.0, 6.0, 5.0, 6.2, 'body'); f.wings('pectoral', 7.4, 10.4, 6.4, 1.5, 4.4, 'body', -22.5)
+        masks = {'tail': disc(2.8, 7.0, 2.1), 'dorsal': lambda p: p[1] < 8.4 + (p[0] - 6.4) * .95, 'dorsal2': yes, 'anal': yes, 'pectoral': wing(9, 2.7, 1.5)}; eye = ('head', 0, 1, 1); ramp = ICE[2:]
+        def ex(p, n, part, h, z):
+            if part == 'jaw' and n[2] != 0:
+                c, r, W, H = cell(f, part, p, n)
+                if c % 2 == 0: return Sharp(ICE[6])
+            if part in ('body', 'rear') and n[2] != 0:
+                if int(p[0]) % 3 == 0 and h > .4: return pick(ICE, .3) + (225,)
+                return pick(ICE[2:], .35 + .5 * (1 - h) + z) + (200,)
+    elif kind == 'char':       # an arctic char: a proper trout shape, dark back, pale spots, frosted belly, icicles under the chin
+        f.box('head', 10.4, 13.8, 5.4, 9.2, 1.6, 'front'); f.box('jaw', 11.6, 14.2, 4.8, 5.8, 1.3, 'front'); f.box('body', 6.0, 10.4, 5.0, 10.0, 1.8, 'body'); f.box('rear', 3.6, 6.0, 6.0, 9.2, 1.1, 'body')
+        for i, (x, y) in enumerate(((12.0, 3.8), (13.0, 3.2), (11.0, 4.2))): f.box(f'shard{i}', x - .25, x + .25, y, 5.0, .25, 'front')
+        f.fin('tail', .8, 3.6, 5.2, 10.0, 'tail'); f.fin('dorsal', 6.8, 9.2, 10.0, 11.6, 'body'); f.fin('adipose', 4.4, 5.4, 9.2, 10.0, 'body'); f.fin('anal', 4.8, 6.6, 4.2, 5.8, 'body'); f.wings('pectoral', 9.2, 10.8, 5.6, 1.8, 3.4, 'body', -22.5)
+        masks = {'tail': fork(.8, 7.6, .5, 1.1, 3.6), 'dorsal': lambda p: p[1] < 11.6 - (9.2 - p[0]) * .4, 'adipose': yes, 'anal': disc(5.8, 5.6, 1.4), 'pectoral': wing(10, 1.5, 1.8)}; eye = ('head', 1, 1, 1); ramp = ICE[:6]
+        def ex(p, n, part, h, z):
+            if part in ('body', 'rear', 'head') and n[2] != 0 and h > .4 and fleck(p, 2.2, .76): return Sharp(ICE[4])
+            if part in ('body', 'jaw', 'rear') and n[2] != 0 and h < .3: return Sharp(ICE[5])
+    elif kind == 'cryoi':      # a koi: white with blocks of frozen blue, whiskers, trailing fins
+        f.box('head', 10.6, 13.6, 5.6, 8.8, 1.7, 'front'); f.box('snout', 13.6, 14.2, 5.8, 7.4, 1.1, 'front'); f.pair('whisker', 13.4, 13.8, 4.8, 5.8, 1.1, 1.4, 'front')
+        f.box('body', 6.0, 10.6, 5.2, 9.6, 2.0, 'body'); f.box('rear', 3.6, 6.0, 6.0, 8.8, 1.2, 'body')
+        f.fin('tail', .2, 3.6, 4.6, 10.4, 'tail'); f.fin('dorsal', 5.6, 9.8, 9.4, 11.4, 'body'); f.fin('anal', 4.6, 6.4, 3.8, 5.6, 'body'); f.wings('pectoral', 8.4, 10.8, 5.8, 2.0, 4.6, 'body', -22.5)
+        masks = {'tail': fork(.2, 7.5, .5, 1.0, 3.6), 'dorsal': lambda p: p[1] < 9.6 + (p[0] - 5.0) * .4, 'anal': disc(5.8, 5.4, 1.7), 'pectoral': wing(9.6, 2.4, 2.0)}; eye = ('head', 1, 1, 1); ramp = ICE[3:]
+        def ex(p, n, part, h, z):
+            if part in ('body', 'rear', 'head'):
+                v = n3(math.floor(p[0] * 2) / 2, math.floor(p[1] * 2) / 2, math.floor(p[2] * 2) / 2, sc=.42)
+                if n[1] >= 0 and h > .3 and v > .52: return Sharp(ICE[1 if v > .64 else 2])
+                return Sharp(ICE[6 if h > .5 else 5])
+            if part == 'whisker': return Sharp(ICE[2])
+    else:                       # 'crystal': not a real fish: a cluster of ice shards swimming along
+        f.box('body', 5.4, 11.0, 6.0, 9.0, 1.5, 'body'); f.box('head', 11.0, 13.0, 6.4, 8.6, 1.1, 'front'); f.box('snout', 13.0, 14.6, 6.9, 7.9, .5, 'front'); f.box('rear', 3.4, 5.4, 6.8, 8.2, .7, 'body')
+        for i, (x, a, b, w, ang) in enumerate(((9.6, 8.4, 12.4, .6, 22.5), (8.0, 8.4, 11.6, .5, 45), (6.4, 8.2, 10.6, .4, 45), (8.8, 3.6, 6.4, .5, -22.5))): f.box(f'shard{i}', x - w, x + w, a, b, w, 'body', rot=dict(origin=[x, 8.6 if a > 6 else 6.2, 8], axis='z', angle=ang))
+        f.box('shard_t1', .8, 3.8, 8.0, 8.8, .4, 'tail', rot=dict(origin=[3.8, 7.6, 8], axis='z', angle=-22.5)); f.box('shard_t2', 1.2, 3.8, 6.2, 7.0, .4, 'tail', rot=dict(origin=[3.8, 7.4, 8], axis='z', angle=22.5))
+        masks = {}; eye = ('head', 0, 1, 1); ramp = ICE[2:]
+        def ex(p, n, part, h, z):
+            if part in ('body', 'rear') and n[2] != 0:
+                c, r, W, H = cell(f, part, p, n); k = (c + r) % 7
+                return Sharp(ICE[6] if k == 0 else ICE[4] if k < 3 else ICE[3] if k < 6 else ICE[2])
+    def go(p, n, part, h, z):
+        if part.startswith('shard'):                                    # an ice shard: a white edge, clear blue middle
+            c, r, W, H = cell(f, part, p, n)
+            return Sharp((ICE[6] if c == W - 1 or r == 0 else ICE[4] if (c + r) % 3 else ICE[3]) + (225,))
+        return ex(p, n, part, h, z)
+    paint(f, ramp, ICE[2:6], eye, masks, go, dark=(24, 32, 48))
+    return f
+
+
 SETS = {
     'glowstone': [(glowfish, 'Glowfish', 'blowfish'), (anglowfish, 'Anglowfish', 'anglerfish, glowstone lure'), (glowfin, 'Glowfin Tuna', 'yellowfin tuna')],
     'lapis': [(lapistang, 'Lapistang', 'blue tang, pyrite-gold tail'), (lazulionfish, 'Lazulionfish', 'lionfish'), (betta, 'Betta Lazuli', 'betta')],
@@ -652,4 +762,6 @@ SETS = {
     'snail_3': [(lambda k=k, x=x: snail_d3(k, x), f'Face {a}: {k.title()}', t if k == 'slime' else 'same model') for a, x, t in (('1', 'bead', 'thin stalks, dark beads, no mouth'), ('2', 'feelers', 'dark beads, two short feelers, small mouth'), ('3', 'knob', 'stalk ends in a knob, one dark pixel'), ('4', 'lid', 'skin-coloured eyes, half closed')) for k in ('slime', 'debris')],
     'anglowfish_2': [(lambda x=x: angler(x), f'Model {i}', t) for i, (x, t) in enumerate((('first', 'the first shape, dark skin, no cracks'), ('ball', 'footballfish: round, small lamp'), ('gape', 'black seadevil: open mouth, long teeth'), ('frog', 'monkfish: wide and flat, underbite')), 1)],
     'stonefish': [(lambda x=x: stonefish(x), f'Stonefish {a}', t) for a, x, t in (('A', 'plain', 'the same outline, smooth'), ('B', 'wedge', 'low, wide head, one sloping line to the tail'), ('C', 'round', 'round like a boulder, small fins'))],
+    'stonefish_2': [(lambda x=x: stonefish2(x), f'Stonefish {a}', t) for a, x, t in (('B1', 'b1', 'B, with the jaw turned up and eyes on top'), ('B2', 'b2', 'frog mouth, big fan fins'), ('B3', 'b3', 'humped back, tall stiff spines'), ('D', 'rock', 'very different: a cobblestone with a face'))],
+    'ice': [(lambda x=x: icefish(x), a, t) for a, x, t in (('Shardine', 'shardine', 'sardine; ice shards for a back fin'), ('Cryodile', 'cryodile', 'crocodile icefish, a real Antarctic fish; part see-through'), ('Arctic Shard', 'char', 'arctic char; icicle beard'), ('Cryoi', 'cryoi', 'koi in frozen blue and white'), ('Icicle Pike', 'crystal', 'made of ice shards'))],
 }

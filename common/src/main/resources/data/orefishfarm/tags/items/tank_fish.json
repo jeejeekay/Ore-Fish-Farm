@@ -42,6 +42,10 @@
       "required": false
     },
     {
+      "id": "orefishfarm:shardine",
+      "required": false
+    },
+    {
       "id": "orefishfarm:oarstrum",
       "required": false
     },

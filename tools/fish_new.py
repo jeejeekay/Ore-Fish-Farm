@@ -257,7 +257,7 @@ if __name__ == '__main__':
     A = 'common/src/main/resources/assets/orefishfarm'
     import fish_mockups as M
     fish = [make() for make in NEW] + [snail('debris'), snail('slime')]
-    for name, make in (('anglowfish', lambda: M.angler('ball')), ('lazulionfish', M.lazulionfish), ('dorado', M.bull_mahi), ('red_lampfish', M.lampfish_a), ('sea_brass', M.brass_c)):
+    for name, make in (('anglowfish', lambda: M.angler('ball')), ('lazulionfish', M.lazulionfish), ('dorado', M.bull_mahi), ('red_lampfish', M.lampfish_a), ('sea_brass', M.brass_c), ('stonefish', lambda: M.stonefish2('b2')), ('shardine', lambda: M.icefish('shardine'))):
         f = make(); f.name = f.texture = name; fish.append(f)
     for f in fish:
         f.draw()
@@ -269,5 +269,5 @@ if __name__ == '__main__':
             json.dump({'parent': f'orefishfarm:fish_category/{shape}{part}', 'textures': {'t': f'orefishfarm:item/fish/{f.name}', 'particle': f'orefishfarm:item/fish/{f.name}'}}, open(f'{A}/models/fish/{f.name}{part}.json', 'w'), indent=2)
         for d in ('', 'fish_bucket/', 'fish_bucket_fish/'):
             json.dump({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'orefishfarm:item/{d}{f.name}'}}, open(f'{A}/models/item/{d}{f.name}.json', 'w'), indent=2)
-        if '--sprites' in sys.argv and f.name not in ('dorado', 'red_lampfish', 'sea_brass'): sprite(f).save(f'{A}/textures/item/{f.name}.png')
+        if '--sprites' in sys.argv and f.name not in ('dorado', 'red_lampfish', 'sea_brass', 'stonefish'): sprite(f).save(f'{A}/textures/item/{f.name}.png')
         print(f.name, f.TS)

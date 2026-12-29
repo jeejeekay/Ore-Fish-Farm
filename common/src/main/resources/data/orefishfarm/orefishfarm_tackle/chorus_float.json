@@ -28,6 +28,24 @@
       "chance": 0.08,
       "liquid": "void",
       "dimension": "ad_astra:venus_orbit"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:moon_orbit"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:mars_orbit"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:glacio_orbit"
     }
   ]
 }
