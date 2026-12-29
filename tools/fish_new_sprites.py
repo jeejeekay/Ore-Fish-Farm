@@ -54,7 +54,7 @@ for y in range(16):
         t = (sum(p[:3]) - lo) / (hi - lo); out.putpixel((x, y), rgb('#1fe01f') if t > .93 else rgb(ramp[min(5, int(t * 6))]))
 out.save(f'{A}/sturganium.png')
 im = Image.open(f'{A}/calorcanth.png').convert('RGBA')
-for x, y, c in ((2, 11, '#f4c9ad'), (3, 10, '#f4c9ad'), (3, 11, '#180814'), (4, 11, '#f4c9ad'), (3, 12, '#f4c9ad')): im.putpixel((x, y), rgb(c))
+for x, y, c in ((2, 11, '#6e1430'), (3, 10, '#6e1430'), (3, 11, '#e8be6e'), (4, 11, '#6e1430'), (3, 12, '#8a1a3a')): im.putpixel((x, y), rgb(c))
 im.save(f'{A}/calorcanth.png')
 ANGLER = """
 .yY.............

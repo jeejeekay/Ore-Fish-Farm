@@ -9,11 +9,12 @@ def nz(p, a=.14, b=.06): return (n1(*p, sc=1.4) - .5) * a + (n2(*p, sc=.5) - .5)
 def fleck(p, sc=2.4, th=.76, seed=0): return n3(p[0] * sc + seed, p[1] * sc, p[2] * sc, sc=.8) > th
 
 
+LIGHT_EYE = {'calorcanth': (232, 190, 110), 'red_lampfish': (240, 200, 170), 'red_lampfish_a': (240, 200, 170), 'anglowfish': (232, 190, 110)}
 def paint(f, ramp, fin, eye, masks, extra=None, tones=(.2, .75), back=.14, belly=.95, rays=.2, ring=None, fintone=.6, dark=(20, 16, 26)):
     """The usual fish paint: dark back to pale belly, rayed fins cut out by masks {part: keep(p)}, one big eye, extras."""
     def go(p, n, part, s, t):
         h = height(f, part, p, n); z = nz(p)
-        e = big_eye(f, part, eye[0], p, n, eye[1], eye[2], ring=ring, dark=dark, size=eye[3] if len(eye) > 3 else 2)
+        e = big_eye(f, part, eye[0], p, n, eye[1], eye[2], ring=ring, dark=LIGHT_EYE.get(f.name, dark), size=eye[3] if len(eye) > 3 else 2)
         if e: return e
         if part in masks:
             if not masks[part](p): return None

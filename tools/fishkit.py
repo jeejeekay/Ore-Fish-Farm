@@ -246,10 +246,10 @@ def cell(fish, part, p, n):
     return (int(min(W - 1, max(0, (p[0] - e['a'][0]) / d[0] * W))), int(min(H - 1, max(0, (e['b'][1] - p[1]) / d[1] * H))), W, H)
 
 
-def big_eye(fish, part, want, p, n, col, row, dark=(20, 16, 26), glint=(255, 255, 255), size=2, ring=None):
-    """A big round eye, size x size texels with a glint up front; col from the FRONT of the part, row from its top."""
+def big_eye(fish, part, want, p, n, col, row, dark=(20, 16, 26), size=2, light=None, **old):
+    """The mod's usual eye: one dark texel (one light texel on a dark fish: `light`). col from the FRONT of the part, row from its top."""
     if part != want or n[2] == 0: return None
-    c, r, W, _ = cell(fish, part, p, n); c = W - 1 - c - col; r -= row
-    if 0 <= c < size and 0 <= r < size: return Sharp(glint if (c, r) == (0, 0) and size > 1 else dark)
-    if ring and -1 <= c <= size and -1 <= r <= size and not (c in (-1, size) and r in (-1, size)): return Sharp(ring)
+    c, r, W, _ = cell(fish, part, p, n)
+    if W - 1 - c == col + size - 1 and r == row: return Sharp(light or dark)
     return None
+

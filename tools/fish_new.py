@@ -56,7 +56,7 @@ def calorcanth():
                 if abs(p[2] - 8) - 2.1 > 1.9 - .35 * abs(p[0] - 9.2) ** 1.4: return None
                 ray = int(abs(p[2] - 8) * 2) % 2
             return pick(fin, .55 + z - .28 * ray)
-        e = big_eye(f, part, 'head', p, n, 1, 1, dark=(24, 8, 20), ring=(244, 201, 173))
+        e = big_eye(f, part, 'head', p, n, 1, 1, dark=(232, 190, 110))
         if e: return e
         if part == 'head' and n[2] != 0 and abs(p[0] - 11.25) < .26 and p[1] < 8.8: return pick(skin, .12)      # gill edge
         if part == 'jaw': return pick(skin, .5 + z + .15 * (1 - h))
@@ -111,7 +111,7 @@ def desh_snapper():
         if part == 'pelvic':
             if (9.4 - p[0]) * .8 + (5.3 - p[1]) > 1.9: return None
             return pick(fin, .55 + z)
-        e = big_eye(f, part, 'head', p, n, 1, 2, dark=(34, 12, 18), ring=(233, 186, 93))
+        e = big_eye(f, part, 'head', p, n, 1, 2, dark=(34, 12, 18))
         if e: return e
         if part == 'head' and n[2] != 0 and p[0] < 11.1 and p[1] < 9.0: return pick(red, .1 + z)                      # gill cover
         if part == 'snout' and (n[2] != 0 and p[0] > 13.8 or n[0] > 0) and 6.3 < p[1] < 6.9: return Sharp((104, 38, 48))            # mouth
@@ -196,7 +196,7 @@ def sturganium():
         if part in ('tail', 'dorsal', 'pelvic', 'pectoral', 'barbels'):
             if part == 'tail' and int((p[1] + p[0]) * 2) % 3 == 0: return pick(glow, .1)
             return pick(dark, .35 + z)
-        e = big_eye(f, part, 'head', p, n, 0, 1, dark=(214, 255, 190), glint=(6, 14, 8))
+        e = big_eye(f, part, 'head', p, n, 0, 1, dark=(214, 255, 190))
         if e: return e
         if part == 'snout' and (n[2] != 0 or n[0] > 0) and p[1] < 7.2 and p[1] > 6.95: return pick(dark, .05)
         if part == 'snout': return pick(dark, .45 + .4 * (1 - h) + z)
