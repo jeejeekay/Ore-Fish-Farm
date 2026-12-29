@@ -25,7 +25,7 @@ import java.util.List;
  *   <li>Carrying a tackle piece: the rod nearest the cursor (within about a slot and a half) opens a bubble above
  *       itself with its tackle slot and the fish the carried piece catches. Click the slot to clip the piece on (a
  *       piece already there comes off onto the cursor).</li>
- *   <li>Empty cursor over a rod: the bubble shows the piece on it, its uses left and what it catches. Click the
+ *   <li>Empty cursor resting on a rod for a third of a second: the bubble shows the piece on it, its uses left and what it catches. Click the
  *       piece to take it off.</li>
  * </ul>
  * More than three fish turn into pages: the mouse wheel over the bubble, or the arrows beside the fish, turn them.
@@ -89,6 +89,25 @@ public final class TackleBubble {
         }
         Slot hovered = IGoByJake.orefishfarm.platform.ClientPlatform.get().hoveredSlot(s);
         return hovered != null && usable(s, hovered) ? hovered : null;
+    }
+
+    /** How long the mouse has to stay on a rod before its bubble opens, so passing over one doesn't. */
+    private static final int HOVER_MS = 330;
+    @Nullable private static Slot waitingOn;
+    private static long waitingSince;
+
+    /** {@code want} once the mouse has rested on it long enough. No wait with a piece on the cursor, or while its bubble is still up. */
+    @Nullable
+    public static Slot lingered(@Nullable Slot want, boolean carrying, long now) {
+        if (want == null || carrying || want == target) {
+            waitingOn = null;
+            return want;
+        }
+        if (want != waitingOn) {
+            waitingOn = want;
+            waitingSince = now;
+        }
+        return now - waitingSince >= HOVER_MS ? want : null;
     }
 
     // ---------------------------------------------------------------- layout and drawing
@@ -229,8 +248,8 @@ public final class TackleBubble {
             return;
         }
         ItemStack carried = s.getMenu().getCarried();
-        Slot want = pick(s, carried, mx, my);
         long now = net.minecraft.Util.getMillis();
+        Slot want = lingered(pick(s, carried, mx, my), Tackle.isTackle(carried), now);
         if (want != null) {
             if (target == null || screen != s || want != target) {
                 if (target == null || screen != s) showStart = now;
