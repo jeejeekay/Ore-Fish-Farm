@@ -75,8 +75,7 @@ public final class FishingLoot {
     public static ObjectArrayList<ItemStack> tackle(@Nullable Identifier table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
         String liquid = liquidOf(table);
         if (liquid == null) return loot;
-        ItemStack rod = ctx.getOptionalParameter(LootContextParams.TOOL);
-        if (rod == null) return loot;
+        if (!(ctx.getOptionalParameter(LootContextParams.TOOL) instanceof ItemStack rod)) return loot;
         Identifier dim = ctx.getLevel().dimension().identifier();
         for (Tackle.Bonus b : Tackle.bonusesAt(Tackle.get(rod), liquid, dim)) {
             if (ctx.getRandom().nextFloat() < b.chance()) {

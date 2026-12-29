@@ -31,8 +31,8 @@ public class AddFishModifier extends LootModifier {
 
     private final List<FishingLoot.Entry> fish;
 
-    public AddFishModifier(LootItemCondition[] conditions, List<FishingLoot.Entry> fish) {
-        super(conditions);
+    public AddFishModifier(LootItemCondition[] conditions, int priority, List<FishingLoot.Entry> fish) {
+        super(conditions, priority);
         this.fish = fish;
     }
 

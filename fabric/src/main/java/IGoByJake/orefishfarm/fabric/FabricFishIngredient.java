@@ -21,12 +21,12 @@ public record FabricFishIngredient(FishMatch match) implements CustomIngredient 
     }
 
     @Override
-    public java.util.stream.Stream<net.minecraft.core.Holder<net.minecraft.world.item.Item>> getMatchingItems() {
+    public java.util.stream.Stream<net.minecraft.core.Holder<net.minecraft.world.item.Item>> items() {
         return this.match.items().stream().map(ItemStack::typeHolder).distinct();
     }
 
     @Override
-    public net.minecraft.world.item.crafting.display.SlotDisplay toDisplay() {
+    public net.minecraft.world.item.crafting.display.SlotDisplay display() {
         return this.match.display();
     }
 
@@ -56,7 +56,7 @@ public record FabricFishIngredient(FishMatch match) implements CustomIngredient 
         }
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, FabricFishIngredient> getPacketCodec() {
+        public StreamCodec<RegistryFriendlyByteBuf, FabricFishIngredient> getStreamCodec() {
             return STREAM;
         }
     }

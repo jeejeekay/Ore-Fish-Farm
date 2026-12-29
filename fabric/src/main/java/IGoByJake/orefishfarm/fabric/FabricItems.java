@@ -27,7 +27,7 @@ final class FabricItems {
 
     static IItemHandler wrap(Storage<ItemVariant> s) {
         if (s instanceof HandlerStorage h) return h.handler;
-        if (s instanceof InventoryStorage inv) return new Slots(inv.getSlots());
+        if (s instanceof ContainerStorage inv) return new Slots(inv.getSlots());
         return new Views(s);
     }
 

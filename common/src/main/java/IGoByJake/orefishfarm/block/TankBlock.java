@@ -210,7 +210,7 @@ public class TankBlock extends BaseEntityBlock {
         // A bucket of fish: into the first free slot of the aquarium.
         if (!sneak && FishData.isFish(held)) {
             if (!c.insertFishAnywhere(held.copyWithCount(1))) {
-                player.displayClientMessage(Component.translatable("message.orefishfarm.tank_full"), true);
+                player.sendOverlayMessage(Component.translatable("message.orefishfarm.tank_full"));
                 return InteractionResult.CONSUME;
             }
             if (!player.getAbilities().instabuild) held.shrink(1);
@@ -227,7 +227,7 @@ public class TankBlock extends BaseEntityBlock {
             if (old.kit() != null && old.kit() != net.minecraft.world.item.Items.BUCKET
                     && IGoByJake.orefishfarm.platform.Platform.get().craftingRemainder(new ItemStack(old.kit())).isEmpty()) give(player, new ItemStack(old.kit()));
             level.playSound(null, pos, h.look().equals("lava") ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1F, 1F);
-            player.displayClientMessage(Component.translatable("message.orefishfarm.now_habitat", FishData.habitatName(h.id())), true);
+            player.sendOverlayMessage(Component.translatable("message.orefishfarm.now_habitat", FishData.habitatName(h.id())));
             return InteractionResult.CONSUME;
         }
         // Charge Harvester: power role. Sneak with an empty hand to take it back out.
@@ -247,7 +247,7 @@ public class TankBlock extends BaseEntityBlock {
         if (!sneak && !held.isEmpty()) {
             // A plain (dead) fish can't go in: say so.
             if (FishData.loaded() && FishData.fish(held) != null) {
-                player.displayClientMessage(Component.translatable("message.orefishfarm.needs_live_fish"), true);
+                player.sendOverlayMessage(Component.translatable("message.orefishfarm.needs_live_fish"));
                 return InteractionResult.CONSUME;
             }
             // Food: straight into the shared slots.

@@ -254,7 +254,8 @@ public final class FabricPlatform implements Platform {
 
     @Override
     public ItemStack craftingRemainder(ItemStack stack) {
-        return ((net.fabricmc.fabric.api.item.v1.FabricItem) stack.getItem()).getRecipeRemainder(stack);
+        var left = stack.getItem().getCraftingRemainder(stack);
+        return left == null ? ItemStack.EMPTY : left.create();
     }
 
     /** The loot changes already ran inside the roll (see LootTableMixin, which covers every table). */

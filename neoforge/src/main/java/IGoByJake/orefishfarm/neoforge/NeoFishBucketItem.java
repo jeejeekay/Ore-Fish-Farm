@@ -11,7 +11,8 @@ public class NeoFishBucketItem extends FishBucketItem {
     }
 
     @Override
-    public ItemStack getCraftingRemainder(ItemStack stack) {
-        return craftingRemainder(stack);
+    public @org.jetbrains.annotations.Nullable net.minecraft.world.item.ItemStackTemplate getCraftingRemainder(net.minecraft.world.item.ItemInstance stack) {
+        ItemStack left = craftingRemainder(stack instanceof ItemStack s ? s : new ItemStack(this));
+        return left.isEmpty() ? null : net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(left);
     }
 }

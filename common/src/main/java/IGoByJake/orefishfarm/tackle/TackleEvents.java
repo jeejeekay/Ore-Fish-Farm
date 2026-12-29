@@ -108,7 +108,7 @@ public final class TackleEvents {
         ItemStack name = piece.copyWithCount(1);
         if (!player.getAbilities().instabuild) piece.shrink(1);
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN, SoundSource.PLAYERS, 0.6F, 1.4F);
-        player.displayClientMessage(Component.translatable("message.orefishfarm.tackle_clipped", name.getHoverName()).withStyle(ChatFormatting.GRAY), true);
+        player.sendOverlayMessage(Component.translatable("message.orefishfarm.tackle_clipped", name.getHoverName()).withStyle(ChatFormatting.GRAY));
     }
 
     /** Bobbers that have fished something; a bobber that leaves the world without being in here caught nothing. */
@@ -147,11 +147,11 @@ public final class TackleEvents {
             if (spare.is(tackle.getItem())) {
                 Tackle.set(rod, spare);
                 spare.shrink(1);
-                player.displayClientMessage(Component.translatable("message.orefishfarm.tackle_replaced", tackle.getHoverName()).withStyle(ChatFormatting.GRAY), true);
+                player.sendOverlayMessage(Component.translatable("message.orefishfarm.tackle_replaced", tackle.getHoverName()).withStyle(ChatFormatting.GRAY));
                 return;
             }
         }
         Tackle.set(rod, ItemStack.EMPTY);
-        player.displayClientMessage(Component.translatable("message.orefishfarm.tackle_broke", tackle.getHoverName()).withStyle(ChatFormatting.RED), true);
+        player.sendOverlayMessage(Component.translatable("message.orefishfarm.tackle_broke", tackle.getHoverName()).withStyle(ChatFormatting.RED));
     }
 }

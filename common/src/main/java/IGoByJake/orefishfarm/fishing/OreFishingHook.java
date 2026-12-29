@@ -172,9 +172,9 @@ public class OreFishingHook extends FishingHook {
 
         if (mode == FLYING && !this.level().isClientSide()) {
             if (fluid.is(FluidTags.WATER)) {
-                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
                         this.lavaOk ? "tooltip.orefishfarm.lava_tackle" : "tooltip.orefishfarm.void_tackle")
-                        .withStyle(net.minecraft.ChatFormatting.GOLD), true);
+                        .withStyle(net.minecraft.ChatFormatting.GOLD));
                 this.discard();
                 return;
             }
@@ -253,8 +253,8 @@ public class OreFishingHook extends FishingHook {
     /** A void cast that found no open void: say so (like a cast into water) and reel in. */
     private void missedVoid(Player player, String why) {
         LOGGER.debug("Void bobber in {} found no open void: {} (cast from y {})", this.level().dimension().identifier(), why, this.castY);
-        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.orefishfarm.void_miss")
-                .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), true);
+        player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.orefishfarm.void_miss")
+                .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
         this.discard();
     }
 

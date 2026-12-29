@@ -83,7 +83,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         this.listScroll = Mth.clamp(this.listScroll, 0, Math.max(0, eps.size() - LIST_ROWS));
         int x = this.leftPos + LIST_X, y0 = this.topPos + LIST_Y;
         if (eps.isEmpty()) {
-            g.drawWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_inventories"), x + 4, y0 + 4, LIST_W - 8, 0xFF404040);
+            g.textWithWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_inventories"), x + 4, y0 + 4, LIST_W - 8, 0xFF404040);
             return;
         }
         for (int r = 0; r < LIST_ROWS; r++) {
@@ -120,7 +120,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         List<PipeMenu.CommandView> cmds = this.menu.commands;
         this.cmdScroll = Mth.clamp(this.cmdScroll, 0, Math.max(0, cmds.size() - CMD_ROWS));
         if (cmds.isEmpty()) {
-            g.drawWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_commands"), x + 4, y0 + 4, CMD_W - 8, 0xFF404040);
+            g.textWithWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_commands"), x + 4, y0 + 4, CMD_W - 8, 0xFF404040);
             return;
         }
         for (int r = 0; r < CMD_ROWS; r++) {
@@ -358,7 +358,10 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         this.edit.setX(x);
         this.edit.setY(y);
         this.edit.setWidth(w);
-        this.edit.setFilter(kind == EDIT_KEEP ? s -> s.matches("\\d{0,7}") : s -> true);
+        this.edit.setResponder(s -> { // the number to keep: digits only
+            String digits = s.replaceAll("\\D", "");
+            if (this.editKind == EDIT_KEEP && !digits.equals(s)) this.edit.setValue(digits);
+        });
         this.edit.setMaxLength(kind == EDIT_KEEP ? 7 : 24);
         this.edit.setValue(text);
         this.edit.setVisible(true);

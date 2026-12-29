@@ -136,6 +136,6 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
     /** What recipe screens show: these fish in their own buckets, not a bare Fish Bucket. */
     public net.minecraft.world.item.crafting.display.SlotDisplay display() {
         return new net.minecraft.world.item.crafting.display.SlotDisplay.Composite(items().stream()
-                .<net.minecraft.world.item.crafting.display.SlotDisplay>map(net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay::new).toList());
+                .<net.minecraft.world.item.crafting.display.SlotDisplay>map(s -> new net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay(net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(s))).toList());
     }
 }

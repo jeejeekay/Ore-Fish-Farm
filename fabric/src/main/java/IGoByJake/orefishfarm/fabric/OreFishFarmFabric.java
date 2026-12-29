@@ -68,7 +68,7 @@ public class OreFishFarmFabric implements ModInitializer {
             return r == null ? InteractionResult.PASS : r;
         });
         ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> TackleEvents.entityLeft(entity));
-        ServerTickEvents.END_WORLD_TICK.register(PipeNetworks::levelTick);
-        ServerTickEvents.START_WORLD_TICK.register(IGoByJake.orefishfarm.fishing.LiveCatch::tick);
+        ServerTickEvents.END_LEVEL_TICK.register(PipeNetworks::levelTick);
+        ServerTickEvents.START_LEVEL_TICK.register(IGoByJake.orefishfarm.fishing.LiveCatch::tick);
     }
 }

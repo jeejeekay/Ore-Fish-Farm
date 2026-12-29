@@ -248,11 +248,11 @@ public class PipeTankBlock extends Block {
         // A bucket of hauling fish goes straight in.
         if (!player.isShiftKeyDown() && FishData.isFish(held)) {
             if (!FishData.isHaulingFish(held)) {
-                player.displayClientMessage(Component.translatable("message.orefishfarm.pipe_not_hauler"), true);
+                player.sendOverlayMessage(Component.translatable("message.orefishfarm.pipe_not_hauler"));
                 return InteractionResult.CONSUME;
             }
             if (!net.addFish(sl, held.copyWithCount(1))) {
-                player.displayClientMessage(Component.translatable("message.orefishfarm.pipe_full"), true);
+                player.sendOverlayMessage(Component.translatable("message.orefishfarm.pipe_full"));
                 return InteractionResult.CONSUME;
             }
             if (!player.getAbilities().instabuild) {

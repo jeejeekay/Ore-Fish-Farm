@@ -90,8 +90,8 @@ public class FishBucketItem extends MobBucketItem {
         FishData.Habitat in = FishData.habitat(FishData.bucketHabitat(stack));
         if (!(in.bucket() instanceof net.minecraft.world.item.BucketItem liquid)) {
             // a bucket with no liquid to pour (the Void Bucket): its fish only goes into a Fish Tank
-            if (!level.isClientSide()) player.displayClientMessage(Component.translatable("message.orefishfarm.cant_release")
-                    .withStyle(net.minecraft.ChatFormatting.GRAY), true);
+            if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("message.orefishfarm.cant_release")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
             return net.minecraft.world.InteractionResult.FAIL;
         }
         if (IGoByJake.orefishfarm.platform.Platform.get().bucketFluid(liquid) == Fluids.WATER
@@ -114,7 +114,7 @@ public class FishBucketItem extends MobBucketItem {
     @Override
     public Component getName(ItemStack stack) {
         Item species = species(stack);
-        return species == null ? super.getName(stack) : Component.translatable("item.orefishfarm.fish_bucket.of", species.getName());
+        return species == null ? super.getName(stack) : Component.translatable("item.orefishfarm.fish_bucket.of", species.getName(new ItemStack(species)));
     }
 
     /** Let the fish out where the water went, if the species has a mob. */

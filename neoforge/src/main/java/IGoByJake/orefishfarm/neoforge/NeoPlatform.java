@@ -262,7 +262,8 @@ public final class NeoPlatform implements Platform {
 
     @Override
     public ItemStack craftingRemainder(ItemStack stack) {
-        return stack.getCraftingRemainder();
+        var left = stack.getItem().getCraftingRemainder(stack);
+        return left == null ? ItemStack.EMPTY : left.create();
     }
 
     /** The loot modifiers already ran inside the roll (NeoForge applies them to every table). */

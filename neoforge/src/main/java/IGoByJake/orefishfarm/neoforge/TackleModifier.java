@@ -18,8 +18,8 @@ public class TackleModifier extends LootModifier {
     public static final Supplier<MapCodec<TackleModifier>> CODEC = Suppliers.memoize(() -> RecordCodecBuilder.mapCodec(i ->
             codecStart(i).apply(i, TackleModifier::new)));
 
-    public TackleModifier(LootItemCondition[] conditions) {
-        super(conditions);
+    public TackleModifier(LootItemCondition[] conditions, int priority) {
+        super(conditions, priority);
     }
 
     @Override

@@ -10,7 +10,8 @@ public class FabricFishBucketItem extends FishBucketItem {
     }
 
     @Override
-    public ItemStack getRecipeRemainder(ItemStack stack) {
-        return craftingRemainder(stack);
+    public @org.jetbrains.annotations.Nullable net.minecraft.world.item.ItemStackTemplate getCraftingRemainder(ItemStack stack) {
+        ItemStack left = craftingRemainder(stack);
+        return left.isEmpty() ? null : net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(left);
     }
 }
