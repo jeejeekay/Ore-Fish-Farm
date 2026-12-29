@@ -18,6 +18,6 @@ public final class NeoSelfTest {
         if (!SelfTest.wanted()) return;
         var server = event.getServer();
         SelfTest.run(server, FakePlayerFactory.getMinecraft(server.overworld()), (level, tank) ->
-                SelfTest.check("tank item capability", level.getCapability(Capabilities.ItemHandler.BLOCK, tank, Direction.UP) != null, ""));
+                SelfTest.check("tank item capability", level.getCapability(Capabilities.Item.BLOCK, tank, Direction.UP) != null, ""));
     }
 }
