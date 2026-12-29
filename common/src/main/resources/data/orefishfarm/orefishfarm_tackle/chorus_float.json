@@ -5,6 +5,47 @@
       "fish": "orefishfarm:pearl_eye",
       "chance": 0.06,
       "liquid": "void"
+    },
+    {
+      "fish": "orefishfarm:red_lampfish",
+      "chance": 0.04,
+      "liquid": "void"
+    },
+    {
+      "fish": "orefishfarm:desh_snapper",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:moon_orbit"
+    },
+    {
+      "fish": "orefishfarm:oarstrum",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:mars_orbit"
+    },
+    {
+      "fish": "orefishfarm:calorcanth",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:venus_orbit"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:moon_orbit"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:mars_orbit"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:glacio_orbit"
     }
   ]
 }

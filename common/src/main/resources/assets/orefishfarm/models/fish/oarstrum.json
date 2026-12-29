@@ -1,0 +1,7 @@
+{
+  "parent": "orefishfarm:fish_category/oarstrum",
+  "textures": {
+    "t": "orefishfarm:item/fish/oarstrum",
+    "particle": "orefishfarm:item/fish/oarstrum"
+  }
+}

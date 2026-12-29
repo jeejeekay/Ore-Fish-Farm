@@ -30,7 +30,9 @@ import java.util.Map;
  * <p>What a piece does is data: {@code data/<ns>/orefishfarm_tackle/<name>.json}
  * <pre>{ "item": "orefishfarm:squid_spinner",
  *   "bonuses": [ { "fish": "orefishfarm:ironpaima", "chance": 0.06, "liquid": "water", "dimension": "minecraft:overworld" } ] }</pre>
- * {@code liquid} (water, lava or void) and {@code dimension} are optional. Bonuses are tried in order; the first
+ * {@code liquid} (water, lava, void or acid) and {@code dimension} are optional; without a dimension it works in every one.
+ * {@code "item": "minecraft:fishing_rod"} gives bonuses to any rod, tackle or not. {@code "planet_liquid": true} drops the
+ * bonus when the config's planetLiquids is off. Bonuses are tried in order; the first
  * that rolls replaces the catch (the {@code orefishfarm:tackle} loot modifier).
  * <p>Any item in {@code #orefishfarm:tackle} can be clipped on. The piece is kept on the rod in the rod's NBT
  * ({@link #KEY}), with its own damage. Items in {@code #orefishfarm:custom_bobber} change the cast bobber's look to
@@ -48,6 +50,9 @@ public final class Tackle {
     private static final Logger LOG = LogUtils.getLogger();
 
     public record Bonus(Item fish, float chance, @Nullable String liquid, @Nullable ResourceLocation dimension) {
+        boolean at(String in, ResourceLocation dim) {
+            return (this.liquid == null || this.liquid.equals(in)) && (this.dimension == null || this.dimension.equals(dim));
+        }
     }
 
     private static Map<Item, List<Bonus>> bonuses = Map.of();
@@ -146,6 +151,23 @@ public final class Tackle {
         if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.TankRecipes.callIfPresent("IGoByJake.orefishfarm.compat.rei.OreFishRei", "lateTackle");
     }
 
+    /**
+     * What a cast here can bring up besides the table's own catch: the piece's bonuses, then those any rod has (the file
+     * whose item is {@code minecraft:fishing_rod}), leaving out fish the piece already offers here.
+     */
+    public static List<Bonus> bonusesAt(ItemStack tackle, String liquid, ResourceLocation dimension) {
+        List<Bonus> out = new ArrayList<>();
+        for (Bonus b : bonusesOf(tackle)) if (b.at(liquid, dimension)) out.add(b);
+        int own = out.size();
+        for (Bonus b : bonuses.getOrDefault(net.minecraft.world.item.Items.FISHING_ROD, List.of())) {
+            if (!b.at(liquid, dimension)) continue;
+            boolean had = false;
+            for (int i = 0; i < own; i++) had |= out.get(i).fish() == b.fish();
+            if (!had) out.add(b);
+        }
+        return out;
+    }
+
     public static List<Bonus> bonusesOf(ItemStack tackle) {
         return tackle.isEmpty() ? List.of() : bonuses.getOrDefault(tackle.getItem(), List.of());
     }
@@ -171,6 +193,7 @@ public final class Tackle {
                         JsonObject b = e.getAsJsonObject();
                         ResourceLocation fishId = new ResourceLocation(GsonHelper.getAsString(b, "fish"));
                         if (!BuiltInRegistries.ITEM.containsKey(fishId)) continue; // a fish from a mod that isn't here
+                        if (GsonHelper.getAsBoolean(b, "planet_liquid", false) && !IGoByJake.orefishfarm.Config.PLANET_LIQUIDS.get()) continue;
                         String liquid = b.has("liquid") ? GsonHelper.getAsString(b, "liquid") : null;
                         ResourceLocation dim = b.has("dimension") ? new ResourceLocation(GsonHelper.getAsString(b, "dimension")) : null;
                         list.add(new Bonus(BuiltInRegistries.ITEM.get(fishId), GsonHelper.getAsFloat(b, "chance"), liquid, dim));

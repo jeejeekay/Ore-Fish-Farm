@@ -1,0 +1,9 @@
+{
+  "fish": "orefishfarm:slime_snail",
+  "product": {
+    "item": "minecraft:slime_ball",
+    "count": 1
+  },
+  "habitat": "orefishfarm:water",
+  "scale": 1.0
+}

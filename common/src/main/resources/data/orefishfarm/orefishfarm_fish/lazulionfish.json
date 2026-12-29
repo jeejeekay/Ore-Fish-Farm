@@ -1,0 +1,9 @@
+{
+  "fish": "orefishfarm:lazulionfish",
+  "product": {
+    "item": "minecraft:lapis_lazuli",
+    "count": 1
+  },
+  "habitat": "orefishfarm:water",
+  "scale": 1.5
+}

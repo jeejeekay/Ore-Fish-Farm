@@ -9,6 +9,13 @@
     "orefishfarm:glass_eel",
     "orefishfarm:stonefish",
     "orefishfarm:mudskipper",
-    "orefishfarm:sandshark"
+    "orefishfarm:sandshark",
+    {
+      "id": "orefishfarm:sturganium",
+      "required": false
+    },
+    "orefishfarm:debris_snail",
+    "orefishfarm:slime_snail",
+    "orefishfarm:lazulionfish"
   ]
 }

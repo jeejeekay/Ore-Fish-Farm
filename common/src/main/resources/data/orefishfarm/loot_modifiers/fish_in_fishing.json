@@ -18,6 +18,10 @@
     {
       "item": "orefishfarm:mudskipper",
       "chance": 0.03
+    },
+    {
+      "item": "orefishfarm:slime_snail",
+      "chance": 0.03
     }
   ]
 }

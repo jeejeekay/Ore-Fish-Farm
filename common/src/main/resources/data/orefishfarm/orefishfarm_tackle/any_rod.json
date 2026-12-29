@@ -1,0 +1,67 @@
+{
+  "item": "minecraft:fishing_rod",
+  "bonuses": [
+    {
+      "fish": "orefishfarm:desh_snapper",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:moon_orbit"
+    },
+    {
+      "fish": "orefishfarm:oarstrum",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:mars_orbit"
+    },
+    {
+      "fish": "orefishfarm:calorcanth",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:venus_orbit"
+    },
+    {
+      "fish": "orefishfarm:desh_snapper",
+      "chance": 0.05,
+      "liquid": "water",
+      "dimension": "ad_astra:moon",
+      "planet_liquid": true
+    },
+    {
+      "fish": "orefishfarm:oarstrum",
+      "chance": 0.05,
+      "liquid": "water",
+      "dimension": "ad_astra:mars",
+      "planet_liquid": true
+    },
+    {
+      "fish": "orefishfarm:calorcanth",
+      "chance": 0.05,
+      "liquid": "water",
+      "dimension": "ad_astra:venus",
+      "planet_liquid": true
+    },
+    {
+      "fish": "orefishfarm:sturganium",
+      "chance": 0.05,
+      "liquid": "acid"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:moon_orbit"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:mars_orbit"
+    },
+    {
+      "fish": "orefishfarm:shardine",
+      "chance": 0.08,
+      "liquid": "void",
+      "dimension": "ad_astra:glacio_orbit"
+    }
+  ]
+}

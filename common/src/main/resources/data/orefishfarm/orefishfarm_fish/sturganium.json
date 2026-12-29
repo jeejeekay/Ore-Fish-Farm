@@ -1,0 +1,12 @@
+{
+  "fish": "orefishfarm:sturganium",
+  "product": {
+    "item": "alexscaves:uranium_shard",
+    "count": 1
+  },
+  "habitat": [
+    "orefishfarm:acid",
+    "orefishfarm:water"
+  ],
+  "scale": 2.0
+}
