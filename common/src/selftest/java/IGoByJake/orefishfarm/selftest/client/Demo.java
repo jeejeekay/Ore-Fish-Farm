@@ -28,11 +28,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,8 +38,7 @@ import java.util.List;
  * Build-only: opens the self-test's world in a real client, builds a scene (tanks, pipes with a hauling cod, fish
  * mobs, items), opens the screens and saves pictures of each. Run with {@code -Dorefishfarm.demo=true}.
  */
-@EventBusSubscriber(modid = OreFishFarm.MODID, value = Dist.CLIENT)
-public final class NeoDemo {
+public final class Demo {
     private static final boolean ON = System.getProperty("orefishfarm.demo") != null;
     private static final int Y = 41;
     private static final BlockPos TANK = new BlockPos(3, Y, 9), CHEST_A = new BlockPos(1, Y, 5), CHEST_B = new BlockPos(8, Y, 5);
@@ -52,10 +46,10 @@ public final class NeoDemo {
     private static int ticks;
     private static ItemStack tooltip = ItemStack.EMPTY;
 
-    private NeoDemo() {}
+    private Demo() {}
 
-    @SubscribeEvent
-    public static void tick(ClientTickEvent.Post event) {
+    /** Every client tick (each loader calls this). */
+    public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (!ON || mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) return;
         int t = ticks++;
@@ -89,8 +83,8 @@ public final class NeoDemo {
                 l.setDayTime(6000);
                 l.setWeatherParameters(100000, 0, false, false);
             });
-            case 40 -> run.accept(NeoDemo::build);
-            case 60 -> run.accept(NeoDemo::fill);
+            case 40 -> run.accept(Demo::build);
+            case 60 -> run.accept(Demo::fill);
             case 160 -> shot(mc, "01_scene");
             case 165 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 1, 4.8, 0F, 8F));
             case 200 -> shot(mc, "02_tank_close");
@@ -313,18 +307,17 @@ public final class NeoDemo {
         p.inventoryMenu.broadcastChanges();
     }
 
-    /** The tooltip of one item, drawn as if the mouse was on it. */
-    @SubscribeEvent
-    public static void drawn(ScreenEvent.Render.Post e) {
-        if (ON && bubble && e.getScreen() instanceof InventoryScreen s) { // as if the mouse was carrying a piece over the rod
+    /** After a screen is drawn (each loader calls this): the tooltip of one item, as if the mouse was on it, and the tackle popup. */
+    public static void drawn(net.minecraft.client.gui.screens.Screen screen, net.minecraft.client.gui.GuiGraphics g) {
+        if (ON && bubble && screen instanceof InventoryScreen s) { // as if the mouse was carrying a piece over the rod
             var slot = s.getMenu().slots.get(44);
             var cp = IGoByJake.orefishfarm.platform.ClientPlatform.get();
             rodX = cp.guiLeft(s) + slot.x + 8;
             rodY = cp.guiTop(s) + slot.y + 8;
             s.getMenu().setCarried(new ItemStack(Registry.PUFFLOATER.get()));
-            IGoByJake.orefishfarm.client.TackleBubble.render(s, e.getGuiGraphics(), rodX, rodY);
+            IGoByJake.orefishfarm.client.TackleBubble.render(s, g, rodX, rodY);
         }
-        if (ON && !tooltip.isEmpty()) e.getGuiGraphics().renderTooltip(Minecraft.getInstance().font, tooltip, 20, 40);
+        if (ON && !tooltip.isEmpty()) g.renderTooltip(Minecraft.getInstance().font, tooltip, 20, 40);
     }
 
     private static void shot(Minecraft mc, String name) {

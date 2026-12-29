@@ -1,0 +1,15 @@
+package IGoByJake.orefishfarm.selftest;
+
+import IGoByJake.orefishfarm.selftest.client.Demo;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+
+/** Runs {@link Demo} on Fabric (build-only; never in the released jar). */
+public final class FabricDemo implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> Demo.tick());
+        ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> ScreenEvents.afterRender(screen).register((s, g, mx, my, delta) -> Demo.drawn(s, g)));
+    }
+}
