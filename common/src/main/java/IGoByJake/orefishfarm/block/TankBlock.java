@@ -125,9 +125,9 @@ public class TankBlock extends BaseEntityBlock {
         Aquarium.rebuild(level, List.of(pos));
     }
 
-    @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof TankBlockEntity be) {
+    /** The tank at {@code pos} is going away (called from its block entity, just before that is removed). */
+    static void removed(Level level, BlockPos pos, TankBlockEntity be) {
+        if (!level.isClientSide) {
             // Its own fish drop (in their buckets). If it was running the aquarium, the shared food, upgrades and output
             // pass to a neighbour that was part of it (the rebuild then hands them to the new controller); else they drop.
             // A newborn hasn't been scooped into a bucket yet: it swims to the nearest free fish slot in the rest of the
@@ -155,10 +155,9 @@ public class TankBlock extends BaseEntityBlock {
             if (heir != null && be.isController()) heir.takeEnergy(be.energy);
             for (Direction d : Direction.values()) {
                 BlockPos n = pos.relative(d);
-                if (level.getBlockState(n).is(this)) level.scheduleTick(n, this, 1);
+                if (level.getBlockState(n).getBlock() instanceof TankBlock) level.scheduleTick(n, Registry.FISH_TANK.get(), 1);
             }
         }
-        super.onRemove(state, level, pos, newState, moving);
     }
 
     /** Puts a fish into the nearest empty fish slot of another block of the same aquarium; false if there is none. */

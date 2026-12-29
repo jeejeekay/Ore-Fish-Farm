@@ -14,7 +14,8 @@
   "environment": "*",
   "entrypoints": {
     "main": ["IGoByJake.orefishfarm.fabric.OreFishFarmFabric"],
-    "client": ["IGoByJake.orefishfarm.fabric.client.OreFishFarmFabricClient"]
+    "client": ["IGoByJake.orefishfarm.fabric.client.OreFishFarmFabricClient"],
+    "jei_mod_plugin": ["IGoByJake.orefishfarm.compat.jei.OreFishJei"]
   },
   "mixins": ["orefishfarm.mixins.json"],
   "accessWidener": "orefishfarm.accesswidener",
@@ -25,5 +26,6 @@
     "fabric-api": "*"
   },
   "suggests": {
+    "jei": "*"
   }
 }

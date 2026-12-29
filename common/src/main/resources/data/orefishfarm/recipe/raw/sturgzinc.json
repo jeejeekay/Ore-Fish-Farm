@@ -5,8 +5,8 @@
       "modid": "create"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "orefishfarm:sturgzinc"
+      "type": "neoforge:registered",
+      "value": "orefishfarm:sturgzinc"
     }
   ],
   "fabric:load_conditions": [

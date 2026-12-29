@@ -13,7 +13,6 @@ import IGoByJake.orefishfarm.fabric.FabricPlatform;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -38,10 +37,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 /** Hooks Fabric's client events up to the shared client code. */
 public class OreFishFarmFabricClient implements ClientModInitializer {
@@ -74,20 +71,15 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         ColorProviderRegistry.BLOCK.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
 
-        // Models: the fish shapes, bucket pictures and coil baked as extras; the tank's states wrapped.
-        PreparableModelLoadingPlugin.register(
-                (resources, executor) -> CompletableFuture.supplyAsync(() -> new Models(extraModels(), FabricLayerModel.readLayers(resources)), executor),
-                (models, plugin) -> {
-                    plugin.addModels(models.extras());
-                    plugin.modifyBlockModelAfterBake().register((model, ctx) ->
-                            model != null && ctx.id().id().equals(Registry.FISH_TANK.getId()) && !(model instanceof FabricTankModel) ? new FabricTankModel(model) : model);
-                    plugin.modifyModelAfterBake().register((model, ctx) -> {
-                        String layer = model == null ? null : models.layers().get(ctx.id());
-                        if (layer == null) return model;
-                        LAYERED.incrementAndGet();
-                        return new FabricLayerModel(model, layer);
-                    });
-                });
+        // Models: the coil baked as an extra; the tank's and pipe's states wrapped.
+        net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(plugin -> {
+            plugin.addModel(FabricTankModel.COIL, net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel.blockStateModel(IGoByJake.orefishfarm.client.TankExtrasModel.COIL));
+            plugin.modifyBlockModelAfterBake().register((model, ctx) -> {
+                if (ctx.state().is(Registry.FISH_TANK.get()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
+                if (ctx.state().is(Registry.PIPE_TANK.get()) && !(model instanceof FabricPipeModel)) return new FabricPipeModel(model);
+                return model;
+            });
+        });
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new AfterModels());
 
         // Pipes' fish, the tank outline.
@@ -105,20 +97,10 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         });
     }
 
-    private static final java.util.concurrent.atomic.AtomicInteger LAYERED = new java.util.concurrent.atomic.AtomicInteger();
-
-    private record Models(Collection<ResourceLocation> extras, java.util.Map<ResourceLocation, String> layers) {}
-
     @SuppressWarnings("unchecked")
     private static <M> void listen(FabricPlatform.Message<M> m) {
         // (handlers run on the client's own thread)
         ClientPlayNetworking.registerGlobalReceiver(m.type(), (p, ctx) -> m.clientHandle().accept((M) p.message()));
-    }
-
-    private static Collection<ResourceLocation> extraModels() {
-        List<ResourceLocation> out = new ArrayList<>();
-        ClientSetup.extraModels(out::add);
-        return out;
     }
 
     /** After the models are baked again: drop the shared caches of baked parts. */
@@ -136,9 +118,6 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         @Override
         public void onResourceManagerReload(ResourceManager resources) {
             ClientSetup.modelsBaked();
-            // How many pipe and tank parts are drawn on their own layers (pipes have 186): a check when they look wrong.
-            org.slf4j.LoggerFactory.getLogger("orefishfarm").info("Ore Fish Farming and Pipes: {} block model parts on their own layers, renderer {}",
-                    LAYERED.getAndSet(0), net.fabricmc.fabric.api.renderer.v1.Renderer.get().getClass().getName());
         }
     }
 }

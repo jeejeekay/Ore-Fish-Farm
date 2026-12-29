@@ -868,16 +868,16 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
         super.loadAdditional(tag, regs);
-        if (tag.contains("Fish")) this.fish.deserializeNBT(regs, tag.getCompound("Fish"));
-        int version = tag.getInt("Version");
+        if (tag.contains("Fish")) this.fish.deserializeNBT(regs, tag.getCompoundOrEmpty("Fish"));
+        int version = tag.getIntOr("Version", 0);
         if (tag.contains("Shared")) {
             if (version >= 3) {
-                this.shared.deserializeNBT(regs, tag.getCompound("Shared"));
+                this.shared.deserializeNBT(regs, tag.getCompoundOrEmpty("Shared"));
             } else {
                 // Before 2.4: food, Love Lattices, a bucket slot, output. Keep the food and output; the old
                 // lattice and bucket slots' items go to the output if there's room.
                 ItemStackHandler old = new ItemStackHandler(OLD_SHARED);
-                old.deserializeNBT(regs, tag.getCompound("Shared"));
+                old.deserializeNBT(regs, tag.getCompoundOrEmpty("Shared"));
                 for (int i = 0; i < SHARED; i++) this.shared.setStackInSlot(i, ItemStack.EMPTY);
                 for (int i = 0; i < FOOD && i < old.getSlots(); i++) this.shared.setStackInSlot(FOOD_START + i, old.getStackInSlot(i));
                 for (int i = OLD_OUTPUT_START; i < old.getSlots(); i++) merge(OUTPUT_START, SHARED, old.getStackInSlot(i));
@@ -887,7 +887,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         if (tag.contains("Items") && !tag.contains("Fish")) {
             // A 1.x Fish Tank: [fish, food, output].
             ItemStackHandler old = new ItemStackHandler(3);
-            old.deserializeNBT(regs, tag.getCompound("Items"));
+            old.deserializeNBT(regs, tag.getCompoundOrEmpty("Items"));
             if (old.getSlots() > 0) this.fish.setStackInSlot(0, FishData.wrapLegacy(old.getStackInSlot(0)));
             if (old.getSlots() > 1) this.shared.setStackInSlot(FOOD_START, old.getStackInSlot(1));
             if (old.getSlots() > 2) this.shared.setStackInSlot(OUTPUT_START, old.getStackInSlot(2));
@@ -897,23 +897,23 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             // 2.0 tanks: fish were plain items.
             for (int i = 0; i < FISH; i++) this.fish.setStackInSlot(i, FishData.wrapLegacy(this.fish.getStackInSlot(i)));
         }
-        this.breeding = !tag.contains("Breeding") || tag.getBoolean("Breeding");
-        int[] s = tag.getIntArray("Stress");
+        this.breeding = !tag.contains("Breeding") || tag.getBooleanOr("Breeding", false);
+        int[] s = tag.getIntArray("Stress").orElse(new int[0]);
         for (int i = 0; i < Math.min(s.length, FISH); i++) this.stress[i] = s[i];
-        ResourceLocation h = tag.contains("Habitat") ? ResourceLocation.tryParse(tag.getString("Habitat")) : null;
+        ResourceLocation h = tag.contains("Habitat") ? ResourceLocation.tryParse(tag.getStringOr("Habitat", "")) : null;
         this.habitat = h == null ? FishData.WATER : FishData.habitatId(h);
-        this.controller = tag.contains("Controller") ? BlockPos.of(tag.getLong("Controller")) : null;
+        this.controller = tag.contains("Controller") ? BlockPos.of(tag.getLongOr("Controller", 0L)) : null;
         List<BlockPos> m = new ArrayList<>();
-        for (long l : tag.getLongArray("Members")) m.add(BlockPos.of(l));
+        for (long l : tag.getLongArray("Members").orElse(new long[0])) m.add(BlockPos.of(l));
         this.members = m;
         this.memberCache = null;
-        this.burn = tag.getInt("Burn");
-        this.burnTotal = tag.getInt("BurnTotal");
-        this.bite = tag.getInt("Bite");
-        this.burnItem = tag.contains("BurnItem") ? ItemStack.parseOptional(regs, tag.getCompound("BurnItem")) : ItemStack.EMPTY;
-        this.energy = tag.getInt("Energy");
-        this.extras = tag.getInt("Shape"); // "Extras" (before 2.25) meant something else: worked out again
-        this.coil = tag.getBoolean("Coil");
+        this.burn = tag.getIntOr("Burn", 0);
+        this.burnTotal = tag.getIntOr("BurnTotal", 0);
+        this.bite = tag.getIntOr("Bite", 0);
+        this.burnItem = tag.contains("BurnItem") ? ItemStack.parseOptional(regs, tag.getCompoundOrEmpty("BurnItem")) : ItemStack.EMPTY;
+        this.energy = tag.getIntOr("Energy", 0);
+        this.extras = tag.getIntOr("Shape", 0); // "Extras" (before 2.25) meant something else: worked out again
+        this.coil = tag.getBooleanOr("Coil", false);
         this.needsCheck = true;
     }
 
@@ -1055,5 +1055,12 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             int i = slot - f;
             return i < c().foodEnd() && c().shared.isItemValid(shared(i), stack);
         }
+    }
+
+    /** The block was broken or replaced: its fish, food and products drop or pass to the rest of the aquarium. */
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        if (this.level != null) TankBlock.removed(this.level, pos, this);
     }
 }

@@ -117,7 +117,7 @@ public class OreFishingHook extends FishingHook {
         this.lavaOk = lavaOk;
         this.voidOk = voidOk;
         this.setOwner(player); // also sets player.fishing
-        this.moveTo(from.getX(), from.getY(), from.getZ(), from.getYRot(), from.getXRot());
+        this.snapTo(from.getX(), from.getY(), from.getZ(), from.getYRot(), from.getXRot());
         this.setDeltaMovement(from.getDeltaMovement());
         this.yRotO = this.getYRot();
         this.xRotO = this.getXRot();

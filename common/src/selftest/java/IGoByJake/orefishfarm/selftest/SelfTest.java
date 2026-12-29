@@ -168,7 +168,7 @@ public final class SelfTest {
             ItemStack baby = new ItemStack(Items.COD);
             IGoByJake.orefishfarm.data.FishGenes.ensure(baby, level.random);
             ItemStack untouched = baby.copy();
-            IGoByJake.orefishfarm.data.StackData.edit(baby, t -> t.getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY).putBoolean("Newborn", true));
+            IGoByJake.orefishfarm.data.StackData.edit(baby, t -> t.getCompoundOrEmpty(IGoByJake.orefishfarm.data.FishGenes.KEY).putBoolean("Newborn", true));
             check("changing a fish leaves its copies alone", IGoByJake.orefishfarm.data.FishGenes.isNewborn(baby) && !IGoByJake.orefishfarm.data.FishGenes.isNewborn(untouched), "");
             check("tank refuses a plain fish item from outside", !h.insertItem(0, new ItemStack(Items.COD), true).isEmpty(), "");
             boolean in = tbe.controllerOrSelf().insertFishAnywhere(baby.copy());

@@ -48,7 +48,7 @@ public final class NeoClient {
                 e.registerBlockEntityRenderer(type, provider);
             }
         }));
-        modBus.addListener((ModelEvent.RegisterAdditional e) -> ClientSetup.extraModels(e::register));
+        modBus.addListener(NeoTankModel::register);
         modBus.addListener(NeoTankModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> {

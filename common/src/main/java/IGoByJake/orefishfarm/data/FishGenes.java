@@ -84,7 +84,7 @@ public final class FishGenes {
     @Nullable
     private static CompoundTag data(ItemStack stack) {
         CompoundTag t = StackData.get(stack);
-        return t != null && t.contains(KEY, Tag.TAG_COMPOUND) ? t.getCompound(KEY) : null;
+        return t != null && t.contains(KEY) ? t.getCompoundOrEmpty(KEY) : null;
     }
 
     /** Whether this fish has had its stats and genes given yet. */
@@ -96,14 +96,14 @@ public final class FishGenes {
     public static int level(ItemStack stack, String stat) {
         CompoundTag d = data(stack);
         if (d == null) return 3;
-        if (d.getCompound(LEVELS).contains(stat)) return Mth.clamp(d.getCompound(LEVELS).getInt(stat), 0, MAX_LEVEL);
+        if (d.getCompoundOrEmpty(LEVELS).contains(stat)) return Mth.clamp(d.getCompoundOrEmpty(LEVELS).getIntOr(stat, 0), 0, MAX_LEVEL);
         return oldLevel(d, stat);
     }
 
     /** A stat's potential, 0 to 10: the highest level its babies can have in it. */
     public static int potential(ItemStack stack, String stat) {
         CompoundTag d = data(stack);
-        if (d != null && d.getCompound(POTENTIAL).contains(stat)) return Mth.clamp(d.getCompound(POTENTIAL).getInt(stat), 0, MAX_LEVEL);
+        if (d != null && d.getCompoundOrEmpty(POTENTIAL).contains(stat)) return Mth.clamp(d.getCompoundOrEmpty(POTENTIAL).getIntOr(stat, 0), 0, MAX_LEVEL);
         return wildPotential(level(stack, stat), 0);
     }
 
@@ -114,10 +114,10 @@ public final class FishGenes {
 
     /** A pre-2.8.0 0-1 stat as the level whose multiplier is closest to its old 0.5x-1.5x factor. */
     private static int oldLevel(CompoundTag d, String stat) {
-        CompoundTag old = d.getCompound(OLD_STATS);
+        CompoundTag old = d.getCompoundOrEmpty(OLD_STATS);
         String key = stat.equals(SATIETY) ? "hunger" : stat;
         if (!old.contains(key)) return 3;
-        double f = 0.5 + Mth.clamp(old.getFloat(key), 0F, 1F);
+        double f = 0.5 + Mth.clamp(old.getFloatOr(key, 0F), 0F, 1F);
         if (stat.equals(SATIETY)) f = 1 / f; // old Hunger: more ate more; Satiety: more eats less
         int best = 3;
         for (int l = 0; l <= MAX_LEVEL; l++) if (Math.abs(Config.statMultiplier(l) - f) < Math.abs(Config.statMultiplier(best) - f)) best = l;
@@ -129,9 +129,9 @@ public final class FishGenes {
         CompoundTag d = data(stack);
         List<ResourceLocation> out = new ArrayList<>();
         if (d == null) return out;
-        ListTag l = d.getList("Genes", Tag.TAG_STRING);
+        ListTag l = d.getListOrEmpty("Genes");
         for (int i = 0; i < l.size(); i++) {
-            ResourceLocation id = ResourceLocation.tryParse(l.getString(i));
+            ResourceLocation id = ResourceLocation.tryParse(l.getStringOr(i, ""));
             if (id != null) out.add(id);
         }
         return out;
@@ -161,12 +161,12 @@ public final class FishGenes {
 
     public static boolean isNewborn(ItemStack stack) {
         CompoundTag d = data(stack);
-        return d != null && d.getBoolean("Newborn");
+        return d != null && d.getBooleanOr("Newborn", false);
     }
 
     public static boolean isUnseen(ItemStack stack) {
         CompoundTag d = data(stack);
-        return d != null && d.getBoolean("Unseen");
+        return d != null && d.getBooleanOr("Unseen", false);
     }
 
     // ---------------------------------------------------------------- writing
@@ -174,7 +174,7 @@ public final class FishGenes {
     /** Changes a fish's data (made if it has none yet). */
     private static void write(ItemStack stack, java.util.function.Consumer<CompoundTag> change) {
         StackData.edit(stack, t -> {
-            CompoundTag d = t.getCompound(KEY);
+            CompoundTag d = t.getCompoundOrEmpty(KEY);
             change.accept(d);
             t.put(KEY, d);
         });
@@ -250,7 +250,7 @@ public final class FishGenes {
                 d = data(stack);
             }
             // A stat added after this fish got its stats (Haul in 2.23.0): roll it wild now, once.
-            CompoundTag lv = d.getCompound(LEVELS).copy(), pt = d.getCompound(POTENTIAL).copy();
+            CompoundTag lv = d.getCompoundOrEmpty(LEVELS).copy(), pt = d.getCompoundOrEmpty(POTENTIAL).copy();
             boolean added = false;
             if (d.contains(LEVELS)) for (String stat : STATS) {
                 if (lv.contains(stat)) continue;
@@ -387,13 +387,13 @@ public final class FishGenes {
         List<String> below = new ArrayList<>();
         for (String stat : shownStats(f)) if (level(stack, stat) < potential(stack, stat)) below.add(stat);
         if (below.isEmpty()) return false;
-        int need = Math.max(1, (int) Math.round(minutes * 1200 * FishData.slow(f.item()))), lived = d.getInt("Growth") + ticks;
+        int need = Math.max(1, (int) Math.round(minutes * 1200 * FishData.slow(f.item()))), lived = d.getIntOr("Growth", 0) + ticks;
         String stat = lived < need ? null : below.get(random.nextInt(below.size()));
         int next = stat == null ? 0 : level(stack, stat) + 1;
         write(stack, w -> {
             w.putInt("Growth", stat == null ? lived : Math.min(lived - need, need - 1));
             if (stat == null) return;
-            CompoundTag l = w.getCompound(LEVELS);
+            CompoundTag l = w.getCompoundOrEmpty(LEVELS);
             l.putInt(stat, next);
             w.put(LEVELS, l);
         });

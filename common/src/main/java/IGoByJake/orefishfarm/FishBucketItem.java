@@ -56,7 +56,7 @@ public class FishBucketItem extends MobBucketItem {
         if (!(stack.getItem() instanceof FishBucketItem)) return null;
         CompoundTag tag = IGoByJake.orefishfarm.data.StackData.get(stack);
         if (tag == null || !tag.contains(KEY)) return null;
-        ResourceLocation id = Renamed.fix(ResourceLocation.tryParse(tag.getString(KEY)));
+        ResourceLocation id = Renamed.fix(ResourceLocation.tryParse(tag.getStringOr(KEY, "")));
         if (id == null) return null;
         Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
         return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
@@ -67,7 +67,7 @@ public class FishBucketItem extends MobBucketItem {
     public static ResourceLocation habitat(ItemStack stack) {
         if (!(stack.getItem() instanceof FishBucketItem)) return null;
         CompoundTag tag = IGoByJake.orefishfarm.data.StackData.get(stack);
-        ResourceLocation id = tag == null || !tag.contains(HABITAT) ? null : ResourceLocation.tryParse(tag.getString(HABITAT));
+        ResourceLocation id = tag == null || !tag.contains(HABITAT) ? null : ResourceLocation.tryParse(tag.getStringOr(HABITAT, ""));
         return id == null ? null : FishData.habitatId(id);
     }
 
@@ -119,7 +119,7 @@ public class FishBucketItem extends MobBucketItem {
 
     /** Let the fish out where the water went, if the species has a mob. */
     @Override
-    public void checkExtraContent(@Nullable Player player, Level level, ItemStack stack, BlockPos pos) {
+    public void checkExtraContent(@Nullable net.minecraft.world.entity.LivingEntity player, Level level, ItemStack stack, BlockPos pos) {
         if (!(level instanceof ServerLevel server)) return;
         Entity e = release(server, stack, pos);
         if (e != null) level.gameEvent(player, GameEvent.ENTITY_PLACE, pos);
@@ -148,8 +148,8 @@ public class FishBucketItem extends MobBucketItem {
      * recipe or a command too), so its tooltip shows them before it ever goes into a tank.
      */
     @Override
-    public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity holder, int slot, boolean selected) {
-        if (!level.isClientSide && FishData.loaded() && !IGoByJake.orefishfarm.data.FishGenes.has(stack) && FishData.fish(stack) != null)
+    public void inventoryTick(ItemStack stack, ServerLevel level, net.minecraft.world.entity.Entity holder, @Nullable net.minecraft.world.entity.EquipmentSlot slot) {
+        if (FishData.loaded() && !IGoByJake.orefishfarm.data.FishGenes.has(stack) && FishData.fish(stack) != null)
             IGoByJake.orefishfarm.data.FishGenes.ensure(stack, level.random);
     }
 

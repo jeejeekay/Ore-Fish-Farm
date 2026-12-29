@@ -30,7 +30,7 @@ public class TackleItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, List<Component> tips, TooltipFlag flag) {
-        tips.add(Component.translatable("item.orefishfarm.tackle.how").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tips, TooltipFlag flag) {
+        tips.accept(Component.translatable("item.orefishfarm.tackle.how").withStyle(ChatFormatting.GRAY));
     }
 }

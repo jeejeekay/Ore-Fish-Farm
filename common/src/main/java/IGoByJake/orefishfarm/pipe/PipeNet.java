@@ -981,49 +981,49 @@ public final class PipeNet {
     }
 
     static PipeNet load(CompoundTag t, net.minecraft.core.HolderLookup.Provider regs) {
-        PipeNet n = new PipeNet(t.getInt("Id"));
-        n.pipes = new LongOpenHashSet(t.getLongArray("Pipes"));
-        n.nextEndpointId = Math.max(1, t.getInt("NextEndpoint"));
-        for (Tag tag : t.getList("Endpoints", Tag.TAG_COMPOUND)) {
+        PipeNet n = new PipeNet(t.getIntOr("Id", 0));
+        n.pipes = new LongOpenHashSet(t.getLongArray("Pipes").orElse(new long[0]));
+        n.nextEndpointId = Math.max(1, t.getIntOr("NextEndpoint", 0));
+        for (Tag tag : t.getListOrEmpty("Endpoints")) {
             CompoundTag x = (CompoundTag) tag;
-            Endpoint e = new Endpoint(x.getInt("Id"), x.getString("Letter"));
-            e.name = x.getString("Name");
-            e.key = x.getLong("Key");
-            e.face = x.getInt("Face");
-            e.block = x.contains("Block") ? ResourceLocation.tryParse(x.getString("Block")) : null;
-            e.missing = x.getBoolean("Missing");
-            long[] acc = x.getLongArray("Access");
+            Endpoint e = new Endpoint(x.getIntOr("Id", 0), x.getStringOr("Letter", ""));
+            e.name = x.getStringOr("Name", "");
+            e.key = x.getLongOr("Key", 0L);
+            e.face = x.getIntOr("Face", 0);
+            e.block = x.contains("Block") ? ResourceLocation.tryParse(x.getStringOr("Block", "")) : null;
+            e.missing = x.getBooleanOr("Missing", false);
+            long[] acc = x.getLongArray("Access").orElse(new long[0]);
             for (int i = 0; i + 1 < acc.length; i += 2) e.access.add(new long[]{acc[i], acc[i + 1]});
             n.endpoints.add(e);
         }
-        for (Tag tag : t.getList("Commands", Tag.TAG_COMPOUND)) {
+        for (Tag tag : t.getListOrEmpty("Commands")) {
             CompoundTag x = (CompoundTag) tag;
             Command c = new Command();
-            c.filter = x.contains("Filter") ? ItemStack.parseOptional(regs, x.getCompound("Filter")) : ItemStack.EMPTY;
-            c.from = x.getInt("From");
-            c.to = x.getInt("To");
-            c.keep = x.getInt("Keep");
-            c.on = x.getBoolean("On");
+            c.filter = x.contains("Filter") ? ItemStack.parseOptional(regs, x.getCompoundOrEmpty("Filter")) : ItemStack.EMPTY;
+            c.from = x.getIntOr("From", 0);
+            c.to = x.getIntOr("To", 0);
+            c.keep = x.getIntOr("Keep", 0);
+            c.on = x.getBooleanOr("On", false);
             n.commands.add(c);
         }
-        for (Tag tag : t.getList("Fish", Tag.TAG_COMPOUND)) {
+        for (Tag tag : t.getListOrEmpty("Fish")) {
             CompoundTag x = (CompoundTag) tag;
-            int slot = x.getInt("Slot");
+            int slot = x.getIntOr("Slot", 0);
             if (slot < 0 || slot >= MAX_FISH) continue;
             HaulFish f = new HaulFish();
-            f.bucket = ItemStack.parseOptional(regs, x.getCompound("Bucket"));
+            f.bucket = ItemStack.parseOptional(regs, x.getCompoundOrEmpty("Bucket"));
             if (f.bucket.isEmpty()) continue;
-            f.uid = x.getLong("Uid");
-            f.state = x.getByte("State");
-            f.from = x.getLong("From");
-            f.at = x.getLong("At");
-            f.legStart = x.getLong("LegStart");
-            f.legEnd = x.getLong("LegEnd");
-            f.cargo = x.contains("Cargo") ? ItemStack.parseOptional(regs, x.getCompound("Cargo")) : ItemStack.EMPTY;
-            f.amount = x.getInt("Amount");
-            f.src = x.getInt("Src");
-            f.dst = x.getInt("Dst");
-            f.ret = x.getInt("Ret");
+            f.uid = x.getLongOr("Uid", 0L);
+            f.state = x.getByteOr("State", (byte) 0);
+            f.from = x.getLongOr("From", 0L);
+            f.at = x.getLongOr("At", 0L);
+            f.legStart = x.getLongOr("LegStart", 0L);
+            f.legEnd = x.getLongOr("LegEnd", 0L);
+            f.cargo = x.contains("Cargo") ? ItemStack.parseOptional(regs, x.getCompoundOrEmpty("Cargo")) : ItemStack.EMPTY;
+            f.amount = x.getIntOr("Amount", 0);
+            f.src = x.getIntOr("Src", 0);
+            f.dst = x.getIntOr("Dst", 0);
+            f.ret = x.getIntOr("Ret", 0);
             n.fish[slot] = f;
         }
         return n;

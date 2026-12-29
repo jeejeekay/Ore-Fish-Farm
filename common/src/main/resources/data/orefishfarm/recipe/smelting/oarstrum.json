@@ -5,8 +5,8 @@
       "modid": "ad_astra"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "orefishfarm:oarstrum"
+      "type": "neoforge:registered",
+      "value": "orefishfarm:oarstrum"
     }
   ],
   "fabric:load_conditions": [

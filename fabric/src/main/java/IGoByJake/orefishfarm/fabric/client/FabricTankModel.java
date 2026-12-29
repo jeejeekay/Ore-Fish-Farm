@@ -2,13 +2,12 @@ package IGoByJake.orefishfarm.fabric.client;
 
 import IGoByJake.orefishfarm.client.TankExtrasModel;
 import IGoByJake.orefishfarm.fabric.FabricTankBlockEntity;
-import IGoByJake.orefishfarm.platform.ClientPlatform;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
 import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -16,17 +15,16 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
-import java.util.function.Supplier;
 
 /**
  * The fish tank's block model on Fabric (see {@link TankExtrasModel}): the block state's own parts and the coil on
  * the cutout layer, the outer glass on the block's own layer (tripwire, set by the client entry point), the liquid
  * and inner glass on the translucent layer. The shape comes from the block entity's render data.
  */
-public class FabricTankModel extends net.minecraft.client.resources.model.DelegateBakedModel {
+public class FabricTankModel extends net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel {
     private static RenderMaterial cutout, layer, translucent;
 
-    public FabricTankModel(BakedModel base) {
+    public FabricTankModel(BlockStateModel base) {
         super(base);
     }
 
@@ -38,24 +36,16 @@ public class FabricTankModel extends net.minecraft.client.resources.model.Delega
         translucent = r.materialFinder().blendMode(BlendMode.TRANSLUCENT).ambientOcclusion(net.fabricmc.fabric.api.util.TriState.FALSE).find();
     }
 
-    @Override
-    public boolean isVanillaAdapter() {
-        return false;
-    }
+    static final net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey<BlockStateModel> COIL = net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey.create(TankExtrasModel.COIL::toString);
 
     @Override
-    public boolean useAmbientOcclusion() {
-        return false;
-    }
-
-    @Override
-    public void emitBlockQuads(QuadEmitter out, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> random, java.util.function.Predicate<@org.jetbrains.annotations.Nullable Direction> culled) {
+    public void emitQuads(QuadEmitter out, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, java.util.function.Predicate<@org.jetbrains.annotations.Nullable Direction> culled) {
         materials();
         Object data = level == null ? null : level.getBlockEntityRenderData(pos);
         FabricTankBlockEntity.Look look = data instanceof FabricTankBlockEntity.Look l ? l : null;
 
-        emitModel(out, this.parent, state, random.get(), cutout);
-        if (look != null && look.coil()) emitModel(out, ClientPlatform.get().model(TankExtrasModel.COIL), state, random.get(), cutout);
+        emitModel(out, this.wrapped, random, cutout);
+        if (look != null && look.coil()) emitModel(out, net.minecraft.client.Minecraft.getInstance().getModelManager().getModel(COIL), random, cutout);
 
         List<BakedQuad>[][] quads = TankExtrasModel.quads(state, look == null ? null : look.shape());
         for (int side = 0; side < 7; side++) {
@@ -65,8 +55,11 @@ public class FabricTankModel extends net.minecraft.client.resources.model.Delega
         }
     }
 
-    private static void emitModel(QuadEmitter out, BakedModel model, BlockState state, RandomSource random, RenderMaterial material) {
-        for (Direction d : Direction.values()) for (BakedQuad q : model.getQuads(state, d, random)) out.fromVanilla(q, material, d).emit();
-        for (BakedQuad q : model.getQuads(state, null, random)) out.fromVanilla(q, material, null).emit();
+    private static void emitModel(QuadEmitter out, @org.jetbrains.annotations.Nullable BlockStateModel model, RandomSource random, RenderMaterial material) {
+        if (model == null) return;
+        for (var part : model.collectParts(random)) {
+            for (Direction d : Direction.values()) for (BakedQuad q : part.getQuads(d)) out.fromVanilla(q, material, d).emit();
+            for (BakedQuad q : part.getQuads(null)) out.fromVanilla(q, material, null).emit();
+        }
     }
 }

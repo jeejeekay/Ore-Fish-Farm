@@ -137,9 +137,9 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     @Override
     public void loadFromBucketTag(CompoundTag tag) {
         super.loadFromBucketTag(tag);
-        if (tag.contains(FishBucketItem.KEY)) this.entityData.set(SPECIES, IGoByJake.orefishfarm.Renamed.fix(tag.getString(FishBucketItem.KEY)));
-        this.entityData.set(SHEARED, tag.getBoolean("Sheared"));
-        this.regrow = tag.getInt("Regrow");
+        if (tag.contains(FishBucketItem.KEY)) this.entityData.set(SPECIES, IGoByJake.orefishfarm.Renamed.fix(tag.getStringOr(FishBucketItem.KEY, "")));
+        this.entityData.set(SHEARED, tag.getBooleanOr("Sheared", false));
+        this.regrow = tag.getIntOr("Regrow", 0);
     }
 
     @Override
@@ -153,8 +153,8 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.contains("Species")) this.entityData.set(SPECIES, IGoByJake.orefishfarm.Renamed.fix(tag.getString("Species")));
-        this.entityData.set(SHEARED, tag.getBoolean("Sheared"));
-        this.regrow = tag.getInt("Regrow");
+        if (tag.contains("Species")) this.entityData.set(SPECIES, IGoByJake.orefishfarm.Renamed.fix(tag.getStringOr("Species", "")));
+        this.entityData.set(SHEARED, tag.getBooleanOr("Sheared", false));
+        this.regrow = tag.getIntOr("Regrow", 0);
     }
 }

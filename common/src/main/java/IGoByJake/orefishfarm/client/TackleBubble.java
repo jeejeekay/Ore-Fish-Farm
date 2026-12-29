@@ -263,9 +263,6 @@ public final class TackleBubble {
         float ease = alpha * alpha * (3 - 2 * alpha);
         // draw what the screen has batched (item counts) now, so the bubble covers it rather than the other way round
         g.flush();
-        com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
         Font font = Minecraft.getInstance().font;
         ItemStack on = Tackle.get(target.getItem());
         List<Tackle.Bonus> every = catches(carried, on), fish = every.subList(Math.min(every.size(), page * PER_PAGE), Math.min(every.size(), (page + 1) * PER_PAGE));

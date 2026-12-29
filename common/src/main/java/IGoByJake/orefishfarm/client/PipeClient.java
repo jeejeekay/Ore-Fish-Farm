@@ -157,8 +157,8 @@ public final class PipeClient {
     /** A block-shaped item, not a flat picture. */
     private static boolean solid(ItemStack stack, ClientLevel level) {
         var look = new net.minecraft.client.renderer.item.ItemStackRenderState();
-        Minecraft.getInstance().getItemModelResolver().updateForTopItem(look, stack, ItemDisplayContext.FIXED, false, level, null, 0);
-        return look.isGui3d();
+        Minecraft.getInstance().getItemModelResolver().updateForTopItem(look, stack, ItemDisplayContext.FIXED, level, null, 0);
+        return look.usesBlockLight();
     }
 
     private static Vec3 centre(long p) {

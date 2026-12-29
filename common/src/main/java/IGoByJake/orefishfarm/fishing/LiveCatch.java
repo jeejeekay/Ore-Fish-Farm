@@ -103,7 +103,7 @@ public final class LiveCatch {
         while (!stack.isEmpty()) {
             Entity e = release(level, stack, pos);
             if (e == null) break;
-            e.moveTo(pos.x, pos.y, pos.z, e.getYRot(), 0F);
+            e.snapTo(pos.x, pos.y, pos.z, e.getYRot(), 0F);
             e.setDeltaMovement(speed);
             e.fallDistance = 0F;
             FLYING.put(e, new Flight(speed, time));

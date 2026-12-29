@@ -1,7 +1,5 @@
 package IGoByJake.orefishfarm.platform;
 
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.resources.ResourceLocation;
 
 import java.util.ServiceLoader;
 
@@ -20,9 +18,6 @@ public interface ClientPlatform {
         static final ClientPlatform INSTANCE = ServiceLoader.load(ClientPlatform.class, ClientPlatform.class.getClassLoader()).findFirst()
                 .orElseThrow(() -> new IllegalStateException("Ore Fish Farm: no client platform for this loader"));
     }
-
-    /** A baked model registered by its plain id (an extra model, not a block or item's own); the missing model if none. */
-    BakedModel model(ResourceLocation id);
 
     /** Where a container screen's panel starts. */
     int guiLeft(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen);

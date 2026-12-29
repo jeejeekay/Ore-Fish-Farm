@@ -175,9 +175,9 @@ public class PipeTankBlock extends Block {
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (level instanceof ServerLevel sl && !newState.is(this)) PipeNetworks.get(sl).markDirty(pos);
-        super.onRemove(state, level, pos, newState, moving);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moving) {
+        PipeNetworks.get(level).markDirty(pos);
+        super.affectNeighborsAfterRemoval(state, level, pos, moving);
     }
 
     /** A neighbour's inventory can appear without its block state changing (rare): re-check our look then. */

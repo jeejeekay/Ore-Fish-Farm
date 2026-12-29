@@ -167,7 +167,7 @@ public class OreFish extends AbstractFish {
     }
 
     @Override
-    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
         return !crawls() && super.causeFallDamage(distance, multiplier, source);
     }
 
@@ -303,7 +303,7 @@ public class OreFish extends AbstractFish {
     @Override
     public void loadFromBucketTag(net.minecraft.nbt.CompoundTag tag) {
         super.loadFromBucketTag(tag);
-        if (tag.contains(IGoByJake.orefishfarm.data.FishGenes.KEY)) this.genes = tag.getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY).copy();
+        if (tag.contains(IGoByJake.orefishfarm.data.FishGenes.KEY)) this.genes = tag.getCompoundOrEmpty(IGoByJake.orefishfarm.data.FishGenes.KEY).copy();
     }
 
     @Override
@@ -315,7 +315,7 @@ public class OreFish extends AbstractFish {
     @Override
     public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.contains(IGoByJake.orefishfarm.data.FishGenes.KEY)) this.genes = tag.getCompound(IGoByJake.orefishfarm.data.FishGenes.KEY);
+        if (tag.contains(IGoByJake.orefishfarm.data.FishGenes.KEY)) this.genes = tag.getCompoundOrEmpty(IGoByJake.orefishfarm.data.FishGenes.KEY);
     }
 
     @Override

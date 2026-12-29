@@ -5,8 +5,8 @@
       "modid": "create"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "orefishfarm:sea_brass"
+      "type": "neoforge:registered",
+      "value": "orefishfarm:sea_brass"
     }
   ],
   "fabric:load_conditions": [

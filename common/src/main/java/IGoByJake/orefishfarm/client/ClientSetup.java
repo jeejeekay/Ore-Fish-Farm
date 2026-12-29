@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Consumer;
 
 /** The client's setup, called by each loader's own client entry point at the matching moment. */
 public final class ClientSetup {
@@ -49,11 +48,6 @@ public final class ClientSetup {
         r.entity(EntityType.FISHING_BOBBER, TackleBobberRenderer::new);
         for (var fish : Registry.FISH_MOBS) r.entity(fish.get(), OreFishRenderer::new);
         r.entity(Registry.DATA_FISH_MOB.get(), OreFishRenderer::new);
-    }
-
-    /** The extra models to bake (the tank's coil; items' models come from assets/orefishfarm/items). */
-    public static void extraModels(Consumer<ResourceLocation> add) {
-        TankExtrasModel.registerModels(add);
     }
 
     /** The item model types used in assets/orefishfarm/items. */

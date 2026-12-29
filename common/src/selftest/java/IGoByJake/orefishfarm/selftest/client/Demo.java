@@ -265,7 +265,7 @@ public final class Demo {
         for (Item i : new Item[]{Registry.DORADO.get(), Items.COD}) {
             ItemStack baby = new ItemStack(i);
             FishGenes.ensure(baby, l.random);
-            IGoByJake.orefishfarm.data.StackData.edit(baby, t -> t.getCompound(FishGenes.KEY).putBoolean("Newborn", true));
+            IGoByJake.orefishfarm.data.StackData.edit(baby, t -> t.getCompoundOrEmpty(FishGenes.KEY).putBoolean("Newborn", true));
             LINES.add((FishGenes.isNewborn(baby) && big.insertFishAnywhere(baby) ? "PASS " : "FAIL ") + i + " newborn into the tank");
         }
         big.insertShared(new ItemStack(Registry.FISH_FOOD.get(), 16));

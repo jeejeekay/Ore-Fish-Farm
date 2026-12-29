@@ -5,8 +5,8 @@
       "modid": "alexscaves"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "orefishfarm:sturganium"
+      "type": "neoforge:registered",
+      "value": "orefishfarm:sturganium"
     }
   ],
   "fabric:load_conditions": [

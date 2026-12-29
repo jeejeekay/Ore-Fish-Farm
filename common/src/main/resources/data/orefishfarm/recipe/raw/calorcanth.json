@@ -5,8 +5,8 @@
       "modid": "ad_astra"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "orefishfarm:calorcanth"
+      "type": "neoforge:registered",
+      "value": "orefishfarm:calorcanth"
     }
   ],
   "fabric:load_conditions": [

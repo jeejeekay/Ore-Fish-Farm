@@ -96,11 +96,11 @@ public class ItemStackHandler implements IItemHandlerModifiable {
     }
 
     public void deserializeNBT(net.minecraft.core.HolderLookup.Provider regs, CompoundTag nbt) {
-        setSize(nbt.contains("Size", Tag.TAG_INT) ? nbt.getInt("Size") : this.stacks.size());
-        ListTag items = nbt.getList("Items", Tag.TAG_COMPOUND);
+        setSize(nbt.contains("Size") ? nbt.getIntOr("Size", 0) : this.stacks.size());
+        ListTag items = nbt.getListOrEmpty("Items");
         for (int i = 0; i < items.size(); i++) {
-            CompoundTag t = items.getCompound(i);
-            int slot = t.getInt("Slot");
+            CompoundTag t = items.getCompoundOrEmpty(i);
+            int slot = t.getIntOr("Slot", 0);
             if (slot >= 0 && slot < this.stacks.size()) this.stacks.set(slot, ItemStack.parseOptional(regs, t));
         }
         onLoad();

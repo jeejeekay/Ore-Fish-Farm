@@ -42,14 +42,15 @@ public final class PipeNetworks extends SavedData {
     private int nextId = 1;
     private ServerLevel level;
 
-    private static final SavedData.Factory<PipeNetworks> FACTORY = new SavedData.Factory<>(PipeNetworks::new, PipeNetworks::load, null);
+    private static final net.minecraft.world.level.saveddata.SavedDataType<PipeNetworks> TYPE = new net.minecraft.world.level.saveddata.SavedDataType<>(NAME, ctx -> new PipeNetworks(),
+            ctx -> CompoundTag.CODEC.xmap(tag -> load(tag, ctx.levelOrThrow().registryAccess()), n -> n.save(new CompoundTag(), ctx.levelOrThrow().registryAccess())));
 
     private PipeNetworks() {
         this.index.defaultReturnValue(0);
     }
 
     public static PipeNetworks get(ServerLevel level) {
-        PipeNetworks n = level.getDataStorage().computeIfAbsent(FACTORY, NAME);
+        PipeNetworks n = level.getDataStorage().computeIfAbsent(TYPE);
         n.level = level;
         return n;
     }
@@ -73,7 +74,7 @@ public final class PipeNetworks extends SavedData {
 
     /** At the end of each server level's tick. */
     public static void levelTick(ServerLevel sl) {
-        PipeNetworks n = sl.getDataStorage().get(FACTORY, NAME);
+        PipeNetworks n = sl.getDataStorage().get(TYPE);
         if (n == null) return;
         n.level = sl;
         n.flush();
@@ -196,7 +197,6 @@ public final class PipeNetworks extends SavedData {
 
     // ================================================================== saving
 
-    @Override
     public CompoundTag save(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
         tag.putInt("NextId", this.nextId);
         ListTag list = new ListTag();
@@ -209,14 +209,14 @@ public final class PipeNetworks extends SavedData {
 
     private static PipeNetworks load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
         PipeNetworks n = new PipeNetworks();
-        n.nextId = Math.max(1, tag.getInt("NextId"));
-        for (Tag t : tag.getList("Networks", Tag.TAG_COMPOUND)) {
+        n.nextId = Math.max(1, tag.getIntOr("NextId", 0));
+        for (Tag t : tag.getListOrEmpty("Networks")) {
             PipeNet net = PipeNet.load((CompoundTag) t, regs);
             n.nets.put(net.id, net);
             for (long p : net.pipes) n.index.put(p, net.id);
             n.nextId = Math.max(n.nextId, net.id + 1);
         }
-        for (long d : tag.getLongArray("Dirty")) n.dirty.add(d);
+        for (long d : tag.getLongArray("Dirty").orElse(new long[0])) n.dirty.add(d);
         return n;
     }
 }

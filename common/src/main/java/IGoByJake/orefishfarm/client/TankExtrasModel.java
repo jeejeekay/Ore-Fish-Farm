@@ -7,7 +7,6 @@ import IGoByJake.orefishfarm.block.TankLook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
-import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BlockModelRotation;
@@ -43,11 +42,6 @@ public final class TankExtrasModel {
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
     public static final ResourceLocation COIL = ResourceLocation.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
 
-    /** The coil model (the glass and liquid are built in code). */
-    public static void registerModels(java.util.function.Consumer<ResourceLocation> add) {
-        add.accept(COIL);
-    }
-
     public static void clearCache() {
         CACHE.clear();
     }
@@ -61,15 +55,6 @@ public final class TankExtrasModel {
         int s = shape == null || (shape & TankGeometry.KNOWN) == 0 ? lone(state) : shape;
         TankLook look = state.getValue(TankBlock.LOOK);
         return CACHE.computeIfAbsent(((long) look.ordinal() << 32) | (s & 0xFFFFFFFFL), k -> bake(s, look));
-    }
-
-    public static List<BakedQuad> concat(List<BakedQuad> a, List<BakedQuad> b) {
-        if (a.isEmpty()) return b;
-        if (b.isEmpty()) return a;
-        List<BakedQuad> out = new ArrayList<>(a.size() + b.size());
-        out.addAll(a);
-        out.addAll(b);
-        return out;
     }
 
     /** No model data (an item frame, a piston): go by the block state's own joins. */
@@ -114,7 +99,7 @@ public final class TankExtrasModel {
                 if (look == TankLook.LAVA) shade = false;
             }
             Direction cull = f.cull ? dir : null;
-            BlockElementFace face = new BlockElementFace(cull, tint, "", new BlockFaceUV(uv, 0));
+            BlockElementFace face = new BlockElementFace(cull, tint, "", new BlockElementFace.UVs(uv[0], uv[1], uv[2], uv[3]), com.mojang.math.Quadrant.R0);
             BakedQuad q = FaceBakery.bakeQuad(new Vector3f(f.from[0], f.from[1], f.from[2]), new Vector3f(f.to[0], f.to[1], f.to[2]),
                     face, sp, dir, BlockModelRotation.X0_Y0, null, shade, 0);
             if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
@@ -146,10 +131,10 @@ public final class TankExtrasModel {
 
     /** Lava, see-through like the tanks always had it (the old models' forge_data colour 0xB4FFFFFF). */
     private static BakedQuad withAlpha(BakedQuad q, int alpha) {
-        int[] v = q.getVertices().clone();
+        int[] v = q.vertices().clone();
         int stride = v.length / 4;
         for (int i = 0; i < 4; i++) v[i * stride + 3] = (alpha << 24) | 0xFFFFFF;
-        return new BakedQuad(v, q.getTintIndex(), q.getDirection(), q.getSprite(), q.isShade(), q.getLightEmission());
+        return new BakedQuad(v, q.tintIndex(), q.direction(), q.sprite(), q.shade(), q.lightEmission());
     }
 
     /** Minecraft's own uv for a face of a box (what a JSON model gets when it gives none). */

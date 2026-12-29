@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.item.MissingItemModel;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.item.ModelRenderProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
  * part ({@code <ns>:items/fish_bucket_fish/<fish>.json}) on top. Any other species (fish added by datapacks or other
  * mods without one) shows its habitat's bucket with the fish's sprite in front of it.
  */
-public record FishBucketModel(BakedModel flat) implements ItemModel {
+public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
     @Nullable
     private static ItemModel picture(String folder, ResourceLocation fish) {
         ItemModel m = Minecraft.getInstance().getModelManager().getItemModel(ResourceLocation.fromNamespaceAndPath(fish.getNamespace(), folder + "/" + fish.getPath()));
@@ -63,7 +63,11 @@ public record FishBucketModel(BakedModel flat) implements ItemModel {
             }
         }
         resolver.appendItemLayers(state, FishBucketItem.look(stack), ctx, level, entity, seed);
-        if (!species.isEmpty() && species.getItem() != stack.getItem()) state.newLayer().setupSpecialModel(InFront.INSTANCE, species, this.flat);
+        if (!species.isEmpty() && species.getItem() != stack.getItem()) {
+            var layer = state.newLayer();
+            layer.setupSpecialModel(InFront.INSTANCE, species);
+            this.flat.applyToLayer(layer, ctx);
+        }
     }
 
     /** The fish's own sprite, small, in front of the bucket. */
@@ -97,12 +101,14 @@ public record FishBucketModel(BakedModel flat) implements ItemModel {
 
         @Override
         public void resolveDependencies(Resolver resolver) {
-            resolver.resolve(FLAT);
+            resolver.markDependency(FLAT);
         }
 
         @Override
         public ItemModel bake(BakingContext context) {
-            return new FishBucketModel(context.bake(FLAT));
+            var baker = context.blockModelBaker();
+            var model = baker.getModel(FLAT);
+            return new FishBucketModel(ModelRenderProperties.fromResolvedModel(baker, model, model.getTopTextureSlots()));
         }
     }
 }

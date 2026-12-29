@@ -4,73 +4,83 @@ import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.client.TankExtrasModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import net.neoforged.neoforge.client.model.DelegateBlockStateModel;
+import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelBaker;
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 
 import java.util.List;
 
 /**
- * The fish tank's block model on NeoForge (see {@link TankExtrasModel}): the block state's own model plus the coil,
- * glass and liquid, from the block entity's model data.
+ * The fish tank's block model on NeoForge (see {@link TankExtrasModel}): the block state's own parts plus the coil,
+ * glass and liquid, from the block entity's model data, each part on its own layer.
  */
-public class NeoTankModel extends net.minecraft.client.resources.model.DelegateBakedModel {
+public class NeoTankModel extends DelegateBlockStateModel implements DynamicBlockStateModel {
     /** The block's shape ({@code TankBlockEntity#modelShape}). */
     public static final ModelProperty<Integer> EXTRAS = new ModelProperty<>();
     /** Whether this block shows the power aquarium's Charge Harvester. */
     public static final ModelProperty<Boolean> COIL = new ModelProperty<>();
+    private static final StandaloneModelKey<BlockStateModel> COIL_MODEL = new StandaloneModelKey<>(TankExtrasModel.COIL);
 
-    public NeoTankModel(BakedModel base) {
+    public NeoTankModel(BlockStateModel base) {
         super(base);
+    }
+
+    public static void register(ModelEvent.RegisterStandalone event) {
+        event.register(COIL_MODEL, StandaloneModelBaker.blockStateModel());
     }
 
     /** Wraps every fish tank state's model. */
     public static void wrap(ModelEvent.ModifyBakingResult event) {
         var models = event.getBakingResult().blockStateModels();
         for (BlockState state : Registry.FISH_TANK.get().getStateDefinition().getPossibleStates()) {
-            var key = BlockModelShaper.stateToModelLocation(state);
-            BakedModel base = models.get(key);
-            if (base != null && !(base instanceof NeoTankModel)) models.put(key, new NeoTankModel(base));
+            BlockStateModel base = models.get(state);
+            if (base != null && !(base instanceof NeoTankModel)) models.put(state, new NeoTankModel(base));
         }
         TankExtrasModel.clearCache();
     }
 
-    @Override
-    public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand,
-                                             @NotNull ModelData data, @Nullable RenderType renderType) {
-        List<BakedQuad> base = super.getQuads(state, side, rand, data, renderType);
-        if (state == null) return base;
-        if ((renderType == null || renderType == RenderType.cutout()) && Boolean.TRUE.equals(data.get(COIL))) {
-            BakedModel coil = Minecraft.getInstance().getModelManager().getStandaloneModel(TankExtrasModel.COIL);
-            base = TankExtrasModel.concat(base, coil.getQuads(state, side, rand, ModelData.EMPTY, RenderType.cutout()));
+    /** Quads by the side they are culled with (6 = never), all on one layer, without ambient occlusion (it would shade glass and water darker toward every corner). */
+    private record Layer(List<BakedQuad>[] quads, RenderType type, TextureAtlasSprite particleIcon) implements BlockModelPart {
+        @Override
+        public List<BakedQuad> getQuads(@org.jetbrains.annotations.Nullable Direction side) {
+            return this.quads[side == null ? 6 : side.ordinal()];
         }
-        boolean glass = renderType == null || renderType == RenderType.tripwire(), liquid = renderType == null || renderType == RenderType.translucent();
-        if (!glass && !liquid) return base;
+
+        @Override
+        public boolean useAmbientOcclusion() {
+            return false;
+        }
+
+        @Override
+        public RenderType getRenderType(BlockState state) {
+            return this.type;
+        }
+    }
+
+    @Override
+    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts) {
+        ModelData data = level.getModelData(pos);
+        this.delegate.collectParts(level, pos, state, random, parts);
+        if (Boolean.TRUE.equals(data.get(COIL))) {
+            BlockStateModel coil = Minecraft.getInstance().getModelManager().getStandaloneModel(COIL_MODEL);
+            if (coil != null) coil.collectParts(level, pos, state, random, parts);
+        }
         List<BakedQuad>[][] baked = TankExtrasModel.quads(state, data.get(EXTRAS));
-        int slot = side == null ? 6 : side.ordinal();
-        List<BakedQuad> add = glass && liquid ? TankExtrasModel.concat(baked[0][slot], baked[1][slot]) : baked[glass ? 0 : 1][slot];
-        if (add.isEmpty()) return base;
-        if (base.isEmpty()) return add;
-        return TankExtrasModel.concat(base, add);
-    }
-
-    /** No ambient occlusion: it would shade glass and water darker toward every corner. */
-    @Override
-    public boolean useAmbientOcclusion() {
-        return false;
-    }
-
-    @Override
-    public @NotNull ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data) {
-        return ChunkRenderTypeSet.union(super.getRenderTypes(state, rand, data), ChunkRenderTypeSet.of(RenderType.cutout(), RenderType.translucent(), RenderType.tripwire()));
+        TextureAtlasSprite particle = this.delegate.particleIcon(level, pos, state);
+        parts.add(new Layer(baked[1], RenderType.translucent(), particle));
+        parts.add(new Layer(baked[0], RenderType.tripwire(), particle));
     }
 }

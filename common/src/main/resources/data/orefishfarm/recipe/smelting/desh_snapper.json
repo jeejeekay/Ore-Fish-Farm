@@ -5,8 +5,8 @@
       "modid": "ad_astra"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "orefishfarm:desh_snapper"
+      "type": "neoforge:registered",
+      "value": "orefishfarm:desh_snapper"
     }
   ],
   "fabric:load_conditions": [

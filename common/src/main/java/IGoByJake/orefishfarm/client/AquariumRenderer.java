@@ -104,7 +104,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
     }
 
     @Override
-    public void render(TankBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    public void render(TankBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay, Vec3 camera) {
         Level level = be.getLevel();
         if (level == null || !be.isController()) return;
         List<BlockPos> members = be.members();
