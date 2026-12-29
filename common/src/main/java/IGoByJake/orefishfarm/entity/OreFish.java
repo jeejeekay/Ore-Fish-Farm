@@ -113,7 +113,8 @@ public class OreFish extends AbstractFish {
     /** Swims through its own liquid the way a fish swims through water (vanilla's fish travel, minus the slow sinking). */
     @Override
     public void travel(net.minecraft.world.phys.Vec3 input) {
-        if (isEffectiveAi() && crawls()) creep();
+        // in mid-air (thrown out by a live catch, off a ledge) a snail flies like any other fish
+        if (isEffectiveAi() && crawls() && (swimming() || this.verticalCollisionBelow || this.horizontalCollision)) creep();
         else if (isEffectiveAi() && inHomeLiquid()) {
             moveRelative(0.01F, input);
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
