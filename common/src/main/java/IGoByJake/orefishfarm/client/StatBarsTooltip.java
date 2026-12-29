@@ -28,7 +28,7 @@ public class StatBarsTooltip implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return this.bars.rows().size() * ROW + 2;
     }
 
@@ -38,7 +38,7 @@ public class StatBarsTooltip implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, GuiGraphics g) {
+    public void renderImage(Font font, int x, int y, int width, int height, GuiGraphics g) {
         int lw = labelWidth(font);
         for (int i = 0; i < this.bars.rows().size(); i++) {
             StatBars.Row r = this.bars.rows().get(i);

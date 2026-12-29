@@ -417,8 +417,8 @@ public final class FishGenes {
     /** Every gene that exists: all {@code genes/} item tags. */
     public static List<ResourceLocation> allGenes() {
         List<ResourceLocation> out = new ArrayList<>();
-        BuiltInRegistries.ITEM.getTagNames().forEach(tag -> {
-            ResourceLocation id = tag.location();
+        BuiltInRegistries.ITEM.getTags().forEach(tag -> {
+            ResourceLocation id = tag.key().location();
             if (id.getPath().startsWith(GENE_FOLDER)) out.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
         });
         out.sort(java.util.Comparator.comparing(ResourceLocation::toString));
