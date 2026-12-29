@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
@@ -65,7 +65,7 @@ public final class FishGenes {
     }
 
     /** A display copy of a fish carrying these genes (JEI shows what a parent needs). */
-    public static ItemStack withGenes(ItemStack stack, List<ResourceLocation> genes) {
+    public static ItemStack withGenes(ItemStack stack, List<Identifier> genes) {
         ItemStack s = stack.copy();
         if (!genes.isEmpty()) setGenes(s, new ArrayList<>(genes));
         return s;
@@ -125,37 +125,37 @@ public final class FishGenes {
     }
 
     /** The fish's genes, oldest first. */
-    public static List<ResourceLocation> genes(ItemStack stack) {
+    public static List<Identifier> genes(ItemStack stack) {
         CompoundTag d = data(stack);
-        List<ResourceLocation> out = new ArrayList<>();
+        List<Identifier> out = new ArrayList<>();
         if (d == null) return out;
         ListTag l = d.getListOrEmpty("Genes");
         for (int i = 0; i < l.size(); i++) {
-            ResourceLocation id = ResourceLocation.tryParse(l.getStringOr(i, ""));
+            Identifier id = Identifier.tryParse(l.getStringOr(i, ""));
             if (id != null) out.add(id);
         }
         return out;
     }
 
-    public static boolean hasGene(ItemStack stack, ResourceLocation gene) {
+    public static boolean hasGene(ItemStack stack, Identifier gene) {
         return genes(stack).contains(gene);
     }
 
     // ---------------------------------------------------------------- genes with effects (2.28.0)
     /** Hot Blooded: an aquarium with an eating heat fish that carries it heats one Create level higher (at most seething). */
-    public static final ResourceLocation HOT_BLOODED = ResourceLocation.fromNamespaceAndPath("orefishfarm", "hot_blooded");
+    public static final Identifier HOT_BLOODED = Identifier.fromNamespaceAndPath("orefishfarm", "hot_blooded");
     /** Mutagenic: every roll of a baby swings by up to {@link #MUTAGENIC_SWING} tries either way, whichever parent has it. */
-    public static final ResourceLocation MUTAGENIC = ResourceLocation.fromNamespaceAndPath("orefishfarm", "mutagenic");
+    public static final Identifier MUTAGENIC = Identifier.fromNamespaceAndPath("orefishfarm", "mutagenic");
     public static final int MUTAGENIC_SWING = 3;
     /** Hardy: lives in a tank of any habitat without being hurt, and needs no habitat food there. */
-    public static final ResourceLocation HARDY = ResourceLocation.fromNamespaceAndPath("orefishfarm", "hardy");
+    public static final Identifier HARDY = Identifier.fromNamespaceAndPath("orefishfarm", "hardy");
     /** Charged: a power fish makes {@value #CHARGED_POWER}x its FE. */
-    public static final ResourceLocation CHARGED = ResourceLocation.fromNamespaceAndPath("orefishfarm", "charged");
+    public static final Identifier CHARGED = Identifier.fromNamespaceAndPath("orefishfarm", "charged");
     public static final float CHARGED_POWER = 1.25F;
 
-    public static boolean hasAll(ItemStack stack, List<ResourceLocation> genes) {
+    public static boolean hasAll(ItemStack stack, List<Identifier> genes) {
         if (genes.isEmpty()) return true;
-        List<ResourceLocation> mine = genes(stack);
+        List<Identifier> mine = genes(stack);
         return mine.containsAll(genes);
     }
 
@@ -194,10 +194,10 @@ public final class FishGenes {
     }
 
     /** Adds genes a baby is always born with (a breeding file's result_genes), up to {@value #MAX_GENES}. */
-    public static void addGenes(ItemStack stack, List<ResourceLocation> add) {
+    public static void addGenes(ItemStack stack, List<Identifier> add) {
         if (add.isEmpty()) return;
-        List<ResourceLocation> g = new ArrayList<>(genes(stack));
-        for (ResourceLocation r : add) {
+        List<Identifier> g = new ArrayList<>(genes(stack));
+        for (Identifier r : add) {
             if (g.contains(r)) continue;
             if (g.size() >= MAX_GENES) g.remove(g.size() - 1);
             g.add(0, r);
@@ -205,9 +205,9 @@ public final class FishGenes {
         setGenes(stack, g);
     }
 
-    public static void setGenes(ItemStack stack, List<ResourceLocation> genes) {
+    public static void setGenes(ItemStack stack, List<Identifier> genes) {
         ListTag l = new ListTag();
-        for (ResourceLocation g : genes) l.add(StringTag.valueOf(g.toString()));
+        for (Identifier g : genes) l.add(StringTag.valueOf(g.toString()));
         write(stack, d -> d.put("Genes", l));
     }
 
@@ -273,11 +273,11 @@ public final class FishGenes {
             p[i] = wildPotential(l[i], random);
         }
         setStats(stack, l, p);
-        List<ResourceLocation> genes = new ArrayList<>(speciesGenes(species));
+        List<Identifier> genes = new ArrayList<>(speciesGenes(species));
         // "wild_genes" in the fish's file: maybe one random gene from its list (e.g. a Barkacuda's tree).
         FishData.WildGenes w = FishData.wildGenes(species);
         if (w != null && (w.liquid() == null || w.liquid().equals(liquid)) && genes.size() < MAX_GENES && random.nextFloat() < w.chance()) {
-            ResourceLocation g = w.oneOf().get(random.nextInt(w.oneOf().size()));
+            Identifier g = w.oneOf().get(random.nextInt(w.oneOf().size()));
             if (!genes.contains(g)) genes.add(g);
         }
         setGenes(stack, genes);
@@ -349,19 +349,19 @@ public final class FishGenes {
             if (cross) l[i] = Math.max(0, l[i] - CROSS_PENALTY);
         }
         Item species = species(baby);
-        List<ResourceLocation> genes = new ArrayList<>(species == null ? List.of() : speciesGenes(species));
-        List<ResourceLocation> ga = genes(a), gb = genes(b);
+        List<Identifier> genes = new ArrayList<>(species == null ? List.of() : speciesGenes(species));
+        List<Identifier> ga = genes(a), gb = genes(b);
         // Each parent gene passes on SAME_SPECIES_PASS of the time from a parent of the baby's own species, and only
         // CROSS_SPECIES_PASS of the time from a parent of the other species (traits jump species less easily).
         float ca = species(a) == species ? SAME_SPECIES_PASS : CROSS_SPECIES_PASS;
         float cb = species(b) == species ? SAME_SPECIES_PASS : CROSS_SPECIES_PASS;
         // A gene both parents carry always passes on (before the rolls, so it gets a slot first).
-        for (ResourceLocation g : ga) if (gb.contains(g) && !genes.contains(g) && genes.size() < MAX_GENES) genes.add(g);
+        for (Identifier g : ga) if (gb.contains(g) && !genes.contains(g) && genes.size() < MAX_GENES) genes.add(g);
         for (int i = 0; i < Math.max(ga.size(), gb.size()) && genes.size() < MAX_GENES; i++) {
             for (int k = 0; k < 2; k++) {
-                List<ResourceLocation> from = k == 0 ? ga : gb;
+                List<Identifier> from = k == 0 ? ga : gb;
                 if (genes.size() >= MAX_GENES || i >= from.size()) continue;
-                ResourceLocation g = from.get(i);
+                Identifier g = from.get(i);
                 if (!genes.contains(g) && random.nextFloat() < (k == 0 ? ca : cb)) genes.add(g);
             }
         }
@@ -403,25 +403,25 @@ public final class FishGenes {
     // ---------------------------------------------------------------- genes from tags
 
     /** The genes a species is born with: every {@code genes/} item tag it is in, at most {@value #MAX_GENES}. */
-    public static List<ResourceLocation> speciesGenes(Item species) {
-        List<ResourceLocation> out = new ArrayList<>();
+    public static List<Identifier> speciesGenes(Item species) {
+        List<Identifier> out = new ArrayList<>();
         BuiltInRegistries.ITEM.wrapAsHolder(species).tags().forEach(tag -> {
-            ResourceLocation id = tag.location();
-            if (id.getPath().startsWith(GENE_FOLDER)) out.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
+            Identifier id = tag.location();
+            if (id.getPath().startsWith(GENE_FOLDER)) out.add(Identifier.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
         });
-        out.sort(java.util.Comparator.comparing(ResourceLocation::toString));
+        out.sort(java.util.Comparator.comparing(Identifier::toString));
         while (out.size() > MAX_GENES) out.remove(out.size() - 1);
         return out;
     }
 
     /** Every gene that exists: all {@code genes/} item tags. */
-    public static List<ResourceLocation> allGenes() {
-        List<ResourceLocation> out = new ArrayList<>();
+    public static List<Identifier> allGenes() {
+        List<Identifier> out = new ArrayList<>();
         BuiltInRegistries.ITEM.getTags().forEach(tag -> {
-            ResourceLocation id = tag.key().location();
-            if (id.getPath().startsWith(GENE_FOLDER)) out.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
+            Identifier id = tag.key().location();
+            if (id.getPath().startsWith(GENE_FOLDER)) out.add(Identifier.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(GENE_FOLDER.length())));
         });
-        out.sort(java.util.Comparator.comparing(ResourceLocation::toString));
+        out.sort(java.util.Comparator.comparing(Identifier::toString));
         return out;
     }
 
@@ -433,14 +433,14 @@ public final class FishGenes {
 
     // ---------------------------------------------------------------- display
 
-    public static int color(ResourceLocation gene) {
+    public static int color(Identifier gene) {
         Integer c = FishData.geneColor(gene);
         if (c != null) return c;
         float hue = (gene.toString().hashCode() & 0xFFFF) / 65535F;
         return Mth.hsvToRgb(hue, 0.55F, 1F);
     }
 
-    public static MutableComponent geneName(ResourceLocation gene) {
+    public static MutableComponent geneName(Identifier gene) {
         return Component.translatableWithFallback("gene." + gene.getNamespace() + "." + gene.getPath(), gene.getPath())
                 .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(color(gene))));
     }
@@ -492,7 +492,7 @@ public final class FishGenes {
         if (!has(stack)) return;
         if (isNewborn(stack)) lines.add(Component.translatable("tooltip.orefishfarm.newborn").withStyle(ChatFormatting.YELLOW));
         lines.add(StatBars.marker(stack, stats));
-        List<ResourceLocation> genes = genes(stack);
+        List<Identifier> genes = genes(stack);
         if (!genes.isEmpty()) {
             MutableComponent g = Component.translatable("tooltip.orefishfarm.genes").withStyle(ChatFormatting.GRAY).append(" ");
             for (int i = 0; i < genes.size(); i++) {
@@ -501,7 +501,7 @@ public final class FishGenes {
             }
             lines.add(g);
             // What a gene does, for genes with a "gene.<ns>.<gene>.desc" lang line (Hardy, Hot Blooded, Charged).
-            for (ResourceLocation gene : genes) {
+            for (Identifier gene : genes) {
                 String key = "gene." + gene.getNamespace() + "." + gene.getPath() + ".desc";
                 if (net.minecraft.locale.Language.getInstance().has(key))
                     lines.add(Component.literal(" ").append(geneName(gene)).append(": ")

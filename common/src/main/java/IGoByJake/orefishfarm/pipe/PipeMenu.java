@@ -6,7 +6,7 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -46,7 +46,7 @@ public class PipeMenu extends AbstractContainerMenu {
     public final List<CommandView> commands = new ArrayList<>();
     public final FishView[] fish = new FishView[PipeNet.MAX_FISH];
 
-    public record EndpointView(int id, String letter, String name, ResourceLocation block, BlockPos pos, int face, boolean missing,
+    public record EndpointView(int id, String letter, String name, Identifier block, BlockPos pos, int face, boolean missing,
                                boolean loaded, int used, int total) {}
 
     public record CommandView(ItemStack filter, int from, int to, int keep, boolean on) {}
@@ -171,7 +171,7 @@ public class PipeMenu extends AbstractContainerMenu {
         for (int i = 0; i < n; i++) {
             int id = buf.readVarInt();
             String letter = buf.readUtf(), name = buf.readUtf();
-            ResourceLocation block = ResourceLocation.tryParse(buf.readUtf());
+            Identifier block = Identifier.tryParse(buf.readUtf());
             BlockPos p = BlockPos.of(buf.readLong());
             int face = buf.readByte();
             boolean missing = buf.readBoolean(), loaded = buf.readBoolean();

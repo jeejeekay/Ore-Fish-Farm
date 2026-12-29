@@ -52,6 +52,7 @@ public class FabricTankModel extends net.fabricmc.fabric.api.client.model.loadin
 
     /** One quad on this layer (null = the block's own, tripwire), without ambient occlusion. */
     private static void emit(QuadEmitter out, BakedQuad q, @org.jetbrains.annotations.Nullable ChunkSectionLayer layer, @org.jetbrains.annotations.Nullable Direction cull) {
-        out.fromBakedQuad(q).cullFace(cull).renderLayer(layer).ambientOcclusion(net.fabricmc.fabric.api.util.TriState.FALSE).emit();
+        int c = TankExtrasModel.color(q);
+        out.fromBakedQuad(q).color(c, c, c, c).cullFace(cull).renderLayer(layer).ambientOcclusion(net.fabricmc.fabric.api.util.TriState.FALSE).emit();
     }
 }

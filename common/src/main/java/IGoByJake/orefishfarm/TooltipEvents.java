@@ -26,12 +26,12 @@ public final class TooltipEvents {
     }
 
     /** "Habitat: Water", the line a live fish's tooltip shows (the tank screen finds it by its key). */
-    public static net.minecraft.network.chat.MutableComponent habitatLine(net.minecraft.resources.ResourceLocation habitat) {
+    public static net.minecraft.network.chat.MutableComponent habitatLine(net.minecraft.resources.Identifier habitat) {
         return Component.translatable(HABITAT_KEY, FishData.habitatName(habitat)).withStyle(ChatFormatting.AQUA);
     }
 
     /** "Habitat: Water, Heated" for a fish that can live in more than one. */
-    public static net.minecraft.network.chat.MutableComponent habitatLine(java.util.List<net.minecraft.resources.ResourceLocation> habitats) {
+    public static net.minecraft.network.chat.MutableComponent habitatLine(java.util.List<net.minecraft.resources.Identifier> habitats) {
         net.minecraft.network.chat.MutableComponent names = Component.empty();
         for (int i = 0; i < habitats.size(); i++) {
             if (i > 0) names.append(", ");
@@ -51,7 +51,7 @@ public final class TooltipEvents {
             lines.add(Component.translatable("tooltip.orefishfarm.void_tackle").withStyle(ChatFormatting.LIGHT_PURPLE));
         // Minecraft's own items (water and lava buckets as habitat kits, cod as food...) get no lines from this mod, but
         // a live fish in its bucket (a bucket of cod) shows its stats like any other; a newborn says how to take it out.
-        net.minecraft.resources.ResourceLocation itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        net.minecraft.resources.Identifier itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (itemId != null && "minecraft".equals(itemId.getNamespace()) && !(FishData.loaded() && (FishData.isBucketed(stack) || IGoByJake.orefishfarm.data.FishGenes.has(stack)))) {
             if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(stack))
                 lines.add(Component.translatable("tooltip.orefishfarm.newborn").withStyle(ChatFormatting.YELLOW));
@@ -69,7 +69,7 @@ public final class TooltipEvents {
         if (fish != null && stack.getItem() instanceof net.minecraft.world.item.BucketItem) {
             lines.add(habitatLine(FishData.habitats(fish)));
         }
-        net.minecraft.resources.ResourceLocation foodHab = FishData.loaded() ? FishData.foodHabitat(stack) : null;
+        net.minecraft.resources.Identifier foodHab = FishData.loaded() ? FishData.foodHabitat(stack) : null;
         if (foodHab != null) {
             lines.add(Component.translatable("tooltip.orefishfarm.habitat_food", FishData.habitatName(foodHab)).withStyle(ChatFormatting.AQUA));
         }

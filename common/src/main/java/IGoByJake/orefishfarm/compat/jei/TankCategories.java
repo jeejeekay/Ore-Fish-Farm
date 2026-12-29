@@ -14,7 +14,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import java.util.List;
@@ -28,7 +28,7 @@ import IGoByJake.orefishfarm.compat.TankRecipes;
 public final class TankCategories {
     private TankCategories() {}
 
-    static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank.png");
+    static final Identifier TEX = Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank.png");
     static final int W = 130, H = 52;
 
     abstract static class Base<T> implements IRecipeCategory<T> {

@@ -47,7 +47,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.Sta
         super.extractRenderState(fish, s, partial);
         s.fish = fish.fishItem();
         s.shown = fish.level().getEntity(fish.getId()) != fish; // a picture of a fish, not one in the world
-        float age = s.shown ? (net.minecraft.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
+        float age = s.shown ? (net.minecraft.util.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
         s.crawls = fish.crawls();
         s.wet = s.shown || s.crawls || fish.swimming(); // a snail never lies on its side
         s.big = SCALE * fish.sizeScale();

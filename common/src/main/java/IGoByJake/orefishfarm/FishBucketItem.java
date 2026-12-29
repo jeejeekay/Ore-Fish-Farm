@@ -4,7 +4,7 @@ import IGoByJake.orefishfarm.data.FishData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
@@ -56,7 +56,7 @@ public class FishBucketItem extends MobBucketItem {
         if (!(stack.getItem() instanceof FishBucketItem)) return null;
         CompoundTag tag = IGoByJake.orefishfarm.data.StackData.get(stack);
         if (tag == null || !tag.contains(KEY)) return null;
-        ResourceLocation id = Renamed.fix(ResourceLocation.tryParse(tag.getStringOr(KEY, "")));
+        Identifier id = Renamed.fix(Identifier.tryParse(tag.getStringOr(KEY, "")));
         if (id == null) return null;
         Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
         return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
@@ -64,15 +64,15 @@ public class FishBucketItem extends MobBucketItem {
 
     /** The habitat saved on this Fish Bucket, or null (the species' own). */
     @Nullable
-    public static ResourceLocation habitat(ItemStack stack) {
+    public static Identifier habitat(ItemStack stack) {
         if (!(stack.getItem() instanceof FishBucketItem)) return null;
         CompoundTag tag = IGoByJake.orefishfarm.data.StackData.get(stack);
-        ResourceLocation id = tag == null || !tag.contains(HABITAT) ? null : ResourceLocation.tryParse(tag.getStringOr(HABITAT, ""));
+        Identifier id = tag == null || !tag.contains(HABITAT) ? null : Identifier.tryParse(tag.getStringOr(HABITAT, ""));
         return id == null ? null : FishData.habitatId(id);
     }
 
     /** Puts the fish in this habitat's bucket (only a Fish Bucket can change; its species' own habitat is not saved). */
-    public static void setHabitat(ItemStack stack, @Nullable ResourceLocation habitat) {
+    public static void setHabitat(ItemStack stack, @Nullable Identifier habitat) {
         if (!(stack.getItem() instanceof FishBucketItem)) return;
         FishData.Fish f = FishData.fish(stack);
         if (habitat == null || f == null || habitat.equals(f.habitat())) {
@@ -130,7 +130,7 @@ public class FishBucketItem extends MobBucketItem {
     public static Entity release(ServerLevel server, ItemStack stack, BlockPos pos) {
         Item species = species(stack);
         if (species == null) return null;
-        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
+        Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
         if (id == null) return null;
         // The species' own mob, or the shared data fish for species without one.
         EntityType<?> type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(id) ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(id) : Registry.DATA_FISH_MOB.get();

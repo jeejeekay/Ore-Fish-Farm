@@ -8,7 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
@@ -28,7 +28,7 @@ import java.util.Map;
  */
 public final class FishMesh {
     /** The quads that share one texture: 4 corners each of x, y, z, u, v (blocks, 0-1), and per quad a normal and a glow (0-15). */
-    public record Part(ResourceLocation texture, float[] corners, float[] normals, int[] glow) {
+    public record Part(Identifier texture, float[] corners, float[] normals, int[] glow) {
         /** Adds every quad to {@code out}, which draws with this part's texture. */
         public void draw(PoseStack.Pose pose, VertexConsumer out, int light) {
             for (int q = 0; q < this.glow.length; q++) {
@@ -68,7 +68,7 @@ public final class FishMesh {
 
     /** The model {@code <id>} (as in {@code orefishfarm:fish/dorado}), or null when there's no such file. */
     @Nullable
-    public static FishMesh load(ResourceManager resources, ResourceLocation id) {
+    public static FishMesh load(ResourceManager resources, Identifier id) {
         JsonObject own = read(resources, id);
         if (own == null) return null;
         Map<String, String> textures = new HashMap<>();
@@ -80,10 +80,10 @@ public final class FishMesh {
                     if (t.getValue().isJsonPrimitive()) textures.putIfAbsent(t.getKey(), t.getValue().getAsString());
             }
             if (elements == null && at.has("elements")) elements = at.getAsJsonArray("elements");
-            at = at.has("parent") ? read(resources, ResourceLocation.parse(at.get("parent").getAsString())) : null;
+            at = at.has("parent") ? read(resources, Identifier.parse(at.get("parent").getAsString())) : null;
         }
         if (elements == null) return null;
-        Map<ResourceLocation, Builder> byTexture = new LinkedHashMap<>();
+        Map<Identifier, Builder> byTexture = new LinkedHashMap<>();
         for (JsonElement e : elements) box(e.getAsJsonObject(), textures, byTexture);
         List<Part> parts = new ArrayList<>();
         byTexture.forEach((texture, b) -> parts.add(b.done(texture)));
@@ -91,8 +91,8 @@ public final class FishMesh {
     }
 
     @Nullable
-    private static JsonObject read(ResourceManager resources, ResourceLocation id) {
-        var file = resources.getResource(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "models/" + id.getPath() + ".json"));
+    private static JsonObject read(ResourceManager resources, Identifier id) {
+        var file = resources.getResource(Identifier.fromNamespaceAndPath(id.getNamespace(), "models/" + id.getPath() + ".json"));
         if (file.isEmpty()) return null;
         try (Reader r = file.get().openAsReader()) {
             return JsonParser.parseReader(r).getAsJsonObject();
@@ -106,7 +106,7 @@ public final class FishMesh {
         final List<float[]> corners = new ArrayList<>(), normals = new ArrayList<>();
         final List<Integer> glow = new ArrayList<>();
 
-        Part done(ResourceLocation texture) {
+        Part done(Identifier texture) {
             float[] c = new float[this.corners.size() * 20], n = new float[this.corners.size() * 3];
             for (int i = 0; i < this.corners.size(); i++) {
                 System.arraycopy(this.corners.get(i), 0, c, i * 20, 20);
@@ -120,7 +120,7 @@ public final class FishMesh {
         return new Vector3f(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat());
     }
 
-    private static void box(JsonObject e, Map<String, String> textures, Map<ResourceLocation, Builder> out) {
+    private static void box(JsonObject e, Map<String, String> textures, Map<Identifier, Builder> out) {
         Vector3f f = vec(e.getAsJsonArray("from")), t = vec(e.getAsJsonArray("to"));
         int glow = e.has("light_emission") ? e.get("light_emission").getAsInt() : 0;
         for (String key : new String[]{"forge_data", "neoforge_data"})
@@ -129,7 +129,7 @@ public final class FishMesh {
         for (var side : e.getAsJsonObject("faces").entrySet()) {
             Direction d = Direction.byName(side.getKey());
             JsonObject face = side.getValue().getAsJsonObject();
-            ResourceLocation texture = texture(face.get("texture").getAsString(), textures);
+            Identifier texture = texture(face.get("texture").getAsString(), textures);
             if (d == null || texture == null) continue;
             float[] uv = uv(d, face, f, t);
             int spin = face.has("rotation") ? face.get("rotation").getAsInt() / 90 : 0;
@@ -174,11 +174,11 @@ public final class FishMesh {
     }
 
     @Nullable
-    private static ResourceLocation texture(String ref, Map<String, String> textures) {
+    private static Identifier texture(String ref, Map<String, String> textures) {
         for (int i = 0; i < 16 && ref != null && ref.startsWith("#"); i++) ref = textures.get(ref.substring(1));
         if (ref == null || ref.startsWith("#")) return null;
-        ResourceLocation id = ResourceLocation.parse(ref);
-        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "textures/" + id.getPath() + ".png");
+        Identifier id = Identifier.parse(ref);
+        return Identifier.fromNamespaceAndPath(id.getNamespace(), "textures/" + id.getPath() + ".png");
     }
 
     private static float[] uv(Direction d, JsonObject face, Vector3f f, Vector3f t) {
@@ -197,7 +197,7 @@ public final class FishMesh {
     }
 
     /** Corner {@code i} of a box's face, in Minecraft's own order (top left of the texture first, then down). */
-    private static Vector3f corner(Direction d, int i, Vector3f f, Vector3f t) {
+    static Vector3f corner(Direction d, int i, Vector3f f, Vector3f t) {
         boolean low = i == 1 || i == 2, right = i >= 2;
         return switch (d) {
             case DOWN -> new Vector3f(right ? t.x : f.x, f.y, low ? f.z : t.z);

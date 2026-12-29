@@ -4,7 +4,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.AbstractFish;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -250,7 +250,7 @@ public class OreFish extends AbstractFish {
                 && IGoByJake.orefishfarm.data.FishData.scoopHabitat(fish, held) == null)
             return net.minecraft.world.InteractionResult.PASS; // not a water fish (a void-only Pearl-eye): needs its own bucket
         if (isAlive() && !fish.isEmpty() && !held.is(Items.WATER_BUCKET)) {
-            net.minecraft.resources.ResourceLocation into = IGoByJake.orefishfarm.data.FishData.scoopHabitat(fish, held);
+            net.minecraft.resources.Identifier into = IGoByJake.orefishfarm.data.FishData.scoopHabitat(fish, held);
             if (into != null) {
                 playSound(getPickupSound(), 1.0F, 1.0F);
                 ItemStack bucket = getBucketItemStack();

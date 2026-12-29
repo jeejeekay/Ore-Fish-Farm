@@ -9,7 +9,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -58,10 +58,10 @@ import java.util.List;
  */
 public class OreFishingHook extends FishingHook {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
-    public static final ResourceLocation LAVA_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/lava_fishing");
-    public static final ResourceLocation VOID_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/void_fishing");
+    public static final Identifier LAVA_TABLE = Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/lava_fishing");
+    public static final Identifier VOID_TABLE = Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/void_fishing");
     /** Alex's Caves' acid: any rod fishes it (see {@link FishingEvents#acidCasts}). Its fish and scraps come from tags, so the table is empty without that mod. */
-    public static final ResourceLocation ACID_TABLE = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/acid_fishing");
+    public static final Identifier ACID_TABLE = Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "gameplay/acid_fishing");
 
     /** The details a fishing table is rolled with. NeoForge wants the angler too (from 1.20.2); vanilla's fishing tables refuse to be told. */
     public static LootParams fishingParams(ServerLevel level, FishingHook hook, ItemStack rod, Player player, float luck) {
@@ -77,7 +77,7 @@ public class OreFishingHook extends FishingHook {
     /** Whether this is Alex's Caves' acid (still or flowing). */
     public static boolean isAcid(FluidState fluid) {
         if (fluid.isEmpty()) return false;
-        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getType());
+        Identifier id = net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getType());
         return id.getNamespace().equals("alexscaves") && (id.getPath().equals("acid") || id.getPath().endsWith("_acid") || id.getPath().startsWith("acid_"));
     }
 
@@ -189,7 +189,7 @@ public class OreFishingHook extends FishingHook {
                     this.anchorY = this.getY();
                     this.setDeltaMovement(this.getDeltaMovement().multiply(0.2D, 0.0D, 0.2D));
                     this.entityData.set(MODE, VOID);
-                    LOGGER.debug("Void bobber settled over open void in {} at {} (cast from y {})", this.level().dimension().location(), this.blockPosition(), this.castY);
+                    LOGGER.debug("Void bobber settled over open void in {} at {} (cast from y {})", this.level().dimension().identifier(), this.blockPosition(), this.castY);
                     return;
                 }
                 if (this.getY() < this.castY - VOID_GIVE_UP) {
@@ -252,7 +252,7 @@ public class OreFishingHook extends FishingHook {
 
     /** A void cast that found no open void: say so (like a cast into water) and reel in. */
     private void missedVoid(Player player, String why) {
-        LOGGER.debug("Void bobber in {} found no open void: {} (cast from y {})", this.level().dimension().location(), why, this.castY);
+        LOGGER.debug("Void bobber in {} found no open void: {} (cast from y {})", this.level().dimension().identifier(), why, this.castY);
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.orefishfarm.void_miss")
                 .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), true);
         this.discard();
@@ -321,7 +321,7 @@ public class OreFishingHook extends FishingHook {
         if (this.nibble > 0 && (mode == LAVA || mode == VOID || mode == ACID)) {
             ServerLevel level = (ServerLevel) this.level();
             LootParams params = fishingParams(level, this, rod, player, this.luck + player.getLuck());
-            ResourceLocation tableId = tableId(level, mode == LAVA ? LAVA_TABLE : mode == ACID ? ACID_TABLE : VOID_TABLE);
+            Identifier tableId = tableId(level, mode == LAVA ? LAVA_TABLE : mode == ACID ? ACID_TABLE : VOID_TABLE);
             LootTable table = table(level, tableId);
             List<ItemStack> loot = IGoByJake.orefishfarm.platform.Platform.get().afterFishingRoll(tableId, table.getRandomItems(params), params);
             int cancelled = IGoByJake.orefishfarm.platform.Platform.get().fished(loot, this.onGround() ? 2 : 1, this);
@@ -354,13 +354,13 @@ public class OreFishingHook extends FishingHook {
 
     /** The dimension's own table for this liquid if a datapack has one, else the liquid's plain table. */
     /** The table to roll: {@code <base>/<dimension namespace>/<dimension path>} when it exists, else the base table. */
-    private static ResourceLocation tableId(ServerLevel level, ResourceLocation base) {
-        ResourceLocation dim = level.dimension().location();
-        ResourceLocation own = ResourceLocation.fromNamespaceAndPath(base.getNamespace(), base.getPath() + "/" + dim.getNamespace() + "/" + dim.getPath());
+    private static Identifier tableId(ServerLevel level, Identifier base) {
+        Identifier dim = level.dimension().identifier();
+        Identifier own = Identifier.fromNamespaceAndPath(base.getNamespace(), base.getPath() + "/" + dim.getNamespace() + "/" + dim.getPath());
         return table(level, own) != LootTable.EMPTY ? own : base;
     }
 
-    private static LootTable table(ServerLevel level, ResourceLocation id) {
+    private static LootTable table(ServerLevel level, Identifier id) {
         return level.getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, id));
     }
 }

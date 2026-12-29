@@ -7,7 +7,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
@@ -32,27 +32,27 @@ import java.util.Map;
  */
 public final class FabricLoot {
     private static final Logger LOG = LogUtils.getLogger();
-    private static volatile Map<LootTable, ResourceLocation> ids = new IdentityHashMap<>();
+    private static volatile Map<LootTable, Identifier> ids = new IdentityHashMap<>();
 
     private FabricLoot() {}
 
     /** The id a loaded table was read from, or null. */
     @Nullable
-    public static ResourceLocation idOf(LootTable table) {
+    public static Identifier idOf(LootTable table) {
         return ids.get(table);
     }
 
     /** After the server starts or reloads its data packs. */
     static void indexTables(MinecraftServer server) {
-        Map<LootTable, ResourceLocation> map = new IdentityHashMap<>();
+        Map<LootTable, Identifier> map = new IdentityHashMap<>();
         server.reloadableRegistries().lookup().lookupOrThrow(net.minecraft.core.registries.Registries.LOOT_TABLE).listElements()
-                .forEach(t -> map.put(t.value(), t.key().location()));
+                .forEach(t -> map.put(t.value(), t.key().identifier()));
         ids = map;
     }
 
     /** Reads the fish_in_fishing list (a Forge loot modifier file; only its "fish" list matters here). */
     static final class FishList extends SimplePreparableReloadListener<List<FishingLoot.Entry>> {
-        private static final ResourceLocation FILE = OreFishFarm.id("loot_modifiers/fish_in_fishing.json");
+        private static final Identifier FILE = OreFishFarm.id("loot_modifiers/fish_in_fishing.json");
 
         @Override
         protected List<FishingLoot.Entry> prepare(ResourceManager resources, ProfilerFiller profiler) {
@@ -64,7 +64,7 @@ public final class FabricLoot {
                 if (!o.has("fish")) return out;
                 for (JsonElement e : GsonHelper.getAsJsonArray(o, "fish")) {
                     JsonObject f = e.getAsJsonObject();
-                    Item item = BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(GsonHelper.getAsString(f, "item")));
+                    Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(GsonHelper.getAsString(f, "item")));
                     if (item == Items.AIR) continue;
                     out.add(new FishingLoot.Entry(item, GsonHelper.getAsFloat(f, "chance")));
                 }

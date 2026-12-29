@@ -6,9 +6,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.AbstractFish;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -107,13 +107,13 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     }
 
     public void setSpecies(Item item) {
-        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+        Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
         this.entityData.set(SPECIES, id == null ? "" : id.toString());
     }
 
     @Override
     public ItemStack fishItem() {
-        ResourceLocation id = ResourceLocation.tryParse(this.entityData.get(SPECIES));
+        Identifier id = Identifier.tryParse(this.entityData.get(SPECIES));
         Item item = id == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
         return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }

@@ -159,7 +159,7 @@ public class AquariumMenu extends AbstractContainerMenu {
             ItemStack fish = fs.getItem();
             if (FishGenes.isNewborn(fish)) {
                 ItemStack carried = getCarried();
-                net.minecraft.resources.ResourceLocation into = FishData.scoopHabitat(fish, carried);
+                net.minecraft.resources.Identifier into = FishData.scoopHabitat(fish, carried);
                 if (type == net.minecraft.world.inventory.ClickType.PICKUP && into != null) {
                     // A newborn is the plain fish item until now: here it becomes the fish in that bucket.
                     ItemStack out = FishData.scooped(fish);

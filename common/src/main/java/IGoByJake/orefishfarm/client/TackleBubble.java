@@ -10,7 +10,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -122,7 +122,7 @@ public final class TackleBubble {
         if (on.isEmpty()) return List.of();
         // only the catches for the dimension you're in (catches with no dimension work anywhere)
         var level = net.minecraft.client.Minecraft.getInstance().level;
-        ResourceLocation here = level == null ? null : level.dimension().location();
+        Identifier here = level == null ? null : level.dimension().identifier();
         List<Tackle.Bonus> out = new java.util.ArrayList<>();
         for (Tackle.Bonus b : Tackle.bonusesOf(on)) if (b.dimension() == null || here == null || b.dimension().equals(here)) out.add(b);
         return out;
@@ -144,7 +144,7 @@ public final class TackleBubble {
         if (page >= pages) page = 0;
         int tw = Math.max(Math.max(font.width(title(carried, on)) + 2 * PAD, icons * 18 + (pages > 1 ? 2 * ARROW : 0) + 2 * PAD), 44);
         int th = PAD + 10 + 18 + (icons > 0 ? 4 + 18 : 0) + (pages > 1 ? 5 : 0) + PAD;
-        long now = net.minecraft.Util.getMillis();
+        long now = net.minecraft.util.Util.getMillis();
         if (snapSize) {
             curW = tw;
             curH = th;
@@ -248,7 +248,7 @@ public final class TackleBubble {
             return;
         }
         ItemStack carried = s.getMenu().getCarried();
-        long now = net.minecraft.Util.getMillis();
+        long now = net.minecraft.util.Util.getMillis();
         Slot want = lingered(pick(s, carried, mx, my), Tackle.isTackle(carried), now);
         if (want != null) {
             if (target == null || screen != s || want != target) {
@@ -300,7 +300,7 @@ public final class TackleBubble {
                 g.renderItemDecorations(font, on, sx + 1, sy + 1);
             } else if (carrying) {
                 // an empty slot waiting for the piece: a pulsing outline
-                int a = 0x60 + (int) (0x50 * (0.5 + 0.5 * Math.sin(net.minecraft.Util.getMillis() / 180.0)));
+                int a = 0x60 + (int) (0x50 * (0.5 + 0.5 * Math.sin(net.minecraft.util.Util.getMillis() / 180.0)));
                 int c = (a << 24) | 0xFFFFFF;
                 g.fill(sx + 1, sy + 1, sx + 17, sy + 2, c);
                 g.fill(sx + 1, sy + 16, sx + 17, sy + 17, c);

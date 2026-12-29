@@ -1,6 +1,6 @@
 package IGoByJake.orefishfarm;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Map;
 import java.util.Set;
@@ -57,19 +57,19 @@ public final class Renamed {
     }
 
     /** The id a saved name stands for now. */
-    public static ResourceLocation fix(ResourceLocation id) {
+    public static Identifier fix(Identifier id) {
         if (id == null) return null;
         if (id.getNamespace().equals("quicreate") && FROM_QUICREATE.contains(id.getPath()))
-            return ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, path(id.getPath()));
+            return Identifier.fromNamespaceAndPath(OreFishFarm.MODID, path(id.getPath()));
         if (id.getNamespace().equals(OreFishFarm.MODID)) {
             String p = path(id.getPath());
-            if (!p.equals(id.getPath())) return ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, p);
+            if (!p.equals(id.getPath())) return Identifier.fromNamespaceAndPath(OreFishFarm.MODID, p);
         }
         return id;
     }
 
     public static String fix(String id) {
-        ResourceLocation r = ResourceLocation.tryParse(id);
+        Identifier r = Identifier.tryParse(id);
         return r == null ? id : fix(r).toString();
     }
 }

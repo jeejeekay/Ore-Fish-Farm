@@ -11,7 +11,7 @@ import IGoByJake.orefishfarm.platform.items.IItemHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -242,7 +242,7 @@ public final class SelfTest {
 
         // config values read back
         check("config read", IGoByJake.orefishfarm.Config.GROWTH_TICKS.get() > 0, String.valueOf(IGoByJake.orefishfarm.Config.GROWTH_TICKS.get()));
-        ResourceLocation tag = OreFishFarm.id("tank_fish");
+        Identifier tag = OreFishFarm.id("tank_fish");
         check("tank_fish tag", BuiltInRegistries.ITEM.get(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag)).isPresent(), "");
     }
 
@@ -278,14 +278,14 @@ public final class SelfTest {
         }
         check("something bites in lava", bite >= 0, bite + " ticks");
         var near = new net.minecraft.world.phys.AABB(-20, y - 20, -20, 25, y + 60, 25);
-        int before = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, near).size();
+        int before = level.getEntitiesOfClass(net.minecraft.world.entity.animal.fish.AbstractFish.class, near).size();
         int damage = ours.retrieve(rod);
         boolean inBag = false;
         for (int i = 0; i < angler.getInventory().getContainerSize(); i++) {
             ItemStack s = angler.getInventory().getItem(i);
             inBag |= !s.isEmpty() && !s.is(Items.FISHING_ROD);
         }
-        var fish = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, near);
+        var fish = level.getEntitiesOfClass(net.minecraft.world.entity.animal.fish.AbstractFish.class, near);
         check("lava catch reaches the angler", damage == 1 && (inBag || fish.size() > before), "in the inventory: " + inBag + ", flying: " + (fish.size() - before));
         fish.forEach(Entity::discard);
     }
@@ -304,7 +304,7 @@ public final class SelfTest {
             check("snails crawl and feed on the bottom", FishData.crawls(new ItemStack(snail.item())) && new ItemStack(slime.item()).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, OreFishFarm.id("bottom_feeders"))), "");
         }
         check("the acid tank needs its mod", FishData.habitatIds().contains(FishData.ACID) == Platform.get().isModLoaded("alexscaves"), "");
-        check("quicreate's acid is this acid", FishData.habitatId(ResourceLocation.fromNamespaceAndPath("quicreate", "acid")).equals(FishData.ACID), "");
+        check("quicreate's acid is this acid", FishData.habitatId(Identifier.fromNamespaceAndPath("quicreate", "acid")).equals(FishData.ACID), "");
 
         // a snail let out of its bucket: creeps over dry stone, never drowns, and goes up a wall it meets
         BlockPos at = new BlockPos(40, level.getMinY() + 40, 40);
@@ -358,8 +358,8 @@ public final class SelfTest {
         drop.setDeltaMovement(0.3, 0.4, 0);
         net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(-8, y - 60, -8, 24, level.getMaxY(), 24);
         level.addFreshEntity(drop);
-        var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box, IGoByJake.orefishfarm.fishing.LiveCatch::flying);
-        net.minecraft.world.entity.animal.AbstractFish mob = mobs.isEmpty() ? null : mobs.get(0);
+        var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.animal.fish.AbstractFish.class, box, IGoByJake.orefishfarm.fishing.LiveCatch::flying);
+        net.minecraft.world.entity.animal.fish.AbstractFish mob = mobs.isEmpty() ? null : mobs.get(0);
         boolean noItem = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).isEmpty();
         check(name + " caught alive flies out as the mob", mob != null && noItem && mob.getDeltaMovement().x > 0.1 && mob.getDeltaMovement().y > 0.5,
                 mob == null ? "no flying fish mob" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());

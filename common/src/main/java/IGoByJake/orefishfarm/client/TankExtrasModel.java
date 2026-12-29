@@ -6,12 +6,9 @@ import IGoByJake.orefishfarm.block.TankGeometry;
 import IGoByJake.orefishfarm.block.TankLook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.BlockElementFace;
-import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
@@ -40,7 +37,7 @@ public final class TankExtrasModel {
     private TankExtrasModel() {}
 
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
-    public static final ResourceLocation COIL = ResourceLocation.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
+    public static final Identifier COIL = Identifier.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
 
     public static void clearCache() {
         CACHE.clear();
@@ -70,7 +67,7 @@ public final class TankExtrasModel {
     // ------------------------------------------------------------------ baking
 
     private static TextureAtlasSprite sprite(String id) {
-        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS).getSprite(ResourceLocation.parse(id));
+        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS).getSprite(Identifier.parse(id));
     }
 
     @SuppressWarnings("unchecked")
@@ -99,10 +96,7 @@ public final class TankExtrasModel {
                 if (look == TankLook.LAVA) shade = false;
             }
             Direction cull = f.cull ? dir : null;
-            BlockElementFace face = new BlockElementFace(cull, tint, "", new BlockElementFace.UVs(uv[0], uv[1], uv[2], uv[3]), com.mojang.math.Quadrant.R0);
-            BakedQuad q = FaceBakery.bakeQuad(new Vector3f(f.from[0], f.from[1], f.from[2]), new Vector3f(f.to[0], f.to[1], f.to[2]),
-                    face, sp, dir, BlockModelRotation.X0_Y0, null, shade, 0);
-            if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
+            BakedQuad q = quad(f.from, f.to, uv, sp, dir, tint, shade);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
         }
         for (int l = 0; l < 2; l++) for (int k = 0; k < 7; k++) out[l][k] = List.copyOf(out[l][k]);
@@ -129,12 +123,20 @@ public final class TankExtrasModel {
         }
     }
 
-    /** Lava, see-through like the tanks always had it (the old models' forge_data colour 0xB4FFFFFF). */
-    private static BakedQuad withAlpha(BakedQuad q, int alpha) {
-        int[] v = q.vertices().clone();
-        int stride = v.length / 4;
-        for (int i = 0; i < 4; i++) v[i * stride + 3] = (alpha << 24) | 0xFFFFFF;
-        return new BakedQuad(v, q.tintIndex(), q.direction(), q.sprite(), q.shade(), q.lightEmission());
+    private static BakedQuad quad(float[] from, float[] to, float[] uv, TextureAtlasSprite sprite, Direction dir, int tint, boolean shade) {
+        Vector3f f = new Vector3f(from[0], from[1], from[2]), t = new Vector3f(to[0], to[1], to[2]);
+        Vector3f[] p = new Vector3f[4];
+        long[] at = new long[4];
+        for (int i = 0; i < 4; i++) {
+            p[i] = FishMesh.corner(dir, i, f, t).div(16F);
+            at[i] = net.minecraft.client.model.geom.builders.UVPair.pack(sprite.getU((i < 2 ? uv[0] : uv[2]) / 16F), sprite.getV((i == 0 || i == 3 ? uv[1] : uv[3]) / 16F));
+        }
+        return new BakedQuad(p[0], p[1], p[2], p[3], at[0], at[1], at[2], at[3], tint, dir, sprite, shade, 0);
+    }
+
+    /** The colour each loader draws a tank's quad with: lava is see-through like the tanks always had it, the rest as it is. */
+    public static int color(BakedQuad q) {
+        return q.sprite().contents().name().getPath().equals("block/lava_still") ? 0xB4FFFFFF : 0xFFFFFFFF;
     }
 
     /** Minecraft's own uv for a face of a box (what a JSON model gets when it gives none). */

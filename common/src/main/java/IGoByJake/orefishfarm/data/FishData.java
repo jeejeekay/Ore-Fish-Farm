@@ -8,7 +8,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
@@ -100,10 +100,10 @@ public final class FishData {
     private static final Logger LOG = LogUtils.getLogger();
     private static final Gson GSON = new GsonBuilder().create();
 
-    public static final TagKey<Item> TANK_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "tank_fish"));
-    public static final TagKey<Item> FISH_FOOD = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "fish_food"));
+    public static final TagKey<Item> TANK_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "tank_fish"));
+    public static final TagKey<Item> FISH_FOOD = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "fish_food"));
     /** Fish that live in Pipe Tanks and carry items (species items, e.g. minecraft:cod). */
-    public static final TagKey<Item> HAULING_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "hauling_fish"));
+    public static final TagKey<Item> HAULING_FISH = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "hauling_fish"));
 
     /** Fish file "haul": this species' multiplier on what it carries (default 1). Read where the files are (server). */
     private static Map<Item, Float> hauls = Map.of();
@@ -122,18 +122,18 @@ public final class FishData {
     }
 
     /** Every fish lives here unless its file says otherwise. */
-    public static final ResourceLocation WATER = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "water");
+    public static final Identifier WATER = Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "water");
     /** Alex's Caves' acid (only with that mod). */
-    public static final ResourceLocation ACID = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "acid");
+    public static final Identifier ACID = Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "acid");
 
     /**
      * bucket: the filled container that carries a fish of this habitat (water bucket, lava bucket, or a plain
      * bucket for void fish); it also scoops a newborn out of a tank. empty: what is left when such a fish is let out;
      * crafting a fish bucket into something gives it back.
      */
-    public record Habitat(ResourceLocation id, String look, int color, @Nullable Item kit, Item bucket, Item empty) {}
+    public record Habitat(Identifier id, String look, int color, @Nullable Item kit, Item bucket, Item empty) {}
 
-    public record Food(int ticks, @Nullable ResourceLocation habitat) {}
+    public record Food(int ticks, @Nullable Identifier habitat) {}
 
     private static final Habitat DEFAULT_WATER = new Habitat(WATER, "water", 0x3F9FE4, null, net.minecraft.world.item.Items.WATER_BUCKET, net.minecraft.world.item.Items.BUCKET);
 
@@ -141,18 +141,18 @@ public final class FishData {
     /** How big each species is drawn (fish file "scale", default 1); synced to clients. */
     private static Map<Item, Float> scales = Map.of();
     /** Fish that shed a random item from a tag each time ("product_tag"), e.g. the Barkacuda's bark scales. */
-    private static Map<Item, ResourceLocation> productTags = Map.of();
-    private static Map<Item, ResourceLocation> pendingProductTags = Map.of();
+    private static Map<Item, Identifier> productTags = Map.of();
+    private static Map<Item, Identifier> pendingProductTags = Map.of();
 
     /**
      * One entry of a fish's "products" list: the item, its weight against the other entries, and what it needs: a
      * food the aquarium is eating (an item id, or "#tag") and genes the fish carries.
      */
-    public record Drop(ItemStack item, int weight, @Nullable String food, List<ResourceLocation> traits) {
+    public record Drop(ItemStack item, int weight, @Nullable String food, List<Identifier> traits) {
         public boolean fedBy(ItemStack eating) {
             if (food == null) return true;
             if (eating == null || eating.isEmpty()) return false;
-            if (food.startsWith("#")) return eating.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse(food.substring(1))));
+            if (food.startsWith("#")) return eating.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.parse(food.substring(1))));
             return String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(eating.getItem())).equals(food);
         }
     }
@@ -161,7 +161,7 @@ public final class FishData {
      * A wild fish's chance of one random gene from a list ("wild_genes"); with a liquid, only for a fish caught alive
      * in that liquid. Server side only.
      */
-    public record WildGenes(float chance, List<ResourceLocation> oneOf, @Nullable String liquid) {}
+    public record WildGenes(float chance, List<Identifier> oneOf, @Nullable String liquid) {}
     private static Map<Item, WildGenes> wildGenes = Map.of();
 
     @Nullable
@@ -173,21 +173,21 @@ public final class FishData {
     private static Map<Item, List<Drop>> pendingDrops = Map.of();
 
     /** The habitats a species can live in besides its own (a list in its file's "habitat"); synced to clients. */
-    private static Map<Item, List<ResourceLocation>> moreHabitats = Map.of();
-    private static Map<Item, List<ResourceLocation>> pendingMoreHabitats = Map.of();
+    private static Map<Item, List<Identifier>> moreHabitats = Map.of();
+    private static Map<Item, List<Identifier>> pendingMoreHabitats = Map.of();
 
     /** Every habitat this species can live in: its own first, then any others its file lists. */
-    public static List<ResourceLocation> habitats(Fish f) {
-        List<ResourceLocation> more = moreHabitats.get(f.item());
+    public static List<Identifier> habitats(Fish f) {
+        List<Identifier> more = moreHabitats.get(f.item());
         if (more == null || more.isEmpty()) return List.of(f.habitat());
-        List<ResourceLocation> out = new ArrayList<>();
+        List<Identifier> out = new ArrayList<>();
         out.add(f.habitat());
-        for (ResourceLocation h : more) if (!out.contains(h)) out.add(h);
+        for (Identifier h : more) if (!out.contains(h)) out.add(h);
         return out;
     }
 
     /** Whether this fish can live in a tank (or bucket) of this habitat. */
-    public static boolean livesIn(ItemStack fish, ResourceLocation habitat) {
+    public static boolean livesIn(ItemStack fish, Identifier habitat) {
         Fish f = fish(fish);
         return f == null ? WATER.equals(habitat) : habitats(f).contains(habitatId(habitat));
     }
@@ -196,21 +196,21 @@ public final class FishData {
      * The habitat whose bucket this live fish is in: the one saved on a Fish Bucket when its species can live there
      * (an Obsidmarlin in a lava bucket), else the species' own.
      */
-    public static ResourceLocation bucketHabitat(ItemStack stack) {
+    public static Identifier bucketHabitat(ItemStack stack) {
         Fish f = fish(stack);
         if (f == null) return WATER;
-        ResourceLocation saved = IGoByJake.orefishfarm.FishBucketItem.habitat(stack);
+        Identifier saved = IGoByJake.orefishfarm.FishBucketItem.habitat(stack);
         if (saved != null) saved = habitatId(saved);
         return saved != null && habitats(f).contains(saved) ? saved : f.habitat();
     }
 
     /** The habitat of this fish that the container is the bucket of (so it can scoop or catch the fish), or null. */
     @Nullable
-    public static ResourceLocation scoopHabitat(ItemStack fish, ItemStack container) {
+    public static Identifier scoopHabitat(ItemStack fish, ItemStack container) {
         if (container.isEmpty()) return null;
         Fish f = fish(fish);
         if (f == null) return null;
-        for (ResourceLocation h : habitats(f)) if (container.is(habitat(h).bucket())) return h;
+        for (Identifier h : habitats(f)) if (container.is(habitat(h).bucket())) return h;
         return null;
     }
 
@@ -218,7 +218,7 @@ public final class FishData {
     public static boolean voidFish(Item species) {
         Fish f = byItem(species);
         if (f == null) return false;
-        for (ResourceLocation h : habitats(f)) if ("void".equals(habitat(h).look())) return true;
+        for (Identifier h : habitats(f)) if ("void".equals(habitat(h).look())) return true;
         return false;
     }
 
@@ -226,7 +226,7 @@ public final class FishData {
     public static boolean lavaFish(Item species) {
         Fish f = byItem(species);
         if (f == null) return false;
-        for (ResourceLocation h : habitats(f)) if ("lava".equals(habitat(h).look())) return true;
+        for (Identifier h : habitats(f)) if ("lava".equals(habitat(h).look())) return true;
         return false;
     }
 
@@ -241,7 +241,7 @@ public final class FishData {
         return fish.is(CRAWLERS);
     }
 
-    public static final net.minecraft.tags.TagKey<Item> CRAWLERS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "crawlers"));
+    public static final net.minecraft.tags.TagKey<Item> CRAWLERS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "crawlers"));
 
     /** How many times longer than usual this species takes to drop, breed and grow ("slow" in its file; 1 = normal). Its appetite is not slowed. */
     public static float slow(Item species) {
@@ -284,7 +284,7 @@ public final class FishData {
 
     /** Every item this fish can shed (the tag's items, or just its product). */
     public static List<ItemStack> productChoices(Fish f) {
-        ResourceLocation tag = productTags.get(f.item());
+        Identifier tag = productTags.get(f.item());
         if (tag == null) return List.of(f.product().copy());
         List<ItemStack> out = new ArrayList<>();
         net.minecraft.core.registries.BuiltInRegistries.ITEM.getTagOrEmpty(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag))
@@ -306,7 +306,7 @@ public final class FishData {
         return fish.isEmpty() ? null : shears.get(fish.getItem());
     }
 
-    public record Fish(Item item, ItemStack product, int growthTicks, float breedTime, int power, ResourceLocation habitat, @Nullable Item bucket, float heat) {
+    public record Fish(Item item, ItemStack product, int growthTicks, float breedTime, int power, Identifier habitat, @Nullable Item bucket, float heat) {
         /** A power fish: a "power" in its file, or in #orefishfarm:power_fish (then {@link #TAG_POWER} FE/t). */
         public boolean makesPower() { return this.power > 0 || new ItemStack(this.item).is(IGoByJake.orefishfarm.FishItem.POWER_FISH); }
         public boolean makesHeat() { return this.heat > 0; }
@@ -334,7 +334,7 @@ public final class FishData {
      * With no traits, every baby of the pair does. The recipe also makes the two a valid breeding pair. chance: the
      * chance the result is born (below 0 = the config's hybridChance).
      */
-    public record Cross(Item a, Item b, ItemStack result, List<ResourceLocation> traits, float chance) {
+    public record Cross(Item a, Item b, ItemStack result, List<Identifier> traits, float chance) {
         boolean matches(Item x, Item y) { return (x == a && y == b) || (x == b && y == a); }
     }
 
@@ -342,8 +342,8 @@ public final class FishData {
     private static Map<Item, Fish> byBucket = Map.of();
     private static List<Cross> crosses = List.of();
     private static Map<Item, Food> foods = Map.of();
-    private static Map<ResourceLocation, Habitat> habitats = Map.of();
-    private static Map<ResourceLocation, Integer> geneColors = Map.of();
+    private static Map<Identifier, Habitat> habitats = Map.of();
+    private static Map<Identifier, Integer> geneColors = Map.of();
     /** False on a client connected to a remote server, where the files aren't known: slots then accept anything and the server decides. */
     private static boolean loaded;
     /** True where the files were read from disk (a server, or singleplayer); clients elsewhere get them over the network. */
@@ -384,14 +384,14 @@ public final class FishData {
         if (cross(fx.item(), fy.item()) != null) return true;
         if (!canBreed(fx) || !canBreed(fy)) return false;
         if (fx.item() == fy.item()) return true;
-        java.util.Set<ResourceLocation> gx = breedingGroups(fx.item());
-        for (ResourceLocation g : breedingGroups(fy.item())) if (gx.contains(g)) return true;
+        java.util.Set<Identifier> gx = breedingGroups(fx.item());
+        for (Identifier g : breedingGroups(fy.item())) if (gx.contains(g)) return true;
         return false;
     }
 
     /** The breeding group tags (any namespace, path breeding/...) this fish is in. */
-    public static java.util.Set<ResourceLocation> breedingGroups(Item item) {
-        java.util.Set<ResourceLocation> out = new java.util.HashSet<>();
+    public static java.util.Set<Identifier> breedingGroups(Item item) {
+        java.util.Set<Identifier> out = new java.util.HashSet<>();
         net.minecraft.core.registries.BuiltInRegistries.ITEM.wrapAsHolder(item).tags().forEach(t -> {
             if (t.location().getPath().startsWith("breeding/")) out.add(t.location());
         });
@@ -414,13 +414,13 @@ public final class FishData {
      * Quicreate's glass eel), sorted by id, so the creative tab and JEI can list them next to the built-in ones.
      */
     public static List<ItemStack> extraBuckets() {
-        java.util.Set<ResourceLocation> mobs = new java.util.HashSet<>();
+        java.util.Set<Identifier> mobs = new java.util.HashSet<>();
         for (var m : IGoByJake.orefishfarm.Registry.FISH_MOBS) mobs.add(m.getId());
         List<ItemStack> out = new java.util.ArrayList<>();
         fish.values().stream()
                 .filter(f -> f.bucket() == null)
                 .map(Fish::item)
-                .filter(i -> { ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i); return id != null && !mobs.contains(id); })
+                .filter(i -> { Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i); return id != null && !mobs.contains(id); })
                 .sorted(java.util.Comparator.comparing(i -> String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i))))
                 .forEach(i -> out.add(IGoByJake.orefishfarm.FishBucketItem.of(i)));
         return out;
@@ -443,19 +443,19 @@ public final class FishData {
     public static void write(net.minecraft.network.RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(fish.size());
         for (Fish f : fish.values()) {
-            buf.writeResourceLocation(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(f.item()));
+            buf.writeIdentifier(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(f.item()));
             ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, f.product());
             buf.writeVarInt(growthTicks(f));
             buf.writeFloat(f.breedTime());
             buf.writeVarInt(powerPerTick(f));
-            buf.writeResourceLocation(f.habitat());
+            buf.writeIdentifier(f.habitat());
             buf.writeBoolean(f.bucket() != null);
-            if (f.bucket() != null) buf.writeResourceLocation(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(f.bucket()));
+            if (f.bucket() != null) buf.writeIdentifier(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(f.bucket()));
             buf.writeFloat(f.heat());
             buf.writeFloat(scale(f.item()));
             buf.writeFloat(slow(f.item()));
             writeIds(buf, moreHabitats.getOrDefault(f.item(), List.of()));
-            ResourceLocation pt = productTags.get(f.item());
+            Identifier pt = productTags.get(f.item());
             buf.writeUtf(pt == null ? "" : pt.toString());
             List<Drop> dl = drops.getOrDefault(f.item(), List.of());
             buf.writeVarInt(dl.size());
@@ -468,75 +468,75 @@ public final class FishData {
         }
         buf.writeVarInt(crosses.size());
         for (Cross c : crosses) {
-            buf.writeResourceLocation(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.a()));
-            buf.writeResourceLocation(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.b()));
+            buf.writeIdentifier(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.a()));
+            buf.writeIdentifier(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.b()));
             ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, c.result());
             writeIds(buf, c.traits());
             buf.writeFloat(c.chance());
         }
         buf.writeVarInt(foods.size());
         foods.forEach((item, food) -> {
-            buf.writeResourceLocation(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item));
+            buf.writeIdentifier(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item));
             buf.writeVarInt(food.ticks());
             buf.writeBoolean(food.habitat() != null);
-            if (food.habitat() != null) buf.writeResourceLocation(food.habitat());
+            if (food.habitat() != null) buf.writeIdentifier(food.habitat());
         });
         buf.writeVarInt(habitats.size());
         for (Habitat h : habitats.values()) {
-            buf.writeResourceLocation(h.id());
+            buf.writeIdentifier(h.id());
             buf.writeUtf(h.look());
             buf.writeInt(h.color());
             buf.writeBoolean(h.kit() != null);
-            if (h.kit() != null) buf.writeResourceLocation(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.kit()));
-            buf.writeResourceLocation(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.bucket()));
-            buf.writeResourceLocation(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.empty()));
+            if (h.kit() != null) buf.writeIdentifier(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.kit()));
+            buf.writeIdentifier(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.bucket()));
+            buf.writeIdentifier(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.empty()));
         }
         buf.writeVarInt(geneColors.size());
         geneColors.forEach((id, c) -> {
-            buf.writeResourceLocation(id);
+            buf.writeIdentifier(id);
             buf.writeInt(c);
         });
     }
 
-    private static void writeIds(net.minecraft.network.RegistryFriendlyByteBuf buf, List<ResourceLocation> ids) {
+    private static void writeIds(net.minecraft.network.RegistryFriendlyByteBuf buf, List<Identifier> ids) {
         buf.writeVarInt(ids.size());
-        ids.forEach(buf::writeResourceLocation);
+        ids.forEach(buf::writeIdentifier);
     }
 
-    private static List<ResourceLocation> readIds(net.minecraft.network.RegistryFriendlyByteBuf buf) {
+    private static List<Identifier> readIds(net.minecraft.network.RegistryFriendlyByteBuf buf) {
         int n = buf.readVarInt();
-        List<ResourceLocation> out = new ArrayList<>();
-        for (int i = 0; i < n; i++) out.add(buf.readResourceLocation());
+        List<Identifier> out = new ArrayList<>();
+        for (int i = 0; i < n; i++) out.add(buf.readIdentifier());
         return out;
     }
 
-    public record Synced(Map<Item, Fish> fish, List<Cross> crosses, Map<Item, Food> foods, Map<ResourceLocation, Habitat> habitats,
-                         Map<ResourceLocation, Integer> geneColors, Map<Item, Float> scales, Map<Item, Float> slows) {}
+    public record Synced(Map<Item, Fish> fish, List<Cross> crosses, Map<Item, Food> foods, Map<Identifier, Habitat> habitats,
+                         Map<Identifier, Integer> geneColors, Map<Item, Float> scales, Map<Item, Float> slows) {}
 
     public static Synced read(net.minecraft.network.RegistryFriendlyByteBuf buf) {
         Map<Item, Fish> f = new HashMap<>();
         Map<Item, Float> sc = new HashMap<>();
         Map<Item, Float> sl = new HashMap<>();
-        Map<Item, ResourceLocation> tagsIn = new HashMap<>();
+        Map<Item, Identifier> tagsIn = new HashMap<>();
         Map<Item, List<Drop>> dropsIn = new HashMap<>();
-        Map<Item, List<ResourceLocation>> moreIn = new HashMap<>();
+        Map<Item, List<Identifier>> moreIn = new HashMap<>();
         int n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
+            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readIdentifier());
             ItemStack product = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
             int gt = buf.readVarInt();
             float bc = buf.readFloat();
             int pw = buf.readVarInt();
-            ResourceLocation hab = buf.readResourceLocation();
-            Item bucket = buf.readBoolean() ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation()) : null;
+            Identifier hab = buf.readIdentifier();
+            Item bucket = buf.readBoolean() ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readIdentifier()) : null;
             float heat = buf.readFloat();
             float size = buf.readFloat();
             float slowness = buf.readFloat();
             if (item != null && slowness != 1F) sl.put(item, slowness);
-            List<ResourceLocation> more = readIds(buf);
+            List<Identifier> more = readIds(buf);
             if (item != null && !more.isEmpty()) moreIn.put(item, more);
             String pt = buf.readUtf();
-            if (item != null && !pt.isEmpty()) tagsIn.put(item, ResourceLocation.parse(pt));
+            if (item != null && !pt.isEmpty()) tagsIn.put(item, Identifier.parse(pt));
             int nd = buf.readVarInt();
             List<Drop> dl = new ArrayList<>();
             for (int k = 0; k < nd; k++) {
@@ -555,35 +555,35 @@ public final class FishData {
         List<Cross> x = new ArrayList<>();
         n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            Item a = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
-            Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
+            Item a = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readIdentifier());
+            Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readIdentifier());
             ItemStack r = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
-            List<ResourceLocation> t = readIds(buf);
+            List<Identifier> t = readIds(buf);
             float ch = buf.readFloat();
             if (a != null && b != null) x.add(new Cross(a, b, r, t, ch));
         }
         Map<Item, Food> food = new HashMap<>();
         n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
+            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readIdentifier());
             int t = buf.readVarInt();
-            ResourceLocation h = buf.readBoolean() ? buf.readResourceLocation() : null;
+            Identifier h = buf.readBoolean() ? buf.readIdentifier() : null;
             if (item != null) food.put(item, new Food(t, h));
         }
-        Map<ResourceLocation, Habitat> hab = new HashMap<>();
+        Map<Identifier, Habitat> hab = new HashMap<>();
         n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            ResourceLocation id = buf.readResourceLocation();
+            Identifier id = buf.readIdentifier();
             String look = buf.readUtf();
             int color = buf.readInt();
-            Item kit = buf.readBoolean() ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation()) : null;
-            Item bucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
-            Item empty = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
+            Item kit = buf.readBoolean() ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readIdentifier()) : null;
+            Item bucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readIdentifier());
+            Item empty = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readIdentifier());
             hab.put(id, new Habitat(id, look, color, kit, bucket, empty));
         }
-        Map<ResourceLocation, Integer> gc = new HashMap<>();
+        Map<Identifier, Integer> gc = new HashMap<>();
         n = buf.readVarInt();
-        for (int i = 0; i < n; i++) gc.put(buf.readResourceLocation(), buf.readInt());
+        for (int i = 0; i < n; i++) gc.put(buf.readIdentifier(), buf.readInt());
         pendingProductTags = tagsIn;
         pendingDrops = dropsIn;
         pendingMoreHabitats = moreIn;
@@ -646,18 +646,18 @@ public final class FishData {
      */
     @Nullable
     public static Item vanillaBucket(Item species) {
-        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
+        Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
         if (id == null) return null;
-        Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_bucket"));
+        Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_bucket"));
         return b instanceof net.minecraft.world.item.MobBucketItem && !(b instanceof IGoByJake.orefishfarm.FishBucketItem) ? b : null;
     }
 
     /** The species whose own bucket this is (minecraft:cod_bucket gives minecraft:cod), or null. */
     @Nullable
     private static Item speciesOfBucket(Item bucket) {
-        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bucket);
+        Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bucket);
         if (id == null || !id.getPath().endsWith("_bucket")) return null;
-        Item sp = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(0, id.getPath().length() - 7)));
+        Item sp = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(0, id.getPath().length() - 7)));
         return sp != null && sp != net.minecraft.world.item.Items.AIR && vanillaBucket(sp) == bucket ? sp : null;
     }
 
@@ -742,7 +742,7 @@ public final class FishData {
 
     /** A gene's colour from its orefishfarm_gene file, or null. */
     @Nullable
-    public static Integer geneColor(ResourceLocation gene) {
+    public static Integer geneColor(Identifier gene) {
         return geneColors.get(gene);
     }
 
@@ -761,19 +761,19 @@ public final class FishData {
 
     /** The habitat this food makes livable while it is eaten, or null for an ordinary food. */
     @Nullable
-    public static ResourceLocation foodHabitat(ItemStack stack) {
+    public static Identifier foodHabitat(ItemStack stack) {
         if (stack.isEmpty()) return null;
         Food f = foods.get(stack.getItem());
         return f == null ? null : f.habitat();
     }
 
     /** Where a fish lives (water if it isn't a known fish). */
-    public static ResourceLocation habitatOf(ItemStack fish) {
+    public static Identifier habitatOf(ItemStack fish) {
         Fish f = fish(fish);
         return f == null ? WATER : f.habitat();
     }
 
-    public static Habitat habitat(@Nullable ResourceLocation id) {
+    public static Habitat habitat(@Nullable Identifier id) {
         if (id == null) return habitats.getOrDefault(WATER, DEFAULT_WATER);
         id = habitatId(id);
         Habitat h = habitats.get(id);
@@ -781,7 +781,7 @@ public final class FishData {
         return id.equals(WATER) ? DEFAULT_WATER : habitats.getOrDefault(WATER, DEFAULT_WATER);
     }
 
-    public static boolean isHabitat(ResourceLocation id) {
+    public static boolean isHabitat(Identifier id) {
         return id.equals(WATER) || habitats.containsKey(id);
     }
 
@@ -798,7 +798,7 @@ public final class FishData {
     }
 
     /** Display name of a habitat: lang key habitat.<ns>.<path>. */
-    public static net.minecraft.network.chat.Component habitatName(ResourceLocation id) {
+    public static net.minecraft.network.chat.Component habitatName(Identifier id) {
         return net.minecraft.network.chat.Component.translatable("habitat." + id.getNamespace() + "." + id.getPath());
     }
 
@@ -813,16 +813,16 @@ public final class FishData {
     }
 
     /** The data files this class reads, by listener id (each loader adds them to the server's reloads). */
-    public static void reloadListeners(java.util.function.BiConsumer<ResourceLocation, net.minecraft.server.packs.resources.PreparableReloadListener> add) {
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "fish"), listener("orefishfarm_fish", FishData::loadFish));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "breeding"), listener("orefishfarm_breeding", FishData::loadCrosses));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "food"), listener("orefishfarm_food", FishData::loadFoods));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "habitat"), listener("orefishfarm_habitat", FishData::loadHabitats));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gene"), listener("orefishfarm_gene", FishData::loadGenes));
+    public static void reloadListeners(java.util.function.BiConsumer<Identifier, net.minecraft.server.packs.resources.PreparableReloadListener> add) {
+        add.accept(Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "fish"), listener("orefishfarm_fish", FishData::loadFish));
+        add.accept(Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "breeding"), listener("orefishfarm_breeding", FishData::loadCrosses));
+        add.accept(Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "food"), listener("orefishfarm_food", FishData::loadFoods));
+        add.accept(Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "habitat"), listener("orefishfarm_habitat", FishData::loadHabitats));
+        add.accept(Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "gene"), listener("orefishfarm_gene", FishData::loadGenes));
         IGoByJake.orefishfarm.tackle.Tackle.reloadListeners(add);
     }
 
-    private static JsonReload listener(String dir, java.util.function.Consumer<Map<ResourceLocation, JsonElement>> loader) {
+    private static JsonReload listener(String dir, java.util.function.Consumer<Map<Identifier, JsonElement>> loader) {
         return new JsonReload(dir, files -> {
             loader.accept(files);
             loaded = true;
@@ -832,7 +832,7 @@ public final class FishData {
 
     @Nullable
     private static Item item(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         if (rl == null || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(rl)) return null;
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(rl);
     }
@@ -849,16 +849,16 @@ public final class FishData {
         return i == null ? null : new ItemStack(i, GsonHelper.getAsInt(o, "count", 1));
     }
 
-    private static void loadFish(Map<ResourceLocation, JsonElement> files) {
+    private static void loadFish(Map<Identifier, JsonElement> files) {
         Map<Item, Fish> out = new HashMap<>();
         Map<Item, Shear> shearOut = new HashMap<>();
         Map<Item, Float> scaleOut = new HashMap<>();
-        Map<Item, ResourceLocation> tagOut = new HashMap<>();
+        Map<Item, Identifier> tagOut = new HashMap<>();
         Map<Item, List<Drop>> dropOut = new HashMap<>();
         Map<Item, Float> haulOut = new HashMap<>();
         Map<Item, Float> slowOut = new HashMap<>();
         Map<Item, WildGenes> wildOut = new HashMap<>();
-        Map<Item, List<ResourceLocation>> moreOut = new HashMap<>();
+        Map<Item, List<Identifier>> moreOut = new HashMap<>();
         files.forEach((id, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
@@ -870,16 +870,16 @@ public final class FishData {
                     if (p == null) return; // product from a mod that isn't installed: skip the whole fish
                     product = p;
                 }
-                ResourceLocation hab = WATER;
+                Identifier hab = WATER;
                 if (o.has("habitat") && o.get("habitat").isJsonArray()) {
                     // A list: every habitat it can live in, its own first.
-                    List<ResourceLocation> all = new ArrayList<>(ids(o.getAsJsonArray("habitat")));
+                    List<Identifier> all = new ArrayList<>(ids(o.getAsJsonArray("habitat")));
                     all.replaceAll(FishData::habitatId);
                     if (!all.isEmpty()) {
                         hab = all.get(0);
                         if (all.size() > 1) moreOut.put(f, List.copyOf(all.subList(1, all.size())));
                     }
-                } else if (o.has("habitat")) hab = habitatId(ResourceLocation.parse(GsonHelper.getAsString(o, "habitat")));
+                } else if (o.has("habitat")) hab = habitatId(Identifier.parse(GsonHelper.getAsString(o, "habitat")));
                 Item bucket = o.has("bucket") ? item(GsonHelper.getAsString(o, "bucket")) : null;
                 out.put(f, new Fish(f, product, 0,
                         breedTime(o) * Math.max(0.01F, GsonHelper.getAsFloat(o, "slow", 1F)), GsonHelper.getAsInt(o, "power", 0), hab, bucket,
@@ -889,11 +889,11 @@ public final class FishData {
                 if (o.has("haul")) haulOut.put(f, Math.max(0F, GsonHelper.getAsFloat(o, "haul")));
                 if (o.has("wild_genes")) {
                     JsonObject w = GsonHelper.getAsJsonObject(o, "wild_genes");
-                    List<ResourceLocation> g = ids(GsonHelper.getAsJsonArray(w, "one_of"));
+                    List<Identifier> g = ids(GsonHelper.getAsJsonArray(w, "one_of"));
                     if (!g.isEmpty()) wildOut.put(f, new WildGenes(Mth.clamp(GsonHelper.getAsFloat(w, "chance", 1F), 0F, 1F), g,
                             w.has("liquid") ? GsonHelper.getAsString(w, "liquid") : null));
                 }
-                if (o.has("product_tag")) tagOut.put(f, ResourceLocation.parse(GsonHelper.getAsString(o, "product_tag")));
+                if (o.has("product_tag")) tagOut.put(f, Identifier.parse(GsonHelper.getAsString(o, "product_tag")));
                 if (o.has("products")) {
                     List<Drop> dl = new ArrayList<>();
                     for (JsonElement e : GsonHelper.getAsJsonArray(o, "products")) {
@@ -930,7 +930,7 @@ public final class FishData {
         LOG.info("Ore Fish Farm: {} fish", out.size());
     }
 
-    private static void loadCrosses(Map<ResourceLocation, JsonElement> files) {
+    private static void loadCrosses(Map<Identifier, JsonElement> files) {
         List<Cross> out = new ArrayList<>();
         files.forEach((id, json) -> {
             try {
@@ -940,7 +940,7 @@ public final class FishData {
                 JsonElement re = o.get("result");
                 ItemStack r = re != null && re.isJsonPrimitive() ? stackOf(re.getAsString()) : stack(re);
                 if (a == null || b == null || r == null) { LOG.warn("Breeding file {} names a fish that isn't there; skipped", id); return; }
-                java.util.LinkedHashSet<ResourceLocation> traits = new java.util.LinkedHashSet<>();
+                java.util.LinkedHashSet<Identifier> traits = new java.util.LinkedHashSet<>();
                 if (o.has("traits")) traits.addAll(ids(GsonHelper.getAsJsonArray(o, "traits")));
                 if (o.has("requires")) traits.addAll(ids(GsonHelper.getAsJsonArray(o, "requires")));
                 traits.addAll(parentGenes(p.get(0)));
@@ -975,28 +975,28 @@ public final class FishData {
         return item(GsonHelper.getAsString(o, o.has("fish") ? "fish" : "species"));
     }
 
-    private static List<ResourceLocation> parentGenes(JsonElement e) {
+    private static List<Identifier> parentGenes(JsonElement e) {
         if (e.isJsonPrimitive() || !e.getAsJsonObject().has("genes")) return List.of();
         return ids(GsonHelper.getAsJsonArray(e.getAsJsonObject(), "genes"));
     }
 
-    public static java.util.Set<ResourceLocation> habitatIds() {
+    public static java.util.Set<Identifier> habitatIds() {
         return habitats.keySet();
     }
 
     /** Habitat ids that moved: the acid tank came from Quicreate, whose files and old tanks still name it. */
-    public static ResourceLocation habitatId(ResourceLocation id) {
+    public static Identifier habitatId(Identifier id) {
         return id.getPath().equals("acid") && id.getNamespace().equals("quicreate") ? ACID : id;
     }
 
-    private static List<ResourceLocation> ids(JsonArray a) {
-        List<ResourceLocation> out = new ArrayList<>();
-        for (JsonElement e : a) out.add(ResourceLocation.parse(e.getAsString()));
+    private static List<Identifier> ids(JsonArray a) {
+        List<Identifier> out = new ArrayList<>();
+        for (JsonElement e : a) out.add(Identifier.parse(e.getAsString()));
         return out;
     }
 
-    private static void loadGenes(Map<ResourceLocation, JsonElement> files) {
-        Map<ResourceLocation, Integer> out = new HashMap<>();
+    private static void loadGenes(Map<Identifier, JsonElement> files) {
+        Map<Identifier, Integer> out = new HashMap<>();
         files.forEach((id, json) -> {
             try {
                 String c = GsonHelper.getAsString(json.getAsJsonObject(), "color").replace("#", "");
@@ -1008,13 +1008,13 @@ public final class FishData {
         geneColors = out;
     }
 
-    private static void loadFoods(Map<ResourceLocation, JsonElement> files) {
+    private static void loadFoods(Map<Identifier, JsonElement> files) {
         Map<Item, Food> out = new HashMap<>();
         files.forEach((id, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
                 Item i = item(GsonHelper.getAsString(o, "item"));
-                ResourceLocation hab = o.has("habitat") ? habitatId(ResourceLocation.parse(GsonHelper.getAsString(o, "habitat"))) : null;
+                Identifier hab = o.has("habitat") ? habitatId(Identifier.parse(GsonHelper.getAsString(o, "habitat"))) : null;
                 if (i != null) out.put(i, new Food(Math.max(1, GsonHelper.getAsInt(o, "ticks", 4800)), hab));
             } catch (Exception ex) {
                 LOG.error("Bad fish food file {}: {}", id, ex.getMessage());
@@ -1023,8 +1023,8 @@ public final class FishData {
         foods = out;
     }
 
-    private static void loadHabitats(Map<ResourceLocation, JsonElement> files) {
-        Map<ResourceLocation, Habitat> out = new HashMap<>();
+    private static void loadHabitats(Map<Identifier, JsonElement> files) {
+        Map<Identifier, Habitat> out = new HashMap<>();
         files.forEach((id, json) -> {
             if (!habitatId(id).equals(id)) return; // it has moved here
             try {

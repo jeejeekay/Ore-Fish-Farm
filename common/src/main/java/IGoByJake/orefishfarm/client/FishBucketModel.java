@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.item.MissingItemModel;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.item.ModelRenderProperties;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -30,8 +30,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
     @Nullable
-    private static ItemModel picture(String folder, ResourceLocation fish) {
-        ItemModel m = Minecraft.getInstance().getModelManager().getItemModel(ResourceLocation.fromNamespaceAndPath(fish.getNamespace(), folder + "/" + fish.getPath()));
+    private static ItemModel picture(String folder, Identifier fish) {
+        ItemModel m = Minecraft.getInstance().getModelManager().getItemModel(Identifier.fromNamespaceAndPath(fish.getNamespace(), folder + "/" + fish.getPath()));
         return m == null || m instanceof MissingItemModel ? null : m;
     }
 
@@ -45,7 +45,7 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
             return;
         }
         if (!species.isEmpty()) {
-            ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species.getItem());
+            Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species.getItem());
             FishData.Fish known = FishData.fish(stack);
             // In another habitat's bucket (an Obsidmarlin in a lava bucket): that bucket, with just the fish on top.
             if (known != null && !FishData.bucketHabitat(stack).equals(known.habitat())) {
@@ -78,8 +78,8 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
 
         /** The space it may take up, for screens. */
         @Override
-        public void getExtents(java.util.Set<org.joml.Vector3f> out) {
-            for (int i = 0; i < 8; i++) out.add(new org.joml.Vector3f(i & 1, i >> 1 & 1, i >> 2 & 1));
+        public void getExtents(java.util.function.Consumer<org.joml.Vector3fc> out) {
+            for (int i = 0; i < 8; i++) out.accept(new org.joml.Vector3f(i & 1, i >> 1 & 1, i >> 2 & 1));
         }
 
         @Override
@@ -100,7 +100,7 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
 
     public record Unbaked() implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new Unbaked());
-        private static final ResourceLocation FLAT = ResourceLocation.withDefaultNamespace("item/water_bucket");
+        private static final Identifier FLAT = Identifier.withDefaultNamespace("item/water_bucket");
 
         @Override
         public MapCodec<Unbaked> type() {

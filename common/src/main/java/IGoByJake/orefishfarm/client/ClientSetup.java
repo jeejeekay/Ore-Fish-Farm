@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -51,7 +51,7 @@ public final class ClientSetup {
     }
 
     /** The item model types used in assets/orefishfarm/items. */
-    public static void itemModels(java.util.function.BiConsumer<net.minecraft.resources.ResourceLocation, com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>> r) {
+    public static void itemModels(java.util.function.BiConsumer<net.minecraft.resources.Identifier, com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>> r) {
         r.accept(IGoByJake.orefishfarm.OreFishFarm.id("layers"), LayeredItemModel.Unbaked.CODEC);
         r.accept(IGoByJake.orefishfarm.OreFishFarm.id("fish_bucket"), FishBucketModel.Unbaked.CODEC);
     }

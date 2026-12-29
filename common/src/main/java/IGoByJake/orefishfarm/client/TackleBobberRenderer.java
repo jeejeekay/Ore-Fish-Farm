@@ -3,11 +3,12 @@ package IGoByJake.orefishfarm.client;
 import IGoByJake.orefishfarm.tackle.Tackle;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.FishingHookRenderer;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
@@ -18,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
  * bobber's texture is swapped.
  */
 public class TackleBobberRenderer extends FishingHookRenderer {
-    private static final RenderType VANILLA = RenderType.entityCutout(ResourceLocation.withDefaultNamespace("textures/entity/fishing_hook.png"));
+    private static final RenderType VANILLA = RenderTypes.entityCutout(Identifier.withDefaultNamespace("textures/entity/fishing_hook.png"));
 
     public TackleBobberRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -26,7 +27,7 @@ public class TackleBobberRenderer extends FishingHookRenderer {
 
     /** Vanilla's, plus the tackle's own bobber picture (null = vanilla's). */
     private static class State extends net.minecraft.client.renderer.entity.state.FishingHookRenderState {
-        ResourceLocation bobber;
+        Identifier bobber;
     }
 
     @Override
@@ -42,7 +43,7 @@ public class TackleBobberRenderer extends FishingHookRenderer {
 
     @Override
     public void submit(net.minecraft.client.renderer.entity.state.FishingHookRenderState state, PoseStack pose, SubmitNodeCollector out, net.minecraft.client.renderer.state.CameraRenderState camera) {
-        super.submit(state, pose, state instanceof State s && s.bobber != null ? swapped(out, RenderType.entityCutout(s.bobber)) : out, camera);
+        super.submit(state, pose, state instanceof State s && s.bobber != null ? swapped(out, RenderTypes.entityCutout(s.bobber)) : out, camera);
     }
 
     /** {@code out}, with whatever is drawn with vanilla's bobber picture drawn with {@code own} instead. */
@@ -57,12 +58,12 @@ public class TackleBobberRenderer extends FishingHookRenderer {
         });
     }
 
-    private static ResourceLocation texture(FishingHook hook) {
+    private static Identifier texture(FishingHook hook) {
         Player player = hook.getPlayerOwner();
         if (player == null) return null;
         ItemStack tackle = Tackle.get(Tackle.rodOf(player));
         if (tackle.isEmpty() || !tackle.is(Tackle.CUSTOM_BOBBER)) return null;
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(tackle.getItem());
-        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "textures/entity/bobber/" + id.getPath() + ".png");
+        Identifier id = BuiltInRegistries.ITEM.getKey(tackle.getItem());
+        return Identifier.fromNamespaceAndPath(id.getNamespace(), "textures/entity/bobber/" + id.getPath() + ".png");
     }
 }

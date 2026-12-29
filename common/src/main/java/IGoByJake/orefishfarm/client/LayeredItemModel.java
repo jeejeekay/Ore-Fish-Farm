@@ -14,13 +14,13 @@ import net.minecraft.client.renderer.item.ModelRenderProperties;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ResolvedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -36,21 +36,21 @@ public record LayeredItemModel(List<Baked> cutout, List<Baked> translucent, int 
         state.appendModelIdentityElement(this);
         state.setAnimated(); // water
         for (Baked m : this.cutout) layer(state, m, ctx, Sheets.cutoutBlockSheet());
-        for (Baked m : this.translucent) layer(state, m, ctx, Sheets.translucentItemSheet());
+        for (Baked m : this.translucent) layer(state, m, ctx, Sheets.translucentBlockItemSheet());
     }
 
     /** One model's quads and how it is held and lit. */
-    record Baked(List<BakedQuad> quads, ModelRenderProperties look, Supplier<Vector3f[]> extents) {
-        static Baked of(ModelBaker baker, ResourceLocation id) {
+    record Baked(List<BakedQuad> quads, ModelRenderProperties look, Supplier<Vector3fc[]> extents) {
+        static Baked of(ModelBaker baker, Identifier id) {
             ResolvedModel m = baker.getModel(id);
             var textures = m.getTopTextureSlots();
             List<BakedQuad> quads = m.bakeTopGeometry(textures, baker, BlockModelRotation.X0_Y0).getAll();
-            Vector3f[] extents = BlockModelWrapper.computeExtents(quads);
+            Vector3fc[] extents = BlockModelWrapper.computeExtents(quads);
             return new Baked(quads, ModelRenderProperties.fromResolvedModel(baker, m, textures), () -> extents);
         }
     }
 
-    private void layer(ItemStackRenderState state, Baked model, ItemDisplayContext ctx, net.minecraft.client.renderer.RenderType type) {
+    private void layer(ItemStackRenderState state, Baked model, ItemDisplayContext ctx, net.minecraft.client.renderer.rendertype.RenderType type) {
         var layer = state.newLayer();
         layer.prepareTintLayers(1)[0] = 0xFF000000 | this.tint;
         layer.setRenderType(type);
@@ -59,10 +59,10 @@ public record LayeredItemModel(List<Baked> cutout, List<Baked> translucent, int 
         layer.prepareQuadList().addAll(model.quads);
     }
 
-    public record Unbaked(List<ResourceLocation> cutout, List<ResourceLocation> translucent, int tint) implements ItemModel.Unbaked {
+    public record Unbaked(List<Identifier> cutout, List<Identifier> translucent, int tint) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                ResourceLocation.CODEC.listOf().fieldOf("cutout").forGetter(Unbaked::cutout),
-                ResourceLocation.CODEC.listOf().fieldOf("translucent").forGetter(Unbaked::translucent),
+                Identifier.CODEC.listOf().fieldOf("cutout").forGetter(Unbaked::cutout),
+                Identifier.CODEC.listOf().fieldOf("translucent").forGetter(Unbaked::translucent),
                 Codec.INT.optionalFieldOf("tint", 0xFFFFFF).forGetter(Unbaked::tint)).apply(i, Unbaked::new));
 
         @Override

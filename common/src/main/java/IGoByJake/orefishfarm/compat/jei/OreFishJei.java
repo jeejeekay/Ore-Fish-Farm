@@ -12,7 +12,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -35,8 +35,8 @@ public class OreFishJei implements IModPlugin {
     private static boolean added;
 
     @Override
-    public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "tanks");
+    public Identifier getPluginUid() {
+        return Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "tanks");
     }
 
     @Override

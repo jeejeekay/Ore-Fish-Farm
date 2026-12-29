@@ -1,6 +1,6 @@
 package IGoByJake.orefishfarm.platform;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.function.Supplier;
 
@@ -9,10 +9,10 @@ import java.util.function.Supplier;
  * has run; on Fabric at once). Takes the place of Forge's RegistryObject in the shared code.
  */
 public final class Reg<T> implements Supplier<T> {
-    private final ResourceLocation id;
+    private final Identifier id;
     private final Supplier<T> value;
 
-    public Reg(ResourceLocation id, Supplier<T> value) {
+    public Reg(Identifier id, Supplier<T> value) {
         this.id = id;
         this.value = value;
     }
@@ -22,7 +22,7 @@ public final class Reg<T> implements Supplier<T> {
         return this.value.get();
     }
 
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return this.id;
     }
 }

@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
@@ -115,7 +115,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     };
 
     final int[] stress = new int[FISH];
-    private ResourceLocation habitat = FishData.WATER;
+    private Identifier habitat = FishData.WATER;
     /** The block running this aquarium; null until it has been grouped. */
     @Nullable BlockPos controller;
     /** Controller only: every block in the aquarium, itself first. */
@@ -149,9 +149,9 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     // ------------------------------------------------------------------ group access
 
-    public ResourceLocation habitat() { return this.habitat; }
+    public Identifier habitat() { return this.habitat; }
 
-    void setHabitat(ResourceLocation h) {
+    void setHabitat(Identifier h) {
         this.habitat = h;
         setChanged();
     }
@@ -911,7 +911,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         this.breeding = !tag.contains("Breeding") || tag.getBooleanOr("Breeding", false);
         int[] s = tag.getIntArray("Stress").orElse(new int[0]);
         for (int i = 0; i < Math.min(s.length, FISH); i++) this.stress[i] = s[i];
-        ResourceLocation h = tag.contains("Habitat") ? ResourceLocation.tryParse(tag.getStringOr("Habitat", "")) : null;
+        Identifier h = tag.contains("Habitat") ? Identifier.tryParse(tag.getStringOr("Habitat", "")) : null;
         this.habitat = h == null ? FishData.WATER : FishData.habitatId(h);
         this.controller = tag.contains("Controller") ? BlockPos.of(tag.getLongOr("Controller", 0L)) : null;
         List<BlockPos> m = new ArrayList<>();
@@ -940,7 +940,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     /** What the client compares after an update from the server (see {@link #afterSync}). */
-    public record Synced(ResourceLocation habitat, int extras, boolean coil) {}
+    public record Synced(Identifier habitat, int extras, boolean coil) {}
 
     public Synced synced() {
         return new Synced(this.habitat, this.extras, this.coil);

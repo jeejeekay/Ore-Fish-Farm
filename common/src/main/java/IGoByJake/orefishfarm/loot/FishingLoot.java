@@ -4,7 +4,7 @@ import IGoByJake.orefishfarm.data.FishData;
 import IGoByJake.orefishfarm.tackle.Tackle;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
@@ -57,7 +57,7 @@ public final class FishingLoot {
      * lava tackle's fish are added to it here.
      */
     @Nullable
-    public static String liquidOf(@Nullable ResourceLocation table) {
+    public static String liquidOf(@Nullable Identifier table) {
         if (table == null) return null;
         String p = table.getPath();
         if (p.startsWith("gameplay/fishing")) return "water";
@@ -72,12 +72,12 @@ public final class FishingLoot {
      * lava fishing ({@code .../lava_fishing...}) and void fishing ({@code .../void_fishing...}) tables only, filtered by
      * the bonus's liquid and dimension.
      */
-    public static ObjectArrayList<ItemStack> tackle(@Nullable ResourceLocation table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
+    public static ObjectArrayList<ItemStack> tackle(@Nullable Identifier table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
         String liquid = liquidOf(table);
         if (liquid == null) return loot;
         ItemStack rod = ctx.getOptionalParameter(LootContextParams.TOOL);
         if (rod == null) return loot;
-        ResourceLocation dim = ctx.getLevel().dimension().location();
+        Identifier dim = ctx.getLevel().dimension().identifier();
         for (Tackle.Bonus b : Tackle.bonusesAt(Tackle.get(rod), liquid, dim)) {
             if (ctx.getRandom().nextFloat() < b.chance()) {
                 ObjectArrayList<ItemStack> out = new ObjectArrayList<>();
@@ -95,7 +95,7 @@ public final class FishingLoot {
      * bucket is used up; it gets its stats and genes then, including any "wild_genes" tied to the liquid it came out
      * of. Without one it is a plain fish. Only does anything when a fishing bobber is the one looting.
      */
-    public static ObjectArrayList<ItemStack> liveCatch(@Nullable ResourceLocation table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
+    public static ObjectArrayList<ItemStack> liveCatch(@Nullable Identifier table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
         Entity e = ctx.getOptionalParameter(LootContextParams.THIS_ENTITY);
         if (!(e instanceof FishingHook hook)) return loot;
         Player player = hook.getPlayerOwner();
@@ -107,10 +107,10 @@ public final class FishingLoot {
             if (f == null) continue;
             String liquid = liquid(table, hook);
             // The buckets it can come up in: the habitat that looks like the liquid being fished first.
-            List<ResourceLocation> homes = new java.util.ArrayList<>(FishData.habitats(f));
+            List<Identifier> homes = new java.util.ArrayList<>(FishData.habitats(f));
             homes.sort(java.util.Comparator.comparingInt(h -> FishData.habitat(h).look().equals("acid".equals(liquid) ? "water" : liquid) && "acid".equals(liquid) == h.getPath().equals("acid") ? 0 : 1));
             boolean bucketed = false;
-            for (ResourceLocation home : homes) {
+            for (Identifier home : homes) {
                 if (!takeOne(player.getInventory(), FishData.habitat(home))) continue;
                 ItemStack live = FishData.bucketOf(f);
                 IGoByJake.orefishfarm.FishBucketItem.setHabitat(live, home);
@@ -130,8 +130,8 @@ public final class FishingLoot {
     }
 
     /** All three, in the order Forge's modifiers run (the fish_in_fishing list, tackle, live catch). */
-    public static ObjectArrayList<ItemStack> all(@Nullable ResourceLocation table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
-        if (table != null && table.equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING.location())) loot = addFish(fishInFishing, loot, ctx);
+    public static ObjectArrayList<ItemStack> all(@Nullable Identifier table, ObjectArrayList<ItemStack> loot, LootContext ctx) {
+        if (table != null && table.equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING.identifier())) loot = addFish(fishInFishing, loot, ctx);
         loot = tackle(table, loot, ctx);
         return liveCatch(table, loot, ctx);
     }
@@ -142,7 +142,7 @@ public final class FishingLoot {
      * under its own table id).
      */
     @Nullable
-    private static String liquid(@Nullable ResourceLocation table, FishingHook hook) {
+    private static String liquid(@Nullable Identifier table, FishingHook hook) {
         String l = liquidOf(table);
         if (l != null) return l;
         BlockPos pos = hook.blockPosition();

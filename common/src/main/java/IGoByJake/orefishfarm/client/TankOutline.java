@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -47,8 +47,9 @@ public final class TankOutline {
         pose.scale(1.004F, 1.004F, 1.004F);
         pose.translate(-0.5, -0.5, -0.5);
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        VertexConsumer vc = buffers.getBuffer(RenderType.lines());
+        VertexConsumer vc = buffers.getBuffer(RenderTypes.lines());
         PoseStack.Pose last = pose.last();
+        float width = mc.getWindow().getAppropriateLineWidth();
         shape.forAllEdges((x1, y1, z1, x2, y2, z2) -> {
             float dx = (float) (x2 - x1), dy = (float) (y2 - y1), dz = (float) (z2 - z1);
             float len = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
@@ -56,10 +57,10 @@ public final class TankOutline {
             dx /= len;
             dy /= len;
             dz /= len;
-            vc.addVertex(last, (float) x1, (float) y1, (float) z1).setColor(0F, 0F, 0F, 0.4F).setNormal(last, dx, dy, dz);
-            vc.addVertex(last, (float) x2, (float) y2, (float) z2).setColor(0F, 0F, 0F, 0.4F).setNormal(last, dx, dy, dz);
+            vc.addVertex(last, (float) x1, (float) y1, (float) z1).setColor(0F, 0F, 0F, 0.4F).setNormal(last, dx, dy, dz).setLineWidth(width);
+            vc.addVertex(last, (float) x2, (float) y2, (float) z2).setColor(0F, 0F, 0F, 0.4F).setNormal(last, dx, dy, dz).setLineWidth(width);
         });
-        buffers.endBatch(RenderType.lines());
+        buffers.endBatch(RenderTypes.lines());
         pose.popPose();
     }
 }

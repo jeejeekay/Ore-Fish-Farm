@@ -6,7 +6,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -53,7 +53,7 @@ public final class FishLook {
         CompoundTag tag = IGoByJake.orefishfarm.data.StackData.bucketTag(bucket);
         if (e instanceof Bucketable b && !tag.isEmpty()) b.loadFromBucketTag(tag);
         // Pufferfish are shown fully puffed (their big model; the hitbox grows with it).
-        if (e instanceof net.minecraft.world.entity.animal.Pufferfish p) p.setPuffState(2);
+        if (e instanceof net.minecraft.world.entity.animal.fish.Pufferfish p) p.setPuffState(2);
         e.refreshDimensions(); // big species (fish file "scale") are fitted by their scaled hitbox
         e.setYRot(0);
         e.setXRot(0);
@@ -77,7 +77,7 @@ public final class FishLook {
         {
             var species = FishBucketItem.species(bucket);
             if (species != null) {
-                ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
+                Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
                 if (id == null) return null;
                 // The species' own mob, or the shared data fish (it takes its species from the bucket).
                 return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(id) ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(id) : IGoByJake.orefishfarm.Registry.DATA_FISH_MOB.get();
@@ -150,7 +150,6 @@ public final class FishLook {
         look.lightCoords = light;
         look.outlineColor = 0;
         look.shadowPieces.clear();
-        look.hitboxesRenderState = null;
         look.nameTag = null;
     }
 }

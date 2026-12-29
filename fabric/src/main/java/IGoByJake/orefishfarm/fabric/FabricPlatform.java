@@ -26,14 +26,14 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.AbstractFish;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -115,9 +115,9 @@ public final class FabricPlatform implements Platform {
     @Override
     @SuppressWarnings("unchecked")
     public <B, T extends B> Reg<T> register(ResourceKey<net.minecraft.core.Registry<B>> registry, String name, Supplier<T> sup) {
-        net.minecraft.core.Registry<B> reg = (net.minecraft.core.Registry<B>) BuiltInRegistries.REGISTRY.getValue(registry.location());
-        if (reg == null) throw new IllegalStateException("Ore Fish Farm: no registry " + registry.location());
-        ResourceLocation id = OreFishFarm.id(name);
+        net.minecraft.core.Registry<B> reg = (net.minecraft.core.Registry<B>) BuiltInRegistries.REGISTRY.getValue(registry.identifier());
+        if (reg == null) throw new IllegalStateException("Ore Fish Farm: no registry " + registry.identifier());
+        Identifier id = OreFishFarm.id(name);
         T value = net.minecraft.core.Registry.register(reg, id, sup.get());
         return new Reg<>(id, () -> value);
     }
@@ -259,7 +259,7 @@ public final class FabricPlatform implements Platform {
 
     /** The loot changes already ran inside the roll (see LootTableMixin, which covers every table). */
     @Override
-    public List<ItemStack> afterFishingRoll(ResourceLocation table, List<ItemStack> loot, LootParams params) {
+    public List<ItemStack> afterFishingRoll(Identifier table, List<ItemStack> loot, LootParams params) {
         return loot;
     }
 

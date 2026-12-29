@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -42,7 +42,7 @@ public record FabricFishIngredient(FishMatch match) implements CustomIngredient 
 
     public static final class Serializer implements CustomIngredientSerializer<FabricFishIngredient> {
         @Override
-        public ResourceLocation getIdentifier() {
+        public Identifier getIdentifier() {
             return FishMatch.ID;
         }
 

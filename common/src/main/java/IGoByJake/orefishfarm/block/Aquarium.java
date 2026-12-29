@@ -4,7 +4,7 @@ import IGoByJake.orefishfarm.Config;
 import IGoByJake.orefishfarm.data.FishData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -208,7 +208,7 @@ public final class Aquarium {
      * Changes the habitat and/or role of a whole aquarium, then re-groups it with whatever it now matches.
      * Pass null to leave either as it is.
      */
-    public static void convert(Level level, TankBlockEntity controller, @Nullable ResourceLocation habitat, @Nullable TankRole role) {
+    public static void convert(Level level, TankBlockEntity controller, @Nullable Identifier habitat, @Nullable TankRole role) {
         List<BlockPos> members = new ArrayList<>(controller.members());
         Set<BlockPos> touched = new LinkedHashSet<>(members);
         TankLook look = habitat == null ? null : TankLook.of(FishData.habitat(habitat).look());

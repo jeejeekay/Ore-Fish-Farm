@@ -6,7 +6,7 @@ import IGoByJake.orefishfarm.tackle.Tackle;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -38,10 +38,10 @@ public final class RecipeText {
     }
 
     /** "Needs gene: Charged, Hot Blooded", each gene in its colour. */
-    public static Component genes(List<ResourceLocation> genes) {
+    public static Component genes(List<Identifier> genes) {
         MutableComponent c = Component.translatable("jei.orefishfarm.needs_genes");
         for (int i = 0; i < genes.size(); i++) {
-            ResourceLocation gene = genes.get(i);
+            Identifier gene = genes.get(i);
             c.append(i == 0 ? " " : ", ").append(FishGenes.geneName(gene).copy().withStyle(st -> st.withColor(FishGenes.color(gene))));
         }
         return c;
@@ -55,7 +55,7 @@ public final class RecipeText {
         if (!d.traits().isEmpty()) out.add(genes(d.traits()));
         if (d.food() != null) {
             Component food = d.food().startsWith("#") ? Component.literal(d.food())
-                    : new ItemStack(BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(d.food()))).getHoverName();
+                    : new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(d.food()))).getHoverName();
             out.add(Component.translatable("jei.orefishfarm.needs_food", food));
         }
         return out;
@@ -89,7 +89,7 @@ public final class RecipeText {
         return c.append(" · " + pct(b.chance()) + "%");
     }
 
-    private static Component dimName(ResourceLocation dim) {
+    private static Component dimName(Identifier dim) {
         String key = "dimension." + dim.getNamespace() + "." + dim.getPath();
         if (net.minecraft.locale.Language.getInstance().has(key)) return Component.translatable(key);
         String p = dim.getPath().replace('_', ' ');

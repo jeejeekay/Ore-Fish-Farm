@@ -3,8 +3,8 @@ package IGoByJake.orefishfarm.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
@@ -30,7 +30,7 @@ public final class FishRender {
 
     private record Fish(FishMesh body, FishMesh tail, float jointX, @org.jetbrains.annotations.Nullable FishMesh front, float bodyJoint, float minY, float maxY) {}
 
-    private static final Map<ResourceLocation, Fish> CACHE = new HashMap<>();
+    private static final Map<Identifier, Fish> CACHE = new HashMap<>();
     private static final Fish NONE = new Fish(null, null, 0, null, 0, 0.375F, 0.625F);
 
     public static void clearCache() {
@@ -45,7 +45,7 @@ public final class FishRender {
         if (joints != null) return joints;
         Map<String, float[]> out = new HashMap<>();
         var rm = Minecraft.getInstance().getResourceManager();
-        rm.getResource(ResourceLocation.fromNamespaceAndPath("orefishfarm", "fish_joints.json")).ifPresent(res -> {
+        rm.getResource(Identifier.fromNamespaceAndPath("orefishfarm", "fish_joints.json")).ifPresent(res -> {
             try (var reader = res.openAsReader()) {
                 var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
                 for (var e : json.entrySet()) {
@@ -62,12 +62,12 @@ public final class FishRender {
     }
 
     /** The joints for fish model {@code fish/<path>}: its own entry, or the shape its file points at (parent). */
-    private static float @org.jetbrains.annotations.Nullable [] jointsFor(ResourceLocation fishModel) {
+    private static float @org.jetbrains.annotations.Nullable [] jointsFor(Identifier fishModel) {
         Map<String, float[]> all = joints();
         String own = fishModel.getNamespace() + ":fish/" + fishModel.getPath();
         if (all.containsKey(own)) return all.get(own);
         var rm = Minecraft.getInstance().getResourceManager();
-        var file = ResourceLocation.fromNamespaceAndPath(fishModel.getNamespace(), "models/fish/" + fishModel.getPath() + ".json");
+        var file = Identifier.fromNamespaceAndPath(fishModel.getNamespace(), "models/fish/" + fishModel.getPath() + ".json");
         try (var reader = rm.getResource(file).map(r -> { try { return r.openAsReader(); } catch (Exception e) { return null; } }).orElse(null)) {
             if (reader == null) return null;
             var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
@@ -86,19 +86,19 @@ public final class FishRender {
 
     /** The model {@code fish/<item path><suffix>} (and its {@code _tail}); NONE if there isn't one. */
     private static Fish lookup(ItemStack stack, String suffix) {
-        ResourceLocation item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        Identifier item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (item == null) return NONE;
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(item.getNamespace(), item.getPath() + suffix);
+        Identifier id = Identifier.fromNamespaceAndPath(item.getNamespace(), item.getPath() + suffix);
         return CACHE.computeIfAbsent(id, k -> {
             var rm = Minecraft.getInstance().getResourceManager();
-            FishMesh body = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath()));
+            FishMesh body = FishMesh.load(rm, Identifier.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath()));
             if (body == null) return NONE;
-            FishMesh tail = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_tail"));
+            FishMesh tail = FishMesh.load(rm, Identifier.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_tail"));
             if (tail == null && !suffix.isEmpty()) // a variant without its own tail uses the plain one
-                tail = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_tail"));
-            FishMesh front = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_front"));
+                tail = FishMesh.load(rm, Identifier.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_tail"));
+            FishMesh front = FishMesh.load(rm, Identifier.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_front"));
             if (front == null && !suffix.isEmpty())
-                front = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_front"));
+                front = FishMesh.load(rm, Identifier.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_front"));
             float[] y = {1, 0};
             for (FishMesh part : new FishMesh[]{body, tail, front}) if (part != null) {
                 y[0] = Math.min(y[0], part.minY);
@@ -204,6 +204,6 @@ public final class FishRender {
     /** One piece, drawn with its own texture file. */
     private static void draw(FishMesh mesh, PoseStack pose, Brush buffers, int light, boolean cull) {
         for (FishMesh.Part part : mesh.parts)
-            buffers.out().submitCustomGeometry(pose, cull ? RenderType.itemEntityTranslucentCull(part.texture()) : RenderType.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
+            buffers.out().submitCustomGeometry(pose, cull ? RenderTypes.itemEntityTranslucentCull(part.texture()) : RenderTypes.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
     }
 }

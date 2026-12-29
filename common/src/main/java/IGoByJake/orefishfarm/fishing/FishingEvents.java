@@ -33,7 +33,7 @@ public final class FishingEvents {
         int lure = (int) (EnchantmentHelper.getFishingTimeReduction(level, rod, player) * 20F); // ticks off the wait (Lure), as vanilla
         int luck = EnchantmentHelper.getFishingLuckBonus(level, rod, player);
         LOGGER.debug("{} cast with {} tackle in {} from y {}", player.getName().getString(), lava ? "lava" : "void",
-                entity.level().dimension().location(), player.getY());
+                entity.level().dimension().identifier(), player.getY());
         return new OreFishingHook(player, hook, luck, lure, lava, voidOk);
     }
 

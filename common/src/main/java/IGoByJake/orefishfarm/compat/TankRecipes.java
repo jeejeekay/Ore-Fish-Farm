@@ -20,7 +20,7 @@ public final class TankRecipes {
      * for a mixed pair), or the recipe fish for a hybrid. genes: the traits a hybrid baby must inherit.
      */
     public record Breeding(ItemStack a, ItemStack b, List<ItemStack> results, float chance, boolean hybrid, List<ItemStack> foods,
-                           List<net.minecraft.resources.ResourceLocation> genes) {}
+                           List<net.minecraft.resources.Identifier> genes) {}
 
     public record Power(ItemStack fish, int fePerTick, List<ItemStack> foods) {}
 

@@ -6,11 +6,11 @@ import IGoByJake.orefishfarm.block.TankRole;
 import IGoByJake.orefishfarm.data.FishData;
 import IGoByJake.orefishfarm.menu.AquariumMenu;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -28,8 +28,8 @@ import java.util.List;
  * the plain fish item, with a yellow asterisk until it is hovered.
  */
 public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
-    private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/aquarium.png");
-    private static final ResourceLocation ICONS = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank.png");
+    private static final Identifier TEX = Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/aquarium.png");
+    private static final Identifier ICONS = Identifier.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank.png");
     private static final int WX = 8, WY = 16, WW = 162, WH = 34;
     private static final int SX = 174;
     /** Texture rows: a plain panel row (for the drawn middle), and where the inventory part starts and ends. */
@@ -338,7 +338,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     /** Part of a 256x256 picture. */
-    private static void pic(GuiGraphics g, ResourceLocation tex, int x, int y, int u, int v, int w, int h) {
+    private static void pic(GuiGraphics g, Identifier tex, int x, int y, int u, int v, int w, int h) {
         g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, x, y, (float) u, (float) v, w, h, 256, 256);
     }
 

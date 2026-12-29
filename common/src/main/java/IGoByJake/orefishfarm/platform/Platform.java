@@ -8,14 +8,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.AbstractFish;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -137,7 +137,7 @@ public interface Platform {
      * After our own bobber rolled a lava or void table: on Forge and NeoForge the loot modifiers have already run
      * inside the roll; on Fabric they run here.
      */
-    List<ItemStack> afterFishingRoll(ResourceLocation table, List<ItemStack> loot, LootParams params);
+    List<ItemStack> afterFishingRoll(Identifier table, List<ItemStack> loot, LootParams params);
 
     /**
      * Tells other mods a bobber caught {@code loot} (Forge's ItemFishedEvent). Returns the rod damage to apply if a

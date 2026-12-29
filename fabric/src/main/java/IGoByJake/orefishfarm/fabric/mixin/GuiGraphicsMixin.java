@@ -24,18 +24,18 @@ import java.util.Optional;
 @Mixin(GuiGraphics.class)
 public abstract class GuiGraphicsMixin {
     @Shadow
-    private void setTooltipForNextFrameInternal(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.ResourceLocation style, boolean replace) {
+    private void setTooltipForNextFrameInternal(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.Identifier style, boolean replace) {
         throw new AssertionError();
     }
 
     @Inject(method = "renderTooltip", at = @At("HEAD"), cancellable = true)
-    private void orefishfarm$tackleBubble(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.ResourceLocation style, CallbackInfo ci) {
+    private void orefishfarm$tackleBubble(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.Identifier style, CallbackInfo ci) {
         if (TackleBubble.hideTooltip(x, y)) ci.cancel();
     }
 
     /** The same as vanilla's item tooltip, with the stat line swapped for the bars. */
-    @Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/ResourceLocation;)V", at = @At("HEAD"), cancellable = true)
-    private void orefishfarm$statBars(Font font, List<Component> lines, Optional<TooltipComponent> image, int x, int y, @org.jetbrains.annotations.Nullable net.minecraft.resources.ResourceLocation style, CallbackInfo ci) {
+    @Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;)V", at = @At("HEAD"), cancellable = true)
+    private void orefishfarm$statBars(Font font, List<Component> lines, Optional<TooltipComponent> image, int x, int y, @org.jetbrains.annotations.Nullable net.minecraft.resources.Identifier style, CallbackInfo ci) {
         int at = -1;
         StatBars bars = null;
         for (int i = 0; i < lines.size() && bars == null; i++) {

@@ -13,7 +13,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.LongArrayTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -55,7 +55,7 @@ public final class PipeNet {
     /** Most slots of one inventory looked through per command per look (big storage blocks stay cheap). */
     private static final int MAX_SLOTS_SCANNED = 256;
     private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FAST_SWIMMERS =
-            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("orefishfarm", "fast_swimmers"));
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath("orefishfarm", "fast_swimmers"));
     public static final byte IDLE = 0, TO_SOURCE = 1, TO_TARGET = 2, RETURNING = 3, HOLDING = 4;
 
     public final int id;
@@ -87,7 +87,7 @@ public final class PipeNet {
         /** The block's position (a double chest: the lower of its two), and the face for sided blocks (-1 otherwise). */
         long key;
         int face;
-        ResourceLocation block;
+        Identifier block;
         /** Where the network reaches it: pipe position and the direction from the pipe to the block. */
         final List<long[]> access = new ArrayList<>();
         boolean missing;
@@ -706,7 +706,7 @@ public final class PipeNet {
      * missing) while a command uses it.
      */
     void refreshEndpoints(ServerLevel level, List<Endpoint> known) {
-        record Found(long key, int face, ResourceLocation block, List<long[]> access) {}
+        record Found(long key, int face, Identifier block, List<long[]> access) {}
         List<Found> found = new ArrayList<>();
         LongOpenHashSet loaded = new LongOpenHashSet();
         for (long p : this.pipes) {
@@ -990,7 +990,7 @@ public final class PipeNet {
             e.name = x.getStringOr("Name", "");
             e.key = x.getLongOr("Key", 0L);
             e.face = x.getIntOr("Face", 0);
-            e.block = x.contains("Block") ? ResourceLocation.tryParse(x.getStringOr("Block", "")) : null;
+            e.block = x.contains("Block") ? Identifier.tryParse(x.getStringOr("Block", "")) : null;
             e.missing = x.getBooleanOr("Missing", false);
             long[] acc = x.getLongArray("Access").orElse(new long[0]);
             for (int i = 0; i + 1 < acc.length; i += 2) e.access.add(new long[]{acc[i], acc[i + 1]});

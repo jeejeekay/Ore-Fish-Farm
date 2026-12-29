@@ -16,7 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -38,7 +38,7 @@ public final class TackleCategory implements IRecipeCategory<RecipeText.TacklePa
 
     TackleCategory(IGuiHelper gui) {
         this.background = gui.createBlankDrawable(W, H);
-        this.icon = gui.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("orefishfarm", "squid_spinner"))));
+        this.icon = gui.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("orefishfarm", "squid_spinner"))));
         this.slot = gui.getSlotDrawable();
         this.arrow = gui.createDrawable(TankCategories.TEX, 176, 62, 22, 15);
     }
