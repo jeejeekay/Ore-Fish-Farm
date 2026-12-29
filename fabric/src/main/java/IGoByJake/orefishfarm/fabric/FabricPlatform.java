@@ -130,8 +130,8 @@ public final class FabricPlatform implements Platform {
     }
 
     @Override
-    public Item spawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int background, int highlight, Item.Properties props) {
-        return new SpawnEggItem(type.get(), background, highlight, props);
+    public Item spawnEgg(Supplier<? extends EntityType<? extends Mob>> type, Item.Properties props) {
+        return new SpawnEggItem(type.get(), props);
     }
 
     @Override

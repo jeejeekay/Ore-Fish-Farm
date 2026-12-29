@@ -141,7 +141,7 @@ public final class PipeClient {
                 // Push it out by the model's half length plus the item's half length along the fish: a flat item
                 // drawn FIXED spans its whole scale, a block about half. pipes.cargoNudge in the config moves it along
                 // (2.29.0: -0.06 by default; the measured model lengths put it a little ahead of the nose).
-                boolean flat = !mc.getItemRenderer().getModel(t.cargo, level, null, 0).isGui3d();
+                boolean flat = !solid(t.cargo, level);
                 pose.pushPose();
                 pose.translate(length * 0.5F + CARGO * (flat ? 0.45F : 0.25F) + IGoByJake.orefishfarm.Config.CARGO_NUDGE.get().floatValue(), 0, 0);
                 pose.scale(CARGO, CARGO, CARGO);
@@ -152,6 +152,13 @@ public final class PipeClient {
             drawn++;
         }
         buffers.endBatch();
+    }
+
+    /** A block-shaped item, not a flat picture. */
+    private static boolean solid(ItemStack stack, ClientLevel level) {
+        var look = new net.minecraft.client.renderer.item.ItemStackRenderState();
+        Minecraft.getInstance().getItemModelResolver().updateForTopItem(look, stack, ItemDisplayContext.FIXED, false, level, null, 0);
+        return look.isGui3d();
     }
 
     private static Vec3 centre(long p) {

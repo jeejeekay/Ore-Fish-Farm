@@ -65,10 +65,13 @@ repositories {
 
 dependencies {
     selftestImplementation sourceSets.main.output
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    if (project.hasProperty('demo')) runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}" // the build's client check, with JEI
 }
 
-// JEI was never released for this Minecraft version, and REI pages aren't built for it, so neither is in this jar.
-sourceSets.main.java.exclude('**/compat/rei/**', '**/compat/jei/**')
+// REI pages aren't built for this version yet (no REI dependency here).
+sourceSets.main.java.exclude('**/compat/rei/**')
 
 tasks.withType(ProcessResources).configureEach {
     var replaceProperties = [

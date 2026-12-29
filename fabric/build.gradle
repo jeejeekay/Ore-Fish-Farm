@@ -74,7 +74,7 @@ dependencies {
     modCompileOnly("teamreborn:energy:${energy_version}") { transitive = false }
 }
 
-// JEI was never released for this Minecraft version, and REI pages aren't built for it, so neither is in this jar.
+// JEI has no Fabric release for this Minecraft version, and REI pages aren't built for it, so neither is in this jar.
 sourceSets.main.java.exclude('**/compat/rei/**', '**/compat/jei/**')
 
 processResources {

@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "orefishfarm:layers",
+    "cutout": [],
+    "translucent": [
+      "orefishfarm:item/pipe_tank"
+    ],
+    "tint": 4169700
+  }
+}

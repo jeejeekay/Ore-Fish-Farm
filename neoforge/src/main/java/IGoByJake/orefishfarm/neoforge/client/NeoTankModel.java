@@ -12,7 +12,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jetbrains.annotations.NotNull;
@@ -24,7 +23,7 @@ import java.util.List;
  * The fish tank's block model on NeoForge (see {@link TankExtrasModel}): the block state's own model plus the coil,
  * glass and liquid, from the block entity's model data.
  */
-public class NeoTankModel extends BakedModelWrapper<BakedModel> {
+public class NeoTankModel extends net.minecraft.client.resources.model.DelegateBakedModel {
     /** The block's shape ({@code TankBlockEntity#modelShape}). */
     public static final ModelProperty<Integer> EXTRAS = new ModelProperty<>();
     /** Whether this block shows the power aquarium's Charge Harvester. */
@@ -36,7 +35,7 @@ public class NeoTankModel extends BakedModelWrapper<BakedModel> {
 
     /** Wraps every fish tank state's model. */
     public static void wrap(ModelEvent.ModifyBakingResult event) {
-        var models = event.getModels();
+        var models = event.getBakingResult().blockStateModels();
         for (BlockState state : Registry.FISH_TANK.get().getStateDefinition().getPossibleStates()) {
             var key = BlockModelShaper.stateToModelLocation(state);
             BakedModel base = models.get(key);
@@ -51,7 +50,7 @@ public class NeoTankModel extends BakedModelWrapper<BakedModel> {
         List<BakedQuad> base = super.getQuads(state, side, rand, data, renderType);
         if (state == null) return base;
         if ((renderType == null || renderType == RenderType.cutout()) && Boolean.TRUE.equals(data.get(COIL))) {
-            BakedModel coil = Minecraft.getInstance().getModelManager().getModel(net.minecraft.client.resources.model.ModelResourceLocation.standalone(TankExtrasModel.COIL));
+            BakedModel coil = Minecraft.getInstance().getModelManager().getStandaloneModel(TankExtrasModel.COIL);
             base = TankExtrasModel.concat(base, coil.getQuads(state, side, rand, ModelData.EMPTY, RenderType.cutout()));
         }
         boolean glass = renderType == null || renderType == RenderType.tripwire(), liquid = renderType == null || renderType == RenderType.translucent();

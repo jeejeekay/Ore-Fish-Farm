@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "orefishfarm:layers",
+    "cutout": [
+      "orefishfarm:item/fish_tank_frame"
+    ],
+    "translucent": [
+      "orefishfarm:item/fish_tank_glass"
+    ],
+    "tint": 4169700
+  }
+}

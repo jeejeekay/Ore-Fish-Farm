@@ -4,7 +4,6 @@ import IGoByJake.orefishfarm.OreFishFarm;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.TooltipEvents;
 import IGoByJake.orefishfarm.client.ClientSetup;
-import IGoByJake.orefishfarm.client.FishBucketRenderer;
 import IGoByJake.orefishfarm.client.PipeClient;
 import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
@@ -18,7 +17,6 @@ import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlu
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
@@ -29,10 +27,8 @@ import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -41,13 +37,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /** Hooks Fabric's client events up to the shared client code. */
@@ -71,35 +64,25 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
                 BlockEntityRenderers.register(type, provider);
             }
         });
-        BuiltinItemRendererRegistry.INSTANCE.register(Registry.FISH_BUCKET.get(),
-                (stack, mode, pose, buffers, light, overlay) -> FishBucketRenderer.get().renderByItem(stack, mode, pose, buffers, light, overlay));
+        ClientSetup.itemModels(net.minecraft.client.renderer.item.ItemModels.ID_MAPPER::put);
         TooltipComponentCallback.EVENT.register(data -> data instanceof StatBars bars ? new StatBarsTooltip(bars) : null);
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> TooltipEvents.addLines(stack, lines));
 
         // The tank: glass outside on the tripwire layer (drawn after the translucent one), the rest set per quad.
         BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), RenderType.tripwire());
         BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), RenderType.tripwire());
-        // No putItem for these: on Fabric 1.20.1 putItem of a block's item sets the BLOCK's layer, which put the
-        // pipe glass on translucent with its water (sorted together, so water vanished in patches). The items get
-        // their layers from FabricTankItemModel instead.
         ColorProviderRegistry.BLOCK.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
-        ColorProviderRegistry.ITEM.register((stack, tint) -> 0xFF000000 | ClientSetup.waterColor(tint), Registry.FISH_TANK.get(), Registry.PIPE_TANK.get());
 
         // Models: the fish shapes, bucket pictures and coil baked as extras; the tank's states wrapped.
         PreparableModelLoadingPlugin.register(
-                (resources, executor) -> CompletableFuture.supplyAsync(() -> new Models(extraModels(resources), FabricLayerModel.readLayers(resources)), executor),
+                (resources, executor) -> CompletableFuture.supplyAsync(() -> new Models(extraModels(), FabricLayerModel.readLayers(resources)), executor),
                 (models, plugin) -> {
                     plugin.addModels(models.extras());
-                    Set<ModelResourceLocation> tankStates = new HashSet<>();
-                    for (BlockState s : Registry.FISH_TANK.get().getStateDefinition().getPossibleStates())
-                        tankStates.add(BlockModelShaper.stateToModelLocation(s));
+                    plugin.modifyBlockModelAfterBake().register((model, ctx) ->
+                            model != null && ctx.id().id().equals(Registry.FISH_TANK.getId()) && !(model instanceof FabricTankModel) ? new FabricTankModel(model) : model);
                     plugin.modifyModelAfterBake().register((model, ctx) -> {
-                        if (model == null) return null;
-                        if (ctx.topLevelId() != null && tankStates.contains(ctx.topLevelId()) && !(model instanceof FabricTankModel)) return new FabricTankModel(model);
-                        if (TANK_ITEM.equals(ctx.topLevelId())) return new FabricTankItemModel(model, false);
-                        if (PIPE_ITEM.equals(ctx.topLevelId())) return new FabricTankItemModel(model, true);
-                        String layer = ctx.resourceId() == null ? null : models.layers().get(ctx.resourceId());
+                        String layer = model == null ? null : models.layers().get(ctx.id());
                         if (layer == null) return model;
                         LAYERED.incrementAndGet();
                         return new FabricLayerModel(model, layer);
@@ -122,13 +105,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         });
     }
 
-    private static final net.minecraft.client.resources.model.ModelResourceLocation TANK_ITEM =
-            new net.minecraft.client.resources.model.ModelResourceLocation(ResourceLocation.fromNamespaceAndPath("orefishfarm", "fish_tank"), "inventory");
-
     private static final java.util.concurrent.atomic.AtomicInteger LAYERED = new java.util.concurrent.atomic.AtomicInteger();
-
-    private static final net.minecraft.client.resources.model.ModelResourceLocation PIPE_ITEM =
-            new net.minecraft.client.resources.model.ModelResourceLocation(ResourceLocation.fromNamespaceAndPath("orefishfarm", "pipe_tank"), "inventory");
 
     private record Models(Collection<ResourceLocation> extras, java.util.Map<ResourceLocation, String> layers) {}
 
@@ -138,9 +115,9 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(m.type(), (p, ctx) -> m.clientHandle().accept((M) p.message()));
     }
 
-    private static Collection<ResourceLocation> extraModels(ResourceManager resources) {
+    private static Collection<ResourceLocation> extraModels() {
         List<ResourceLocation> out = new ArrayList<>();
-        ClientSetup.extraModels(resources, out::add);
+        ClientSetup.extraModels(out::add);
         return out;
     }
 
@@ -161,8 +138,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
             ClientSetup.modelsBaked();
             // How many pipe and tank parts are drawn on their own layers (pipes have 186): a check when they look wrong.
             org.slf4j.LoggerFactory.getLogger("orefishfarm").info("Ore Fish Farming and Pipes: {} block model parts on their own layers, renderer {}",
-                    LAYERED.getAndSet(0), net.fabricmc.fabric.api.renderer.v1.RendererAccess.INSTANCE.getRenderer() == null ? "none"
-                            : net.fabricmc.fabric.api.renderer.v1.RendererAccess.INSTANCE.getRenderer().getClass().getName());
+                    LAYERED.getAndSet(0), net.fabricmc.fabric.api.renderer.v1.Renderer.get().getClass().getName());
         }
     }
 }

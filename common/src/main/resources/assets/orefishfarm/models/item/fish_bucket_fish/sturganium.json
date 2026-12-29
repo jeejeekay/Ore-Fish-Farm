@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "orefishfarm:item/fish_bucket_part",
   "textures": {
     "layer0": "orefishfarm:item/fish_bucket_fish/sturganium"
   }

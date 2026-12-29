@@ -7,13 +7,11 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Consumer;
 
 /**
  * Draws a fish side-on, for tanks, tank screens and the living fish mobs.
@@ -36,19 +34,6 @@ public final class FishRender {
 
     private static final Map<ResourceLocation, Fish> CACHE = new HashMap<>();
     private static final Fish NONE = new Fish(null, null, 0, null, 0, 0.375F, 0.625F);
-
-    /** The bucket pictures the game has to bake (the fish shapes themselves are read by {@link FishMesh}). */
-    public static void registerModels(ResourceManager rm, Consumer<ResourceLocation> add) {
-        CACHE.clear();
-        rm.listResources("models/item/fish_bucket", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
-            String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
-            add.accept(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path));
-        });
-        rm.listResources("models/item/fish_bucket_fish", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
-            String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
-            add.accept(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path));
-        });
-    }
 
     public static void clearCache() {
         CACHE.clear();

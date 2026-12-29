@@ -4,12 +4,9 @@ import IGoByJake.orefishfarm.client.TankExtrasModel;
 import IGoByJake.orefishfarm.fabric.FabricTankBlockEntity;
 import IGoByJake.orefishfarm.platform.ClientPlatform;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
-import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
 import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
-import net.fabricmc.fabric.api.renderer.v1.model.ForwardingBakedModel;
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
@@ -26,21 +23,19 @@ import java.util.function.Supplier;
  * the cutout layer, the outer glass on the block's own layer (tripwire, set by the client entry point), the liquid
  * and inner glass on the translucent layer. The shape comes from the block entity's render data.
  */
-public class FabricTankModel extends ForwardingBakedModel {
+public class FabricTankModel extends net.minecraft.client.resources.model.DelegateBakedModel {
     private static RenderMaterial cutout, layer, translucent;
 
     public FabricTankModel(BakedModel base) {
-        this.wrapped = base;
+        super(base);
     }
 
-    @SuppressWarnings("deprecation")
     private static void materials() {
         if (cutout != null) return;
-        Renderer r = RendererAccess.INSTANCE.getRenderer();
-        if (r == null) return;
-        cutout = r.materialFinder().blendMode(0, BlendMode.CUTOUT).disableAo(0, true).find();
-        layer = r.materialFinder().blendMode(0, BlendMode.DEFAULT).disableAo(0, true).find();
-        translucent = r.materialFinder().blendMode(0, BlendMode.TRANSLUCENT).disableAo(0, true).find();
+        Renderer r = Renderer.get();
+        cutout = r.materialFinder().blendMode(BlendMode.CUTOUT).ambientOcclusion(net.fabricmc.fabric.api.util.TriState.FALSE).find();
+        layer = r.materialFinder().blendMode(BlendMode.DEFAULT).ambientOcclusion(net.fabricmc.fabric.api.util.TriState.FALSE).find();
+        translucent = r.materialFinder().blendMode(BlendMode.TRANSLUCENT).ambientOcclusion(net.fabricmc.fabric.api.util.TriState.FALSE).find();
     }
 
     @Override
@@ -54,17 +49,12 @@ public class FabricTankModel extends ForwardingBakedModel {
     }
 
     @Override
-    public void emitBlockQuads(BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> random, RenderContext context) {
+    public void emitBlockQuads(QuadEmitter out, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> random, java.util.function.Predicate<@org.jetbrains.annotations.Nullable Direction> culled) {
         materials();
-        if (cutout == null) {
-            super.emitBlockQuads(level, state, pos, random, context);
-            return;
-        }
         Object data = level == null ? null : level.getBlockEntityRenderData(pos);
         FabricTankBlockEntity.Look look = data instanceof FabricTankBlockEntity.Look l ? l : null;
-        QuadEmitter out = context.getEmitter();
 
-        emitModel(out, this.wrapped, state, random.get(), cutout);
+        emitModel(out, this.parent, state, random.get(), cutout);
         if (look != null && look.coil()) emitModel(out, ClientPlatform.get().model(TankExtrasModel.COIL), state, random.get(), cutout);
 
         List<BakedQuad>[][] quads = TankExtrasModel.quads(state, look == null ? null : look.shape());

@@ -34,7 +34,6 @@ import java.util.concurrent.ConcurrentHashMap;
  * solid neighbours, so nothing ever shares their plane. Baked once per shape and look.
  */
 public final class TankExtrasModel {
-    private static final FaceBakery BAKERY = new FaceBakery();
     /** Per shape and look: [layer 0 = tripwire (outer glass), 1 = translucent (liquid, inner glass)][cull side, 6 = none] */
     private static final Map<Long, List<BakedQuad>[][]> CACHE = new ConcurrentHashMap<>();
     private static final Direction[] DIRS = Direction.values();
@@ -116,7 +115,7 @@ public final class TankExtrasModel {
             }
             Direction cull = f.cull ? dir : null;
             BlockElementFace face = new BlockElementFace(cull, tint, "", new BlockFaceUV(uv, 0));
-            BakedQuad q = BAKERY.bakeQuad(new Vector3f(f.from[0], f.from[1], f.from[2]), new Vector3f(f.to[0], f.to[1], f.to[2]),
+            BakedQuad q = FaceBakery.bakeQuad(new Vector3f(f.from[0], f.from[1], f.from[2]), new Vector3f(f.to[0], f.to[1], f.to[2]),
                     face, sp, dir, BlockModelRotation.X0_Y0, null, shade, 0);
             if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);

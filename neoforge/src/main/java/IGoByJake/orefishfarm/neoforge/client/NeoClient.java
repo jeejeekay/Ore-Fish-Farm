@@ -8,7 +8,6 @@ import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
 import IGoByJake.orefishfarm.client.TankOutline;
 import IGoByJake.orefishfarm.data.StatBars;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
@@ -35,12 +34,7 @@ public final class NeoClient {
     private NeoClient() {}
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) -> e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
-            @Override
-            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return IGoByJake.orefishfarm.client.FishBucketRenderer.get();
-            }
-        }, Registry.FISH_BUCKET.get()));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterItemModelsEvent e) -> ClientSetup.itemModels(e::register));
         modBus.addListener((RegisterMenuScreensEvent e) -> ClientSetup.screens(e::register));
         modBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) -> e.register(StatBars.class, StatBarsTooltip::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> ClientSetup.renderers(new ClientSetup.Renderers() {
@@ -54,16 +48,13 @@ public final class NeoClient {
                 e.registerBlockEntityRenderer(type, provider);
             }
         }));
-        modBus.addListener((ModelEvent.RegisterAdditional e) -> ClientSetup.extraModels(Minecraft.getInstance().getResourceManager(), id -> e.register(net.minecraft.client.resources.model.ModelResourceLocation.standalone(id))));
+        modBus.addListener((ModelEvent.RegisterAdditional e) -> ClientSetup.extraModels(e::register));
         modBus.addListener(NeoTankModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> {
             e.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
             e.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
         });
-        modBus.addListener((RegisterColorHandlersEvent.Item e) ->
-                e.register((stack, tint) -> 0xFF000000 | ClientSetup.waterColor(tint), // item tints carry alpha from 1.21
-                        Registry.FISH_TANK.get(), Registry.PIPE_TANK.get()));
 
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener((ItemTooltipEvent e) -> TooltipEvents.addLines(e.getItemStack(), e.getToolTip()));

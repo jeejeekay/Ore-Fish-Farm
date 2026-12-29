@@ -77,7 +77,7 @@ public interface Platform {
         T create(BlockPos pos, BlockState state);
     }
 
-    Item spawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int background, int highlight, Item.Properties props);
+    Item spawnEgg(Supplier<? extends EntityType<? extends Mob>> type, Item.Properties props);
 
     /** A menu type whose client side is made from extra data the server writes ({@link #openMenu}). */
     <M extends AbstractContainerMenu> MenuType<M> menuType(MenuFactory<M> factory);

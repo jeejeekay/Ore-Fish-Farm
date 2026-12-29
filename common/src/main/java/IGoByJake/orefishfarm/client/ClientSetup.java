@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -52,10 +51,15 @@ public final class ClientSetup {
         r.entity(Registry.DATA_FISH_MOB.get(), OreFishRenderer::new);
     }
 
-    /** The extra models to bake (the fish shapes, the bucket pictures, the tank's coil). */
-    public static void extraModels(ResourceManager resources, Consumer<ResourceLocation> add) {
-        FishRender.registerModels(resources, add);
+    /** The extra models to bake (the tank's coil; items' models come from assets/orefishfarm/items). */
+    public static void extraModels(Consumer<ResourceLocation> add) {
         TankExtrasModel.registerModels(add);
+    }
+
+    /** The item model types used in assets/orefishfarm/items. */
+    public static void itemModels(java.util.function.BiConsumer<net.minecraft.resources.ResourceLocation, com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>> r) {
+        r.accept(IGoByJake.orefishfarm.OreFishFarm.id("layers"), LayeredItemModel.Unbaked.CODEC);
+        r.accept(IGoByJake.orefishfarm.OreFishFarm.id("fish_bucket"), FishBucketModel.Unbaked.CODEC);
     }
 
     /** After models are baked again. */
@@ -71,7 +75,7 @@ public final class ClientSetup {
         return WATER;
     }
 
-    /** The pipe tank's water, and both tanks' items. */
+    /** The pipe tank's water. */
     public static int waterColor(int tint) {
         return tint == 0 ? WATER : -1;
     }

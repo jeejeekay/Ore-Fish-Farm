@@ -194,18 +194,18 @@ public final class Registry {
     // Kits and upgrades for the Fish Tank
     public static final Reg<Item> CHARGE_HARVESTER = item("charge_harvester");
 
-    // Spawn eggs (fish colours: body, accent)
-    private static void egg(String name, java.util.function.Supplier<? extends EntityType<? extends net.minecraft.world.entity.Mob>> type, int bg, int fg) {
-        TAB_ORDER.add(item(name + "_spawn_egg", () -> Platform.get().spawnEgg(type, bg, fg, props())));
+    // Spawn eggs (their colours are in assets/orefishfarm/items)
+    private static void egg(String name, java.util.function.Supplier<? extends EntityType<? extends net.minecraft.world.entity.Mob>> type) {
+        TAB_ORDER.add(item(name + "_spawn_egg", () -> Platform.get().spawnEgg(type, props())));
     }
 
     static {
-        egg("obsidmarlin", OBSIDMARLIN_MOB, 0x2E1F4F, 0xB67CFF);
-        egg("ironpaima", IRONPAIMA_MOB, 0xB4B4B4, 0x6F6F6F);
-        egg("dorado", DORADO_MOB, 0xF2C230, 0xE5532A);
-        if (Metals.ZINC) egg("sturgzinc", STURGZINC_MOB, 0x9AA9B5, 0xEEF5FA);
-        egg("cuprum_eel", CUPRUM_EEL_MOB, 0xD4683F, 0x4FB59A);
-        if (Metals.BRASS) egg("sea_brass", SEA_BRASS_MOB, 0xD9A944, 0x8A6A1F);
+        egg("obsidmarlin", OBSIDMARLIN_MOB);
+        egg("ironpaima", IRONPAIMA_MOB);
+        egg("dorado", DORADO_MOB);
+        if (Metals.ZINC) egg("sturgzinc", STURGZINC_MOB);
+        egg("cuprum_eel", CUPRUM_EEL_MOB);
+        if (Metals.BRASS) egg("sea_brass", SEA_BRASS_MOB);
     }
 
     // Tanks
