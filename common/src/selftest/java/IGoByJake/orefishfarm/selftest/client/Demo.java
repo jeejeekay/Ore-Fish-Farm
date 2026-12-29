@@ -222,7 +222,7 @@ public final class Demo {
                 m.setNoAi(true);
                 m.setYRot(60F);
                 m.yBodyRot = m.yHeadRot = 60F;
-                m.setInvulnerable(true);
+                m.addTag("shown");
             } else LINES.add("FAIL no mob for " + f);
             n++;
         }
@@ -317,7 +317,7 @@ public final class Demo {
             if (e instanceof Mob m) {
                 m.setNoAi(true);
                 m.setNoGravity(true);
-                m.setInvulnerable(true);
+                m.addTag("shown");
             } else LINES.add("FAIL no mob for " + f);
             i++;
         }
