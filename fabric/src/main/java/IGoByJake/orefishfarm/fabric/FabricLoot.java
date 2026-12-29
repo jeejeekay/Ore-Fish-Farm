@@ -45,9 +45,8 @@ public final class FabricLoot {
     /** After the server starts or reloads its data packs. */
     static void indexTables(MinecraftServer server) {
         Map<LootTable, ResourceLocation> map = new IdentityHashMap<>();
-        var key = net.minecraft.core.registries.Registries.LOOT_TABLE;
-        for (ResourceLocation id : server.reloadableRegistries().getKeys(key))
-            map.put(server.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(key, id)), id);
+        server.reloadableRegistries().lookup().lookupOrThrow(net.minecraft.core.registries.Registries.LOOT_TABLE).listElements()
+                .forEach(t -> map.put(t.value(), t.key().location()));
         ids = map;
     }
 

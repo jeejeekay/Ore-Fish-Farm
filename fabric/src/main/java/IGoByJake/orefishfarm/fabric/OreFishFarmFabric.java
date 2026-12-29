@@ -57,7 +57,7 @@ public class OreFishFarmFabric implements ModInitializer {
         FishData.reloadListeners((id, listener) -> data.registerReloadListener(new Named(id, listener)));
         data.registerReloadListener(new Named(OreFishFarm.id("fish_in_fishing"), new FabricLoot.FishList()));
 
-        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> Network.datapackSync(player.server, player));
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> Network.datapackSync(player.getServer(), player));
         ServerLifecycleEvents.SERVER_STARTED.register(FabricLoot::indexTables);
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, ok) -> FabricLoot.indexTables(server));
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {

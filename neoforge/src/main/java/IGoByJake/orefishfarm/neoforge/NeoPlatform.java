@@ -227,7 +227,7 @@ public final class NeoPlatform implements Platform {
 
     @Override
     public void sendToServer(Object message) {
-        PacketDistributor.sendToServer(payload(message));
+        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(payload(message));
     }
 
     // ------------------------------------------------------------------ the world

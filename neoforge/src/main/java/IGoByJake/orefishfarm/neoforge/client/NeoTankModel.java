@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.DelegateBlockStateModel;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelBaker;
+import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelProperty;
@@ -32,14 +32,14 @@ public class NeoTankModel extends DelegateBlockStateModel implements DynamicBloc
     public static final ModelProperty<Integer> EXTRAS = new ModelProperty<>();
     /** Whether this block shows the power aquarium's Charge Harvester. */
     public static final ModelProperty<Boolean> COIL = new ModelProperty<>();
-    private static final StandaloneModelKey<BlockStateModel> COIL_MODEL = new StandaloneModelKey<>(TankExtrasModel.COIL);
+    private static final StandaloneModelKey<BlockStateModel> COIL_MODEL = new StandaloneModelKey<>(TankExtrasModel.COIL::toString);
 
     public NeoTankModel(BlockStateModel base) {
         super(base);
     }
 
     public static void register(ModelEvent.RegisterStandalone event) {
-        event.register(COIL_MODEL, StandaloneModelBaker.blockStateModel());
+        event.register(COIL_MODEL, SimpleUnbakedStandaloneModel.blockStateModel(TankExtrasModel.COIL));
     }
 
     /** Wraps every fish tank state's model. */

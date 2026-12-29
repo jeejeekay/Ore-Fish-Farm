@@ -184,7 +184,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
     }
 
     @Override
-    public boolean shouldRenderOffScreen(TankBlockEntity be) {
+    public boolean shouldRenderOffScreen() {
         return true;
     }
 

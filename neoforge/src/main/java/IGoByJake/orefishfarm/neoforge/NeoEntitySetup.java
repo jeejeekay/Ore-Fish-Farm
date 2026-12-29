@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
-@EventBusSubscriber(modid = OreFishFarm.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = OreFishFarm.MODID)
 public final class NeoEntitySetup {
     private NeoEntitySetup() {}
 
