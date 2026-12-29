@@ -79,7 +79,7 @@ public final class NeoClient {
             if (TackleBubble.click(e.getScreen(), e.getMouseX(), e.getMouseY())) e.setCanceled(true);
         });
         bus.addListener((ScreenEvent.MouseScrolled.Pre e) -> {
-            if (TackleBubble.scroll(e.getScreen(), e.getMouseX(), e.getMouseY(), e.getScrollDelta())) e.setCanceled(true);
+            if (TackleBubble.scroll(e.getScreen(), e.getMouseX(), e.getMouseY(), e.getScrollDeltaY())) e.setCanceled(true);
         });
         bus.addListener((ScreenEvent.MouseButtonReleased.Pre e) -> {
             if (TackleBubble.release(e.getScreen(), e.getMouseX(), e.getMouseY())) e.setCanceled(true);
