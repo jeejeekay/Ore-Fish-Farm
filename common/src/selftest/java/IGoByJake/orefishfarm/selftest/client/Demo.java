@@ -328,7 +328,7 @@ public final class Demo {
     }
 
     private static void shot(Minecraft mc, String name) {
-        Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), c -> {});
+        Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), 1, c -> {});
         if (name.contains("screen")) LINES.add((mc.screen != null ? "PASS " : "FAIL ") + name + " is open");
         LINES.add("shot " + name + " screen " + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()));
     }

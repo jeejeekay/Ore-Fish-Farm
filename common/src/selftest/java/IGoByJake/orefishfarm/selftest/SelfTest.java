@@ -203,7 +203,7 @@ public final class SelfTest {
             // the world save: the tank read back from its own data keeps the fish and its stats
             var regs = server.registryAccess();
             TankBlockEntity again = Platform.get().newTank(tank, level.getBlockState(tank));
-            again.loadWithComponents(tbe.saveWithoutMetadata(regs), regs);
+            again.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, regs, tbe.saveWithoutMetadata(regs)));
             boolean kept = false;
             for (int i = 0; i < TankBlockEntity.FISH; i++) kept |= ItemStack.matches(again.fishStack(i), adult);
             check("tank keeps its fish and their stats through a save", kept, "");
