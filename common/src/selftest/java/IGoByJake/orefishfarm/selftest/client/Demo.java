@@ -120,6 +120,9 @@ public final class Demo {
                 mc.player.closeContainer();
                 run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, java.util.Set.of(), 0F, 25F, true));
             }
+            case 410 -> shot(mc, "07a_pipes_hauling");
+            case 417 -> shot(mc, "07b_pipes_hauling");
+            case 424 -> shot(mc, "07c_pipes_hauling");
             case 430 -> shot(mc, "07_pipes_hauling");
             case 435 -> {
                 run.accept((l, p) -> p.setGameMode(GameType.SURVIVAL));
@@ -172,7 +175,26 @@ public final class Demo {
                 int moved = l.getBlockEntity(CHEST_B) instanceof ChestBlockEntity c ? c.countItem(Items.IRON_INGOT) : -1;
                 LINES.add((moved > 0 ? "PASS" : "FAIL") + " cod hauled iron to the other chest (" + moved + ")");
             });
-            case 720 -> finish(mc);
+            // since 26.1 the glass and the water behind it are sorted by Minecraft: looked at from where that goes wrong first
+            case 702 -> run.accept((l, p) -> {
+                p.setGameMode(GameType.CREATIVE);
+                p.getAbilities().flying = true;
+                p.onUpdateAbilities();
+                for (int x = 4; x <= 5; x++) for (int y = 4; y <= 5; y++) l.setBlockAndUpdate(new BlockPos(x, HIGH + y, 10), Registry.FISH_TANK.get().defaultBlockState());
+                for (int x = 8; x <= 14; x++) l.setBlockAndUpdate(new BlockPos(x, HIGH + 4, 10), Registry.PIPE_TANK.get().defaultBlockState());
+                for (int y = 5; y <= 7; y++) l.setBlockAndUpdate(new BlockPos(11, HIGH + y, 10), Registry.PIPE_TANK.get().defaultBlockState());
+                p.teleportTo(l, 5.0, HIGH + 0.4, 8.9, java.util.Set.of(), 0F, -72F, true);
+            });
+            case 730 -> shot(mc, "16_tank_from_below");
+            case 731 -> run.accept((l, p) -> p.teleportTo(l, 2.6, HIGH + 3.4, 9.6, java.util.Set.of(), -78F, 0F, true));
+            case 750 -> shot(mc, "17_tank_along_the_glass");
+            case 751 -> run.accept((l, p) -> p.teleportTo(l, 7.2, HIGH + 3.1, 9.4, java.util.Set.of(), -78F, 4F, true));
+            case 770 -> shot(mc, "18_pipe_along_the_glass");
+            case 771 -> run.accept((l, p) -> p.teleportTo(l, 11.5, HIGH + 1.2, 8.6, java.util.Set.of(), 0F, -62F, true));
+            case 790 -> shot(mc, "19_pipe_from_below");
+            case 791 -> run.accept((l, p) -> p.teleportTo(l, 5.0, HIGH + 5.6, 8.8, java.util.Set.of(), 0F, 60F, true));
+            case 810 -> shot(mc, "20_tank_from_above");
+            case 815 -> finish(mc);
             default -> {}
         }
     }
