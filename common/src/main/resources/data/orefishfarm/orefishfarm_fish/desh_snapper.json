@@ -1,0 +1,13 @@
+{
+  "fish": "orefishfarm:desh_snapper",
+  "product": {
+    "item": "ad_astra:desh_nugget",
+    "count": 1
+  },
+  "habitat": [
+    "orefishfarm:void",
+    "orefishfarm:water",
+    "orefishfarm:heated"
+  ],
+  "scale": 1.5
+}

@@ -32,6 +32,26 @@
     "orefishfarm:sandshark",
     "orefishfarm:red_lampfish",
     "orefishfarm:barkacuda",
-    "orefishfarm:pearl_eye"
+    "orefishfarm:pearl_eye",
+    {
+      "id": "orefishfarm:calorcanth",
+      "required": false
+    },
+    {
+      "id": "orefishfarm:desh_snapper",
+      "required": false
+    },
+    {
+      "id": "orefishfarm:oarstrum",
+      "required": false
+    },
+    {
+      "id": "orefishfarm:sturganium",
+      "required": false
+    },
+    "orefishfarm:debris_snail",
+    "orefishfarm:slime_snail",
+    "orefishfarm:anglowfish",
+    "orefishfarm:lazulionfish"
   ]
 }

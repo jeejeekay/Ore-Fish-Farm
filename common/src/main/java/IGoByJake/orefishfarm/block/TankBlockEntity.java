@@ -901,7 +901,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         int[] s = tag.getIntArray("Stress");
         for (int i = 0; i < Math.min(s.length, FISH); i++) this.stress[i] = s[i];
         ResourceLocation h = tag.contains("Habitat") ? ResourceLocation.tryParse(tag.getString("Habitat")) : null;
-        this.habitat = h == null ? FishData.WATER : h;
+        this.habitat = h == null ? FishData.WATER : FishData.habitatId(h);
         this.controller = tag.contains("Controller") ? BlockPos.of(tag.getLong("Controller")) : null;
         List<BlockPos> m = new ArrayList<>();
         for (long l : tag.getLongArray("Members")) m.add(BlockPos.of(l));

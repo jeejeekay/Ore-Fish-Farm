@@ -1,0 +1,34 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "alexscaves"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:partial_nbt",
+      "item": "orefishfarm:fish_bucket",
+      "nbt": {
+        "Fish": "orefishfarm:sturganium"
+      },
+      "fabric:type": "fabric:nbt",
+      "base": {
+        "item": "orefishfarm:fish_bucket"
+      },
+      "strict": false
+    }
+  ],
+  "result": {
+    "item": "alexscaves:uranium"
+  }
+}

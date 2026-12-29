@@ -67,7 +67,8 @@ public class FishBucketItem extends MobBucketItem {
     public static ResourceLocation habitat(ItemStack stack) {
         if (!(stack.getItem() instanceof FishBucketItem)) return null;
         CompoundTag tag = stack.getTag();
-        return tag == null || !tag.contains(HABITAT) ? null : ResourceLocation.tryParse(tag.getString(HABITAT));
+        ResourceLocation id = tag == null || !tag.contains(HABITAT) ? null : ResourceLocation.tryParse(tag.getString(HABITAT));
+        return id == null ? null : FishData.habitatId(id);
     }
 
     /** Puts the fish in this habitat's bucket (only a Fish Bucket can change; its species' own habitat is not saved). */

@@ -15,6 +15,11 @@
       "fish": "orefishfarm:sturgzinc",
       "chance": 0.03,
       "liquid": "water"
+    },
+    {
+      "fish": "orefishfarm:sturganium",
+      "chance": 0.06,
+      "liquid": "acid"
     }
   ]
 }

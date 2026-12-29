@@ -10,6 +10,39 @@
       "fish": "orefishfarm:obsidmarlin",
       "chance": 0.06,
       "liquid": "lava"
+    },
+    {
+      "fish": "orefishfarm:debris_snail",
+      "chance": 0.02,
+      "liquid": "lava",
+      "dimension": "minecraft:the_nether"
+    },
+    {
+      "fish": "orefishfarm:desh_snapper",
+      "chance": 0.06,
+      "liquid": "lava",
+      "dimension": "ad_astra:moon",
+      "planet_liquid": true
+    },
+    {
+      "fish": "orefishfarm:oarstrum",
+      "chance": 0.06,
+      "liquid": "lava",
+      "dimension": "ad_astra:mars",
+      "planet_liquid": true
+    },
+    {
+      "fish": "orefishfarm:calorcanth",
+      "chance": 0.06,
+      "liquid": "lava",
+      "dimension": "ad_astra:venus",
+      "planet_liquid": true
+    },
+    {
+      "fish": "orefishfarm:anglowfish",
+      "chance": 0.06,
+      "liquid": "lava",
+      "dimension": "minecraft:the_nether"
     }
   ]
 }

@@ -5,6 +5,7 @@ import IGoByJake.orefishfarm.OreFishFarm;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.block.TankBlockEntity;
 import IGoByJake.orefishfarm.data.FishData;
+import IGoByJake.orefishfarm.data.FishGenes;
 import IGoByJake.orefishfarm.platform.Platform;
 import IGoByJake.orefishfarm.platform.items.IItemHandler;
 import net.minecraft.core.BlockPos;
@@ -206,6 +207,7 @@ public final class SelfTest {
         }
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
+        newIn110(level);
 
         // config values read back
         check("config read", IGoByJake.orefishfarm.Config.GROWTH_TICKS.get() > 0, String.valueOf(IGoByJake.orefishfarm.Config.GROWTH_TICKS.get()));
@@ -214,6 +216,64 @@ public final class SelfTest {
     }
 
     /** A marked catch's item entity becomes its fish mob, is lobbed high to where the item was going and lands unhurt. */
+    /** 1.10.0: the snails, the slow Debris Snail, mutagenic rolls, and fish that belong to other mods staying away without them. */
+    private static void newIn110(net.minecraft.server.level.ServerLevel level) {
+        for (String id : new String[]{"slime_snail", "debris_snail", "anglowfish", "lazulionfish"})
+            check(id + " is a fish with a file", FishData.byItem(BuiltInRegistries.ITEM.get(OreFishFarm.id(id))) != null, "");
+        for (String[] m : new String[][]{{"desh_snapper", "ad_astra"}, {"oarstrum", "ad_astra"}, {"calorcanth", "ad_astra"}, {"sturganium", "alexscaves"}})
+            check(m[0] + " only with " + m[1], BuiltInRegistries.ITEM.containsKey(OreFishFarm.id(m[0])) == Platform.get().isModLoaded(m[1]), "");
+        FishData.Fish snail = FishData.byItem(Registry.DEBRIS_SNAIL.get()), slime = FishData.byItem(Registry.SLIME_SNAIL.get());
+        if (snail != null && slime != null) {
+            check("debris snail takes 10x as long to drop and breed", FishData.slow(snail.item()) == 10F && FishData.growthTicks(snail) == 10 * IGoByJake.orefishfarm.Config.growthTicks(snail.item())
+                    && Math.abs(snail.breedTime() - 10 * slime.breedTime()) < 0.01, FishData.growthTicks(snail) + " ticks, breed " + snail.breedTime() + " / " + slime.breedTime());
+            check("snails crawl and feed on the bottom", FishData.crawls(new ItemStack(snail.item())) && new ItemStack(slime.item()).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, OreFishFarm.id("bottom_feeders"))), "");
+        }
+        check("the acid tank needs its mod", FishData.habitatIds().contains(FishData.ACID) == Platform.get().isModLoaded("alexscaves"), "");
+        check("quicreate's acid is this acid", FishData.habitatId(new ResourceLocation("quicreate", "acid")).equals(FishData.ACID), "");
+
+        // a snail let out of its bucket: creeps over dry stone, never drowns, and goes up a wall it meets
+        BlockPos at = new BlockPos(40, level.getMinBuildHeight() + 40, 40);
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
+            level.setBlock(at.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 3);
+            for (int y = 0; y < 3; y++) level.setBlock(at.offset(x, y, z), (Math.abs(x) > 0 || Math.abs(z) > 0 ? Blocks.STONE : Blocks.AIR).defaultBlockState(), 3);
+        }
+        var e = FishBucketItem.release(level, FishBucketItem.of(Registry.SLIME_SNAIL.get()), at);
+        double top = at.getY();
+        boolean upright = true;
+        if (e instanceof IGoByJake.orefishfarm.entity.OreFish f) {
+            for (int i = 0; i < 1500; i++) {
+                f.tick();
+                top = Math.max(top, f.getY());
+                upright &= f.getDeltaMovement().y < 0.2; // a stranded fish would flop
+            }
+            check("snail crawls up a wall", top > at.getY() + 0.3, "rose " + (top - at.getY()));
+            check("snail is at home on land", f.isAlive() && f.getHealth() == f.getMaxHealth() && upright, f.getHealth() + "/" + f.getMaxHealth());
+            f.discard();
+        } else check("snail let out of its bucket", false, String.valueOf(e));
+
+        // mutagenic parents: babies spread wider than plain ones
+        net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(110);
+        double[] spread = new double[2];
+        for (int k = 0; k < 2; k++) {
+            ItemStack a = FishBucketItem.of(Registry.IRONPAIMA.get()), b = a.copy();
+            FishGenes.setStats(a, new int[]{5, 5, 5, 5, 5}, new int[]{5, 5, 5, 5, 5});
+            FishGenes.setStats(b, new int[]{5, 5, 5, 5, 5}, new int[]{5, 5, 5, 5, 5});
+            FishGenes.setGenes(a, k == 0 ? java.util.List.of() : java.util.List.of(FishGenes.MUTAGENIC));
+            FishGenes.setGenes(b, java.util.List.of());
+            double sum = 0, sq = 0;
+            int n = 4000;
+            for (int i = 0; i < n; i++) {
+                ItemStack baby = FishBucketItem.of(Registry.IRONPAIMA.get());
+                FishGenes.inherit(baby, a, b, random);
+                double p = FishGenes.potential(baby, FishGenes.STATS.get(0));
+                sum += p;
+                sq += p * p;
+            }
+            spread[k] = Math.sqrt(sq / n - sum / n * sum / n);
+        }
+        check("a mutagenic parent's babies vary more", spread[1] > spread[0] * 1.05, spread[0] + " plain, " + spread[1] + " mutagenic");
+    }
+
     private static void flingCheck(net.minecraft.server.level.ServerLevel level, ItemStack fishItem, String name) {
         ItemStack thrown = fishItem.copy();
         thrown.setCount(1);

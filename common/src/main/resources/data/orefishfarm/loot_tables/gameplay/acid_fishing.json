@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "orefishfarm:drops/acid_fish",
+          "expand": true,
+          "weight": 60
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "orefishfarm:drops/acid_junk",
+          "expand": true,
+          "weight": 25
+        }
+      ]
+    }
+  ]
+}

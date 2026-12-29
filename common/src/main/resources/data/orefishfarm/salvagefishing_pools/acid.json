@@ -1,0 +1,17 @@
+{
+  "fluid": "alexscaves:acid",
+  "loot_table": "orefishfarm:gameplay/acid_fishing",
+  "theme": "water",
+  "hook": "orefishfarm:fishing_hook",
+  "direct": true,
+  "colors": {
+    "sky": "#1B2A14",
+    "top": "#A8F03A",
+    "mid": "#4F9E1C",
+    "bottom": "#1D4A12",
+    "foam": "#E6FFB0",
+    "light": "#C4F56A",
+    "deep": "#3C7D18",
+    "bubble": "#D8FF8A"
+  }
+}

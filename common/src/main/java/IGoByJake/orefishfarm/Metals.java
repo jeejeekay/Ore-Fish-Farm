@@ -28,6 +28,9 @@ public final class Metals {
 
     public static final boolean ZINC = hasIngot("zinc");
     public static final boolean BRASS = hasIngot("brass");
+    /** Ad Astra's fish (Calorcanth, Desh Snapper, Oarstrum) and the Sturganium only exist with the mod whose metal they shed. */
+    public static final boolean AD_ASTRA = loaded("ad_astra");
+    public static final boolean ALEXS_CAVES = loaded("alexscaves");
 
     private Metals() {}
 

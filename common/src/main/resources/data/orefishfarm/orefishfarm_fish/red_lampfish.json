@@ -5,6 +5,9 @@
     "count": 1
   },
   "breed_chance": 0.05,
-  "habitat": "orefishfarm:water",
+  "habitat": [
+    "orefishfarm:water",
+    "orefishfarm:void"
+  ],
   "scale": 1.5
 }

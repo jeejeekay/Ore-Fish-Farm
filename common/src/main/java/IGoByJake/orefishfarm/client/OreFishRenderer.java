@@ -25,24 +25,37 @@ public class OreFishRenderer extends EntityRenderer<OreFish> {
         this.shadowRadius = 0.2F;
     }
 
+    /** Half the drawn length of this fish's model, in blocks at the mob's own size. */
+    static float halfLength(OreFish fish) {
+        return FishRender.length(fish.fishItem()) * SCALE * fish.sizeScale() / 2;
+    }
+
     @Override
     public void render(OreFish fish, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         boolean shown = fish.level().getEntity(fish.getId()) != fish; // a picture of a fish, not one in the world
         float age = shown ? (net.minecraft.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
-        boolean wet = shown || fish.swimming();
+        boolean crawls = fish.crawls();
+        boolean wet = shown || crawls || fish.swimming(); // a snail never lies on its side
         float big = SCALE * fish.sizeScale();
         String variant = fish instanceof IGoByJake.orefishfarm.entity.DataFish df && df.isSheared() ? "_sheared" : "";
         pose.pushPose();
         // Lifted so the model fills its hitbox and never pokes below it (into the ground or a tank's floor).
-        pose.translate(0, FishRender.lift(fish.fishItem(), variant, big, fish.getBbHeight()), 0);
+        pose.translate(0, crawls ? FishRender.stand(fish.fishItem(), big) : FishRender.lift(fish.fishItem(), variant, big, fish.getBbHeight()), 0);
         // Entity yaw 0 faces +z; the model's head is +x, so turn it a quarter.
         pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, fish.yBodyRotO, fish.yBodyRot) - 90F));
+        float climb = crawls ? fish.climbTilt(partial) : 0;
+        if (climb > 0) { // up a wall: nose up, its foot against the wall
+            float foot = FishRender.stand(fish.fishItem(), big);
+            pose.translate(climb * fish.getBbWidth() / 2, climb * halfLength(fish) - foot, 0);
+            pose.mulPose(Axis.ZP.rotationDegrees(90F * climb));
+            pose.translate(0, foot, 0);
+        }
         if (!wet) {
             pose.translate(0, -0.05F, 0);
             pose.mulPose(Axis.XP.rotationDegrees(90)); // flopping on its side
         }
         pose.scale(big, big, big);
-        float wag = Mth.sin(age * (wet ? 0.6F : 1.4F)) * (wet ? 18F : 28F);
+        float wag = crawls ? Mth.sin(age * 0.05F) * 4F : Mth.sin(age * (wet ? 0.6F : 1.4F)) * (wet ? 18F : 28F);
         FishRender.render(fish.fishItem(), variant, pose, buffers, light, wag, !shown);
         pose.popPose();
         super.render(fish, yaw, partial, pose, buffers, light);

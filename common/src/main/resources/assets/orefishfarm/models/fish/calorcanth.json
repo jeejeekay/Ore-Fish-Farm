@@ -1,0 +1,7 @@
+{
+  "parent": "orefishfarm:fish_category/calorcanth",
+  "textures": {
+    "t": "orefishfarm:item/fish/calorcanth",
+    "particle": "orefishfarm:item/fish/calorcanth"
+  }
+}

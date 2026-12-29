@@ -1,0 +1,10 @@
+{
+  "fish": "orefishfarm:debris_snail",
+  "product": {
+    "item": "minecraft:netherite_scrap",
+    "count": 1
+  },
+  "habitat": "orefishfarm:heated",
+  "scale": 1.25,
+  "slow": 10
+}

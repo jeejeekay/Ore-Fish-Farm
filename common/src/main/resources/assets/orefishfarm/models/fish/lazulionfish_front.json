@@ -1,0 +1,7 @@
+{
+  "parent": "orefishfarm:fish_category/lazulionfish_front",
+  "textures": {
+    "t": "orefishfarm:item/fish/lazulionfish",
+    "particle": "orefishfarm:item/fish/lazulionfish"
+  }
+}
