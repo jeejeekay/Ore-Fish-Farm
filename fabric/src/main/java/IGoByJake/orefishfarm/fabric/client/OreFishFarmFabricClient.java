@@ -79,7 +79,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> PipeClient.render(ctx.poseStack(), ctx.submitNodeCollector(), ctx.levelState().cameraRenderState, net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
         ClientPlayConnectionEvents.DISCONNECT.register((listener, mc) -> PipeClient.logout());
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((ctx, outline) -> !TankOutline.skipVanilla(outline.pos()));
-        LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(ctx -> TankOutline.render(ctx.poseStack(), ctx.levelState().cameraRenderState.pos));
+        LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> TankOutline.render(ctx.poseStack(), ctx.submitNodeCollector(), ctx.levelState().cameraRenderState.pos));
 
         // The tackle bubble on container screens.
         ScreenEvents.AFTER_INIT.register((mc, screen, width, height) -> {

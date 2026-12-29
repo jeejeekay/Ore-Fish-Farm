@@ -257,7 +257,7 @@ public class OreFish extends AbstractFish {
                 saveToBucketTag(bucket);
                 IGoByJake.orefishfarm.FishBucketItem.setHabitat(bucket, into);
                 player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(held, player, bucket, false));
-                if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.CriteriaTriggers.FILLED_BUCKET.trigger(sp, bucket);
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.triggers.CriteriaTriggers.FILLED_BUCKET.trigger(sp, bucket);
                 discard();
                 return net.minecraft.world.InteractionResult.SUCCESS;
             }

@@ -3,9 +3,7 @@ package IGoByJake.orefishfarm.client;
 import IGoByJake.orefishfarm.OreFishFarm;
 import IGoByJake.orefishfarm.block.TankBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,8 +28,8 @@ public final class TankOutline {
         return mc.level != null && mc.level.getBlockState(pos).getBlock() instanceof TankBlock;
     }
 
-    /** After the translucent blocks are drawn. */
-    public static void render(PoseStack pose, Vec3 cam) {
+    /** When Minecraft collects what to draw: asks for the outline after the translucent blocks. */
+    public static void render(PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector out, Vec3 cam) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.options.hideGui || mc.getCameraEntity() == null) return;
         HitResult hit = mc.hitResult;
@@ -46,21 +44,7 @@ public final class TankOutline {
         pose.translate(pos.getX() - cam.x + 0.5, pos.getY() - cam.y + 0.5, pos.getZ() - cam.z + 0.5);
         pose.scale(1.004F, 1.004F, 1.004F);
         pose.translate(-0.5, -0.5, -0.5);
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        VertexConsumer vc = buffers.getBuffer(RenderTypes.lines());
-        PoseStack.Pose last = pose.last();
-        float width = mc.getWindow().getAppropriateLineWidth();
-        shape.forAllEdges((x1, y1, z1, x2, y2, z2) -> {
-            float dx = (float) (x2 - x1), dy = (float) (y2 - y1), dz = (float) (z2 - z1);
-            float len = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
-            if (len == 0) return;
-            dx /= len;
-            dy /= len;
-            dz /= len;
-            vc.addVertex(last, (float) x1, (float) y1, (float) z1).setColor(0F, 0F, 0F, 0.4F).setNormal(last, dx, dy, dz).setLineWidth(width);
-            vc.addVertex(last, (float) x2, (float) y2, (float) z2).setColor(0F, 0F, 0F, 0.4F).setNormal(last, dx, dy, dz).setLineWidth(width);
-        });
-        buffers.endBatch(RenderTypes.lines());
+        out.submitShapeOutline(pose, shape, RenderTypes.lines(), 0x66000000, mc.getWindow().getAppropriateLineWidth(), true);
         pose.popPose();
     }
 }

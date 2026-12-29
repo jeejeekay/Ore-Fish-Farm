@@ -44,7 +44,7 @@ public final class ClientSetup {
     public static void renderers(Renderers r) {
         r.blockEntity(Registry.FISH_TANK_BE.get(), AquariumRenderer::new);
         r.entity(Registry.ORE_FISHING_HOOK.get(), TackleBobberRenderer::new);
-        r.entity(EntityType.FISHING_BOBBER, TackleBobberRenderer::new);
+        r.entity(net.minecraft.world.entity.EntityTypes.FISHING_BOBBER, TackleBobberRenderer::new);
         for (var fish : Registry.FISH_MOBS) r.entity(fish.get(), OreFishRenderer::new);
         r.entity(Registry.DATA_FISH_MOB.get(), OreFishRenderer::new);
     }

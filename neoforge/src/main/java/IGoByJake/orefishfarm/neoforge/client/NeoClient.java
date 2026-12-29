@@ -20,7 +20,6 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -63,7 +62,7 @@ public final class NeoClient {
             if (TankOutline.skipVanilla(e.getBlockPos())) e.setCanceled(true);
         });
         bus.addListener((net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent e) -> PipeClient.render(e.getPoseStack(), e.getSubmitNodeCollector(), e.getLevelRenderState().cameraRenderState, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
-        bus.addListener((RenderLevelStageEvent.AfterTranslucentBlocks e) -> TankOutline.render(e.getPoseStack(), e.getLevelRenderState().cameraRenderState.pos));
+        bus.addListener((net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent e) -> TankOutline.render(e.getPoseStack(), e.getSubmitNodeCollector(), e.getLevelRenderState().cameraRenderState.pos));
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PipeClient.logout());
         bus.addListener((ScreenEvent.Render.Post e) -> TackleBubble.render(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY()));
         bus.addListener((RenderTooltipEvent.Pre e) -> {

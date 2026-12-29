@@ -128,7 +128,7 @@ public final class Demo {
                 run.accept((l, p) -> p.setGameMode(GameType.SURVIVAL));
                 tooltip = mc.player.getInventory().getItem(2);
             }
-            case 445 -> mc.setScreen(new InventoryScreen(mc.player));
+            case 445 -> mc.gui.setScreen(new InventoryScreen(mc.player));
             case 470 -> shot(mc, "08_inventory_fish_tooltip");
             case 475 -> tooltip = mc.player.getInventory().getItem(8);
             case 485 -> shot(mc, "09_inventory_rod_tooltip");
@@ -159,13 +159,13 @@ public final class Demo {
             }
             case 678 -> {
                 manyFish();
-                mc.setScreen(new InventoryScreen(mc.player));
+                mc.gui.setScreen(new InventoryScreen(mc.player));
                 ItemStack rod = mc.player.getInventory().getItem(8);
                 Tackle.set(rod, new ItemStack(Registry.SHELL_SINKER.get()));
                 bubble = true;
             }
             case 690 -> shot(mc, "14_tackle_popup");
-            case 691 -> LINES.add((IGoByJake.orefishfarm.client.TackleBubble.scroll(mc.screen, rodX, rodY - 30, -1) ? "PASS" : "FAIL") + " mouse wheel over the popup turns the page");
+            case 691 -> LINES.add((IGoByJake.orefishfarm.client.TackleBubble.scroll(mc.gui.screen(), rodX, rodY - 30, -1) ? "PASS" : "FAIL") + " mouse wheel over the popup turns the page");
             case 698 -> {
                 shot(mc, "15_tackle_popup_page_2");
                 bubble = false;
@@ -351,8 +351,8 @@ public final class Demo {
 
     private static void shot(Minecraft mc, String name) {
         Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), 1, c -> {});
-        if (name.contains("screen")) LINES.add((mc.screen != null ? "PASS " : "FAIL ") + name + " is open");
-        LINES.add("shot " + name + " screen " + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()));
+        if (name.contains("screen")) LINES.add((mc.gui.screen() != null ? "PASS " : "FAIL ") + name + " is open");
+        LINES.add("shot " + name + " screen " + (mc.gui.screen() == null ? "none" : mc.gui.screen().getClass().getSimpleName()));
     }
 
     private static void finish(Minecraft mc) {

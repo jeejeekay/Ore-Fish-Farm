@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.animal.Bucketable;
+import net.minecraft.world.entity.Bucketable;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -40,7 +40,7 @@ public class FishBucketItem extends MobBucketItem {
      * drawn look, the empty bucket left by crafting).
      */
     public FishBucketItem(Properties props) {
-        super(EntityType.COD, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, props);
+        super(net.minecraft.world.entity.EntityTypes.COD, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, props);
     }
 
     /** A bucket holding a fresh fish of this species. */
@@ -105,7 +105,7 @@ public class FishBucketItem extends MobBucketItem {
             return net.minecraft.world.InteractionResult.FAIL;
         if (!liquid.emptyContents(player, level, next, hit)) return net.minecraft.world.InteractionResult.FAIL;
         this.checkExtraContent(player, level, stack, next);
-        if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.CriteriaTriggers.PLACED_BLOCK.trigger(sp, next, stack);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.triggers.CriteriaTriggers.PLACED_BLOCK.trigger(sp, next, stack);
         player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
         ItemStack left = player.getAbilities().instabuild ? stack : new ItemStack(in.empty());
         return net.minecraft.world.InteractionResult.SUCCESS.heldItemTransformedTo(left);
