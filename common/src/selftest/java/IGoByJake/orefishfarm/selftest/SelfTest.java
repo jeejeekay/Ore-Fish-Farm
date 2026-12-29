@@ -107,6 +107,12 @@ public final class SelfTest {
         check("fish files loaded", FishData.loaded() && FishData.allFish().size() >= 10, FishData.allFish().size() + " fish");
         check("config file", Files.exists(Platform.get().configDir().resolve("orefishfarm-common.toml")), "");
 
+        try {
+            check("pipes of a world from an older Minecraft are read", oldPipesCarryOver(server), "");
+        } catch (Exception e) {
+            check("pipes of a world from an older Minecraft are read", false, e.toString());
+        }
+
         // recipes, including the loader-specific keys (conditions, the partial-NBT ingredient, c:/forge: tags)
         for (String id : new String[]{"raw/ironpaima", "fish/glass_from_glass_eel_bucket", "squid_spinner", "iron_ingot_from_nuggets", "pipe_tank"}) {
             Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(recipe(id)).map(h -> h.value());
@@ -435,5 +441,23 @@ public final class SelfTest {
 
     private static net.minecraft.resources.ResourceKey<Recipe<?>> recipe(String name) {
         return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, OreFishFarm.id(name));
+    }
+
+    /** A world from 1.21.11 or older: the End's pipe networks are read from where they were saved then. */
+    private static boolean oldPipesCarryOver(net.minecraft.server.MinecraftServer server) throws Exception {
+        var end = server.getLevel(net.minecraft.world.level.Level.END);
+        var folder = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("DIM1/data");
+        java.nio.file.Files.createDirectories(folder);
+        var data = new net.minecraft.nbt.CompoundTag();
+        data.putInt("NextId", 41);
+        var file = new net.minecraft.nbt.CompoundTag();
+        file.put("data", data);
+        net.minecraft.nbt.NbtIo.writeCompressed(file, folder.resolve("orefishfarm_pipes.dat"));
+        var looked = IGoByJake.orefishfarm.pipe.PipeNetworks.class.getDeclaredField("LOOKED");
+        looked.setAccessible(true);
+        ((java.util.Set<?>) looked.get(null)).remove(end);
+        var next = IGoByJake.orefishfarm.pipe.PipeNetworks.class.getDeclaredField("nextId");
+        next.setAccessible(true);
+        return next.getInt(IGoByJake.orefishfarm.pipe.PipeNetworks.get(end)) == 41;
     }
 }
