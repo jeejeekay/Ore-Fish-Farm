@@ -134,7 +134,7 @@ public final class SelfTest {
         angler.setPos(2.5, level.getMinY() + 90, 2.5);
         angler.getInventory().clearContent();
         angler.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.FISHING_ROD));
-        FishingHook hook = new FishingHook(angler, level, 0, 0);
+        FishingHook hook = new FishingHook(angler, level, 0, 0, new ItemStack(net.minecraft.world.item.Items.FISHING_ROD));
         var table = server.reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
         LootParams params = IGoByJake.orefishfarm.fishing.OreFishingHook.fishingParams(level, hook, angler.getMainHandItem(), angler, 0);
         int ours = 0, marked = 0;
@@ -244,7 +244,7 @@ public final class SelfTest {
         angler.getInventory().clearContent();
         angler.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rod);
         angler.setPos(2.5, y + 2, 0.5);
-        FishingHook cast = new FishingHook(angler, level, 0, 0);
+        FishingHook cast = new FishingHook(angler, level, 0, 0, new ItemStack(net.minecraft.world.item.Items.FISHING_ROD));
         cast.setPos(2.5, y + 1.5, 2.5);
         cast.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
         level.addFreshEntity(cast);
