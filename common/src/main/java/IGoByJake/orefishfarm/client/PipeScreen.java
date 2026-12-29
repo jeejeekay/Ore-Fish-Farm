@@ -96,7 +96,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             boolean hover = in(mx, my, x, y, LIST_W, ROW_H);
             g.fill(x, y, x + LIST_W, y + ROW_H, hover ? 0xFFA8A8A8 : (r % 2 == 0 ? 0xFF8F8F8F : 0xFF969696));
             badge(g, x + 2, y + 2, e.letter());
-            Block block = e.block() == null ? null : net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(e.block());
+            Block block = e.block() == null ? null : net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(e.block());
             if (block != null) g.renderItem(new ItemStack(block), x + 18, y + 1);
             String name = e.name().isEmpty() ? (block == null ? "?" : block.getName().getString()) : e.name();
             int color = e.missing() ? 0xFFFF6060 : e.name().isEmpty() ? 0xFFE0E0E0 : 0xFFFFFFFF;
@@ -218,7 +218,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
 
     private List<Component> endpointTooltip(PipeMenu.EndpointView e) {
         List<Component> lines = new ArrayList<>();
-        Block block = e.block() == null ? null : net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(e.block());
+        Block block = e.block() == null ? null : net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(e.block());
         lines.add(Component.literal(e.letter() + (e.name().isEmpty() ? "" : "  " + e.name())).withStyle(ChatFormatting.WHITE));
         if (block != null) lines.add(block.getName().copy().withStyle(ChatFormatting.GRAY));
         var p = e.pos();
@@ -253,7 +253,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         PipeMenu.EndpointView e = this.menu.endpoint(id);
         if (e == null) return Component.literal("-");
         if (!e.name().isEmpty()) return Component.literal(e.letter() + " " + e.name());
-        Block block = e.block() == null ? null : net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(e.block());
+        Block block = e.block() == null ? null : net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(e.block());
         return Component.literal(e.letter() + " ").append(block == null ? Component.literal("?") : block.getName());
     }
 

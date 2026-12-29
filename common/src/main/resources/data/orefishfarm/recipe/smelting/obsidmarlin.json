@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:obsidmarlin"
-  },
+  "ingredient": "orefishfarm:obsidmarlin",
   "result": {
     "id": "minecraft:obsidian"
   },

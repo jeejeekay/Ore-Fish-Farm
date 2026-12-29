@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "orefishfarm:birch_bark_scale"
-    }
+    "#": "orefishfarm:birch_bark_scale"
   },
   "result": {
     "id": "minecraft:birch_log"

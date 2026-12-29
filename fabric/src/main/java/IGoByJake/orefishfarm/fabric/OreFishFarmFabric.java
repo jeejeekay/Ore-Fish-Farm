@@ -22,9 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.animal.WaterAnimal;
@@ -73,7 +71,7 @@ public class OreFishFarmFabric implements ModInitializer {
         UseItemCallback.EVENT.register((player, level, hand) -> {
             InteractionResult r = TackleEvents.useItem(player, hand);
             if (r == null) r = VoidBucket.useItem(player, level, hand);
-            return r == null ? InteractionResultHolder.pass(player.getItemInHand(hand)) : new InteractionResultHolder<>(r, player.getItemInHand(hand));
+            return r == null ? InteractionResult.PASS : r;
         });
         ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> TackleEvents.entityLeft(entity));
         ServerTickEvents.END_WORLD_TICK.register(PipeNetworks::levelTick);
@@ -88,9 +86,8 @@ public class OreFishFarmFabric implements ModInitializer {
         }
 
         @Override
-        public CompletableFuture<Void> reload(PreparationBarrier barrier, ResourceManager resources, ProfilerFiller prepare, ProfilerFiller apply,
-                                              Executor background, Executor game) {
-            return this.inner.reload(barrier, resources, prepare, apply, background, game);
+        public CompletableFuture<Void> reload(PreparationBarrier barrier, ResourceManager resources, Executor background, Executor game) {
+            return this.inner.reload(barrier, resources, background, game);
         }
 
         @Override

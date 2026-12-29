@@ -6,15 +6,9 @@
     " P "
   ],
   "key": {
-    "S": {
-      "item": "minecraft:string"
-    },
-    "G": {
-      "tag": "c:nuggets/gold"
-    },
-    "P": {
-      "item": "minecraft:sea_pickle"
-    }
+    "S": "minecraft:string",
+    "G": "#c:nuggets/gold",
+    "P": "minecraft:sea_pickle"
   },
   "result": {
     "id": "orefishfarm:skim_pickle"

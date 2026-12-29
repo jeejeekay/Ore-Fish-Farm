@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "orefishfarm:sandy_teeth"
-    }
+    "#": "orefishfarm:sandy_teeth"
   },
   "result": {
     "id": "minecraft:sand"

@@ -45,8 +45,9 @@ public final class FabricLoot {
     /** After the server starts or reloads its data packs. */
     static void indexTables(MinecraftServer server) {
         Map<LootTable, ResourceLocation> map = new IdentityHashMap<>();
-        server.reloadableRegistries().get().registry(net.minecraft.core.registries.Registries.LOOT_TABLE).ifPresent(tables ->
-                tables.entrySet().forEach(e -> map.put(e.getValue(), e.getKey().location())));
+        var key = net.minecraft.core.registries.Registries.LOOT_TABLE;
+        for (ResourceLocation id : server.reloadableRegistries().getKeys(key))
+            map.put(server.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(key, id)), id);
         ids = map;
     }
 
@@ -64,7 +65,7 @@ public final class FabricLoot {
                 if (!o.has("fish")) return out;
                 for (JsonElement e : GsonHelper.getAsJsonArray(o, "fish")) {
                     JsonObject f = e.getAsJsonObject();
-                    Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(f, "item")));
+                    Item item = BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(GsonHelper.getAsString(f, "item")));
                     if (item == Items.AIR) continue;
                     out.add(new FishingLoot.Entry(item, GsonHelper.getAsFloat(f, "chance")));
                 }

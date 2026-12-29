@@ -95,24 +95,24 @@ public final class SelfTest {
 
         // recipes, including the loader-specific keys (conditions, the partial-NBT ingredient, c:/forge: tags)
         for (String id : new String[]{"raw/ironpaima", "fish/glass_from_glass_eel_bucket", "squid_spinner", "iron_ingot_from_nuggets", "pipe_tank"}) {
-            Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(OreFishFarm.id(id)).map(h -> h.value());
+            Optional<? extends Recipe<?>> r = server.getRecipeManager().byKey(recipe(id)).map(h -> h.value());
             check("recipe orefishfarm:" + id, r.isPresent(), "");
         }
-        server.getRecipeManager().byKey(OreFishFarm.id("fish/glass_from_glass_eel_bucket")).ifPresent(r -> {
-            var ing = r.value().getIngredients().get(0);
+        server.getRecipeManager().byKey(recipe("fish/glass_from_glass_eel_bucket")).ifPresent(r -> {
+            var ing = r.value().placementInfo().ingredients().get(0);
             check("fish bucket ingredient matches its fish", ing.test(FishBucketItem.of(Registry.GLASS_EEL.get())), "");
             check("fish bucket ingredient refuses other fish", !ing.test(FishBucketItem.of(Registry.IRONPAIMA.get())), "");
         });
 
         // mobs (their attributes must be registered, or making one throws)
-        Entity fish = Registry.IRONPAIMA_MOB.get().create(level);
+        Entity fish = Registry.IRONPAIMA_MOB.get().create(level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
         check("fish mob", fish != null, "");
-        Entity data = Registry.DATA_FISH_MOB.get().create(level);
+        Entity data = Registry.DATA_FISH_MOB.get().create(level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
         check("data fish mob", data != null, data == null ? "" : data.getClass().getSimpleName());
 
         // a fish tank: its block entity, and its inventory taking a live water fish
         level.getChunk(0, 0);
-        BlockPos tank = new BlockPos(2, level.getMinBuildHeight() + 80, 2);
+        BlockPos tank = new BlockPos(2, level.getMinY() + 80, 2);
         level.setBlock(tank, Registry.FISH_TANK.get().defaultBlockState(), 3);
         check("fish tank block entity", level.getBlockEntity(tank) instanceof TankBlockEntity,
                 String.valueOf(level.getBlockEntity(tank) == null ? null : level.getBlockEntity(tank).getClass().getSimpleName()));
@@ -131,7 +131,7 @@ public final class SelfTest {
         check("void habitat's bucket", FishData.habitat(OreFishFarm.id("void")).bucket() == Registry.VOID_BUCKET.get(), "");
 
         // fishing: our fish in ordinary catches, and alive in the angler's water bucket (the loot changes)
-        angler.setPos(2.5, level.getMinBuildHeight() + 90, 2.5);
+        angler.setPos(2.5, level.getMinY() + 90, 2.5);
         angler.getInventory().clearContent();
         angler.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.FISHING_ROD));
         FishingHook hook = new FishingHook(angler, level, 0, 0);
@@ -229,12 +229,12 @@ public final class SelfTest {
         // config values read back
         check("config read", IGoByJake.orefishfarm.Config.GROWTH_TICKS.get() > 0, String.valueOf(IGoByJake.orefishfarm.Config.GROWTH_TICKS.get()));
         ResourceLocation tag = OreFishFarm.id("tank_fish");
-        check("tank_fish tag", BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag)).isPresent(), "");
+        check("tank_fish tag", BuiltInRegistries.ITEM.get(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag)).isPresent(), "");
     }
 
     /** Lava tackle: the cast bobber is swapped for ours, floats in lava, gets a bite and brings up the lava table's catch. */
     private static void lavaCheck(MinecraftServer server, ServerLevel level, ServerPlayer angler) {
-        int y = level.getMinBuildHeight() + 60;
+        int y = level.getMinY() + 60;
         for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) {
             level.setBlock(new BlockPos(x, y - 1, z), Blocks.STONE.defaultBlockState(), 2);
             level.setBlock(new BlockPos(x, y, z), (x % 4 == 0 || z % 4 == 0 ? Blocks.STONE : Blocks.LAVA).defaultBlockState(), 2);
@@ -280,7 +280,7 @@ public final class SelfTest {
     /** 1.10.0: the snails, the slow Debris Snail, mutagenic rolls, and fish that belong to other mods staying away without them. */
     private static void newIn110(net.minecraft.server.level.ServerLevel level) {
         for (String id : new String[]{"slime_snail", "debris_snail", "anglowfish", "lazulionfish"})
-            check(id + " is a fish with a file", FishData.byItem(BuiltInRegistries.ITEM.get(OreFishFarm.id(id))) != null, "");
+            check(id + " is a fish with a file", FishData.byItem(BuiltInRegistries.ITEM.getValue(OreFishFarm.id(id))) != null, "");
         for (String[] m : new String[][]{{"desh_snapper", "ad_astra"}, {"oarstrum", "ad_astra"}, {"calorcanth", "ad_astra"}, {"shardine", "ad_astra"}, {"sturganium", "alexscaves"}})
             check(m[0] + " only with " + m[1], BuiltInRegistries.ITEM.containsKey(OreFishFarm.id(m[0])) == Platform.get().isModLoaded(m[1]), "");
         FishData.Fish snail = FishData.byItem(Registry.DEBRIS_SNAIL.get()), slime = FishData.byItem(Registry.SLIME_SNAIL.get());
@@ -293,7 +293,7 @@ public final class SelfTest {
         check("quicreate's acid is this acid", FishData.habitatId(ResourceLocation.fromNamespaceAndPath("quicreate", "acid")).equals(FishData.ACID), "");
 
         // a snail let out of its bucket: creeps over dry stone, never drowns, and goes up a wall it meets
-        BlockPos at = new BlockPos(40, level.getMinBuildHeight() + 40, 40);
+        BlockPos at = new BlockPos(40, level.getMinY() + 40, 40);
         for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
             level.setBlock(at.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 3);
             for (int y = 0; y < 3; y++) level.setBlock(at.offset(x, y, z), (Math.abs(x) > 0 || Math.abs(z) > 0 ? Blocks.STONE : Blocks.AIR).defaultBlockState(), 3);
@@ -339,10 +339,10 @@ public final class SelfTest {
         ItemStack thrown = fishItem.copy();
         thrown.setCount(1);
         IGoByJake.orefishfarm.fishing.LiveCatch.mark(thrown);
-        double y = level.getMaxBuildHeight() - 30;
+        double y = level.getMaxY() - 30;
         net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(level, 2.5, y, 2.5, thrown);
         drop.setDeltaMovement(0.3, 0.4, 0);
-        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(-8, y - 60, -8, 24, level.getMaxBuildHeight(), 24);
+        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(-8, y - 60, -8, 24, level.getMaxY(), 24);
         level.addFreshEntity(drop);
         var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box, IGoByJake.orefishfarm.fishing.LiveCatch::flying);
         net.minecraft.world.entity.animal.AbstractFish mob = mobs.isEmpty() ? null : mobs.get(0);
@@ -417,5 +417,9 @@ public final class SelfTest {
             }
             player.getInventory().clearContent();
         }
+    }
+
+    private static net.minecraft.resources.ResourceKey<Recipe<?>> recipe(String name) {
+        return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, OreFishFarm.id(name));
     }
 }

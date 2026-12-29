@@ -5,15 +5,9 @@
     "WPW"
   ],
   "key": {
-    "S": {
-      "item": "minecraft:string"
-    },
-    "W": {
-      "item": "minecraft:white_wool"
-    },
-    "P": {
-      "item": "minecraft:pufferfish"
-    }
+    "S": "minecraft:string",
+    "W": "minecraft:white_wool",
+    "P": "minecraft:pufferfish"
   },
   "result": {
     "id": "orefishfarm:puffloater"

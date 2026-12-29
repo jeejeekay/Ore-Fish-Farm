@@ -112,7 +112,7 @@ public final class FabricPlatform implements Platform {
     @Override
     @SuppressWarnings("unchecked")
     public <B, T extends B> Reg<T> register(ResourceKey<net.minecraft.core.Registry<B>> registry, String name, Supplier<T> sup) {
-        net.minecraft.core.Registry<B> reg = (net.minecraft.core.Registry<B>) BuiltInRegistries.REGISTRY.get(registry.location());
+        net.minecraft.core.Registry<B> reg = (net.minecraft.core.Registry<B>) BuiltInRegistries.REGISTRY.getValue(registry.location());
         if (reg == null) throw new IllegalStateException("Ore Fish Farm: no registry " + registry.location());
         ResourceLocation id = OreFishFarm.id(name);
         T value = net.minecraft.core.Registry.register(reg, id, sup.get());
@@ -122,6 +122,11 @@ public final class FabricPlatform implements Platform {
     @Override
     public CreativeModeTab.Builder creativeTab() {
         return FabricItemGroup.builder();
+    }
+
+    @Override
+    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> blockEntityType(BlockEntityMaker<T> maker, net.minecraft.world.level.block.Block block) {
+        return net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(maker::create, block).build();
     }
 
     @Override

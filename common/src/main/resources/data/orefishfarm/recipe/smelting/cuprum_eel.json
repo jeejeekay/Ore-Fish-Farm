@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:cuprum_eel"
-  },
+  "ingredient": "orefishfarm:cuprum_eel",
   "result": {
     "id": "minecraft:raw_copper"
   },

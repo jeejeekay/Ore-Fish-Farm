@@ -5,12 +5,9 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -128,11 +125,11 @@ public final class Tackle {
         Map<Item, List<Bonus>> out = new HashMap<>();
         int n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            Item item = BuiltInRegistries.ITEM.get(buf.readResourceLocation());
+            Item item = BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
             int m = buf.readVarInt();
             List<Bonus> list = new ArrayList<>();
             for (int j = 0; j < m; j++) {
-                Item fish = BuiltInRegistries.ITEM.get(buf.readResourceLocation());
+                Item fish = BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
                 float chance = buf.readFloat();
                 String liquid = buf.readUtf(), dim = buf.readUtf();
                 list.add(new Bonus(fish, chance, liquid.isEmpty() ? null : liquid, dim.isEmpty() ? null : ResourceLocation.parse(dim)));
@@ -145,7 +142,7 @@ public final class Tackle {
     public static void applySynced(Synced s) {
         bonuses = s.data();
         loaded = true;
-        if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("jei")) IGoByJake.orefishfarm.compat.jei.OreFishJei.lateTackle();
+        if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("jei")) IGoByJake.orefishfarm.compat.TankRecipes.callIfPresent("IGoByJake.orefishfarm.compat.jei.OreFishJei", "lateTackle");
         if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.TankRecipes.callIfPresent("IGoByJake.orefishfarm.compat.rei.OreFishRei", "lateTackle");
     }
 
@@ -171,38 +168,31 @@ public final class Tackle {
     }
 
     public static void reloadListeners(java.util.function.BiConsumer<ResourceLocation, net.minecraft.server.packs.resources.PreparableReloadListener> add) {
-        add.accept(ResourceLocation.fromNamespaceAndPath(IGoByJake.orefishfarm.OreFishFarm.MODID, "tackle"), new Listener());
+        add.accept(ResourceLocation.fromNamespaceAndPath(IGoByJake.orefishfarm.OreFishFarm.MODID, "tackle"), new IGoByJake.orefishfarm.data.JsonReload("orefishfarm_tackle", Tackle::load));
     }
 
-    private static final class Listener extends SimpleJsonResourceReloadListener {
-        Listener() {
-            super(new com.google.gson.Gson(), "orefishfarm_tackle");
-        }
-
-        @Override
-        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
-            Map<Item, List<Bonus>> out = new HashMap<>();
-            files.forEach((id, json) -> {
-                try {
-                    JsonObject o = json.getAsJsonObject();
-                    Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(o, "item")));
-                    List<Bonus> list = new ArrayList<>();
-                    for (JsonElement e : GsonHelper.getAsJsonArray(o, "bonuses", new com.google.gson.JsonArray())) {
-                        JsonObject b = e.getAsJsonObject();
-                        ResourceLocation fishId = ResourceLocation.parse(GsonHelper.getAsString(b, "fish"));
-                        if (!BuiltInRegistries.ITEM.containsKey(fishId)) continue; // a fish from a mod that isn't here
-                        if (GsonHelper.getAsBoolean(b, "planet_liquid", false) && !IGoByJake.orefishfarm.Config.PLANET_LIQUIDS.get()) continue;
-                        String liquid = b.has("liquid") ? GsonHelper.getAsString(b, "liquid") : null;
-                        ResourceLocation dim = b.has("dimension") ? ResourceLocation.parse(GsonHelper.getAsString(b, "dimension")) : null;
-                        list.add(new Bonus(BuiltInRegistries.ITEM.get(fishId), GsonHelper.getAsFloat(b, "chance"), liquid, dim));
-                    }
-                    out.put(item, List.copyOf(list));
-                } catch (RuntimeException ex) {
-                    LOG.error("Bad tackle file {}: {}", id, ex.getMessage());
+    private static void load(Map<ResourceLocation, JsonElement> files) {
+        Map<Item, List<Bonus>> out = new HashMap<>();
+        files.forEach((id, json) -> {
+            try {
+                JsonObject o = json.getAsJsonObject();
+                Item item = BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(GsonHelper.getAsString(o, "item")));
+                List<Bonus> list = new ArrayList<>();
+                for (JsonElement e : GsonHelper.getAsJsonArray(o, "bonuses", new com.google.gson.JsonArray())) {
+                    JsonObject b = e.getAsJsonObject();
+                    ResourceLocation fishId = ResourceLocation.parse(GsonHelper.getAsString(b, "fish"));
+                    if (!BuiltInRegistries.ITEM.containsKey(fishId)) continue; // a fish from a mod that isn't here
+                    if (GsonHelper.getAsBoolean(b, "planet_liquid", false) && !IGoByJake.orefishfarm.Config.PLANET_LIQUIDS.get()) continue;
+                    String liquid = b.has("liquid") ? GsonHelper.getAsString(b, "liquid") : null;
+                    ResourceLocation dim = b.has("dimension") ? ResourceLocation.parse(GsonHelper.getAsString(b, "dimension")) : null;
+                    list.add(new Bonus(BuiltInRegistries.ITEM.getValue(fishId), GsonHelper.getAsFloat(b, "chance"), liquid, dim));
                 }
-            });
-            bonuses = Map.copyOf(out);
-            loaded = true;
-        }
+                out.put(item, List.copyOf(list));
+            } catch (RuntimeException ex) {
+                LOG.error("Bad tackle file {}: {}", id, ex.getMessage());
+            }
+        });
+        bonuses = Map.copyOf(out);
+        loaded = true;
     }
 }

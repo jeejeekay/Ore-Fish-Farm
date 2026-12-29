@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -58,7 +58,7 @@ public class FishBucketItem extends MobBucketItem {
         if (tag == null || !tag.contains(KEY)) return null;
         ResourceLocation id = Renamed.fix(ResourceLocation.tryParse(tag.getString(KEY)));
         if (id == null) return null;
-        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
         return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
     }
 
@@ -85,36 +85,36 @@ public class FishBucketItem extends MobBucketItem {
      * bucket's own rules, then lets the fish out. A water fish bucket is vanilla's.
      */
     @Override
-    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+    public net.minecraft.world.InteractionResult use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         FishData.Habitat in = FishData.habitat(FishData.bucketHabitat(stack));
         if (!(in.bucket() instanceof net.minecraft.world.item.BucketItem liquid)) {
             // a bucket with no liquid to pour (the Void Bucket): its fish only goes into a Fish Tank
             if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.orefishfarm.cant_release")
                     .withStyle(net.minecraft.ChatFormatting.GRAY), true);
-            return net.minecraft.world.InteractionResultHolder.fail(stack);
+            return net.minecraft.world.InteractionResult.FAIL;
         }
         if (IGoByJake.orefishfarm.platform.Platform.get().bucketFluid(liquid) == Fluids.WATER
                 || IGoByJake.orefishfarm.platform.Platform.get().bucketFluid(liquid) == Fluids.EMPTY)
             return super.use(level, player, hand);
         net.minecraft.world.phys.BlockHitResult hit = getPlayerPOVHitResult(level, player, net.minecraft.world.level.ClipContext.Fluid.NONE);
-        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return net.minecraft.world.InteractionResultHolder.pass(stack);
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return net.minecraft.world.InteractionResult.PASS;
         BlockPos pos = hit.getBlockPos();
         BlockPos next = pos.relative(hit.getDirection());
         if (!level.mayInteract(player, pos) || !player.mayUseItemAt(next, hit.getDirection(), stack))
-            return net.minecraft.world.InteractionResultHolder.fail(stack);
-        if (!liquid.emptyContents(player, level, next, hit)) return net.minecraft.world.InteractionResultHolder.fail(stack);
+            return net.minecraft.world.InteractionResult.FAIL;
+        if (!liquid.emptyContents(player, level, next, hit)) return net.minecraft.world.InteractionResult.FAIL;
         this.checkExtraContent(player, level, stack, next);
         if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.CriteriaTriggers.PLACED_BLOCK.trigger(sp, next, stack);
         player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
         ItemStack left = player.getAbilities().instabuild ? stack : new ItemStack(in.empty());
-        return net.minecraft.world.InteractionResultHolder.sidedSuccess(left, level.isClientSide());
+        return net.minecraft.world.InteractionResult.SUCCESS.heldItemTransformedTo(left);
     }
 
     @Override
     public Component getName(ItemStack stack) {
         Item species = species(stack);
-        return species == null ? super.getName(stack) : Component.translatable("item.orefishfarm.fish_bucket.of", species.getDescription());
+        return species == null ? super.getName(stack) : Component.translatable("item.orefishfarm.fish_bucket.of", species.getName());
     }
 
     /** Let the fish out where the water went, if the species has a mob. */
@@ -133,9 +133,9 @@ public class FishBucketItem extends MobBucketItem {
         ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
         if (id == null) return null;
         // The species' own mob, or the shared data fish for species without one.
-        EntityType<?> type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(id) ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(id) : Registry.DATA_FISH_MOB.get();
+        EntityType<?> type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(id) ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(id) : Registry.DATA_FISH_MOB.get();
         if (type == null) return null;
-        Entity e = type.spawn(server, stack, null, pos, MobSpawnType.BUCKET, true, false);
+        Entity e = type.spawn(server, stack, null, pos, EntitySpawnReason.BUCKET, true, false);
         if (e instanceof Bucketable b) {
             b.loadFromBucketTag(IGoByJake.orefishfarm.data.StackData.bucketTag(stack));
             b.setFromBucket(true);

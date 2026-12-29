@@ -19,9 +19,7 @@
   ],
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:desh_snapper"
-  },
+  "ingredient": "orefishfarm:desh_snapper",
   "result": {
     "id": "ad_astra:raw_desh"
   },

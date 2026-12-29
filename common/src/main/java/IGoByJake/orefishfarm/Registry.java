@@ -28,11 +28,39 @@ import java.util.List;
 public final class Registry {
     /** Registers through the loader (see Platform); the objects are made when the loader registers them. */
     public static <T extends Item> Reg<T> item(String name, java.util.function.Supplier<T> sup) {
-        return Platform.get().register(Registries.ITEM, name, sup);
+        return Platform.get().register(Registries.ITEM, name, named(name, sup));
     }
 
     public static <T extends Block> Reg<T> block(String name, java.util.function.Supplier<T> sup) {
-        return Platform.get().register(Registries.BLOCK, name, sup);
+        return Platform.get().register(Registries.BLOCK, name, named(name, sup));
+    }
+
+    /** The name of the item or block being made: its properties carry its id from the start. */
+    private static String making;
+
+    private static <T> java.util.function.Supplier<T> named(String name, java.util.function.Supplier<T> sup) {
+        return () -> {
+            making = name;
+            try {
+                return sup.get();
+            } finally {
+                making = null;
+            }
+        };
+    }
+
+    /** Fresh properties for the item being made. */
+    private static Item.Properties props() {
+        return new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(Registries.ITEM, OreFishFarm.id(making)));
+    }
+
+    /** Fresh properties for the block being made. */
+    private static BlockBehaviour.Properties blockProps() {
+        return BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(Registries.BLOCK, OreFishFarm.id(making)));
+    }
+
+    private static net.minecraft.resources.ResourceKey<EntityType<?>> entityKey(String name) {
+        return net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, OreFishFarm.id(name));
     }
 
     private static <T extends EntityType<?>> Reg<T> entity(String name, java.util.function.Supplier<T> sup) {
@@ -43,7 +71,7 @@ public final class Registry {
     private static final List<Reg<? extends Item>> TAB_ORDER = new ArrayList<>();
 
     private static Reg<Item> fish(String name) {
-        Reg<Item> r = Registry.<Item>item(name, () -> new FishItem(new Item.Properties()));
+        Reg<Item> r = Registry.<Item>item(name, () -> new FishItem(props()));
         TAB_ORDER.add(r);
         return r;
     }
@@ -55,7 +83,7 @@ public final class Registry {
     }
 
     private static Reg<Item> item(String name) {
-        Reg<Item> r = Registry.<Item>item(name, () -> new Item(new Item.Properties()));
+        Reg<Item> r = Registry.<Item>item(name, () -> new Item(props()));
         TAB_ORDER.add(r);
         return r;
     }
@@ -81,7 +109,7 @@ public final class Registry {
     public static final Reg<Item> LAZULIONFISH = fish("lazulionfish");
     // Snails: crawl along the floor and glass (#orefishfarm:crawlers)
     public static final Reg<Item> SLIME_SNAIL = fish("slime_snail");
-    public static final Reg<Item> DEBRIS_SNAIL = tabbed("debris_snail", () -> new FishItem(new Item.Properties().fireResistant()));
+    public static final Reg<Item> DEBRIS_SNAIL = tabbed("debris_snail", () -> new FishItem(props().fireResistant()));
     // Only with the mod they belong to; null otherwise.
     public static final Reg<Item> DESH_SNAPPER = Metals.AD_ASTRA ? fish("desh_snapper") : null;
     public static final Reg<Item> OARSTRUM = Metals.AD_ASTRA ? fish("oarstrum") : null;
@@ -92,7 +120,7 @@ public final class Registry {
     // Living fish: same ids as the items.
     private static Reg<EntityType<OreFish>> fishMob(String name) {
         return entity(name, () -> EntityType.Builder.<OreFish>of(OreFish::new, MobCategory.WATER_AMBIENT)
-                .sized(0.5F, 0.35F).clientTrackingRange(4).build(name));
+                .sized(0.5F, 0.35F).clientTrackingRange(4).build(entityKey(name)));
     }
 
     public static final Reg<EntityType<OreFish>> OBSIDMARLIN_MOB = fishMob("obsidmarlin");
@@ -104,7 +132,7 @@ public final class Registry {
     /** One mob for every fish species without its own (data-pack and other mods' fish). */
     public static final Reg<EntityType<IGoByJake.orefishfarm.entity.DataFish>> DATA_FISH_MOB = entity("data_fish",
             () -> EntityType.Builder.<IGoByJake.orefishfarm.entity.DataFish>of((t, l) -> Platform.get().newDataFish(t, l), MobCategory.WATER_AMBIENT)
-                    .sized(0.5F, 0.35F).clientTrackingRange(4).build("data_fish"));
+                    .sized(0.5F, 0.35F).clientTrackingRange(4).build(entityKey("data_fish")));
     /** The fish with mobs of their own that are registered (the Sturgzinc and Sea Brass only with their metal). */
     public static final List<Reg<EntityType<OreFish>>> FISH_MOBS = java.util.stream.Stream.of(
             OBSIDMARLIN_MOB, IRONPAIMA_MOB, DORADO_MOB, STURGZINC_MOB, CUPRUM_EEL_MOB, SEA_BRASS_MOB).filter(java.util.Objects::nonNull).toList();
@@ -133,7 +161,7 @@ public final class Registry {
     public static final Reg<EntityType<IGoByJake.orefishfarm.fishing.OreFishingHook>> ORE_FISHING_HOOK = entity("fishing_hook",
             () -> EntityType.Builder.<IGoByJake.orefishfarm.fishing.OreFishingHook>of(IGoByJake.orefishfarm.fishing.OreFishingHook::new, MobCategory.MISC)
                     .noSave().noSummon().fireImmune().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(5)
-                    .build(OreFishFarm.MODID + ":fishing_hook"));
+                    .build(entityKey("fishing_hook")));
 
 
     /** The tackle piece clipped on a rod (see tackle/Tackle): a whole item, so its wear and enchantments stay with it. */
@@ -144,14 +172,14 @@ public final class Registry {
                             .networkSynchronized(net.minecraft.world.item.component.ItemContainerContents.STREAM_CODEC).build());
 
     // The void habitat's bucket (no liquid in it; see VoidBucket).
-    public static final Reg<Item> VOID_BUCKET = Registry.<Item>item("void_bucket", () -> new Item(VoidBucket.properties()));
+    public static final Reg<Item> VOID_BUCKET = Registry.<Item>item("void_bucket", () -> new Item(VoidBucket.properties(props())));
 
     // A live fish of any species, in its habitat's bucket.
-    public static final Reg<FishBucketItem> FISH_BUCKET = item("fish_bucket", () -> Platform.get().newFishBucket(new Item.Properties().stacksTo(1)));
+    public static final Reg<FishBucketItem> FISH_BUCKET = item("fish_bucket", () -> Platform.get().newFishBucket(props().stacksTo(1)));
 
     // Tackle: one piece per rod, one per tech age (see tackle/Tackle)
     private static Reg<Item> tackle(String name, int durability) {
-        return tabbed(name, () -> new IGoByJake.orefishfarm.tackle.TackleItem(durability));
+        return tabbed(name, () -> new IGoByJake.orefishfarm.tackle.TackleItem(props().durability(durability)));
     }
 
     public static final Reg<Item> SQUID_SPINNER = tackle("squid_spinner", 32);
@@ -160,7 +188,7 @@ public final class Registry {
     public static final Reg<Item> SKIM_PICKLE = tackle("skim_pickle", 96);
     // Environment tackle: in #orefishfarm:lava_tackle / #orefishfarm:void_tackle, so the rod fishes only lava / only the void.
     public static final Reg<Item> OBSIDIAN_SINKER = tabbed("obsidian_sinker",
-            () -> new IGoByJake.orefishfarm.tackle.TackleItem(new Item.Properties().durability(64).fireResistant()));
+            () -> new IGoByJake.orefishfarm.tackle.TackleItem(props().durability(64).fireResistant()));
     public static final Reg<Item> CHORUS_FLOAT = tackle("chorus_float", 64);
 
     // Kits and upgrades for the Fish Tank
@@ -168,7 +196,7 @@ public final class Registry {
 
     // Spawn eggs (fish colours: body, accent)
     private static void egg(String name, java.util.function.Supplier<? extends EntityType<? extends net.minecraft.world.entity.Mob>> type, int bg, int fg) {
-        TAB_ORDER.add(item(name + "_spawn_egg", () -> Platform.get().spawnEgg(type, bg, fg, new Item.Properties())));
+        TAB_ORDER.add(item(name + "_spawn_egg", () -> Platform.get().spawnEgg(type, bg, fg, props())));
     }
 
     static {
@@ -182,7 +210,7 @@ public final class Registry {
 
     // Tanks
     private static BlockBehaviour.Properties tankProps() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.GLASS).noOcclusion()
+        return blockProps().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.GLASS).noOcclusion()
                 .isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false);
     }
 
@@ -190,21 +218,21 @@ public final class Registry {
             () -> new TankBlock(tankProps().lightLevel(s -> s.getValue(TankBlock.LOOK).light)));
 
     static {
-        TAB_ORDER.add(0, item("fish_tank", () -> new BlockItem(FISH_TANK.get(), new Item.Properties())));
+        TAB_ORDER.add(0, item("fish_tank", () -> new BlockItem(FISH_TANK.get(), props().useBlockDescriptionPrefix())));
     }
 
     @SuppressWarnings("ConstantConditions")
     public static final Reg<BlockEntityType<TankBlockEntity>> FISH_TANK_BE = Platform.get().register(Registries.BLOCK_ENTITY_TYPE, "fish_tank",
-            () -> BlockEntityType.Builder.of((pos, state) -> Platform.get().newTank(pos, state), FISH_TANK.get()).build(null));
+            () -> Platform.get().blockEntityType((pos, state) -> Platform.get().newTank(pos, state), FISH_TANK.get()));
 
     public static final Reg<MenuType<AquariumMenu>> AQUARIUM_MENU = Platform.get().register(Registries.MENU, "fish_tank",
             () -> Platform.get().menuType(AquariumMenu::fromNetwork));
 
     // Pipe Tanks: glass tubes of water that hauling fish carry items through (see pipe/PipeNetworks).
     public static final Reg<Block> PIPE_TANK = Registry.<Block>block("pipe_tank", () -> new IGoByJake.orefishfarm.pipe.PipeTankBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.WATER).strength(0.5F).sound(SoundType.GLASS).noOcclusion()
+            blockProps().mapColor(MapColor.WATER).strength(0.5F).sound(SoundType.GLASS).noOcclusion()
                     .isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)));
-    public static final Reg<Item> PIPE_TANK_ITEM = tabbed("pipe_tank", () -> new BlockItem(PIPE_TANK.get(), new Item.Properties()));
+    public static final Reg<Item> PIPE_TANK_ITEM = tabbed("pipe_tank", () -> new BlockItem(PIPE_TANK.get(), props().useBlockDescriptionPrefix()));
     public static final Reg<MenuType<IGoByJake.orefishfarm.pipe.PipeMenu>> PIPE_MENU = Platform.get().register(Registries.MENU, "pipe_network",
             () -> Platform.get().menuType(IGoByJake.orefishfarm.pipe.PipeMenu::fromNetwork));
 
@@ -221,7 +249,7 @@ public final class Registry {
                 add.accept(new ItemStack(VOID_BUCKET.get()));
                 // Each of our fish alive in a bucket, ready for a tank.
                 for (var m : FISH_MOBS) {
-                    Item fish = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(m.getId());
+                    Item fish = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(m.getId());
                     if (fish != null && fish != net.minecraft.world.item.Items.AIR) add.accept(FishBucketItem.of(fish));
                 }
                 // Every other fish the fish files know (other mods' and data-pack fish, e.g. Quicreate's), once they're

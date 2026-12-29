@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "orefishfarm:fur_bearing_trout"
-  },
+  "ingredient": "orefishfarm:fur_bearing_trout",
   "result": {
     "id": "minecraft:cooked_salmon"
   },

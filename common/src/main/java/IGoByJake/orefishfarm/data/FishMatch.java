@@ -49,7 +49,7 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
         if (species.isPresent()) {
             String sp = species.get();
             if (sp.startsWith("#")) tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(sp.substring(1)));
-            else item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(sp));
+            else item = BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(sp));
         }
         return new FishMatch(item, tag, genes, noneOf, habitat.orElse(null));
     }));
@@ -95,14 +95,14 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
         if (o.has("species")) {
             String s = GsonHelper.getAsString(o, "species");
             if (s.startsWith("#")) tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(s.substring(1)));
-            else species = BuiltInRegistries.ITEM.get(ResourceLocation.parse(s));
+            else species = BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(s));
         }
         ResourceLocation hab = o.has("habitat") ? FishData.habitatId(ResourceLocation.parse(GsonHelper.getAsString(o, "habitat"))) : null;
         return new FishMatch(species, tag, ids(o, "genes"), ids(o, "none_of"), hab);
     }
 
     public static FishMatch read(FriendlyByteBuf buf) {
-        Item species = buf.readBoolean() ? BuiltInRegistries.ITEM.get(buf.readResourceLocation()) : null;
+        Item species = buf.readBoolean() ? BuiltInRegistries.ITEM.getValue(buf.readResourceLocation()) : null;
         TagKey<Item> tag = buf.readBoolean() ? TagKey.create(Registries.ITEM, buf.readResourceLocation()) : null;
         List<ResourceLocation> g = buf.readList(FriendlyByteBuf::readResourceLocation);
         List<ResourceLocation> n = buf.readList(FriendlyByteBuf::readResourceLocation);
@@ -131,5 +131,11 @@ public record FishMatch(@Nullable Item species, @Nullable TagKey<Item> speciesTa
         List<ResourceLocation> out = new ArrayList<>();
         if (o.has(key)) for (JsonElement e : GsonHelper.getAsJsonArray(o, key)) out.add(ResourceLocation.parse(e.getAsString()));
         return out;
+    }
+
+    /** What recipe screens show: these fish in their own buckets, not a bare Fish Bucket. */
+    public net.minecraft.world.item.crafting.display.SlotDisplay display() {
+        return new net.minecraft.world.item.crafting.display.SlotDisplay.Composite(items().stream()
+                .<net.minecraft.world.item.crafting.display.SlotDisplay>map(net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay::new).toList());
     }
 }

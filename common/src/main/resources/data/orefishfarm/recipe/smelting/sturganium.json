@@ -19,9 +19,7 @@
   ],
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:sturganium"
-  },
+  "ingredient": "orefishfarm:sturganium",
   "result": {
     "id": "alexscaves:uranium"
   },

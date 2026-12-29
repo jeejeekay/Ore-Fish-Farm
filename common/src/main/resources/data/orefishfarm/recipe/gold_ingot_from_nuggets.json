@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "tag": "c:nuggets/gold"
-    }
+    "#": "#c:nuggets/gold"
   },
   "result": {
     "id": "minecraft:gold_ingot"

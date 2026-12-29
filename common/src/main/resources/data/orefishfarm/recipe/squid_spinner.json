@@ -6,15 +6,9 @@
     " S "
   ],
   "key": {
-    "S": {
-      "item": "minecraft:string"
-    },
-    "N": {
-      "tag": "c:nuggets/iron"
-    },
-    "I": {
-      "item": "minecraft:ink_sac"
-    }
+    "S": "minecraft:string",
+    "N": "#c:nuggets/iron",
+    "I": "minecraft:ink_sac"
   },
   "result": {
     "id": "orefishfarm:squid_spinner"

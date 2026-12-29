@@ -130,16 +130,16 @@ public class PipeTankBlock extends Block {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos from) {
+    public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction dir, BlockPos from, BlockState neighbor, net.minecraft.util.RandomSource random) {
         // Some blocks (Create's depots, belts, and others) only offer their inventory once their block entity has
         // set itself up, which is after this call. Look again a moment later.
-        recheckSoon(level, pos);
+        if (!level.isClientSide()) recheckSoon(ticks, pos);
         return shaped(state, level, pos);
     }
 
     /** Re-check this pipe's joins in a couple of ticks. */
-    private void recheckSoon(LevelAccessor level, BlockPos pos) {
-        if (!level.isClientSide() && !level.getBlockTicks().hasScheduledTick(pos, this)) level.scheduleTick(pos, this, RECHECK_TICKS);
+    private void recheckSoon(net.minecraft.world.level.ScheduledTickAccess level, BlockPos pos) {
+        if (!level.getBlockTicks().hasScheduledTick(pos, this)) level.scheduleTick(pos, this, RECHECK_TICKS);
     }
 
     private static final int RECHECK_TICKS = 2;
@@ -163,7 +163,7 @@ public class PipeTankBlock extends Block {
      * re-checks cover it.
      */
     public void onNeighborChange(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos, BlockPos neighbor) {
-        if (level instanceof LevelAccessor la) recheckSoon(la, pos);
+        if (level instanceof LevelAccessor la && !la.isClientSide()) recheckSoon(la, pos);
     }
 
     @Override
@@ -182,7 +182,7 @@ public class PipeTankBlock extends Block {
 
     /** A neighbour's inventory can appear without its block state changing (rare): re-check our look then. */
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @org.jetbrains.annotations.Nullable net.minecraft.world.level.redstone.Orientation from, boolean moving) {
         super.neighborChanged(state, level, pos, block, from, moving);
         if (level.isClientSide) return;
         BlockState now = shaped(state, level, pos);
@@ -220,7 +220,7 @@ public class PipeTankBlock extends Block {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
         return true;
     }
 
@@ -232,13 +232,8 @@ public class PipeTankBlock extends Block {
     // ------------------------------------------------------------------ right-click
 
     @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return switch (use(state, level, pos, player, hand, hit)) {
-            case SUCCESS, SUCCESS_NO_ITEM_USED -> net.minecraft.world.ItemInteractionResult.SUCCESS;
-            case CONSUME, CONSUME_PARTIAL -> net.minecraft.world.ItemInteractionResult.CONSUME;
-            case FAIL -> net.minecraft.world.ItemInteractionResult.FAIL;
-            case PASS -> net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        };
+    protected InteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return use(state, level, pos, player, hand, hit);
     }
 
     /** Every right-click, with or without an item in the hand. */

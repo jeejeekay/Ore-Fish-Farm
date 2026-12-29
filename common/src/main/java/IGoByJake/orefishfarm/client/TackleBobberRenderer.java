@@ -18,21 +18,36 @@ import net.minecraft.world.item.ItemStack;
  * bobber's texture is swapped.
  */
 public class TackleBobberRenderer extends FishingHookRenderer {
-    private static final RenderType VANILLA = RenderType.entityCutout(ResourceLocation.parse("textures/entity/fishing_hook.png"));
+    private static final RenderType VANILLA = RenderType.entityCutout(ResourceLocation.withDefaultNamespace("textures/entity/fishing_hook.png"));
 
     public TackleBobberRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
     }
 
+    /** Vanilla's, plus the tackle's own bobber picture (null = vanilla's). */
+    private static class State extends net.minecraft.client.renderer.entity.state.FishingHookRenderState {
+        ResourceLocation bobber;
+    }
+
     @Override
-    public void render(FishingHook hook, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        ResourceLocation tex = texture(hook);
-        if (tex == null) {
-            super.render(hook, yaw, partial, pose, buffers, light);
+    public net.minecraft.client.renderer.entity.state.FishingHookRenderState createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(FishingHook hook, net.minecraft.client.renderer.entity.state.FishingHookRenderState state, float partial) {
+        super.extractRenderState(hook, state, partial);
+        if (state instanceof State s) s.bobber = texture(hook);
+    }
+
+    @Override
+    public void render(net.minecraft.client.renderer.entity.state.FishingHookRenderState state, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (!(state instanceof State s) || s.bobber == null) {
+            super.render(state, pose, buffers, light);
             return;
         }
-        RenderType own = RenderType.entityCutout(tex);
-        super.render(hook, yaw, partial, pose, type -> buffers.getBuffer(type == VANILLA ? own : type), light);
+        RenderType own = RenderType.entityCutout(s.bobber);
+        super.render(state, pose, type -> buffers.getBuffer(type == VANILLA ? own : type), light);
     }
 
     private static ResourceLocation texture(FishingHook hook) {

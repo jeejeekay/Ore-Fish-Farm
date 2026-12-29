@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:ironpaima"
-  },
+  "ingredient": "orefishfarm:ironpaima",
   "result": {
     "id": "minecraft:raw_iron"
   },

@@ -24,8 +24,8 @@ import org.jetbrains.annotations.Nullable;
 public final class VoidBucket {
     private VoidBucket() {}
 
-    public static Item.Properties properties() {
-        return new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1);
+    public static Item.Properties properties(Item.Properties props) {
+        return props.craftRemainder(Items.BUCKET).stacksTo(1);
     }
 
     /** An empty bucket aimed into the void comes back as a Void Bucket. Returns the result when it does (the loader then cancels the normal use), else null. */
@@ -40,7 +40,7 @@ public final class VoidBucket {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 1F, 0.6F);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.4F, 0.5F);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /**
@@ -51,7 +51,7 @@ public final class VoidBucket {
         Vec3 look = player.getLookAngle();
         if (look.y > -0.7) return false;
         Vec3 eye = player.getEyePosition();
-        double drop = eye.y - (level.getMinBuildHeight() - 1);
+        double drop = eye.y - (level.getMinY() - 1);
         if (drop <= 0) return true;
         Vec3 end = eye.add(look.scale(drop / -look.y));
         for (double t = 0; t <= 1.0001; t += 16.0 / Math.max(16.0, eye.distanceTo(end))) {

@@ -71,14 +71,11 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
     // Optional: the pages only load when JEI is installed; power goes out through Team Reborn Energy when it is.
-    modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
     modCompileOnly("teamreborn:energy:${energy_version}") { transitive = false }
-    if (project.hasProperty('demo')) modLocalRuntime "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}" // the build's client check, with JEI
 }
 
-// REI pages aren't built for this version yet (no REI dependency here).
-sourceSets.main.java.exclude('**/compat/rei/**')
+// JEI was never released for this Minecraft version, and REI pages aren't built for it, so neither is in this jar.
+sourceSets.main.java.exclude('**/compat/rei/**', '**/compat/jei/**')
 
 processResources {
     var replaceProperties = [

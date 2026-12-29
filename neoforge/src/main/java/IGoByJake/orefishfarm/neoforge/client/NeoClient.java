@@ -35,6 +35,12 @@ public final class NeoClient {
     private NeoClient() {}
 
     public static void init(IEventBus modBus) {
+        modBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) -> e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return IGoByJake.orefishfarm.client.FishBucketRenderer.get();
+            }
+        }, Registry.FISH_BUCKET.get()));
         modBus.addListener((RegisterMenuScreensEvent e) -> ClientSetup.screens(e::register));
         modBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) -> e.register(StatBars.class, StatBarsTooltip::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> ClientSetup.renderers(new ClientSetup.Renderers() {

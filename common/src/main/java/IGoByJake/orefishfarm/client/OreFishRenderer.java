@@ -6,8 +6,6 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
@@ -17,7 +15,7 @@ import net.minecraft.util.Mth;
  * never ticked or in water, so it is drawn upright and swimming, wagging by the clock, with both sides of every face
  * (see {@link FishRender#render(net.minecraft.world.item.ItemStack, String, PoseStack, MultiBufferSource, int, float, boolean)}).
  */
-public class OreFishRenderer extends EntityRenderer<OreFish> {
+public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.State> {
     private static final float SCALE = 0.55F;
 
     public OreFishRenderer(EntityRendererProvider.Context ctx) {
@@ -30,39 +28,56 @@ public class OreFishRenderer extends EntityRenderer<OreFish> {
         return FishRender.length(fish.fishItem()) * SCALE * fish.sizeScale() / 2;
     }
 
-    @Override
-    public void render(OreFish fish, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        boolean shown = fish.level().getEntity(fish.getId()) != fish; // a picture of a fish, not one in the world
-        float age = shown ? (net.minecraft.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
-        boolean crawls = fish.crawls();
-        boolean wet = shown || crawls || fish.swimming(); // a snail never lies on its side
-        float big = SCALE * fish.sizeScale();
-        String variant = fish instanceof IGoByJake.orefishfarm.entity.DataFish df && df.isSheared() ? "_sheared" : "";
-        pose.pushPose();
-        // Lifted so the model fills its hitbox and never pokes below it (into the ground or a tank's floor).
-        pose.translate(0, crawls ? FishRender.stand(fish.fishItem(), big) : FishRender.lift(fish.fishItem(), variant, big, fish.getBbHeight()), 0);
-        // Entity yaw 0 faces +z; the model's head is +x, so turn it a quarter.
-        pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, fish.yBodyRotO, fish.yBodyRot) - 90F));
-        float climb = crawls ? fish.climbTilt(partial) : 0;
-        if (climb > 0) { // up a wall: nose up, its foot against the wall
-            float foot = FishRender.stand(fish.fishItem(), big);
-            pose.translate(climb * fish.getBbWidth() / 2, climb * halfLength(fish) - foot, 0);
-            pose.mulPose(Axis.ZP.rotationDegrees(90F * climb));
-            pose.translate(0, foot, 0);
-        }
-        if (!wet) {
-            pose.translate(0, -0.05F, 0);
-            pose.mulPose(Axis.XP.rotationDegrees(90)); // flopping on its side
-        }
-        pose.scale(big, big, big);
-        float wag = crawls ? Mth.sin(age * 0.05F) * 4F : Mth.sin(age * (wet ? 0.6F : 1.4F)) * (wet ? 18F : 28F);
-        FishRender.render(fish.fishItem(), variant, pose, buffers, light, wag, !shown);
-        pose.popPose();
-        super.render(fish, yaw, partial, pose, buffers, light);
+    /** Everything about one fish that its drawing needs, taken from the mob once a frame. */
+    public static class State extends net.minecraft.client.renderer.entity.state.EntityRenderState {
+        net.minecraft.world.item.ItemStack fish = net.minecraft.world.item.ItemStack.EMPTY;
+        String variant = "";
+        float big, height, yaw, climb, halfLength, wag;
+        boolean crawls, wet, shown;
     }
 
     @Override
-    public ResourceLocation getTextureLocation(OreFish fish) {
-        return TextureAtlas.LOCATION_BLOCKS;
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(OreFish fish, State s, float partial) {
+        super.extractRenderState(fish, s, partial);
+        s.fish = fish.fishItem();
+        s.shown = fish.level().getEntity(fish.getId()) != fish; // a picture of a fish, not one in the world
+        float age = s.shown ? (net.minecraft.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
+        s.crawls = fish.crawls();
+        s.wet = s.shown || s.crawls || fish.swimming(); // a snail never lies on its side
+        s.big = SCALE * fish.sizeScale();
+        s.height = fish.getBbHeight();
+        s.variant = fish instanceof IGoByJake.orefishfarm.entity.DataFish df && df.isSheared() ? "_sheared" : "";
+        s.yaw = Mth.rotLerp(partial, fish.yBodyRotO, fish.yBodyRot);
+        s.climb = s.crawls ? fish.climbTilt(partial) : 0;
+        s.halfLength = halfLength(fish);
+        s.wag = s.crawls ? Mth.sin(age * 0.05F) * 4F : Mth.sin(age * (s.wet ? 0.6F : 1.4F)) * (s.wet ? 18F : 28F);
+    }
+
+    @Override
+    public void render(State s, PoseStack pose, MultiBufferSource buffers, int light) {
+        pose.pushPose();
+        // Lifted so the model fills its hitbox and never pokes below it (into the ground or a tank's floor).
+        pose.translate(0, s.crawls ? FishRender.stand(s.fish, s.big) : FishRender.lift(s.fish, s.variant, s.big, s.height), 0);
+        // Entity yaw 0 faces +z; the model's head is +x, so turn it a quarter.
+        pose.mulPose(Axis.YP.rotationDegrees(-s.yaw - 90F));
+        if (s.climb > 0) { // up a wall: nose up, its foot against the wall
+            float foot = FishRender.stand(s.fish, s.big);
+            pose.translate(s.climb * s.boundingBoxWidth / 2, s.climb * s.halfLength - foot, 0);
+            pose.mulPose(Axis.ZP.rotationDegrees(90F * s.climb));
+            pose.translate(0, foot, 0);
+        }
+        if (!s.wet) {
+            pose.translate(0, -0.05F, 0);
+            pose.mulPose(Axis.XP.rotationDegrees(90)); // flopping on its side
+        }
+        pose.scale(s.big, s.big, s.big);
+        FishRender.render(s.fish, s.variant, pose, buffers, light, s.wag, !s.shown);
+        pose.popPose();
+        super.render(s, pose, buffers, light);
     }
 }

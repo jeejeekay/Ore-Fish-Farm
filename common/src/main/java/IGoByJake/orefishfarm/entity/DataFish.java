@@ -68,12 +68,12 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     }
 
     @Override
-    public void shear(net.minecraft.sounds.SoundSource sound) {
+    public void shear(net.minecraft.server.level.ServerLevel level, net.minecraft.sounds.SoundSource sound, ItemStack shears) {
         for (ItemStack s : shearOff(sound)) drop(s);
     }
 
     private void drop(ItemStack s) {
-        var e = spawnAtLocation(s, 0.5F);
+        var e = spawnAtLocation((net.minecraft.server.level.ServerLevel) level(), s, 0.5F);
         if (e != null) e.setDeltaMovement(e.getDeltaMovement().add((this.random.nextFloat() - this.random.nextFloat()) * 0.1F,
                 this.random.nextFloat() * 0.05F, (this.random.nextFloat() - this.random.nextFloat()) * 0.1F));
     }
@@ -114,7 +114,7 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     @Override
     public ItemStack fishItem() {
         ResourceLocation id = ResourceLocation.tryParse(this.entityData.get(SPECIES));
-        Item item = id == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+        Item item = id == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
         return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 

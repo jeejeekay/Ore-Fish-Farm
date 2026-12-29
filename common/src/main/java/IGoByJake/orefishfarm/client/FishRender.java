@@ -1,23 +1,13 @@
 package IGoByJake.orefishfarm.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.mojang.blaze3d.platform.Lighting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.util.Mth;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
@@ -42,12 +32,12 @@ import java.util.function.Consumer;
 public final class FishRender {
     private FishRender() {}
 
-    private record Fish(BakedModel body, BakedModel tail, float jointX, @org.jetbrains.annotations.Nullable BakedModel front, float bodyJoint, float minY, float maxY) {}
+    private record Fish(FishMesh body, FishMesh tail, float jointX, @org.jetbrains.annotations.Nullable FishMesh front, float bodyJoint, float minY, float maxY) {}
 
     private static final Map<ResourceLocation, Fish> CACHE = new HashMap<>();
     private static final Fish NONE = new Fish(null, null, 0, null, 0, 0.375F, 0.625F);
 
-    /** Registers every models/fish/*.json so it gets baked. */
+    /** The bucket pictures the game has to bake (the fish shapes themselves are read by {@link FishMesh}). */
     public static void registerModels(ResourceManager rm, Consumer<ResourceLocation> add) {
         CACHE.clear();
         rm.listResources("models/item/fish_bucket", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
@@ -55,10 +45,6 @@ public final class FishRender {
             add.accept(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path));
         });
         rm.listResources("models/item/fish_bucket_fish", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
-            String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
-            add.accept(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path));
-        });
-        rm.listResources("models/fish", p -> p.getPath().endsWith(".json")).keySet().forEach(file -> {
             String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
             add.accept(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), path));
         });
@@ -121,41 +107,25 @@ public final class FishRender {
         if (item == null) return NONE;
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(item.getNamespace(), item.getPath() + suffix);
         return CACHE.computeIfAbsent(id, k -> {
-            var models = Minecraft.getInstance().getModelManager();
-            BakedModel missing = models.getMissingModel();
-            BakedModel body = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath()));
-            if (body == null || body == missing) return NONE;
-            BakedModel tail = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_tail"));
-            if (tail == missing && !suffix.isEmpty()) // a variant without its own tail uses the plain one
-                tail = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_tail"));
-            if (tail == missing) tail = null;
-            BakedModel front = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_front"));
-            if (front == missing && !suffix.isEmpty())
-                front = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_front"));
-            if (front == missing) front = null;
+            var rm = Minecraft.getInstance().getResourceManager();
+            FishMesh body = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath()));
+            if (body == null) return NONE;
+            FishMesh tail = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_tail"));
+            if (tail == null && !suffix.isEmpty()) // a variant without its own tail uses the plain one
+                tail = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_tail"));
+            FishMesh front = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(k.getNamespace(), "fish/" + k.getPath() + "_front"));
+            if (front == null && !suffix.isEmpty())
+                front = FishMesh.load(rm, ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "fish/" + item.getPath() + "_front"));
             float[] y = {1, 0};
-            for (BakedModel part : new BakedModel[]{body, tail, front}) if (part != null) yRange(part, y);
+            for (FishMesh part : new FishMesh[]{body, tail, front}) if (part != null) {
+                y[0] = Math.min(y[0], part.minY);
+                y[1] = Math.max(y[1], part.maxY);
+            }
             float[] j = jointsFor(k);
-            float tailJoint = tail == null ? 0.5F : j != null && !Float.isNaN(j[1]) ? j[1] : maxX(tail);
-            float bodyJoint = front == null ? 0.5F : j != null && !Float.isNaN(j[0]) ? j[0] : minX(front);
+            float tailJoint = tail == null ? 0.5F : j != null && !Float.isNaN(j[1]) ? j[1] : tail.maxX;
+            float bodyJoint = front == null ? 0.5F : j != null && !Float.isNaN(j[0]) ? j[0] : front.minX;
             return new Fish(body, tail, tailJoint, front, bodyJoint, y[0], y[1]);
         });
-    }
-
-    /** Widens {@code y} (min, max) to the model's lowest and highest points. */
-    private static void yRange(BakedModel model, float[] y) {
-        RandomSource r = RandomSource.create(0);
-        Consumer<BakedQuad> scan = q -> {
-            int[] v = q.getVertices();
-            int stride = v.length / 4;
-            for (int i = 0; i < 4; i++) {
-                float vy = Float.intBitsToFloat(v[i * stride + 1]);
-                y[0] = Math.min(y[0], vy);
-                y[1] = Math.max(y[1], vy);
-            }
-        };
-        model.getQuads(null, null, r).forEach(scan);
-        for (Direction d : Direction.values()) model.getQuads(null, d, r).forEach(scan);
     }
 
     /**
@@ -179,40 +149,12 @@ public final class FishRender {
     public static float length(ItemStack stack) {
         Fish fish = lookup(stack);
         if (fish.body == null) return 1;
-        float lo = minX(fish.body), hi = maxX(fish.body);
-        for (BakedModel part : new BakedModel[]{fish.tail, fish.front}) if (part != null) {
-            lo = Math.min(lo, minX(part));
-            hi = Math.max(hi, maxX(part));
+        float lo = fish.body.minX, hi = fish.body.maxX;
+        for (FishMesh part : new FishMesh[]{fish.tail, fish.front}) if (part != null) {
+            lo = Math.min(lo, part.minX);
+            hi = Math.max(hi, part.maxX);
         }
         return Math.max(0.1F, hi - lo);
-    }
-
-    /** The tail's joint is its front edge (largest x). */
-    private static float maxX(BakedModel model) {
-        float[] max = {0};
-        RandomSource r = RandomSource.create(0);
-        Consumer<BakedQuad> scan = q -> {
-            int[] v = q.getVertices();
-            int stride = v.length / 4;
-            for (int i = 0; i < 4; i++) max[0] = Math.max(max[0], Float.intBitsToFloat(v[i * stride]));
-        };
-        model.getQuads(null, null, r).forEach(scan);
-        for (Direction d : Direction.values()) model.getQuads(null, d, r).forEach(scan);
-        return max[0];
-    }
-
-    /** The front's joint is its back edge (smallest x). */
-    private static float minX(BakedModel model) {
-        float[] min = {1};
-        RandomSource r = RandomSource.create(0);
-        Consumer<BakedQuad> scan = q -> {
-            int[] v = q.getVertices();
-            int stride = v.length / 4;
-            for (int i = 0; i < 4; i++) min[0] = Math.min(min[0], Float.intBitsToFloat(v[i * stride]));
-        };
-        model.getQuads(null, null, r).forEach(scan);
-        for (Direction d : Direction.values()) model.getQuads(null, d, r).forEach(scan);
-        return min[0];
     }
 
     /** How much of the wag the swinging body takes, and how much the tail adds on top, for articulated fish. */
@@ -245,77 +187,40 @@ public final class FishRender {
         if (stack.isEmpty()) return;
         Fish fish = variant.isEmpty() ? NONE : lookup(stack, variant);
         if (fish.body == null) fish = lookup(stack);
-        var items = Minecraft.getInstance().getItemRenderer();
         if (fish.body == null) {
             pose.pushPose();
-            items.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, null, 0);
+            Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, null, 0);
             pose.popPose();
             return;
         }
-        VertexConsumer vc = buffers.getBuffer(cull ? RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS)
-                : RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
         pose.pushPose();
         pose.translate(-0.5F, -0.5F, -0.5F);
         float tailOwn = tailDeg;
         if (fish.front != null) {
             // Salmon-style: the front holds still, the body swings from the front's back edge, the tail follows.
-            items.renderModelLists(fish.front, stack, light, OverlayTexture.NO_OVERLAY, pose, vc);
+            draw(fish.front, pose, buffers, light, cull);
             pose.pushPose();
             pose.translate(fish.bodyJoint, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(tailDeg * BODY_SWING));
             pose.translate(-fish.bodyJoint, -0.5F, -0.5F);
             tailOwn = tailDeg * TAIL_SWING;
         }
-        items.renderModelLists(fish.body, stack, light, OverlayTexture.NO_OVERLAY, pose, vc);
+        draw(fish.body, pose, buffers, light, cull);
         if (fish.tail != null) {
             pose.pushPose();
             pose.translate(fish.jointX, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(tailOwn));
             pose.translate(-fish.jointX, -0.5F, -0.5F);
-            items.renderModelLists(fish.tail, stack, light, OverlayTexture.NO_OVERLAY, pose, vc);
+            draw(fish.tail, pose, buffers, light, cull);
             pose.popPose();
         }
         if (fish.front != null) pose.popPose();
         pose.popPose();
     }
 
-    /** Back-and-forth swimming: position from -1 to 1 for time t (seconds). */
-    public static float swimOffset(float t, float speed) {
-        return Mth.sin(t * speed);
-    }
-
-    /** Heading for {@link #swimOffset}: 0 = head toward +x, 180 = toward -x, turning through 90 (facing you) at each end. */
-    public static float swimYaw(float t, float speed) {
-        float v = Mth.cos(t * speed);
-        float turn = Mth.clamp(v / 0.35F, -1F, 1F);
-        return 90F - 90F * turn;
-    }
-
-    public static float tailWag(float t, float phase) {
-        return Mth.sin(t * 5.0F + phase) * 14F;
-    }
-
-    /** A fish in a screen: centred at (x, y), sizePx long, yaw as in {@link #swimYaw}. */
-    public static void renderGui(GuiGraphics g, ItemStack stack, float x, float y, float sizePx, float yaw, float tailDeg) {
-        if (stack.isEmpty()) return;
-        PoseStack pose = g.pose();
-        pose.pushPose();
-        if (hasModel(stack)) {
-            pose.translate(x, y, 150);
-            pose.scale(sizePx, sizePx, sizePx);
-            pose.mulPose(Axis.XP.rotationDegrees(180)); // screen y points down
-            pose.mulPose(Axis.YP.rotationDegrees(yaw));
-            Lighting.setupForFlatItems();
-            render(stack, "", pose, g.bufferSource(), LightTexture.FULL_BRIGHT, tailDeg, false); // turned, not flipped: no culling
-            g.flush();
-            Lighting.setupFor3DItems();
-        } else {
-            float s = sizePx / 16F;
-            pose.translate(x, y, 0);
-            pose.scale(s, s, 1);
-            pose.mulPose(Axis.YP.rotationDegrees(yaw));
-            g.renderItem(stack, -8, -8);
-        }
-        pose.popPose();
+    /** One piece, drawn with its own texture file. */
+    private static void draw(FishMesh mesh, PoseStack pose, MultiBufferSource buffers, int light, boolean cull) {
+        for (FishMesh.Part part : mesh.parts)
+            part.draw(pose.last(), buffers.getBuffer(cull ? RenderType.itemEntityTranslucentCull(part.texture()) : RenderType.entityTranslucent(part.texture())), light);
     }
 }

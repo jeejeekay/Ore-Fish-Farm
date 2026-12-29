@@ -9,13 +9,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.Mth;
-import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -525,13 +522,13 @@ public final class FishData {
         Map<Item, List<ResourceLocation>> moreIn = new HashMap<>();
         int n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(buf.readResourceLocation());
+            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
             ItemStack product = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
             int gt = buf.readVarInt();
             float bc = buf.readFloat();
             int pw = buf.readVarInt();
             ResourceLocation hab = buf.readResourceLocation();
-            Item bucket = buf.readBoolean() ? net.minecraft.core.registries.BuiltInRegistries.ITEM.get(buf.readResourceLocation()) : null;
+            Item bucket = buf.readBoolean() ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation()) : null;
             float heat = buf.readFloat();
             float size = buf.readFloat();
             float slowness = buf.readFloat();
@@ -558,8 +555,8 @@ public final class FishData {
         List<Cross> x = new ArrayList<>();
         n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            Item a = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(buf.readResourceLocation());
-            Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(buf.readResourceLocation());
+            Item a = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
+            Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
             ItemStack r = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
             List<ResourceLocation> t = readIds(buf);
             float ch = buf.readFloat();
@@ -568,7 +565,7 @@ public final class FishData {
         Map<Item, Food> food = new HashMap<>();
         n = buf.readVarInt();
         for (int i = 0; i < n; i++) {
-            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(buf.readResourceLocation());
+            Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
             int t = buf.readVarInt();
             ResourceLocation h = buf.readBoolean() ? buf.readResourceLocation() : null;
             if (item != null) food.put(item, new Food(t, h));
@@ -579,9 +576,9 @@ public final class FishData {
             ResourceLocation id = buf.readResourceLocation();
             String look = buf.readUtf();
             int color = buf.readInt();
-            Item kit = buf.readBoolean() ? net.minecraft.core.registries.BuiltInRegistries.ITEM.get(buf.readResourceLocation()) : null;
-            Item bucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(buf.readResourceLocation());
-            Item empty = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(buf.readResourceLocation());
+            Item kit = buf.readBoolean() ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation()) : null;
+            Item bucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
+            Item empty = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(buf.readResourceLocation());
             hab.put(id, new Habitat(id, look, color, kit, bucket, empty));
         }
         Map<ResourceLocation, Integer> gc = new HashMap<>();
@@ -609,7 +606,7 @@ public final class FishData {
         moreHabitats = pendingMoreHabitats;
         loaded = true;
         // JEI may already have built its lists before this arrived (on a server): give it the tank pages now.
-        if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("jei")) IGoByJake.orefishfarm.compat.jei.OreFishJei.lateRecipes();
+        if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("jei")) IGoByJake.orefishfarm.compat.TankRecipes.callIfPresent("IGoByJake.orefishfarm.compat.jei.OreFishJei", "lateRecipes");
         if (IGoByJake.orefishfarm.platform.Platform.get().isModLoaded("roughlyenoughitems")) IGoByJake.orefishfarm.compat.TankRecipes.callIfPresent("IGoByJake.orefishfarm.compat.rei.OreFishRei", "lateRecipes");
     }
 
@@ -651,7 +648,7 @@ public final class FishData {
     public static Item vanillaBucket(Item species) {
         ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
         if (id == null) return null;
-        Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_bucket"));
+        Item b = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_bucket"));
         return b instanceof net.minecraft.world.item.MobBucketItem && !(b instanceof IGoByJake.orefishfarm.FishBucketItem) ? b : null;
     }
 
@@ -660,7 +657,7 @@ public final class FishData {
     private static Item speciesOfBucket(Item bucket) {
         ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bucket);
         if (id == null || !id.getPath().endsWith("_bucket")) return null;
-        Item sp = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(0, id.getPath().length() - 7)));
+        Item sp = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(0, id.getPath().length() - 7)));
         return sp != null && sp != net.minecraft.world.item.Items.AIR && vanillaBucket(sp) == bucket ? sp : null;
     }
 
@@ -817,32 +814,27 @@ public final class FishData {
 
     /** The data files this class reads, by listener id (each loader adds them to the server's reloads). */
     public static void reloadListeners(java.util.function.BiConsumer<ResourceLocation, net.minecraft.server.packs.resources.PreparableReloadListener> add) {
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "fish"), new Listener("orefishfarm_fish", FishData::loadFish));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "breeding"), new Listener("orefishfarm_breeding", FishData::loadCrosses));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "food"), new Listener("orefishfarm_food", FishData::loadFoods));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "habitat"), new Listener("orefishfarm_habitat", FishData::loadHabitats));
-        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gene"), new Listener("orefishfarm_gene", FishData::loadGenes));
+        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "fish"), listener("orefishfarm_fish", FishData::loadFish));
+        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "breeding"), listener("orefishfarm_breeding", FishData::loadCrosses));
+        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "food"), listener("orefishfarm_food", FishData::loadFoods));
+        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "habitat"), listener("orefishfarm_habitat", FishData::loadHabitats));
+        add.accept(ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "gene"), listener("orefishfarm_gene", FishData::loadGenes));
         IGoByJake.orefishfarm.tackle.Tackle.reloadListeners(add);
     }
 
-    private interface Loader { void load(Map<ResourceLocation, JsonElement> files); }
-
-    private static final class Listener extends SimpleJsonResourceReloadListener {
-        private final Loader loader;
-        Listener(String dir, Loader loader) { super(GSON, dir); this.loader = loader; }
-        @Override
-        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
-            this.loader.load(files);
+    private static JsonReload listener(String dir, java.util.function.Consumer<Map<ResourceLocation, JsonElement>> loader) {
+        return new JsonReload(dir, files -> {
+            loader.accept(files);
             loaded = true;
             fromDisk = true;
-        }
+        });
     }
 
     @Nullable
     private static Item item(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
         if (rl == null || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(rl)) return null;
-        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(rl);
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(rl);
     }
 
     /** {"item": "...", "count": n} or just "id". Null if the item isn't installed. */

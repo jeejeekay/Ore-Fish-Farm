@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:glass_eel"
-  },
+  "ingredient": "orefishfarm:glass_eel",
   "result": {
     "id": "minecraft:glass"
   },

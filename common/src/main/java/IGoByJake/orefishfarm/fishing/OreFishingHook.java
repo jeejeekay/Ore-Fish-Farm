@@ -70,7 +70,7 @@ public class OreFishingHook extends FishingHook {
                 .withParameter(LootContextParams.TOOL, rod)
                 .withParameter(LootContextParams.THIS_ENTITY, hook)
                 .withLuck(luck);
-        if (LootContextParamSets.FISHING.isAllowed(LootContextParams.ATTACKING_ENTITY)) b.withParameter(LootContextParams.ATTACKING_ENTITY, player);
+        if (LootContextParamSets.FISHING.allowed().contains(LootContextParams.ATTACKING_ENTITY)) b.withParameter(LootContextParams.ATTACKING_ENTITY, player);
         return b.create(LootContextParamSets.FISHING);
     }
 
@@ -152,7 +152,7 @@ public class OreFishingHook extends FishingHook {
             return;
         }
         if (!this.level().isClientSide && shouldStop(player)) return;
-        if (this.getY() < this.level().getMinBuildHeight() - 64) {
+        if (this.getY() < this.level().getMinY() - 64) {
             if (!this.level().isClientSide) this.discard();
             return;
         }
@@ -239,7 +239,7 @@ public class OreFishingHook extends FishingHook {
     private BlockPos blockBelow() {
         Level level = this.level();
         int x = Mth.floor(this.getX()), z = Mth.floor(this.getZ());
-        int min = level.getMinBuildHeight();
+        int min = level.getMinY();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, Mth.floor(this.getY()), z);
         if (!level.hasChunkAt(pos)) return null;
         if (level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) <= min) return null; // the whole column is empty

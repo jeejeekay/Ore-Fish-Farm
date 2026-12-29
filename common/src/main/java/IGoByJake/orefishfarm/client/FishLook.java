@@ -49,7 +49,7 @@ public final class FishLook {
         if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(bucket)) bucket = IGoByJake.orefishfarm.data.FishData.scooped(bucket);
         EntityType<?> type = typeOf(bucket);
         if (type == null) return null;
-        e = type.create(level);
+        e = type.create(level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
         if (e == null) return null;
         CompoundTag tag = IGoByJake.orefishfarm.data.StackData.bucketTag(bucket);
         if (e instanceof Bucketable b && !tag.isEmpty()) b.loadFromBucketTag(tag);
@@ -81,7 +81,7 @@ public final class FishLook {
                 ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(species);
                 if (id == null) return null;
                 // The species' own mob, or the shared data fish (it takes its species from the bucket).
-                return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(id) ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(id) : IGoByJake.orefishfarm.Registry.DATA_FISH_MOB.get();
+                return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(id) ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(id) : IGoByJake.orefishfarm.Registry.DATA_FISH_MOB.get();
             }
         }
         if (bucket.getItem() instanceof MobBucketItem mb) return IGoByJake.orefishfarm.platform.Platform.get().bucketMob(mb);
@@ -141,7 +141,7 @@ public final class FishLook {
         // Mobs face +z at yaw 0; turn them side-on.
         pose.mulPose(Axis.YP.rotationDegrees(90));
         d.setRenderShadow(false);
-        d.render(e, 0, 0, 0, 0, partial, pose, buffers, light);
+        d.render(e, 0, 0, 0, partial, pose, buffers, light);
         d.setRenderShadow(true);
         pose.popPose();
     }

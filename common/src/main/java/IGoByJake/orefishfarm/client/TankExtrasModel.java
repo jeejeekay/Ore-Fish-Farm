@@ -117,7 +117,7 @@ public final class TankExtrasModel {
             Direction cull = f.cull ? dir : null;
             BlockElementFace face = new BlockElementFace(cull, tint, "", new BlockFaceUV(uv, 0));
             BakedQuad q = BAKERY.bakeQuad(new Vector3f(f.from[0], f.from[1], f.from[2]), new Vector3f(f.to[0], f.to[1], f.to[2]),
-                    face, sp, dir, BlockModelRotation.X0_Y0, null, shade);
+                    face, sp, dir, BlockModelRotation.X0_Y0, null, shade, 0);
             if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
         }
@@ -150,7 +150,7 @@ public final class TankExtrasModel {
         int[] v = q.getVertices().clone();
         int stride = v.length / 4;
         for (int i = 0; i < 4; i++) v[i * stride + 3] = (alpha << 24) | 0xFFFFFF;
-        return new BakedQuad(v, q.getTintIndex(), q.getDirection(), q.getSprite(), q.isShade());
+        return new BakedQuad(v, q.getTintIndex(), q.getDirection(), q.getSprite(), q.isShade(), q.getLightEmission());
     }
 
     /** Minecraft's own uv for a face of a box (what a JSON model gets when it gives none). */

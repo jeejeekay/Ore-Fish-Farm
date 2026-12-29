@@ -27,9 +27,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "tag": "c:nuggets/copper"
-    }
+    "#": "#c:nuggets/copper"
   },
   "result": {
     "id": "minecraft:copper_ingot"

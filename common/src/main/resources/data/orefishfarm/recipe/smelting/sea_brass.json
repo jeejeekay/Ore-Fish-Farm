@@ -19,9 +19,7 @@
   ],
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:sea_brass"
-  },
+  "ingredient": "orefishfarm:sea_brass",
   "result": {
     "id": "create:brass_ingot"
   },

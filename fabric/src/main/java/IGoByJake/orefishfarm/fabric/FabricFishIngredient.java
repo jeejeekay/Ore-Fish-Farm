@@ -21,8 +21,13 @@ public record FabricFishIngredient(FishMatch match) implements CustomIngredient 
     }
 
     @Override
-    public List<ItemStack> getMatchingStacks() {
-        return this.match.items();
+    public List<net.minecraft.core.Holder<net.minecraft.world.item.Item>> getMatchingItems() {
+        return this.match.items().stream().map(ItemStack::getItemHolder).distinct().toList();
+    }
+
+    @Override
+    public net.minecraft.world.item.crafting.display.SlotDisplay toDisplay() {
+        return this.match.display();
     }
 
     @Override
@@ -46,7 +51,7 @@ public record FabricFishIngredient(FishMatch match) implements CustomIngredient 
                 (buf, i) -> i.match.write(buf), buf -> new FabricFishIngredient(FishMatch.read(buf)));
 
         @Override
-        public MapCodec<FabricFishIngredient> getCodec(boolean allowEmpty) {
+        public MapCodec<FabricFishIngredient> getCodec() {
             return CODEC;
         }
 

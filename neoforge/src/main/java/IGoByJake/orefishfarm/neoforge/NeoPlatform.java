@@ -38,7 +38,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
@@ -151,8 +150,13 @@ public final class NeoPlatform implements Platform {
     }
 
     @Override
+    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> blockEntityType(BlockEntityMaker<T> maker, net.minecraft.world.level.block.Block block) {
+        return new net.minecraft.world.level.block.entity.BlockEntityType<>(maker::create, block);
+    }
+
+    @Override
     public Item spawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int background, int highlight, Item.Properties props) {
-        return new DeferredSpawnEggItem(type, background, highlight, props);
+        return new net.minecraft.world.item.SpawnEggItem(type.get(), background, highlight, props);
     }
 
     @Override
@@ -253,7 +257,7 @@ public final class NeoPlatform implements Platform {
 
     @Override
     public ItemStack craftingRemainder(ItemStack stack) {
-        return stack.getCraftingRemainingItem();
+        return stack.getCraftingRemainder();
     }
 
     /** The loot modifiers already ran inside the roll (NeoForge applies them to every table). */

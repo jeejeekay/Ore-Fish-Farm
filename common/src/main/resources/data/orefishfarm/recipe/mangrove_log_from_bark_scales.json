@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "orefishfarm:mangrove_bark_scale"
-    }
+    "#": "orefishfarm:mangrove_bark_scale"
   },
   "result": {
     "id": "minecraft:mangrove_log"

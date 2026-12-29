@@ -20,8 +20,13 @@ public record NeoFishIngredient(FishMatch match) implements ICustomIngredient {
     }
 
     @Override
-    public Stream<ItemStack> getItems() {
-        return this.match.items().stream();
+    public Stream<net.minecraft.core.Holder<net.minecraft.world.item.Item>> items() {
+        return this.match.items().stream().map(ItemStack::getItemHolder).distinct();
+    }
+
+    @Override
+    public net.minecraft.world.item.crafting.display.SlotDisplay display() {
+        return this.match.display();
     }
 
     /** Not just "is it this item": the fish and its genes count. */

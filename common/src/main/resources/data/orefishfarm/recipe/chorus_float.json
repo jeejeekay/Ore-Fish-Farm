@@ -5,15 +5,9 @@
     "PEP"
   ],
   "key": {
-    "S": {
-      "item": "minecraft:string"
-    },
-    "P": {
-      "item": "minecraft:popped_chorus_fruit"
-    },
-    "E": {
-      "item": "minecraft:ender_pearl"
-    }
+    "S": "minecraft:string",
+    "P": "minecraft:popped_chorus_fruit",
+    "E": "minecraft:ender_pearl"
   },
   "result": {
     "id": "orefishfarm:chorus_float"

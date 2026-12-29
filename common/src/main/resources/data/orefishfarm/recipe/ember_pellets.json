@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "orefishfarm:fish_food"
-    },
-    {
-      "item": "orefishfarm:fish_food"
-    },
-    {
-      "item": "minecraft:magma_cream"
-    }
+    "orefishfarm:fish_food",
+    "orefishfarm:fish_food",
+    "minecraft:magma_cream"
   ],
   "result": {
     "id": "orefishfarm:ember_pellets",

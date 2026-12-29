@@ -207,11 +207,11 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         // Background: the top down to the window's last row, that row repeated for a taller window, the window's
         // bottom edge, then a plain panel down to the inventory, which comes from the texture's bottom part.
         int e = this.menu.extra, cut = WY + WH - 1, edgeEnd = WY + WH + 3;
-        g.blit(TEX, l, t, 0, 0, this.imageWidth, cut);
-        for (int k = 0; k < e; k++) g.blit(TEX, l, t + cut + k, 0, cut - 1, this.imageWidth, 1);
-        g.blit(TEX, l, t + cut + e, 0, cut, this.imageWidth, edgeEnd - cut);
-        for (int y = edgeEnd + e; y < this.menu.invY; y++) g.blit(TEX, l, t + y, 0, PLAIN_ROW, this.imageWidth, 1);
-        g.blit(TEX, l, t + this.menu.invY, 0, TEX_INV_Y, this.imageWidth, TEX_H - TEX_INV_Y);
+        pic(g, TEX, l, t, 0, 0, this.imageWidth, cut);
+        for (int k = 0; k < e; k++) pic(g, TEX, l, t + cut + k, 0, cut - 1, this.imageWidth, 1);
+        pic(g, TEX, l, t + cut + e, 0, cut, this.imageWidth, edgeEnd - cut);
+        for (int y = edgeEnd + e; y < this.menu.invY; y++) pic(g, TEX, l, t + y, 0, PLAIN_ROW, this.imageWidth, 1);
+        pic(g, TEX, l, t + this.menu.invY, 0, TEX_INV_Y, this.imageWidth, TEX_H - TEX_INV_Y);
         // Slot frames for the slots on show (fish, food, output).
         for (Slot sl : this.menu.slots) {
             if (sl.index >= this.menu.playerStart || !sl.isActive()) continue;
@@ -233,7 +233,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         for (int k = 0; k < 4; k++) {
             int bx = l + WX + 10 + (int) (Mth.sin(time * 1.7F + k * 1.9F) * 1.5F);
             int by = t + WY + wh - 6 - (int) ((time * 11 + k * 9) % (wh - 6));
-            g.blit(ICONS, bx, by, k % 2 == 0 ? 204 : 210, 18, k % 2 == 0 ? 4 : 6, k % 2 == 0 ? 4 : 6);
+            pic(g, ICONS, bx, by, k % 2 == 0 ? 204 : 210, 18, k % 2 == 0 ? 4 : 6, k % 2 == 0 ? 4 : 6);
         }
         g.disableScissor();
         // Fish bob in place, six to a row; a bigger aquarium shows more rows.
@@ -252,22 +252,22 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         }
 
         // Food meter.
-        g.blit(ICONS, l + MX, t + MY, 176, 18, 14, 14);
+        pic(g, ICONS, l + MX, t + MY, 176, 18, 14, 14);
         int left = Mth.ceil(this.menu.get(TankBlockEntity.D_FOOD) / 1000F * 14);
-        if (left > 0) g.blit(ICONS, l + MX, t + MY + 14 - left, 190, 18 + 14 - left, 14, left);
+        if (left > 0) pic(g, ICONS, l + MX, t + MY + 14 - left, 190, 18 + 14 - left, 14, left);
 
         // Energy bar (power tanks).
         if (power()) {
-            g.blit(TEX, l + EX, t + EY, 224, 0, 8, EH);
+            pic(g, TEX, l + EX, t + EY, 224, 0, 8, EH);
             int en = Mth.ceil(this.menu.get(TankBlockEntity.D_ENERGY) / 1000F * EH);
-            if (en > 0) g.blit(TEX, l + EX, t + EY + EH - en, 232, EH - en, 8, en);
+            if (en > 0) pic(g, TEX, l + EX, t + EY + EH - en, 232, EH - en, 8, en);
         }
 
         // Scroll knob.
         int max = this.menu.maxRow();
         if (max > 0) {
             int knobY = (int) ((sh() - 17) * (this.menu.row() / (float) max));
-            g.blit(TEX, l + SX + 1, t + sy() + 1 + knobY, 200, 0, 12, 15);
+            pic(g, TEX, l + SX + 1, t + sy() + 1 + knobY, 200, 0, 12, 15);
         }
 
         // Carrying a live fish: the free slots it could go in light up.
@@ -291,7 +291,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
                     g.fill(sx, sy, sx + 16, sy + 16, safe ? 0x5040A0FF : flash ? 0x90FF2020 : 0x60FF2020);
                 }
             } else if (s.index >= this.menu.sharedStart && s.index < this.menu.foodEnd() && !s.hasItem()) {
-                g.blit(TEX, sx, sy, 200, 32, 16, 16);
+                pic(g, TEX, sx, sy, 200, 32, 16, 16);
             }
         }
     }
@@ -328,6 +328,11 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         } else {
             g.renderItem(bucket, x - 8, y - 8);
         }
+    }
+
+    /** Part of a 256x256 picture. */
+    private static void pic(GuiGraphics g, ResourceLocation tex, int x, int y, int u, int v, int w, int h) {
+        g.blit(net.minecraft.client.renderer.RenderType::guiTextured, tex, x, y, (float) u, (float) v, w, h, 256, 256);
     }
 
     private static int shade(int rgb, float f) {

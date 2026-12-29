@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "orefishfarm:mud_blob"
-    }
+    "#": "orefishfarm:mud_blob"
   },
   "result": {
     "id": "minecraft:mud"

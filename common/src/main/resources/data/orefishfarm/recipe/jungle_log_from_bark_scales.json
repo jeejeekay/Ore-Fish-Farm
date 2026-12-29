@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "orefishfarm:jungle_bark_scale"
-    }
+    "#": "orefishfarm:jungle_bark_scale"
   },
   "result": {
     "id": "minecraft:jungle_log"

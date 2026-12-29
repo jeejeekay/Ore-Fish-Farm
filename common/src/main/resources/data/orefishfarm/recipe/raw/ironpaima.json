@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "type": "orefishfarm:fish",
+      "neoforge:ingredient_type": "orefishfarm:fish",
       "fabric:type": "orefishfarm:fish",
       "species": "orefishfarm:ironpaima"
     }

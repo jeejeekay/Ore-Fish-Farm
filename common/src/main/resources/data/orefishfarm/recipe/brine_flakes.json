@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "orefishfarm:fish_food"
-    },
-    {
-      "item": "orefishfarm:fish_food"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "orefishfarm:fish_food",
+    "orefishfarm:fish_food",
+    "minecraft:kelp"
   ],
   "result": {
     "id": "orefishfarm:brine_flakes",

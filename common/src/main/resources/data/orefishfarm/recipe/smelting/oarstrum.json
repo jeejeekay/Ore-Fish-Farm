@@ -19,9 +19,7 @@
   ],
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:oarstrum"
-  },
+  "ingredient": "orefishfarm:oarstrum",
   "result": {
     "id": "ad_astra:raw_ostrum"
   },

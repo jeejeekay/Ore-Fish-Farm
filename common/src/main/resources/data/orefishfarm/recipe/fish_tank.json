@@ -6,15 +6,9 @@
     "PPP"
   ],
   "key": {
-    "P": {
-      "tag": "minecraft:planks"
-    },
-    "G": {
-      "item": "minecraft:glass"
-    },
-    "W": {
-      "item": "minecraft:water_bucket"
-    }
+    "P": "#minecraft:planks",
+    "G": "minecraft:glass",
+    "W": "minecraft:water_bucket"
   },
   "result": {
     "id": "orefishfarm:fish_tank"

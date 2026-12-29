@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "orefishfarm:fish_food"
-    },
-    {
-      "item": "orefishfarm:fish_food"
-    },
-    {
-      "item": "minecraft:chorus_fruit"
-    }
+    "orefishfarm:fish_food",
+    "orefishfarm:fish_food",
+    "minecraft:chorus_fruit"
   ],
   "result": {
     "id": "orefishfarm:void_flakes",

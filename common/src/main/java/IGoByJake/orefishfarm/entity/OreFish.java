@@ -259,7 +259,7 @@ public class OreFish extends AbstractFish {
                 player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(held, player, bucket, false));
                 if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.CriteriaTriggers.FILLED_BUCKET.trigger(sp, bucket);
                 discard();
-                return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+                return net.minecraft.world.InteractionResult.SUCCESS;
             }
         }
         return super.mobInteract(player, hand);
@@ -278,7 +278,7 @@ public class OreFish extends AbstractFish {
 
     /** The fish item with this mob's id. */
     public ItemStack fishItem() {
-        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()));
+        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()));
         return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 

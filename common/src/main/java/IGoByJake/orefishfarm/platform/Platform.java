@@ -70,6 +70,13 @@ public interface Platform {
 
     CreativeModeTab.Builder creativeTab();
 
+    /** Makes a block entity type (Minecraft keeps its own way to itself). */
+    <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> blockEntityType(BlockEntityMaker<T> maker, net.minecraft.world.level.block.Block block);
+
+    interface BlockEntityMaker<T> {
+        T create(BlockPos pos, BlockState state);
+    }
+
     Item spawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int background, int highlight, Item.Properties props);
 
     /** A menu type whose client side is made from extra data the server writes ({@link #openMenu}). */

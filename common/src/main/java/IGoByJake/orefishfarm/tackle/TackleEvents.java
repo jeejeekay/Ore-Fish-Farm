@@ -98,7 +98,7 @@ public final class TackleEvents {
         ItemStack rod = player.getMainHandItem(), piece = player.getOffhandItem();
         if (!Tackle.isRod(rod) || rod.getCount() != 1 || !Tackle.isTackle(piece) || !Tackle.get(rod).isEmpty()) return null;
         clipInHand(player, rod, piece);
-        return net.minecraft.world.InteractionResult.sidedSuccess(player.level().isClientSide);
+        return net.minecraft.world.InteractionResult.SUCCESS;
     }
 
     /** Clips one of {@code piece} onto {@code rod} (both in the player's hands). */

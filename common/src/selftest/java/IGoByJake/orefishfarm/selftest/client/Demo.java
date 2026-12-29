@@ -79,20 +79,20 @@ public final class Demo {
                 p.setGameMode(GameType.CREATIVE);
                 p.getAbilities().flying = true;
                 p.onUpdateAbilities();
-                p.teleportTo(l, 6.5, Y + 0.5, -0.5, 0F, 12F);
+                p.teleportTo(l, 6.5, Y + 0.5, -0.5, java.util.Set.of(), 0F, 12F, true);
                 l.setDayTime(6000);
                 l.setWeatherParameters(100000, 0, false, false);
             });
             case 40 -> run.accept(Demo::build);
             case 60 -> run.accept(Demo::fill);
             case 160 -> shot(mc, "01_scene");
-            case 165 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 1, 4.8, 0F, 8F));
+            case 165 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 1, 4.8, java.util.Set.of(), 0F, 8F, true));
             case 200 -> shot(mc, "02_tank_close");
-            case 205 -> run.accept((l, p) -> p.teleportTo(l, 11.5, Y + 0.5, 5.0, 0F, 10F));
+            case 205 -> run.accept((l, p) -> p.teleportTo(l, 11.5, Y + 0.5, 5.0, java.util.Set.of(), 0F, 10F, true));
             case 240 -> shot(mc, "03_lava_void_power_tanks");
-            case 245 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, 0F, 25F));
+            case 245 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, java.util.Set.of(), 0F, 25F, true));
             case 280 -> shot(mc, "04_pipes");
-            case 283 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 6.5, 0F, 10F));
+            case 283 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 6.5, java.util.Set.of(), 0F, 10F, true));
             case 285 -> run.accept((l, p) -> {
                 if (l.getBlockEntity(TANK) instanceof TankBlockEntity b) {
                     TankBlockEntity c = b.controllerOrSelf();
@@ -118,7 +118,7 @@ public final class Demo {
             case 400 -> shot(mc, "06_pipe_screen");
             case 405 -> {
                 mc.player.closeContainer();
-                run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, 0F, 25F));
+                run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, java.util.Set.of(), 0F, 25F, true));
             }
             case 430 -> shot(mc, "07_pipes_hauling");
             case 435 -> {
@@ -138,16 +138,16 @@ public final class Demo {
                     p.getAbilities().flying = true;
                     p.onUpdateAbilities();
                     p.getInventory().setItem(0, ItemStack.EMPTY);
-                    p.teleportTo(l, 5.0, HIGH + 0.2, 4.4, 0F, 12F);
+                    p.teleportTo(l, 5.0, HIGH + 0.2, 4.4, java.util.Set.of(), 0F, 12F, true);
                     newFish(l);
                 });
             }
             case 600 -> shot(mc, "10_new_fish");
-            case 602 -> run.accept((l, p) -> p.teleportTo(l, 2.0, HIGH + 0.3, 8.3, 0F, 40F));
+            case 602 -> run.accept((l, p) -> p.teleportTo(l, 2.0, HIGH + 0.3, 8.3, java.util.Set.of(), 0F, 40F, true));
             case 640 -> shot(mc, "11_slime_snails");
-            case 642 -> run.accept((l, p) -> p.teleportTo(l, 5.5, HIGH + 0.3, 8.3, 0F, 40F));
+            case 642 -> run.accept((l, p) -> p.teleportTo(l, 5.5, HIGH + 0.3, 8.3, java.util.Set.of(), 0F, 40F, true));
             case 655 -> shot(mc, "12_debris_snail");
-            case 657 -> run.accept((l, p) -> p.teleportTo(l, 8.5, HIGH + 0.3, 8.3, 0F, 40F));
+            case 657 -> run.accept((l, p) -> p.teleportTo(l, 8.5, HIGH + 0.3, 8.3, java.util.Set.of(), 0F, 40F, true));
             case 670 -> shot(mc, "13_new_fish_tank");
             case 671 -> run.accept((l, p) -> p.setGameMode(GameType.SURVIVAL));
             case 677 -> {
@@ -305,7 +305,7 @@ public final class Demo {
         ItemStack[] bar = {new ItemStack(Registry.FISH_TANK.get()), new ItemStack(Registry.PIPE_TANK.get()), bucket(l, Registry.CUPRUM_EEL.get()), marlin,
                 cod.copy(), new ItemStack(Registry.VOID_BUCKET.get()), new ItemStack(Registry.OBSIDIAN_SINKER.get()), bucket(l, Registry.GLASS_EEL.get()), rod};
         for (int s = 0; s < bar.length; s++) p.getInventory().setItem(s, bar[s]);
-        p.getInventory().setItem(9, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(OreFishFarm.id("dorado_spawn_egg"))));
+        p.getInventory().setItem(9, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(OreFishFarm.id("dorado_spawn_egg"))));
         p.getInventory().setItem(10, new ItemStack(Registry.IRONPAIMA.get()));
         p.getInventory().setItem(11, new ItemStack(Registry.CHARGE_HARVESTER.get()));
         p.inventoryMenu.broadcastChanges();

@@ -19,9 +19,7 @@
   ],
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "orefishfarm:calorcanth"
-  },
+  "ingredient": "orefishfarm:calorcanth",
   "result": {
     "id": "ad_astra:raw_calorite"
   },
