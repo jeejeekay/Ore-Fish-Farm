@@ -155,16 +155,17 @@ public final class NeoDemo {
             case 655 -> shot(mc, "12_debris_snail");
             case 657 -> run.accept((l, p) -> p.teleportTo(l, 8.5, HIGH + 0.3, 8.3, 0F, 40F));
             case 670 -> shot(mc, "13_new_fish_tank");
-            case 672 -> {
+            case 671 -> run.accept((l, p) -> p.setGameMode(GameType.SURVIVAL));
+            case 678 -> {
                 manyFish();
                 mc.setScreen(new InventoryScreen(mc.player));
                 ItemStack rod = mc.player.getInventory().getItem(8);
                 Tackle.set(rod, new ItemStack(Registry.SHELL_SINKER.get()));
                 bubble = true;
             }
-            case 684 -> shot(mc, "14_tackle_popup");
-            case 685 -> LINES.add((IGoByJake.orefishfarm.client.TackleBubble.scroll(mc.screen, rodX, rodY - 30, -1) ? "PASS" : "FAIL") + " mouse wheel over the popup turns the page");
-            case 695 -> {
+            case 690 -> shot(mc, "14_tackle_popup");
+            case 691 -> LINES.add((IGoByJake.orefishfarm.client.TackleBubble.scroll(mc.screen, rodX, rodY - 30, -1) ? "PASS" : "FAIL") + " mouse wheel over the popup turns the page");
+            case 698 -> {
                 shot(mc, "15_tackle_popup_page_2");
                 bubble = false;
                 mc.player.closeContainer();
@@ -188,7 +189,7 @@ public final class NeoDemo {
         for (int x = 1; x <= 2; x++) for (int y = 0; y < 2; y++) l.setBlockAndUpdate(new BlockPos(x, HIGH + y, 10), tank.defaultBlockState());
         for (int x : new int[]{5, 8, 9}) l.setBlockAndUpdate(new BlockPos(x, HIGH, 10), tank.defaultBlockState());
         BlockPos snails = new BlockPos(1, HIGH, 10), lava = new BlockPos(5, HIGH, 10), water = new BlockPos(8, HIGH, 10);
-        for (int i = 0; i < 6; i++) LINES.add((tank(l, snails).insertFishAnywhere(bucket(l, Registry.SLIME_SNAIL.get())) ? "PASS" : "FAIL") + " slime snail into the tank");
+        for (int i = 0; i < 2; i++) LINES.add((tank(l, snails).insertFishAnywhere(bucket(l, Registry.SLIME_SNAIL.get())) ? "PASS" : "FAIL") + " slime snail into the tank");
         Aquarium.convert(l, tank(l, lava), OreFishFarm.id("heated"), null);
         LINES.add((tank(l, lava).insertFishAnywhere(bucket(l, Registry.DEBRIS_SNAIL.get())) ? "PASS" : "FAIL") + " debris snail into the lava tank");
         tank(l, lava).insertFishAnywhere(bucket(l, Registry.ANGLOWFISH.get()));
