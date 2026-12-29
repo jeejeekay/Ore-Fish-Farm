@@ -150,6 +150,10 @@ public final class Demo {
             case 657 -> run.accept((l, p) -> p.teleportTo(l, 8.5, HIGH + 0.3, 8.3, 0F, 40F));
             case 670 -> shot(mc, "13_new_fish_tank");
             case 671 -> run.accept((l, p) -> p.setGameMode(GameType.SURVIVAL));
+            case 677 -> {
+                int n = Tackle.bonusesOf(new ItemStack(Registry.SHELL_SINKER.get())).size(), f = IGoByJake.orefishfarm.data.FishData.allFish().size();
+                LINES.add((n >= 3 && f >= 10 ? "PASS" : "FAIL") + " tackle and fish data are there in singleplayer (" + n + " Shell Sinker fish, " + f + " fish)");
+            }
             case 678 -> {
                 manyFish();
                 mc.setScreen(new InventoryScreen(mc.player));
