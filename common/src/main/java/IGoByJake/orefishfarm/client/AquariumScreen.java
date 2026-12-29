@@ -169,7 +169,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
                 && this.seenSent.add(seen.index()) && this.minecraft != null && this.minecraft.gameMode != null) {
             this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, AquariumMenu.SEEN_BUTTON + seen.index());
         }
-        if (!tips.isEmpty() && this.menu.getCarried().isEmpty() && this.hoveredSlot == null) g.renderComponentTooltip(this.font, tips, mx, my);
+        if (!tips.isEmpty() && this.menu.getCarried().isEmpty() && this.hoveredSlot == null) g.setComponentTooltipForNextFrame(this.font, tips, mx, my);
     }
 
     /**
@@ -301,10 +301,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     /** An item drawn faded into a slot, as a hint of what goes there. */
     private static void ghost(GuiGraphics g, ItemStack stack, int x, int y) {
         g.renderFakeItem(stack, x, y);
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 200);
         g.fill(x, y, x + 16, y + 16, 0xB08B8B8B);
-        g.pose().popPose();
     }
 
     /** A vanilla-style slot frame: dark top-left, white bottom-right, grey inside. */
@@ -324,15 +321,24 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             // modelSizeFixes: a vanilla fish's model is longer than its hitbox, so it would overflow the slot.
             int scale = Math.max(4, Math.round(20 * FishLook.ageSize(bucket) * FishLook.modelFix(mob) / big));
             org.joml.Quaternionf q = new org.joml.Quaternionf().rotateZ((float) Math.PI).mul(new org.joml.Quaternionf().rotateY((float) Math.PI / 2));
-            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y + Math.round(mob.getBbHeight() * scale / 2), scale, new org.joml.Vector3f(), q, null, living);
+            submit(g, living, x, y, scale, q);
         } else {
             g.renderItem(bucket, x - 8, y - 8);
         }
     }
 
+    /** Each fish with a drawing state of its own: Minecraft shares one between all mobs of a type, and draws them only at the end. */
+    @SuppressWarnings("unchecked")
+    private static <T extends net.minecraft.world.entity.LivingEntity, S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submit(GuiGraphics g, T mob, int x, int y, int scale, org.joml.Quaternionf turn) {
+        var renderer = (net.minecraft.client.renderer.entity.EntityRenderer<T, S>) net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(mob);
+        S state = renderer.createRenderState();
+        renderer.extractRenderState(mob, state, 1F);
+        g.submitEntityRenderState(state, scale, new org.joml.Vector3f(0, mob.getBbHeight() / 2, 0), turn, null, x - 20, y - 20, x + 20, y + 20);
+    }
+
     /** Part of a 256x256 picture. */
     private static void pic(GuiGraphics g, ResourceLocation tex, int x, int y, int u, int v, int w, int h) {
-        g.blit(net.minecraft.client.renderer.RenderType::guiTextured, tex, x, y, (float) u, (float) v, w, h, 256, 256);
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, x, y, (float) u, (float) v, w, h, 256, 256);
     }
 
     private static int shade(int rgb, float f) {
@@ -345,23 +351,17 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
         // Newborns not yet looked at: a yellow asterisk in the slot's corner.
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 300);
         for (Slot s : this.menu.slots) {
             if (s instanceof AquariumMenu.FishSlot fs && fs.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(fs.getItem()) && !this.seenSent.contains(fs.index())) {
-                g.drawString(this.font, "*", s.x + 11, s.y - 1, 0xFFFF55, true);
+                g.drawString(this.font, "*", s.x + 11, s.y - 1, 0xFFFFFF55, true);
             }
         }
-        g.pose().popPose();
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFF404040, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
         Component s = statusText();
         if (s != null) {
             int w = this.font.width(s);
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 300);
-            g.drawString(this.font, s, WX + (WW - w) / 2, WY + wh() - 12, 0xFFFFFF, true);
-            g.pose().popPose();
+            g.drawString(this.font, s, WX + (WW - w) / 2, WY + wh() - 12, 0xFFFFFFFF, true);
         }
     }
 

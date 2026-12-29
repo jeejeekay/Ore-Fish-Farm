@@ -2,8 +2,6 @@ package IGoByJake.orefishfarm.fabric;
 
 import IGoByJake.orefishfarm.block.TankBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** The fish tank's block entity on Fabric: its model's extras go to the chunk renderer as render data. */
@@ -22,10 +20,10 @@ public class FabricTankBlockEntity extends TankBlockEntity {
 
     /** The server's updates arrive through here on Fabric (Forge: onDataPacket). */
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider regs) {
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
         boolean client = this.level != null && this.level.isClientSide;
         Synced before = client ? synced() : null;
-        super.loadAdditional(tag, regs);
+        super.loadAdditional(in);
         if (client) afterSync(before);
     }
 }

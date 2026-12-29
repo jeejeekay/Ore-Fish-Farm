@@ -307,14 +307,17 @@ public class OreFish extends AbstractFish {
     }
 
     @Override
-    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
         if (this.genes != null) tag.put(IGoByJake.orefishfarm.data.FishGenes.KEY, this.genes);
+        IGoByJake.orefishfarm.data.StackData.write(out, tag);
     }
 
     @Override
-    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+        super.readAdditionalSaveData(in);
+        net.minecraft.nbt.CompoundTag tag = IGoByJake.orefishfarm.data.StackData.read(in);
         if (tag.contains(IGoByJake.orefishfarm.data.FishGenes.KEY)) this.genes = tag.getCompoundOrEmpty(IGoByJake.orefishfarm.data.FishGenes.KEY);
     }
 

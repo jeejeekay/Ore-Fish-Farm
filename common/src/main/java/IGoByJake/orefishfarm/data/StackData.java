@@ -45,4 +45,16 @@ public final class StackData {
     public static ItemStack load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
         return tag.isEmpty() ? ItemStack.EMPTY : ItemStack.CODEC.parse(regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), tag).result().orElse(ItemStack.EMPTY);
     }
+
+    private static final com.mojang.serialization.MapCodec<CompoundTag> WHOLE = com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC);
+
+    /** Adds everything in {@code tag} to what a mob or block entity saves. */
+    public static void write(net.minecraft.world.level.storage.ValueOutput out, CompoundTag tag) {
+        out.store(WHOLE, tag);
+    }
+
+    /** What a mob or block entity saved, as one tag. */
+    public static CompoundTag read(net.minecraft.world.level.storage.ValueInput in) {
+        return in.read(WHOLE).orElseGet(CompoundTag::new);
+    }
 }

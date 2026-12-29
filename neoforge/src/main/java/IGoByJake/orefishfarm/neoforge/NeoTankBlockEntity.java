@@ -4,7 +4,6 @@ import IGoByJake.orefishfarm.block.TankBlockEntity;
 import IGoByJake.orefishfarm.neoforge.client.NeoTankModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.energy.IEnergyStorage;
@@ -25,9 +24,9 @@ public class NeoTankBlockEntity extends TankBlockEntity {
     }
 
     @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, net.minecraft.core.HolderLookup.Provider regs) {
+    public void onDataPacket(Connection net, net.minecraft.world.level.storage.ValueInput in) {
         Synced before = synced();
-        super.onDataPacket(net, pkt, regs);
+        super.onDataPacket(net, in);
         afterSync(before);
     }
 

@@ -842,8 +842,15 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
-        super.saveAdditional(tag, regs);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
+        super.saveAdditional(out);
+        if (this.level == null) return;
+        CompoundTag tag = new CompoundTag();
+        save(tag, this.level.registryAccess());
+        IGoByJake.orefishfarm.data.StackData.write(out, tag);
+    }
+
+    private void save(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
         tag.putInt("Version", 3);
         if (this.extras != 0) tag.putInt("Shape", this.extras);
         if (this.coil) tag.putBoolean("Coil", true);
@@ -866,8 +873,12 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
-        super.loadAdditional(tag, regs);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
+        super.loadAdditional(in);
+        load(IGoByJake.orefishfarm.data.StackData.read(in), in.lookup());
+    }
+
+    private void load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
         if (tag.contains("Fish")) this.fish.deserializeNBT(regs, tag.getCompoundOrEmpty("Fish"));
         int version = tag.getIntOr("Version", 0);
         if (tag.contains("Shared")) {

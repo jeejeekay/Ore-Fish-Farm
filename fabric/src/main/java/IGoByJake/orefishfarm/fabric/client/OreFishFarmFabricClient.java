@@ -11,7 +11,7 @@ import IGoByJake.orefishfarm.client.TankOutline;
 import IGoByJake.orefishfarm.data.StatBars;
 import IGoByJake.orefishfarm.fabric.FabricPlatform;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -25,7 +25,6 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
@@ -66,8 +65,8 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> TooltipEvents.addLines(stack, lines));
 
         // The tank: glass outside on the tripwire layer (drawn after the translucent one), the rest set per quad.
-        BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), RenderType.tripwire());
-        BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), RenderType.tripwire());
+        BlockRenderLayerMap.putBlock(Registry.FISH_TANK.get(), net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRIPWIRE);
+        BlockRenderLayerMap.putBlock(Registry.PIPE_TANK.get(), net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRIPWIRE);
         ColorProviderRegistry.BLOCK.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
 

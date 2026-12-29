@@ -140,12 +140,12 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             ItemStack worker = workerOn(i);
             if (worker.isEmpty()) g.drawString(this.font, "→", x + 47, y + 6, 0xFFFFFFFF, true);
             else { // the fish doing this job, small, bobbing along the arrow
-                g.pose().pushPose();
+                g.pose().pushMatrix();
                 float bob = (float) Math.sin((System.currentTimeMillis() % 2000) / 2000.0 * Math.PI * 2) * 1.5F;
-                g.pose().translate(x + 45, y + 5 + bob, 0);
-                g.pose().scale(0.6F, 0.6F, 1F);
+                g.pose().translate(x + 45, y + 5 + bob);
+                g.pose().scale(0.6F, 0.6F);
                 g.renderItem(worker, 0, 0);
-                g.pose().popPose();
+                g.pose().popMatrix();
             }
             button(g, x + 56, y + 3, 20, 14, letter(c.to()), in(mx, my, x + 56, y + 3, 20, 14), 0);
             // keep
@@ -178,14 +178,14 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(this.hoveredSlot.getItem()));
             PipeMenu.FishView f = this.menu.fish[this.hoveredSlot.index];
             if (f != null) lines.add(1, fishStatus(f));
-            g.renderComponentTooltip(this.font, lines, mx, my);
+            g.setComponentTooltipForNextFrame(this.font, lines, mx, my);
             return;
         }
         int lx = this.leftPos + LIST_X, ly = this.topPos + LIST_Y;
         if (in(mx, my, lx, ly, LIST_W, LIST_ROWS * ROW_H)) {
             int i = (my - ly) / ROW_H + this.listScroll;
             if (i >= 0 && i < this.menu.endpoints.size()) {
-                g.renderComponentTooltip(this.font, endpointTooltip(this.menu.endpoints.get(i)), mx, my);
+                g.setComponentTooltipForNextFrame(this.font, endpointTooltip(this.menu.endpoints.get(i)), mx, my);
                 return;
             }
         }
@@ -200,7 +200,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                     if (!c.filter().isEmpty()) {
                         List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(c.filter()));
                         lines.add(Component.translatable("screen.orefishfarm.pipe.filter_hint").withStyle(ChatFormatting.GRAY));
-                        g.renderComponentTooltip(this.font, lines, mx, my);
+                        g.setComponentTooltipForNextFrame(this.font, lines, mx, my);
                         return;
                     }
                     tip = Component.translatable("screen.orefishfarm.pipe.any_item");
@@ -208,7 +208,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                 else if (rx >= 56 && rx < 76) tip = endpointName(c.to());
                 else if (rx >= 80 && rx < 128) tip = Component.translatable("screen.orefishfarm.pipe.keep_hint");
                 if (tip != null) {
-                    g.renderTooltip(this.font, tip, mx, my);
+                    g.setTooltipForNextFrame(this.font, tip, mx, my);
                     return;
                 }
             }

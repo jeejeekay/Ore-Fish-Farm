@@ -321,7 +321,10 @@ public final class Demo {
             s.getMenu().setCarried(new ItemStack(Registry.PUFFLOATER.get()));
             IGoByJake.orefishfarm.client.TackleBubble.render(s, g, rodX, rodY);
         }
-        if (ON && !tooltip.isEmpty()) g.renderTooltip(Minecraft.getInstance().font, tooltip, 20, 40);
+        if (ON && !tooltip.isEmpty()) {
+            g.setTooltipForNextFrame(Minecraft.getInstance().font, tooltip, 20, 40);
+            g.renderDeferredTooltip();
+        }
     }
 
     private static void shot(Minecraft mc, String name) {

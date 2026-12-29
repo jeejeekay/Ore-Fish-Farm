@@ -3,7 +3,7 @@ package IGoByJake.orefishfarm.neoforge.client;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.client.TankExtrasModel;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
@@ -53,7 +53,7 @@ public class NeoTankModel extends DelegateBlockStateModel implements DynamicBloc
     }
 
     /** Quads by the side they are culled with (6 = never), all on one layer, without ambient occlusion (it would shade glass and water darker toward every corner). */
-    private record Layer(List<BakedQuad>[] quads, RenderType type, TextureAtlasSprite particleIcon) implements BlockModelPart {
+    private record Layer(List<BakedQuad>[] quads, ChunkSectionLayer type, TextureAtlasSprite particleIcon) implements BlockModelPart {
         @Override
         public List<BakedQuad> getQuads(@org.jetbrains.annotations.Nullable Direction side) {
             return this.quads[side == null ? 6 : side.ordinal()];
@@ -65,7 +65,7 @@ public class NeoTankModel extends DelegateBlockStateModel implements DynamicBloc
         }
 
         @Override
-        public RenderType getRenderType(BlockState state) {
+        public ChunkSectionLayer getRenderType(BlockState state) {
             return this.type;
         }
     }
@@ -80,7 +80,7 @@ public class NeoTankModel extends DelegateBlockStateModel implements DynamicBloc
         }
         List<BakedQuad>[][] baked = TankExtrasModel.quads(state, data.get(EXTRAS));
         TextureAtlasSprite particle = this.delegate.particleIcon(level, pos, state);
-        parts.add(new Layer(baked[1], RenderType.translucent(), particle));
-        parts.add(new Layer(baked[0], RenderType.tripwire(), particle));
+        parts.add(new Layer(baked[1], ChunkSectionLayer.TRANSLUCENT, particle));
+        parts.add(new Layer(baked[0], ChunkSectionLayer.TRIPWIRE, particle));
     }
 }

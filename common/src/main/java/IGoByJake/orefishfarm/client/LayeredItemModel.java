@@ -33,6 +33,8 @@ import java.util.function.Supplier;
 public record LayeredItemModel(List<Baked> cutout, List<Baked> translucent, int tint) implements ItemModel {
     @Override
     public void update(ItemStackRenderState state, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext ctx, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
+        state.appendModelIdentityElement(this);
+        state.setAnimated(); // water
         for (Baked m : this.cutout) layer(state, m, ctx, Sheets.cutoutBlockSheet());
         for (Baked m : this.translucent) layer(state, m, ctx, Sheets.translucentItemSheet());
     }

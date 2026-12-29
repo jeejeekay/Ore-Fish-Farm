@@ -217,11 +217,9 @@ public final class TackleBubble {
     /** The item on the cursor, drawn again over the bubble (the screen drew it before the bubble). */
     private static void drawCarried(GuiGraphics g, ItemStack carried, double mx, double my) {
         if (carried.isEmpty()) return;
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 400);
+        g.nextStratum();
         g.renderItem(carried, (int) mx - 8, (int) my - 8);
         g.renderItemDecorations(Minecraft.getInstance().font, carried, (int) mx - 8, (int) my - 8);
-        g.pose().popPose();
     }
 
     /** After a screen is drawn. */
@@ -261,15 +259,14 @@ public final class TackleBubble {
             return;
         }
         float ease = alpha * alpha * (3 - 2 * alpha);
-        // draw what the screen has batched (item counts) now, so the bubble covers it rather than the other way round
-        g.flush();
+        // over everything the screen drew
+        g.nextStratum();
         Font font = Minecraft.getInstance().font;
         ItemStack on = Tackle.get(target.getItem());
         List<Tackle.Bonus> every = catches(carried, on), fish = every.subList(Math.min(every.size(), page * PER_PAGE), Math.min(every.size(), (page + 1) * PER_PAGE));
-        g.pose().pushPose();
-        // pops in rising RISE px into place, sinks RISE px as it fades out. z 360: slot item counts sit at
-        // 100 (slot) + 200 (decorations) + a hair for the text, so 300 would tie with them.
-        g.pose().translate(0, (1F - ease) * RISE * (below ? -1 : 1), 360);
+        g.pose().pushMatrix();
+        // pops in rising RISE px into place, sinks RISE px as it fades out
+        g.pose().translate(0, (1F - ease) * RISE * (below ? -1 : 1));
         panel(g, ease);
         if (ease > 0.08F) {
             Component t = title(carried, on);
@@ -300,7 +297,7 @@ public final class TackleBubble {
                 g.renderItem(new ItemStack(fish.get(i).fish()), ix + i * 18 + 1, iy + 1);
                 if (fadeStart < 0 && over(mx, my, ix + i * 18, iy, 18, 18)) hovered = fish.get(i);
             }
-            g.pose().popPose();
+            g.pose().popMatrix();
             drawCarried(g, carried, mx, my);
             // tooltips over the bubble (ours only; vanilla's for slots under the bubble are held back)
             if (fadeStart < 0) {
@@ -319,16 +316,15 @@ public final class TackleBubble {
                 }
                 if (!tip.isEmpty()) {
                     ownTooltip = true;
-                    g.pose().pushPose();
-                    g.pose().translate(0, 0, 300);
-                    g.renderComponentTooltip(font, tip, (int) mx, (int) my);
-                    g.pose().popPose();
+                    g.nextStratum();
+                    g.renderTooltip(font, tip.stream().map(c -> net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent.create(c.getVisualOrderText())).toList(),
+                            (int) mx, (int) my, net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE, null);
                     ownTooltip = false;
                 }
             }
             return;
         }
-        g.pose().popPose();
+        g.pose().popMatrix();
         drawCarried(g, carried, mx, my);
     }
 

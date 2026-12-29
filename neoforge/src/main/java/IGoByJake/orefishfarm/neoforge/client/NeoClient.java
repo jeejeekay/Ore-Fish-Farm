@@ -62,11 +62,8 @@ public final class NeoClient {
         bus.addListener((RenderHighlightEvent.Block e) -> {
             if (TankOutline.skipVanilla(e.getTarget().getBlockPos())) e.setCanceled(true);
         });
-        bus.addListener((RenderLevelStageEvent e) -> {
-            var stage = e.getStage();
-            if (stage == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) PipeClient.render(e.getPoseStack(), e.getCamera().getPosition(), e.getPartialTick().getGameTimeDeltaPartialTick(false));
-            else if (stage == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) TankOutline.render(e.getPoseStack(), e.getCamera().getPosition());
-        });
+        bus.addListener((RenderLevelStageEvent.AfterBlockEntities e) -> PipeClient.render(e.getPoseStack(), e.getCamera().getPosition(), e.getPartialTick().getGameTimeDeltaPartialTick(false)));
+        bus.addListener((RenderLevelStageEvent.AfterTranslucentBlocks e) -> TankOutline.render(e.getPoseStack(), e.getCamera().getPosition()));
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PipeClient.logout());
         bus.addListener((ScreenEvent.Render.Post e) -> TackleBubble.render(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY()));
         bus.addListener((RenderTooltipEvent.Pre e) -> {

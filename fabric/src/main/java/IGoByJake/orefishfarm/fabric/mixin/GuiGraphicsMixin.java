@@ -24,17 +24,17 @@ import java.util.Optional;
 @Mixin(GuiGraphics.class)
 public abstract class GuiGraphicsMixin {
     @Shadow
-    private void renderTooltipInternal(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.ResourceLocation style) {
+    private void setTooltipForNextFrameInternal(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.ResourceLocation style, boolean replace) {
         throw new AssertionError();
     }
 
-    @Inject(method = "renderTooltipInternal", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "renderTooltip", at = @At("HEAD"), cancellable = true)
     private void orefishfarm$tackleBubble(Font font, List<ClientTooltipComponent> lines, int x, int y, ClientTooltipPositioner positioner, @org.jetbrains.annotations.Nullable net.minecraft.resources.ResourceLocation style, CallbackInfo ci) {
         if (TackleBubble.hideTooltip(x, y)) ci.cancel();
     }
 
     /** The same as vanilla's item tooltip, with the stat line swapped for the bars. */
-    @Inject(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/ResourceLocation;)V", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/ResourceLocation;)V", at = @At("HEAD"), cancellable = true)
     private void orefishfarm$statBars(Font font, List<Component> lines, Optional<TooltipComponent> image, int x, int y, @org.jetbrains.annotations.Nullable net.minecraft.resources.ResourceLocation style, CallbackInfo ci) {
         int at = -1;
         StatBars bars = null;
@@ -47,7 +47,7 @@ public abstract class GuiGraphicsMixin {
         for (Component line : lines) list.add(ClientTooltipComponent.create(line.getVisualOrderText()));
         image.ifPresent(c -> list.add(1, ClientTooltipComponent.create(c)));
         list.set(image.isPresent() && at >= 1 ? at + 1 : at, new StatBarsTooltip(bars));
-        this.renderTooltipInternal(font, list, x, y, DefaultTooltipPositioner.INSTANCE, style);
+        this.setTooltipForNextFrameInternal(font, list, x, y, DefaultTooltipPositioner.INSTANCE, style, false);
         ci.cancel();
     }
 }

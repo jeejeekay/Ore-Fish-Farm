@@ -65,6 +65,8 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
         resolver.appendItemLayers(state, FishBucketItem.look(stack), ctx, level, entity, seed);
         if (!species.isEmpty() && species.getItem() != stack.getItem()) {
             var layer = state.newLayer();
+            state.appendModelIdentityElement(species.getItem());
+            state.setAnimated();
             layer.setupSpecialModel(InFront.INSTANCE, species);
             this.flat.applyToLayer(layer, ctx);
         }
@@ -73,6 +75,12 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
     /** The fish's own sprite, small, in front of the bucket. */
     private static final class InFront implements SpecialModelRenderer<ItemStack> {
         static final InFront INSTANCE = new InFront();
+
+        /** The space it may take up, for screens. */
+        @Override
+        public void getExtents(java.util.Set<org.joml.Vector3f> out) {
+            for (int i = 0; i < 8; i++) out.add(new org.joml.Vector3f(i & 1, i >> 1 & 1, i >> 2 & 1));
+        }
 
         @Override
         public ItemStack extractArgument(ItemStack stack) {

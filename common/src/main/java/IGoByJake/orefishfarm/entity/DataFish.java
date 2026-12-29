@@ -143,16 +143,19 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
+    public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
         tag.putString("Species", this.entityData.get(SPECIES));
         tag.putBoolean("Sheared", isSheared());
         tag.putInt("Regrow", this.regrow);
+        IGoByJake.orefishfarm.data.StackData.write(out, tag);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+        super.readAdditionalSaveData(in);
+        net.minecraft.nbt.CompoundTag tag = IGoByJake.orefishfarm.data.StackData.read(in);
         if (tag.contains("Species")) this.entityData.set(SPECIES, IGoByJake.orefishfarm.Renamed.fix(tag.getStringOr("Species", "")));
         this.entityData.set(SHEARED, tag.getBooleanOr("Sheared", false));
         this.regrow = tag.getIntOr("Regrow", 0);
