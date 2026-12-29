@@ -136,12 +136,91 @@ public final class NeoDemo {
             case 470 -> shot(mc, "08_inventory_fish_tooltip");
             case 475 -> tooltip = mc.player.getInventory().getItem(8);
             case 485 -> shot(mc, "09_inventory_rod_tooltip");
+            // 1.10.0: the new fish, on a floor of their own high above the rest
+            case 490 -> {
+                tooltip = ItemStack.EMPTY;
+                mc.player.closeContainer();
+                run.accept((l, p) -> {
+                    p.setGameMode(GameType.CREATIVE);
+                    p.getAbilities().flying = true;
+                    p.onUpdateAbilities();
+                    p.getInventory().setItem(0, ItemStack.EMPTY);
+                    p.teleportTo(l, 5.0, HIGH + 0.2, 4.4, 0F, 12F);
+                    newFish(l);
+                });
+            }
+            case 600 -> shot(mc, "10_new_fish");
+            case 602 -> run.accept((l, p) -> p.teleportTo(l, 2.0, HIGH + 0.3, 8.3, 0F, 40F));
+            case 640 -> shot(mc, "11_slime_snails");
+            case 642 -> run.accept((l, p) -> p.teleportTo(l, 5.5, HIGH + 0.3, 8.3, 0F, 40F));
+            case 655 -> shot(mc, "12_debris_snail");
+            case 657 -> run.accept((l, p) -> p.teleportTo(l, 8.5, HIGH + 0.3, 8.3, 0F, 40F));
+            case 670 -> shot(mc, "13_new_fish_tank");
+            case 671 -> run.accept((l, p) -> p.setGameMode(GameType.SURVIVAL));
+            case 678 -> {
+                manyFish();
+                mc.setScreen(new InventoryScreen(mc.player));
+                ItemStack rod = mc.player.getInventory().getItem(8);
+                Tackle.set(rod, new ItemStack(Registry.SHELL_SINKER.get()));
+                bubble = true;
+            }
+            case 690 -> shot(mc, "14_tackle_popup");
+            case 691 -> LINES.add((IGoByJake.orefishfarm.client.TackleBubble.scroll(mc.screen, rodX, rodY - 30, -1) ? "PASS" : "FAIL") + " mouse wheel over the popup turns the page");
+            case 698 -> {
+                shot(mc, "15_tackle_popup_page_2");
+                bubble = false;
+                mc.player.closeContainer();
+            }
             case 700 -> run.accept((l, p) -> {
                 int moved = l.getBlockEntity(CHEST_B) instanceof ChestBlockEntity c ? c.countItem(Items.IRON_INGOT) : -1;
                 LINES.add((moved > 0 ? "PASS" : "FAIL") + " cod hauled iron to the other chest (" + moved + ")");
             });
             case 720 -> finish(mc);
             default -> {}
+        }
+    }
+
+    private static final int HIGH = Y + 20;
+    private static boolean bubble;
+    private static double rodX, rodY;
+
+    private static void newFish(ServerLevel l) {
+        for (int x = -4; x <= 14; x++) for (int z = 2; z <= 16; z++) l.setBlockAndUpdate(new BlockPos(x, HIGH - 1, z), Blocks.SMOOTH_STONE.defaultBlockState());
+        Block tank = Registry.FISH_TANK.get();
+        for (int x = 1; x <= 2; x++) for (int y = 0; y < 2; y++) l.setBlockAndUpdate(new BlockPos(x, HIGH + y, 10), tank.defaultBlockState());
+        for (int x : new int[]{5, 8, 9}) l.setBlockAndUpdate(new BlockPos(x, HIGH, 10), tank.defaultBlockState());
+        BlockPos snails = new BlockPos(1, HIGH, 10), lava = new BlockPos(5, HIGH, 10), water = new BlockPos(8, HIGH, 10);
+        for (int i = 0; i < 2; i++) LINES.add((tank(l, snails).insertFishAnywhere(bucket(l, Registry.SLIME_SNAIL.get())) ? "PASS" : "FAIL") + " slime snail into the tank");
+        Aquarium.convert(l, tank(l, lava), OreFishFarm.id("heated"), null);
+        LINES.add((tank(l, lava).insertFishAnywhere(bucket(l, Registry.DEBRIS_SNAIL.get())) ? "PASS" : "FAIL") + " debris snail into the lava tank");
+        tank(l, lava).insertFishAnywhere(bucket(l, Registry.ANGLOWFISH.get()));
+        for (Item i : new Item[]{Registry.LAZULIONFISH.get(), Registry.DORADO.get(), Registry.RED_LAMPFISH.get(), Registry.STONEFISH.get()}) tank(l, water).insertFishAnywhere(bucket(l, i));
+        int n = 0;
+        for (Item f : new Item[]{Registry.DEBRIS_SNAIL.get(), Registry.SLIME_SNAIL.get(), Registry.ANGLOWFISH.get(), Registry.LAZULIONFISH.get(), Registry.STONEFISH.get(), Registry.RED_LAMPFISH.get(), Registry.DORADO.get()}) {
+            Entity e = FishBucketItem.release(l, bucket(l, f), new BlockPos(8 - n, HIGH, 7));
+            if (e instanceof Mob m) {
+                if (n > 1) m.setNoGravity(true);
+                m.setNoAi(true);
+                m.setYRot(60F);
+                m.yBodyRot = m.yHeadRot = 60F;
+                m.setInvulnerable(true);
+            } else LINES.add("FAIL no mob for " + f);
+            n++;
+        }
+    }
+
+    /** Gives the Shell Sinker five fish, so its popup has two pages (without other mods it only has three). */
+    private static void manyFish() {
+        try {
+            var f = Tackle.class.getDeclaredField("bonuses");
+            f.setAccessible(true);
+            var map = new java.util.HashMap<>(Tackle.all());
+            List<Tackle.Bonus> list = new java.util.ArrayList<>(map.getOrDefault(Registry.SHELL_SINKER.get(), List.of()));
+            for (Item i : new Item[]{Registry.MUDSKIPPER.get(), Registry.GLASS_EEL.get()}) list.add(new Tackle.Bonus(i, 0.05F, "water", null));
+            map.put(Registry.SHELL_SINKER.get(), list);
+            f.set(null, map);
+        } catch (ReflectiveOperationException e) {
+            LINES.add("FAIL " + e);
         }
     }
 
@@ -238,6 +317,14 @@ public final class NeoDemo {
     /** The tooltip of one item, drawn as if the mouse was on it. */
     @SubscribeEvent
     public static void drawn(ScreenEvent.Render.Post e) {
+        if (ON && bubble && e.getScreen() instanceof InventoryScreen s) { // as if the mouse was carrying a piece over the rod
+            var slot = s.getMenu().slots.get(44);
+            var cp = IGoByJake.orefishfarm.platform.ClientPlatform.get();
+            rodX = cp.guiLeft(s) + slot.x + 8;
+            rodY = cp.guiTop(s) + slot.y + 8;
+            s.getMenu().setCarried(new ItemStack(Registry.PUFFLOATER.get()));
+            IGoByJake.orefishfarm.client.TackleBubble.render(s, e.getGuiGraphics(), rodX, rodY);
+        }
         if (ON && !tooltip.isEmpty()) e.getGuiGraphics().renderTooltip(Minecraft.getInstance().font, tooltip, 20, 40);
     }
 
