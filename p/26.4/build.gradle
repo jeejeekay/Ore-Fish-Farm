@@ -1,0 +1,5 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.147'
+}
+neoForge { version = '26.4.1.4-beta' }

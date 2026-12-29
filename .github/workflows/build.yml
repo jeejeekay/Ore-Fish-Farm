@@ -1,0 +1,31 @@
+name: build
+on:
+  push:
+    branches: ['wip/probe']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { v: "1.20.6", j: "21" }
+          - { v: "1.21.3", j: "21" }
+          - { v: "1.21.4", j: "21" }
+          - { v: "1.21.5", j: "21" }
+          - { v: "1.21.8", j: "21" }
+          - { v: "1.21.10", j: "21" }
+          - { v: "1.21.11", j: "21" }
+          - { v: "26.1", j: "25" }
+          - { v: "26.2", j: "25" }
+          - { v: "26.3", j: "25" }
+          - { v: "26.4", j: "25" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "${{ matrix.j }}" }
+      - name: look up
+        env: { V: "${{ matrix.v }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash probe.sh
