@@ -164,6 +164,7 @@ public final class SelfTest {
         check("caught alive in a water bucket", alive > 0, "");
         flingCheck(level, new ItemStack(Items.COD), "cod");
         flingCheck(level, new ItemStack(Items.SALMON), "salmon");
+        flingCheck(level, new ItemStack(Registry.SLIME_SNAIL.get()), "slime snail");
 
         // babies: the plain fish item with stats in its tank; only breeding puts one there; a pipe takes it out dead
         level.setBlock(tank, Registry.FISH_TANK.get().defaultBlockState(), 3);
