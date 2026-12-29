@@ -118,15 +118,15 @@ public final class NeoPlatform implements Platform {
     }
 
     @Override
-    public Map<String, List<Path>> modRoots() {
-        Map<String, List<Path>> out = new LinkedHashMap<>();
+    public Map<String, List<ModFiles>> modFiles() {
+        Map<String, List<ModFiles>> out = new LinkedHashMap<>();
         for (var info : ModList.get().getModFiles()) {
             String mod = info.getMods().stream().map(m -> m.getModId()).findFirst().orElse("?");
             if (info.getMods().stream().anyMatch(m -> m.getModId().equals(OreFishFarm.MODID) || m.getModId().equals("minecraft"))) continue;
-            try {
-                out.computeIfAbsent(mod, k -> new ArrayList<>()).add(info.getFile().findResource(""));
-            } catch (Exception ignored) {
-            }
+            out.computeIfAbsent(mod, k -> new ArrayList<>()).add(path -> {
+                var file = info.getFile().getContents().get(path);
+                return file == null ? null : file.bufferedReader();
+            });
         }
         return out;
     }
@@ -235,19 +235,24 @@ public final class NeoPlatform implements Platform {
     @Override
     public @Nullable IItemHandler itemHandler(Level level, BlockPos pos, @Nullable Direction side) {
         if (level.getBlockEntity(pos) instanceof TankBlockEntity tank) return tank.automation();
-        var h = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        var h = level.getCapability(Capabilities.Item.BLOCK, pos, side);
         return h == null ? null : NeoItems.wrap(h);
     }
 
     @Override
     public boolean takesEnergy(Level level, BlockPos pos, Direction side) {
-        return level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side) != null;
+        return level.getCapability(Capabilities.Energy.BLOCK, pos, side) != null;
     }
 
     @Override
     public int giveEnergy(Level level, BlockPos pos, Direction side, int amount, boolean simulate) {
-        var e = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
-        return e != null && e.canReceive() ? e.receiveEnergy(amount, simulate) : 0;
+        var e = level.getCapability(Capabilities.Energy.BLOCK, pos, side);
+        if (e == null || amount <= 0) return 0;
+        try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            int taken = e.insert(amount, tx);
+            if (!simulate) tx.commit();
+            return taken;
+        }
     }
 
     @Override

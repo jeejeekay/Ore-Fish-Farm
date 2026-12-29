@@ -10,8 +10,6 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -74,7 +72,8 @@ public final class PipeClient {
     }
 
     /** After the block entities are drawn (pose turned to the camera, at the camera). */
-    public static void render(PoseStack pose, Vec3 cam, float partial) {
+    public static void render(PoseStack pose, net.minecraft.client.renderer.state.CameraRenderState camera, float partial) {
+        Vec3 cam = camera.pos;
         if (TRIPS.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
@@ -83,7 +82,8 @@ public final class PipeClient {
             return;
         }
         double now = level.getGameTime() + partial;
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+        var level3d = mc.gameRenderer;
+        Brush buffers = new Brush(level3d.getSubmitNodeStorage(), camera);
         int drawn = 0;
         for (Iterator<Long2ObjectMap.Entry<Trip>> it = TRIPS.long2ObjectEntrySet().fastIterator(); it.hasNext(); ) {
             var entry = it.next();
@@ -132,7 +132,7 @@ public final class PipeClient {
             } else {
                 pose.pushPose();
                 pose.scale(SIZE, SIZE, SIZE);
-                mc.getItemRenderer().renderStatic(t.fish, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, level, 0);
+                buffers.item(t.fish, ItemDisplayContext.FIXED, light, pose, level);
                 pose.popPose();
             }
             if (!t.cargo.isEmpty()) {
@@ -145,13 +145,16 @@ public final class PipeClient {
                 pose.pushPose();
                 pose.translate(length * 0.5F + CARGO * (flat ? 0.45F : 0.25F) + IGoByJake.orefishfarm.Config.CARGO_NUDGE.get().floatValue(), 0, 0);
                 pose.scale(CARGO, CARGO, CARGO);
-                mc.getItemRenderer().renderStatic(t.cargo, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, level, 0);
+                buffers.item(t.cargo, ItemDisplayContext.FIXED, light, pose, level);
                 pose.popPose();
             }
             pose.popPose();
             drawn++;
         }
-        buffers.endBatch();
+        if (drawn == 0) return;
+        // draw them now, before the pipes' own water and glass
+        level3d.getFeatureRenderDispatcher().renderAllFeatures();
+        mc.renderBuffers().bufferSource().endBatch();
     }
 
     /** A block-shaped item, not a flat picture. */

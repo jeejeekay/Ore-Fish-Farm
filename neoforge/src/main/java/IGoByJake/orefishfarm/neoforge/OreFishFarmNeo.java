@@ -55,8 +55,8 @@ public class OreFishFarmNeo {
         modBus.addListener(NeoPlatform::registerPayloads);
         // Inventories and power: what pipes, hoppers and other mods see on a tank.
         modBus.addListener((RegisterCapabilitiesEvent e) -> {
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, Registry.FISH_TANK_BE.get(), (be, side) -> NeoItems.expose(be.automation()));
-            e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Registry.FISH_TANK_BE.get(),
+            e.registerBlockEntity(Capabilities.Item.BLOCK, Registry.FISH_TANK_BE.get(), (be, side) -> NeoItems.expose(be.automation()));
+            e.registerBlockEntity(Capabilities.Energy.BLOCK, Registry.FISH_TANK_BE.get(),
                     (be, side) -> be.givesEnergy() ? new NeoTankBlockEntity.Energy(be) : null);
         });
         // With Create: aquariums warmed by heat fish count as boiler heaters.
@@ -94,6 +94,6 @@ public class OreFishFarmNeo {
             if (e.getLevel() instanceof ServerLevel sl) PipeNetworks.levelTick(sl);
         });
 
-        if (FMLEnvironment.dist == Dist.CLIENT) IGoByJake.orefishfarm.neoforge.client.NeoClient.init(modBus);
+        if (FMLEnvironment.getDist() == Dist.CLIENT) IGoByJake.orefishfarm.neoforge.client.NeoClient.init(modBus);
     }
 }

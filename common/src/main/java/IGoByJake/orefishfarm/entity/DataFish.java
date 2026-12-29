@@ -54,7 +54,7 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
         var sh = IGoByJake.orefishfarm.data.FishData.shear(fishItem());
         if (sh == null || isSheared()) return java.util.List.of();
         this.level().playSound(null, this, net.minecraft.sounds.SoundEvents.SHEEP_SHEAR, sound, 1F, 1F);
-        if (this.level().isClientSide) return java.util.List.of();
+        if (this.level().isClientSide()) return java.util.List.of();
         this.entityData.set(SHEARED, true);
         this.regrow = sh.regrow();
         int n = sh.min() + this.random.nextInt(sh.max() - sh.min() + 1);
@@ -83,7 +83,7 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if ((held.is(Items.SHEARS) || held.getItem() instanceof net.minecraft.world.item.ShearsItem) && canShear()) {
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 for (ItemStack s : shearOff(net.minecraft.sounds.SoundSource.PLAYERS)) drop(s);
                 this.gameEvent(net.minecraft.world.level.gameevent.GameEvent.SHEAR, player);
                 held.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
@@ -97,7 +97,7 @@ public class DataFish extends OreFish implements net.minecraft.world.entity.Shea
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!this.level().isClientSide && isSheared() && --this.regrow <= 0) this.entityData.set(SHEARED, false);
+        if (!this.level().isClientSide() && isSheared() && --this.regrow <= 0) this.entityData.set(SHEARED, false);
     }
 
     @Override

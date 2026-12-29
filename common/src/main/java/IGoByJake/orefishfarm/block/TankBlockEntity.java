@@ -87,9 +87,9 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             breedTimer[slot] = -1; // a fish just put in starts its breeding timer from the top
             shedTimer[slot] = -1;  // and its shedding timer somewhere random, so fish shed staggered
             // A fish without stats or genes yet (made in a recipe, from creative) gets them on the way in.
-            if (level != null && !level.isClientSide) FishGenes.ensure(getStackInSlot(slot), level.random);
+            if (level != null && !level.isClientSide()) FishGenes.ensure(getStackInSlot(slot), level.random);
             setChanged();
-            if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+            if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
 
         @Override
@@ -951,7 +951,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
      * new habitat with the same look still needs its tint redrawn; new extras or coil need the model rebuilt.
      */
     public void afterSync(Synced before) {
-        if (this.level == null || !this.level.isClientSide) return;
+        if (this.level == null || !this.level.isClientSide()) return;
         boolean remodel = before.extras() != this.extras || before.coil() != this.coil;
         if (remodel) remodel();
         if (!before.habitat().equals(this.habitat) || remodel) this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 8);

@@ -184,7 +184,7 @@ public class PipeTankBlock extends Block {
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @org.jetbrains.annotations.Nullable net.minecraft.world.level.redstone.Orientation from, boolean moving) {
         super.neighborChanged(state, level, pos, block, from, moving);
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
         BlockState now = shaped(state, level, pos);
         if (now != state) level.setBlock(pos, now, Block.UPDATE_CLIENTS);
         recheckSoon(level, pos);
@@ -238,7 +238,7 @@ public class PipeTankBlock extends Block {
 
     /** Every right-click, with or without an item in the hand. */
     private InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
         PipeNetworks nets = PipeNetworks.get(sl);
         nets.flush();

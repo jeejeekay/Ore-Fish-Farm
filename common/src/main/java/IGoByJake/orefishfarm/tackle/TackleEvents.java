@@ -103,7 +103,7 @@ public final class TackleEvents {
 
     /** Clips one of {@code piece} onto {@code rod} (both in the player's hands). */
     public static void clipInHand(Player player, ItemStack rod, ItemStack piece) {
-        if (player.level().isClientSide) return;
+        if (player.level().isClientSide()) return;
         Tackle.set(rod, piece);
         ItemStack name = piece.copyWithCount(1);
         if (!player.getAbilities().instabuild) piece.shrink(1);
@@ -122,7 +122,7 @@ public final class TackleEvents {
 
     /** A bobber gone without a catch wears the tackle too. Chunk unloads and dimension changes don't count. */
     public static void entityLeft(net.minecraft.world.entity.Entity entity) {
-        if (!(entity instanceof FishingHook hook) || entity.level().isClientSide) return;
+        if (!(entity instanceof FishingHook hook) || entity.level().isClientSide()) return;
         if (CAUGHT.remove(hook)) return;
         var reason = hook.getRemovalReason();
         if (reason != net.minecraft.world.entity.Entity.RemovalReason.DISCARDED && reason != net.minecraft.world.entity.Entity.RemovalReason.KILLED) return;
@@ -130,7 +130,7 @@ public final class TackleEvents {
     }
 
     private static void wear(Player player) {
-        if (player == null || player.level().isClientSide) return;
+        if (player == null || player.level().isClientSide()) return;
         ItemStack rod = Tackle.rodOf(player);
         ItemStack tackle = Tackle.get(rod);
         if (tackle.isEmpty()) return;

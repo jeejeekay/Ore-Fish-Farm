@@ -43,7 +43,7 @@ public final class Aquarium {
 
     /** Re-groups every aquarium touching these positions. */
     public static void rebuild(Level level, Collection<BlockPos> seeds) {
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
         Set<BlockPos> done = new HashSet<>();
         for (BlockPos seed : seeds) {
             if (done.contains(seed)) continue;

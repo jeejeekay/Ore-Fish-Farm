@@ -92,12 +92,15 @@ public final class FabricPlatform implements Platform {
     }
 
     @Override
-    public Map<String, List<Path>> modRoots() {
-        Map<String, List<Path>> out = new LinkedHashMap<>();
+    public Map<String, List<ModFiles>> modFiles() {
+        Map<String, List<ModFiles>> out = new LinkedHashMap<>();
         for (ModContainer mod : FabricLoader.getInstance().getAllMods()) {
             String id = mod.getMetadata().getId();
             if (id.equals(OreFishFarm.MODID) || id.equals("minecraft") || id.equals("java") || id.equals("fabricloader")) continue;
-            out.put(id, mod.getRootPaths());
+            out.put(id, List.of(path -> {
+                var file = mod.findPath(path);
+                return file.isEmpty() ? null : java.nio.file.Files.newBufferedReader(file.get());
+            }));
         }
         return out;
     }

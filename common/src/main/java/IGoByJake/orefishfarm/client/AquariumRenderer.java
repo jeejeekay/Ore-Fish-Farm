@@ -5,10 +5,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -43,7 +41,7 @@ import java.util.Map;
  * Loops are cached per aquarium shape, so a frame only evaluates a spline per fish. At most 24 fish are drawn per
  * aquarium, and none past 32 blocks.
  */
-public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
+public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, AquariumRenderer.State> {
     private static final float SIZE_ALONE = 0.5F, SIZE_PAIR = 0.38F, SIZE_ROAM = 0.45F;
     private static final int MAX_FISH = 24;
     private static final double MAX_DIST = 32;
@@ -61,7 +59,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
     }
 
     /** A snail: its foot flat on the floor or glass, whichever way up that is. Slow species crawl slower too. */
-    private static void crawl(SwimPaths tank, int fish, int home, ItemStack bucket, Entity mob, float size, Level level, float phase, double time, float partial, BlockPos origin, PoseStack pose, MultiBufferSource buffers, int lit) {
+    private static void crawl(SwimPaths tank, int fish, int home, ItemStack bucket, Entity mob, float size, Level level, float phase, double time, float partial, BlockPos origin, PoseStack pose, Brush buffers, int lit) {
         float sc = size / Math.max(0.2F, Math.max(mob.getBbWidth(), mob.getBbHeight()));
         double half = mob instanceof IGoByJake.orefishfarm.entity.OreFish f ? OreFishRenderer.halfLength(f) * sc : size / 2;
         double fit = Math.max(0.05, Math.round(half * 100) / 100.0);
@@ -94,17 +92,39 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity> {
         return ((h >>> 8) & 0xFFFF) / 65536F * Mth.TWO_PI * 4;
     }
 
-    private static void draw(ItemStack bucket, @org.jetbrains.annotations.Nullable Entity mob, float size, Level level, float phase, float partial, PoseStack pose, MultiBufferSource buffers, int lit) {
+    private static void draw(ItemStack bucket, @org.jetbrains.annotations.Nullable Entity mob, float size, Level level, float phase, float partial, PoseStack pose, Brush buffers, int lit) {
         if (mob != null) {
             FishLook.render(mob, size, level.getGameTime() + (long) (phase * 40), partial, pose, buffers, lit);
         } else {
             pose.scale(size, size, size);
-            Minecraft.getInstance().getItemRenderer().renderStatic(bucket, ItemDisplayContext.FIXED, lit, OverlayTexture.NO_OVERLAY, pose, buffers, level, 0);
+            buffers.item(bucket, ItemDisplayContext.FIXED, lit, pose, level);
         }
     }
 
+    /** The aquarium being drawn; its fish are placed when it is submitted, the same frame. */
+    public static class State extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState {
+        TankBlockEntity tank;
+        float partial;
+    }
+
     @Override
-    public void render(TankBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay, Vec3 camera) {
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(TankBlockEntity be, State state, float partial, Vec3 camera, @org.jetbrains.annotations.Nullable net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breaking) {
+        BlockEntityRenderer.super.extractRenderState(be, state, partial, camera, breaking);
+        state.tank = be;
+        state.partial = partial;
+    }
+
+    @Override
+    public void submit(State state, PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector out, net.minecraft.client.renderer.state.CameraRenderState camera) {
+        if (state.tank != null) fish(state.tank, state.partial, pose, new Brush(out, camera));
+    }
+
+    private void fish(TankBlockEntity be, float partial, PoseStack pose, Brush buffers) {
         Level level = be.getLevel();
         if (level == null || !be.isController()) return;
         List<BlockPos> members = be.members();

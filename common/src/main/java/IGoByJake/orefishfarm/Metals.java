@@ -7,9 +7,6 @@ import com.mojang.logging.LogUtils;
 import org.slf4j.Logger;
 
 import java.io.Reader;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.stream.Stream;
 
 /**
  * Which optional metals another installed mod adds, worked out once at startup (before anything is registered), so
@@ -35,27 +32,22 @@ public final class Metals {
     private Metals() {}
 
     static boolean hasIngot(String metal) {
-        for (var mod : IGoByJake.orefishfarm.platform.Platform.get().modRoots().entrySet()) {
+        var mods = IGoByJake.orefishfarm.platform.Platform.get().modFiles();
+        for (var mod : mods.entrySet()) {
             String id = mod.getKey();
             if (id.equals(OreFishFarm.MODID) || id.equals("minecraft")) continue;
-            for (Path root : mod.getValue()) {
+            for (var files : mod.getValue()) {
                 try {
-                    for (String tag : new String[]{"data/c/tags/item/ingots/" + metal + ".json"}) {
-                        if (tagHasIngot(root.resolve(tag))) {
-                            LOG.info("Ore Fish Farm: {} ingot found in {} ({}): its fish are in", metal, id, tag);
-                            return true;
-                        }
+                    String tag = "data/c/tags/item/ingots/" + metal + ".json";
+                    if (tagHasIngot(files, tag)) {
+                        LOG.info("Ore Fish Farm: {} ingot found in {} ({}): its fish are in", metal, id, tag);
+                        return true;
                     }
-                    Path assets = root.resolve("assets");
-                    if (Files.isDirectory(assets)) {
-                        try (Stream<Path> spaces = Files.list(assets)) {
-                            for (Path ns : (Iterable<Path>) spaces::iterator) {
-                                String space = ns.getFileName().toString().replace("/", "");
-                                if (loaded(space) && Files.exists(ns.resolve("models/item/" + metal + "_ingot.json"))) {
-                                    LOG.info("Ore Fish Farm: {} ingot found in {} ({}:{}_ingot): its fish are in", metal, id, space, metal);
-                                    return true;
-                                }
-                            }
+                    for (String space : mods.keySet()) {
+                        try (Reader model = files.open("assets/" + space + "/models/item/" + metal + "_ingot.json")) {
+                            if (model == null) continue;
+                            LOG.info("Ore Fish Farm: {} ingot found in {} ({}:{}_ingot): its fish are in", metal, id, space, metal);
+                            return true;
                         }
                     }
                 } catch (Exception e) {
@@ -68,9 +60,9 @@ public final class Metals {
     }
 
     /** Whether this tag file lists at least one item of an installed mod (nested tags don't count). */
-    private static boolean tagHasIngot(Path tag) throws Exception {
-        if (!Files.isRegularFile(tag)) return false;
-        try (Reader r = Files.newBufferedReader(tag)) {
+    private static boolean tagHasIngot(IGoByJake.orefishfarm.platform.Platform.ModFiles files, String tag) throws Exception {
+        try (Reader r = files.open(tag)) {
+            if (r == null) return false;
             JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
             if (!o.has("values")) return false;
             for (JsonElement v : o.getAsJsonArray("values")) {

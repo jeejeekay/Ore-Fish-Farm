@@ -3,7 +3,8 @@ package IGoByJake.orefishfarm.client;
 import IGoByJake.orefishfarm.entity.OreFish;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.Mth;
@@ -13,7 +14,7 @@ import net.minecraft.util.Mth;
  *
  * <p>A fish that isn't in a world (a picture of one: Patchouli's entity pages, other screens that show a mob) is
  * never ticked or in water, so it is drawn upright and swimming, wagging by the clock, with both sides of every face
- * (see {@link FishRender#render(net.minecraft.world.item.ItemStack, String, PoseStack, MultiBufferSource, int, float, boolean)}).
+ * (see {@link FishRender#render(net.minecraft.world.item.ItemStack, String, PoseStack, Brush, int, float, boolean)}).
  */
 public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.State> {
     private static final float SCALE = 0.55F;
@@ -59,7 +60,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.Sta
     }
 
     @Override
-    public void render(State s, PoseStack pose, MultiBufferSource buffers, int light) {
+    public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
         pose.pushPose();
         // Lifted so the model fills its hitbox and never pokes below it (into the ground or a tank's floor).
         pose.translate(0, s.crawls ? FishRender.stand(s.fish, s.big) : FishRender.lift(s.fish, s.variant, s.big, s.height), 0);
@@ -76,8 +77,8 @@ public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.Sta
             pose.mulPose(Axis.XP.rotationDegrees(90)); // flopping on its side
         }
         pose.scale(s.big, s.big, s.big);
-        FishRender.render(s.fish, s.variant, pose, buffers, light, s.wag, !s.shown);
+        FishRender.render(s.fish, s.variant, pose, new Brush(out, camera), s.lightCoords, s.wag, !s.shown);
         pose.popPose();
-        super.render(s, pose, buffers, light);
+        super.submit(s, pose, out, camera);
     }
 }

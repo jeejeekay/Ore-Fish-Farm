@@ -19,12 +19,9 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
-import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
@@ -79,20 +76,22 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
                 return model;
             });
         });
-        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new AfterModels());
+        var assets = net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.CLIENT_RESOURCES);
+        assets.registerReloader(OreFishFarm.id("after_models"), (ResourceManagerReloadListener) resources -> ClientSetup.modelsBaked());
+        assets.addReloaderOrdering(net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys.Client.MODELS, OreFishFarm.id("after_models"));
 
         // Pipes' fish, the tank outline.
-        WorldRenderEvents.AFTER_ENTITIES.register(ctx -> PipeClient.render(ctx.matrixStack(), ctx.camera().getPosition(), ctx.tickCounter().getGameTimeDeltaPartialTick(false)));
+        WorldRenderEvents.AFTER_ENTITIES.register(ctx -> PipeClient.render(ctx.matrices(), ctx.worldState().cameraRenderState, net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
         ClientPlayConnectionEvents.DISCONNECT.register((listener, mc) -> PipeClient.logout());
-        WorldRenderEvents.BLOCK_OUTLINE.register((world, outline) -> !TankOutline.skipVanilla(outline.blockPos()));
-        WorldRenderEvents.AFTER_TRANSLUCENT.register(ctx -> TankOutline.render(ctx.matrixStack(), ctx.camera().getPosition()));
+        WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((ctx, outline) -> !TankOutline.skipVanilla(outline.pos()));
+        WorldRenderEvents.END_MAIN.register(ctx -> TankOutline.render(ctx.matrices(), ctx.worldState().cameraRenderState.pos));
 
         // The tackle bubble on container screens.
         ScreenEvents.AFTER_INIT.register((mc, screen, width, height) -> {
             ScreenEvents.afterRender(screen).register((s, graphics, mx, my, delta) -> TackleBubble.render(s, graphics, mx, my));
-            ScreenMouseEvents.allowMouseClick(screen).register((s, mx, my, button) -> !TackleBubble.click(s, mx, my));
+            ScreenMouseEvents.allowMouseClick(screen).register((s, click) -> !TackleBubble.click(s, click.x(), click.y()));
             ScreenMouseEvents.allowMouseScroll(screen).register((s, mx, my, across, delta) -> !TackleBubble.scroll(s, mx, my, delta));
-            ScreenMouseEvents.allowMouseRelease(screen).register((s, mx, my, button) -> !TackleBubble.release(s, mx, my));
+            ScreenMouseEvents.allowMouseRelease(screen).register((s, click) -> !TackleBubble.release(s, click.x(), click.y()));
         });
     }
 
@@ -100,23 +99,5 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
     private static <M> void listen(FabricPlatform.Message<M> m) {
         // (handlers run on the client's own thread)
         ClientPlayNetworking.registerGlobalReceiver(m.type(), (p, ctx) -> m.clientHandle().accept((M) p.message()));
-    }
-
-    /** After the models are baked again: drop the shared caches of baked parts. */
-    private static final class AfterModels implements IdentifiableResourceReloadListener, ResourceManagerReloadListener {
-        @Override
-        public ResourceLocation getFabricId() {
-            return OreFishFarm.id("after_models");
-        }
-
-        @Override
-        public Collection<ResourceLocation> getFabricDependencies() {
-            return List.of(ResourceReloadListenerKeys.MODELS);
-        }
-
-        @Override
-        public void onResourceManagerReload(ResourceManager resources) {
-            ClientSetup.modelsBaked();
-        }
     }
 }

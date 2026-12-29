@@ -58,8 +58,14 @@ public interface Platform {
 
     boolean isModLoaded(String modId);
 
-    /** Every other mod's files (jar or folder roots), by mod id: read before tags exist (see Metals). */
-    Map<String, List<Path>> modRoots();
+    /** Every other mod's files, by mod id: read before tags exist (see Metals). */
+    Map<String, List<ModFiles>> modFiles();
+
+    interface ModFiles {
+        /** One of the mod's files, or null when it has none there. */
+        @Nullable
+        java.io.Reader open(String path) throws java.io.IOException;
+    }
 
     Path configDir();
 

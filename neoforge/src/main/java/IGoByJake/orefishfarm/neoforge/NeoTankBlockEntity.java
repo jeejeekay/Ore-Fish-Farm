@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.Connection;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -36,12 +35,43 @@ public class NeoTankBlockEntity extends TankBlockEntity {
     }
 
     /** The aquarium's FE buffer, reachable from any of its blocks. Output only. */
-    record Energy(TankBlockEntity self) implements IEnergyStorage {
-        @Override public int receiveEnergy(int max, boolean simulate) { return 0; }
-        @Override public int extractEnergy(int max, boolean simulate) { return this.self.extractEnergy(max, simulate); }
-        @Override public int getEnergyStored() { return this.self.energyStored(); }
-        @Override public int getMaxEnergyStored() { return this.self.energyMax(); }
-        @Override public boolean canExtract() { return true; }
-        @Override public boolean canReceive() { return false; }
+    static final class Energy extends net.neoforged.neoforge.transfer.transaction.SnapshotJournal<Integer> implements net.neoforged.neoforge.transfer.energy.EnergyHandler {
+        private final TankBlockEntity self;
+
+        Energy(TankBlockEntity self) {
+            this.self = self;
+        }
+
+        @Override
+        public long getAmountAsLong() {
+            return this.self.energyStored();
+        }
+
+        @Override
+        public long getCapacityAsLong() {
+            return this.self.energyMax();
+        }
+
+        @Override
+        public int insert(int amount, net.neoforged.neoforge.transfer.transaction.TransactionContext tx) {
+            return 0;
+        }
+
+        @Override
+        public int extract(int amount, net.neoforged.neoforge.transfer.transaction.TransactionContext tx) {
+            if (amount <= 0 || this.self.extractEnergy(amount, true) <= 0) return 0;
+            updateSnapshots(tx);
+            return this.self.extractEnergy(amount, false);
+        }
+
+        @Override
+        protected Integer createSnapshot() {
+            return this.self.energyStored();
+        }
+
+        @Override
+        protected void revertToSnapshot(Integer was) {
+            this.self.setEnergyStored(was);
+        }
     }
 }

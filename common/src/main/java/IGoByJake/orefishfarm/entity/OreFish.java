@@ -270,7 +270,7 @@ public class OreFish extends AbstractFish {
         // Fish data (and so the scale) can arrive after the mob was made, or change on /reload.
         if (this.tickCount % 40 == 1 && Math.abs(getBbWidth() - getType().getWidth() * sizeScale()) > 1.0E-3) refreshDimensions();
         super.tick();
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             this.tiltO = this.tilt;
             if (crawls()) this.tilt = net.minecraft.util.Mth.approach(this.tilt, getY() - this.yo > 1.0E-3 ? 1F : 0F, 0.08F);
         }

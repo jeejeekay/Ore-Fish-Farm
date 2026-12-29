@@ -15,7 +15,7 @@ import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -32,7 +32,7 @@ import java.util.function.Supplier;
  */
 public record LayeredItemModel(List<Baked> cutout, List<Baked> translucent, int tint) implements ItemModel {
     @Override
-    public void update(ItemStackRenderState state, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext ctx, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
+    public void update(ItemStackRenderState state, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext ctx, @Nullable ClientLevel level, @Nullable ItemOwner entity, int seed) {
         state.appendModelIdentityElement(this);
         state.setAnimated(); // water
         for (Baked m : this.cutout) layer(state, m, ctx, Sheets.cutoutBlockSheet());

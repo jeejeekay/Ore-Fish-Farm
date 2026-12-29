@@ -8,6 +8,7 @@ import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
 import IGoByJake.orefishfarm.client.TankOutline;
 import IGoByJake.orefishfarm.data.StatBars;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
@@ -19,7 +20,6 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -59,11 +59,11 @@ public final class NeoClient {
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener((ItemTooltipEvent e) -> TooltipEvents.addLines(e.getItemStack(), e.getToolTip()));
         bus.addListener((RenderTooltipEvent.GatherComponents e) -> TooltipEvents.swapStatBars(e.getItemStack(), e.getTooltipElements()));
-        bus.addListener((RenderHighlightEvent.Block e) -> {
-            if (TankOutline.skipVanilla(e.getTarget().getBlockPos())) e.setCanceled(true);
+        bus.addListener((net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent e) -> {
+            if (TankOutline.skipVanilla(e.getBlockPos())) e.setCanceled(true);
         });
-        bus.addListener((RenderLevelStageEvent.AfterBlockEntities e) -> PipeClient.render(e.getPoseStack(), e.getCamera().getPosition(), e.getPartialTick().getGameTimeDeltaPartialTick(false)));
-        bus.addListener((RenderLevelStageEvent.AfterTranslucentBlocks e) -> TankOutline.render(e.getPoseStack(), e.getCamera().getPosition()));
+        bus.addListener((RenderLevelStageEvent.AfterEntities e) -> PipeClient.render(e.getPoseStack(), e.getLevelRenderState().cameraRenderState, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
+        bus.addListener((RenderLevelStageEvent.AfterTranslucentBlocks e) -> TankOutline.render(e.getPoseStack(), e.getLevelRenderState().cameraRenderState.pos));
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PipeClient.logout());
         bus.addListener((ScreenEvent.Render.Post e) -> TackleBubble.render(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY()));
         bus.addListener((RenderTooltipEvent.Pre e) -> {

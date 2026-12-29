@@ -148,12 +148,12 @@ public class OreFishingHook extends FishingHook {
         this.baseTick();
         Player player = this.getPlayerOwner();
         if (player == null) {
-            if (!this.level().isClientSide) this.discard();
+            if (!this.level().isClientSide()) this.discard();
             return;
         }
-        if (!this.level().isClientSide && shouldStop(player)) return;
+        if (!this.level().isClientSide() && shouldStop(player)) return;
         if (this.getY() < this.level().getMinY() - 64) {
-            if (!this.level().isClientSide) this.discard();
+            if (!this.level().isClientSide()) this.discard();
             return;
         }
 
@@ -170,7 +170,7 @@ public class OreFishingHook extends FishingHook {
         FluidState fluid = this.level().getFluidState(pos);
         byte mode = mode();
 
-        if (mode == FLYING && !this.level().isClientSide) {
+        if (mode == FLYING && !this.level().isClientSide()) {
             if (fluid.is(FluidTags.WATER)) {
                 player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                         this.lavaOk ? "tooltip.orefishfarm.lava_tackle" : "tooltip.orefishfarm.void_tackle")
@@ -211,14 +211,14 @@ public class OreFishingHook extends FishingHook {
             this.setDeltaMovement(v.x * 0.9D, v.y - d * this.random.nextFloat() * 0.2D, v.z * 0.9D);
             if (height > 0.0F) {
                 if (biting()) this.setDeltaMovement(this.getDeltaMovement().add(0, -0.1D * this.random.nextFloat() * this.random.nextFloat(), 0));
-                if (!this.level().isClientSide) catching(mode == LAVA, mode == ACID);
+                if (!this.level().isClientSide()) catching(mode == LAVA, mode == ACID);
             }
         } else if (mode == VOID) {
             // Hover at the settle height with a slow bob; a bite tugs it down.
             Vec3 v = this.getDeltaMovement();
             double target = this.anchorY + Mth.sin(this.tickCount * 0.08F) * 0.08 - (biting() ? 0.25 : 0);
             this.setDeltaMovement(v.x * 0.8D, (target - this.getY()) * 0.2D, v.z * 0.8D);
-            if (!this.level().isClientSide) catching(false, false);
+            if (!this.level().isClientSide()) catching(false, false);
         }
 
         boolean floats = (mode == LAVA && fluid.is(FluidTags.LAVA)) || (mode == ACID && isAcid(fluid)) || mode == VOID;
@@ -315,7 +315,7 @@ public class OreFishingHook extends FishingHook {
     @Override
     public int retrieve(ItemStack rod) {
         Player player = this.getPlayerOwner();
-        if (this.level().isClientSide || player == null || shouldStop(player)) return 0;
+        if (this.level().isClientSide() || player == null || shouldStop(player)) return 0;
         int damage = 0;
         byte mode = mode();
         if (this.nibble > 0 && (mode == LAVA || mode == VOID || mode == ACID)) {

@@ -2,7 +2,7 @@ package IGoByJake.orefishfarm.client;
 
 import IGoByJake.orefishfarm.tackle.Tackle;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.FishingHookRenderer;
@@ -41,13 +41,20 @@ public class TackleBobberRenderer extends FishingHookRenderer {
     }
 
     @Override
-    public void render(net.minecraft.client.renderer.entity.state.FishingHookRenderState state, PoseStack pose, MultiBufferSource buffers, int light) {
-        if (!(state instanceof State s) || s.bobber == null) {
-            super.render(state, pose, buffers, light);
-            return;
-        }
-        RenderType own = RenderType.entityCutout(s.bobber);
-        super.render(state, pose, type -> buffers.getBuffer(type == VANILLA ? own : type), light);
+    public void submit(net.minecraft.client.renderer.entity.state.FishingHookRenderState state, PoseStack pose, SubmitNodeCollector out, net.minecraft.client.renderer.state.CameraRenderState camera) {
+        super.submit(state, pose, state instanceof State s && s.bobber != null ? swapped(out, RenderType.entityCutout(s.bobber)) : out, camera);
+    }
+
+    /** {@code out}, with whatever is drawn with vanilla's bobber picture drawn with {@code own} instead. */
+    private static SubmitNodeCollector swapped(SubmitNodeCollector out, RenderType own) {
+        return (SubmitNodeCollector) java.lang.reflect.Proxy.newProxyInstance(SubmitNodeCollector.class.getClassLoader(), new Class<?>[]{SubmitNodeCollector.class}, (self, method, args) -> {
+            if (args != null) for (int i = 0; i < args.length; i++) if (args[i] == VANILLA) args[i] = own;
+            try {
+                return method.invoke(out, args);
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                throw e.getCause();
+            }
+        });
     }
 
     private static ResourceLocation texture(FishingHook hook) {

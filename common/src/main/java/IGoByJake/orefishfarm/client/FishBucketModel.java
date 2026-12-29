@@ -7,7 +7,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.item.MissingItemModel;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.item.ModelRenderProperties;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +36,7 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
     }
 
     @Override
-    public void update(ItemStackRenderState state, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext ctx, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
+    public void update(ItemStackRenderState state, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext ctx, @Nullable ClientLevel level, @Nullable ItemOwner entity, int seed) {
         ItemStack species = FishData.display(stack);
         Item vanilla = species.isEmpty() ? null : FishData.vanillaBucket(species.getItem());
         if (vanilla != null) {
@@ -88,12 +88,12 @@ public record FishBucketModel(ModelRenderProperties flat) implements ItemModel {
         }
 
         @Override
-        public void render(@Nullable ItemStack fish, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buffers, int light, int overlay, boolean foil) {
+        public void submit(@Nullable ItemStack fish, ItemDisplayContext ctx, PoseStack pose, SubmitNodeCollector out, int light, int overlay, boolean foil, int outline) {
             if (fish == null) return;
             pose.pushPose();
             pose.translate(0.64, 0.38, 0.54);
             pose.scale(0.62F, 0.62F, 0.62F);
-            Minecraft.getInstance().getItemRenderer().renderStatic(fish, ItemDisplayContext.NONE, light, overlay, pose, buffers, null, 0);
+            Brush.item(fish, ItemDisplayContext.NONE, light, pose, out, null);
             pose.popPose();
         }
     }

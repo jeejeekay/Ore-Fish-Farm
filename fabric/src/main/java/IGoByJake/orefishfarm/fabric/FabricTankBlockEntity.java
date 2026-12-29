@@ -21,7 +21,7 @@ public class FabricTankBlockEntity extends TankBlockEntity {
     /** The server's updates arrive through here on Fabric (Forge: onDataPacket). */
     @Override
     protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
-        boolean client = this.level != null && this.level.isClientSide;
+        boolean client = this.level != null && this.level.isClientSide();
         Synced before = client ? synced() : null;
         super.loadAdditional(in);
         if (client) afterSync(before);

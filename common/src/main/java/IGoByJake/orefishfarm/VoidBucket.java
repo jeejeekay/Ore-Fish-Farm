@@ -34,7 +34,7 @@ public final class VoidBucket {
         ItemStack held = player.getItemInHand(hand);
         if (!held.is(Items.BUCKET)) return null;
         if (!aimsIntoVoid(level, player)) return null;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             ItemStack filled = ItemUtils.createFilledResult(held, player, new ItemStack(Registry.VOID_BUCKET.get()));
             player.setItemInHand(hand, filled);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 1F, 0.6F);

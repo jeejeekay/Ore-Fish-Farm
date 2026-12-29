@@ -109,7 +109,7 @@ public class TankBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> t) {
-        return level.isClientSide ? null : createTickerHelper(t, Registry.FISH_TANK_BE.get(), TankBlockEntity::serverTick);
+        return level.isClientSide() ? null : createTickerHelper(t, Registry.FISH_TANK_BE.get(), TankBlockEntity::serverTick);
     }
 
     // ---- joining: re-worked a tick after a tank appears or disappears, so the block entities all exist
@@ -117,7 +117,7 @@ public class TankBlock extends BaseEntityBlock {
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         super.onPlace(state, level, pos, old, moving);
-        if (!level.isClientSide && !old.is(this)) level.scheduleTick(pos, this, 1);
+        if (!level.isClientSide() && !old.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
@@ -127,7 +127,7 @@ public class TankBlock extends BaseEntityBlock {
 
     /** The tank at {@code pos} is going away (called from its block entity, just before that is removed). */
     static void removed(Level level, BlockPos pos, TankBlockEntity be) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             // Its own fish drop (in their buckets). If it was running the aquarium, the shared food, upgrades and output
             // pass to a neighbour that was part of it (the rebuild then hands them to the new controller); else they drop.
             // A newborn hasn't been scooped into a bucket yet: it swims to the nearest free fish slot in the rest of the
@@ -186,7 +186,7 @@ public class TankBlock extends BaseEntityBlock {
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @org.jetbrains.annotations.Nullable net.minecraft.world.level.redstone.Orientation from, boolean moving) {
         super.neighborChanged(state, level, pos, block, from, moving);
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof TankBlockEntity be) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof TankBlockEntity be) {
             TankBlockEntity c = be.controllerBE();
             if (c != null) c.sinksDirty = true;
         }
@@ -202,7 +202,7 @@ public class TankBlock extends BaseEntityBlock {
     /** Every right-click, with or without an item in the hand. */
     private InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof TankBlockEntity be)) return InteractionResult.PASS;
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
         TankBlockEntity c = be.controllerOrSelf();
         ItemStack held = player.getItemInHand(hand);
         boolean sneak = player.isShiftKeyDown();

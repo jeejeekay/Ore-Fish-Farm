@@ -3,9 +3,7 @@ package IGoByJake.orefishfarm.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -153,12 +151,12 @@ public final class FishRender {
      * Draws the fish centred on the current origin, head toward +x, 1 unit long at scale 1.
      * tailDeg: tail wag angle. Falls back to the item sprite (facing +z) when the fish has no model.
      */
-    public static void render(ItemStack stack, PoseStack pose, MultiBufferSource buffers, int light, float tailDeg) {
+    public static void render(ItemStack stack, PoseStack pose, Brush buffers, int light, float tailDeg) {
         render(stack, "", pose, buffers, light, tailDeg);
     }
 
-    /** As {@link #render(ItemStack, PoseStack, MultiBufferSource, int, float)}, with a model variant (e.g. "_sheared") if it exists. */
-    public static void render(ItemStack stack, String variant, PoseStack pose, MultiBufferSource buffers, int light, float tailDeg) {
+    /** As {@link #render(ItemStack, PoseStack, Brush, int, float)}, with a model variant (e.g. "_sheared") if it exists. */
+    public static void render(ItemStack stack, String variant, PoseStack pose, Brush buffers, int light, float tailDeg) {
         render(stack, variant, pose, buffers, light, tailDeg, true);
     }
 
@@ -168,13 +166,13 @@ public final class FishRender {
      * the faces' back sides point at the viewer, so with culling the near side of each box vanished and the inside of
      * the far side showed through it, texture reversed. Vanilla mobs never cull, so they hide this.
      */
-    public static void render(ItemStack stack, String variant, PoseStack pose, MultiBufferSource buffers, int light, float tailDeg, boolean cull) {
+    public static void render(ItemStack stack, String variant, PoseStack pose, Brush buffers, int light, float tailDeg, boolean cull) {
         if (stack.isEmpty()) return;
         Fish fish = variant.isEmpty() ? NONE : lookup(stack, variant);
         if (fish.body == null) fish = lookup(stack);
         if (fish.body == null) {
             pose.pushPose();
-            Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, null, 0);
+            buffers.item(stack, ItemDisplayContext.FIXED, light, pose, null);
             pose.popPose();
             return;
         }
@@ -204,8 +202,8 @@ public final class FishRender {
     }
 
     /** One piece, drawn with its own texture file. */
-    private static void draw(FishMesh mesh, PoseStack pose, MultiBufferSource buffers, int light, boolean cull) {
+    private static void draw(FishMesh mesh, PoseStack pose, Brush buffers, int light, boolean cull) {
         for (FishMesh.Part part : mesh.parts)
-            part.draw(pose.last(), buffers.getBuffer(cull ? RenderType.itemEntityTranslucentCull(part.texture()) : RenderType.entityTranslucent(part.texture())), light);
+            buffers.out().submitCustomGeometry(pose, cull ? RenderType.itemEntityTranslucentCull(part.texture()) : RenderType.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
     }
 }

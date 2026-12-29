@@ -260,10 +260,12 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     // ================================================================== input
 
     @Override
-    public boolean mouseClicked(double mxd, double myd, int button) {
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent click, boolean twice) {
+        double mxd = click.x(), myd = click.y();
+        int button = click.button();
         int mx = (int) mxd, my = (int) myd;
         if (this.edit.isVisible()) {
-            if (this.edit.mouseClicked(mxd, myd, button)) return true;
+            if (this.edit.mouseClicked(click, twice)) return true;
             commitEdit();
         }
         // New command
@@ -305,7 +307,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                 return true;
             }
         }
-        return super.mouseClicked(mxd, myd, button);
+        return super.mouseClicked(click, twice);
     }
 
     @Override
@@ -324,7 +326,8 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     }
 
     @Override
-    public boolean keyPressed(int key, int scan, int mods) {
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent press) {
+        int key = press.key();
         if (this.edit.isVisible() && this.edit.isFocused()) {
             if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
                 commitEdit();
@@ -334,16 +337,16 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                 stopEdit();
                 return true;
             }
-            this.edit.keyPressed(key, scan, mods);
+            this.edit.keyPressed(press);
             return true; // the inventory key etc. type into the box instead of closing the screen
         }
-        return super.keyPressed(key, scan, mods);
+        return super.keyPressed(press);
     }
 
     @Override
-    public boolean charTyped(char c, int mods) {
-        if (this.edit.isVisible() && this.edit.isFocused()) return this.edit.charTyped(c, mods);
-        return super.charTyped(c, mods);
+    public boolean charTyped(net.minecraft.client.input.CharacterEvent typed) {
+        if (this.edit.isVisible() && this.edit.isFocused()) return this.edit.charTyped(typed);
+        return super.charTyped(typed);
     }
 
     @Override

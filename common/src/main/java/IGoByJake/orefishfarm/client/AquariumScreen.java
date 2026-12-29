@@ -333,6 +333,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         var renderer = (net.minecraft.client.renderer.entity.EntityRenderer<T, S>) net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(mob);
         S state = renderer.createRenderState();
         renderer.extractRenderState(mob, state, 1F);
+        FishLook.plain(state, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
         g.submitEntityRenderState(state, scale, new org.joml.Vector3f(0, mob.getBbHeight() / 2, 0), turn, null, x - 20, y - 20, x + 20, y + 20);
     }
 
@@ -398,28 +399,31 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent click, boolean twice) {
+        double mx = click.x(), my = click.y();
+        int button = click.button();
         if (button == 0 && in((int) mx - this.leftPos, (int) my - this.topPos, SX, sy(), 14, sh()) && this.menu.maxRow() > 0) {
             this.dragging = true;
             dragTo(my);
             return true;
         }
-        return super.mouseClicked(mx, my, button);
+        return super.mouseClicked(click, twice);
     }
 
     @Override
-    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+    public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent click, double dx, double dy) {
+        double my = click.y();
         if (this.dragging) {
             dragTo(my);
             return true;
         }
-        return super.mouseDragged(mx, my, button, dx, dy);
+        return super.mouseDragged(click, dx, dy);
     }
 
     @Override
-    public boolean mouseReleased(double mx, double my, int button) {
+    public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent click) {
         this.dragging = false;
-        return super.mouseReleased(mx, my, button);
+        return super.mouseReleased(click);
     }
 
     private void dragTo(double my) {

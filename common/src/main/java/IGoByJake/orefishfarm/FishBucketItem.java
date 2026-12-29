@@ -90,7 +90,7 @@ public class FishBucketItem extends MobBucketItem {
         FishData.Habitat in = FishData.habitat(FishData.bucketHabitat(stack));
         if (!(in.bucket() instanceof net.minecraft.world.item.BucketItem liquid)) {
             // a bucket with no liquid to pour (the Void Bucket): its fish only goes into a Fish Tank
-            if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.orefishfarm.cant_release")
+            if (!level.isClientSide()) player.displayClientMessage(Component.translatable("message.orefishfarm.cant_release")
                     .withStyle(net.minecraft.ChatFormatting.GRAY), true);
             return net.minecraft.world.InteractionResult.FAIL;
         }

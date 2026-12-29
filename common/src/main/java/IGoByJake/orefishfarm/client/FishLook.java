@@ -4,7 +4,6 @@ import IGoByJake.orefishfarm.FishBucketItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -130,7 +129,7 @@ public final class FishLook {
      * Draws the mob centred on the current pose origin, side-on (its length along x), its hitbox's longest side
      * fitted to {@code size} (from {@link #tankSize}).
      */
-    public static void render(Entity e, float size, long age, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+    public static void render(Entity e, float size, long age, float partial, PoseStack pose, Brush buffers, int light) {
         e.tickCount = (int) age;
         EntityRenderDispatcher d = Minecraft.getInstance().getEntityRenderDispatcher();
         float big = Math.max(e.getBbWidth(), e.getBbHeight());
@@ -140,9 +139,18 @@ public final class FishLook {
         pose.translate(0, -e.getBbHeight() / 2, 0);
         // Mobs face +z at yaw 0; turn them side-on.
         pose.mulPose(Axis.YP.rotationDegrees(90));
-        d.setRenderShadow(false);
-        d.render(e, 0, 0, 0, partial, pose, buffers, light);
-        d.setRenderShadow(true);
+        var look = d.extractEntity(e, partial);
+        plain(look, light);
+        d.submit(look, buffers.camera(), 0, 0, 0, pose, buffers.out());
         pose.popPose();
+    }
+
+    /** Just the mob: lit like this, with no shadow, name, outline or hitbox. */
+    static void plain(net.minecraft.client.renderer.entity.state.EntityRenderState look, int light) {
+        look.lightCoords = light;
+        look.outlineColor = 0;
+        look.shadowPieces.clear();
+        look.hitboxesRenderState = null;
+        look.nameTag = null;
     }
 }
