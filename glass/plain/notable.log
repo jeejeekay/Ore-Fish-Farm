@@ -1,0 +1,29 @@
+246:[16:42:20] [main/DEBUG] [mixin/]: Error cleaning class output directory: .mixin.out
+345:java.lang.UnsupportedOperationException: Reflective setAccessible(true) disabled
+366:java.lang.IllegalAccessException: class io.netty.util.internal.PlatformDependent0$7 (in module io.netty.common) cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to module io.netty.common
+367:	at jdk.internal.reflect.Reflection.newIllegalAccessException(Reflection.java:392) ~[?:?] {}
+636:[16:42:26] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+637:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+660:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+663:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftfor
+669:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+696:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+723:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main:/home/runner/.gradle/caches/forge_gradle/mi
+955:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+956:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+957:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+958:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+959:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+960:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+961:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+962:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+963:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+964:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+965:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+966:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+967:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+968:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+969:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+970:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+971:[16:42:33] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+972:java.lang.IllegalStateException: Failed to open OpenAL device
