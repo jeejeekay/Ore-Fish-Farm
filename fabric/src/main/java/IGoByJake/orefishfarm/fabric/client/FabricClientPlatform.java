@@ -8,6 +8,12 @@ import org.jetbrains.annotations.Nullable;
 /** {@link ClientPlatform} on Fabric. */
 public final class FabricClientPlatform implements ClientPlatform {
     @Override
+    public IGoByJake.orefishfarm.client.GlassMode glassMode() {
+        var loader = net.fabricmc.loader.api.FabricLoader.getInstance();
+        return loader.isModLoaded("sodium") || loader.isModLoaded("embeddium") ? IGoByJake.orefishfarm.client.GlassMode.SORTED : IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER;
+    }
+
+    @Override
     public int guiLeft(AbstractContainerScreen<?> screen) {
         return screen.leftPos;
     }

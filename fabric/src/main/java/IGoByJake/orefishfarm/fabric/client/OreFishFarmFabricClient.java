@@ -4,6 +4,7 @@ import IGoByJake.orefishfarm.OreFishFarm;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.TooltipEvents;
 import IGoByJake.orefishfarm.client.ClientSetup;
+import IGoByJake.orefishfarm.client.GlassMode;
 import IGoByJake.orefishfarm.client.PipeClient;
 import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
@@ -66,8 +67,10 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> TooltipEvents.addLines(stack, lines));
 
         // The tank: glass outside on the tripwire layer (drawn after the translucent one), the rest set per quad.
-        BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), RenderType.tripwire());
-        BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), RenderType.tripwire());
+        // Performance mods without that layer get it on the translucent one (GlassMode).
+        RenderType glass = GlassMode.NOW == GlassMode.OWN_LAYER ? RenderType.tripwire() : RenderType.translucent();
+        BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), glass);
+        BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), glass);
         ColorProviderRegistry.BLOCK.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> ClientSetup.waterColor(tint), Registry.PIPE_TANK.get());
 

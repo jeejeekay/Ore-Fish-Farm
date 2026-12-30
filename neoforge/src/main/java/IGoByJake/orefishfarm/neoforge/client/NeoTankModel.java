@@ -81,6 +81,6 @@ public class NeoTankModel extends DelegateBlockStateModel implements DynamicBloc
         List<BakedQuad>[][] baked = TankExtrasModel.quads(state, data.get(EXTRAS));
         TextureAtlasSprite particle = this.delegate.particleIcon(level, pos, state);
         parts.add(new Layer(baked[1], RenderType.translucent(), particle));
-        parts.add(new Layer(baked[0], RenderType.tripwire(), particle));
+        parts.add(new Layer(baked[0], IGoByJake.orefishfarm.client.GlassMode.NOW == IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER ? RenderType.tripwire() : RenderType.translucent(), particle));
     }
 }
