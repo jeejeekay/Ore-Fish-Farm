@@ -1,0 +1,150 @@
+	at TRANSFORMER/minecraft@1.21.4/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[neoforge-21.4.161.jar%23203!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.4/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:126) ~[neoforge-21.4.161.jar%23203!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.4/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[neoforge-21.4.161.jar%23203!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.4/net.minecraft.client.Minecraft.runTick(Minecraft.java:1211) ~[neoforge-21.4.161.jar%23203!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.4/net.minecraft.client.Minecraft.run(Minecraft.java:849) ~[neoforge-21.4.161.jar%23203!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.4/net.minecraft.client.main.Main.main(Main.java:241) ~[neoforge-21.4.161.jar%23203!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@6.0.18/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:128) ~[loader-6.0.18.jar%23161!/:6.0] {}
+	at MC-BOOTSTRAP/fml_loader@6.0.18/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:120) ~[loader-6.0.18.jar%23161!/:6.0] {}
+	at MC-BOOTSTRAP/fml_loader@6.0.18/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:49) ~[loader-6.0.18.jar%23161!/:6.0] {}
+	at MC-BOOTSTRAP/fml_loader@6.0.18/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:114) ~[loader-6.0.18.jar%23161!/:6.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.4.jar%23138!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.4.jar%23138!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.4.jar%23138!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.4.jar%23138!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.4.jar%23138!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.4.jar%23138!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.4/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.4.jar%23138!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[01:14:56] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[01:14:57] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[01:14:57] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 jei:textures/atlas/gui.png-atlas
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:raw/calorcanth' from 'orefishfarm:recipe/raw/calorcanth.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:raw/desh_snapper' from 'orefishfarm:recipe/raw/desh_snapper.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:raw/oarstrum' from 'orefishfarm:recipe/raw/oarstrum.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:raw/sturganium' from 'orefishfarm:recipe/raw/sturganium.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:raw/sturgzinc' from 'orefishfarm:recipe/raw/sturgzinc.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:smelting/calorcanth' from 'orefishfarm:recipe/smelting/calorcanth.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:smelting/desh_snapper' from 'orefishfarm:recipe/smelting/desh_snapper.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:smelting/oarstrum' from 'orefishfarm:recipe/smelting/oarstrum.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:smelting/sea_brass' from 'orefishfarm:recipe/smelting/sea_brass.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:smelting/sturganium' from 'orefishfarm:recipe/smelting/sturganium.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:57] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'orefishfarm:smelting/sturgzinc' from 'orefishfarm:recipe/smelting/sturgzinc.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[01:14:58] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 1414 recipes
+[01:14:58] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 1481 advancements
+[01:14:58] [Render thread/INFO] [IG.or.da.FishData/]: Ore Fish Farm: 16 fish
+[01:14:58] [Render thread/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[01:14:58] [Render thread/INFO] [IG.or.da.FishData/]: Ore Fish Farm: 2 breeding recipes
+[01:14:58] [Render thread/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[01:14:58] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver received class net.neoforged.neoforge.event.TagsUpdatedEvent too early, ignoring
+[01:14:58] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.21.4
+[01:14:58] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[01:14:58] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[01:14:59] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[01:14:59] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 4, from 10
+[01:14:59] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[01:14:59] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:14:59] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 3 ms
+[01:14:59] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[01:14:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[01:14:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[01:14:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[01:15:00] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver received class net.neoforged.neoforge.event.TagsUpdatedEvent
+[01:15:00] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:6ff82fba] logged in with entity id 2 at (-4.5, -60.0, 7.5)
+[01:15:00] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[01:15:00] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver received class net.neoforged.neoforge.client.event.RecipesReceivedEvent
+[01:15:00] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver transitioning state from LISTENING to JEI_STARTED
+[01:15:00] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+[01:15:00] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering item subtypes...
+[01:15:00] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering item subtypes took 8.294 ms
+[01:15:00] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering fluid subtypes...
+[01:15:00] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering fluid subtypes took 1.707 ms
+[01:15:00] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering ingredients...
+[01:15:00] [Render thread/WARN] [me.je.li.pl.va.in.ItemStackListFactory/]: Item Group has no display items and no search tab display items. Items from this group will be missing from the JEI ingredient list. Operator Utilities
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 131.4 milliseconds
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering ingredients took 132.6 ms
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering extra ingredients...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering extra ingredients took 3.602 ms
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering search ingredient aliases...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering search ingredient aliases took 512.6 μs
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Mod Info...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Mod Info took 351.7 μs
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering categories...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft took 15.72 milliseconds
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering categories took 31.58 ms
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering vanilla category extensions...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering vanilla category extensions took 4.194 ms
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipe catalysts...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipe catalysts took 984.2 μs
+[01:15:01] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building recipe registry...
+[01:15:01] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building recipe registry took 9.542 ms
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced plugins...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced plugins took 206.5 μs
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 263.8 milliseconds
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:internal took 36.21 milliseconds
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes took 312.9 ms
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers took 2.209 ms
+[01:15:01] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers...
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers took 5.379 ms
+[01:15:01] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime...
+[01:15:01] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+[01:15:01] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list...
+[01:15:01] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list took 36.51 ms
+[01:15:01] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter...
+[01:15:01] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Adding 1809 ingredients
+[01:15:01] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Added 1809 ingredients
+[01:15:01] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter took 465.3 ms
+[01:15:02] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 560.8 milliseconds
+[01:15:02] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime took 563.0 ms
+[01:15:02] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime took 578.7 ms
+[01:15:02] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime...
+[01:15:02] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime took 367.7 μs
+[01:15:02] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 1.161 s
+[01:15:02] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[01:15:04] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 3 advancements
+[01:15:42] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[01:15:42] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver received class net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[01:15:42] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver transitioning state from JEI_STARTED to LISTENING
+[01:15:42] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+[01:15:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime Unavailable...
+[01:15:42] [Render thread/INFO] [me.je.ne.pl.ne.NeoForgeGuiPlugin/]: Stopping JEI GUI
+[01:15:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime Unavailable took 2.390 ms
+[01:15:42] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[01:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[01:15:42] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[01:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[01:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[01:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[01:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (demo): All chunks are saved
+[01:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798593277002.json
+
+BUILD SUCCESSFUL in 1m 10s
+9 actionable tasks: 3 executed, 6 up-to-date

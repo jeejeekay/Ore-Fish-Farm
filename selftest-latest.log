@@ -1,0 +1,72 @@
+[30Dec2026 01:14:10.463] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, neoforgeserverdev, --gameDir, ., --fml.fmlVersion, 6.0.18, --fml.mcVersion, 1.21.4, --fml.neoForgeVersion, 21.4.161, --fml.neoFormVersion, 20241203.161809, --nogui]
+[30Dec2026 01:14:10.465] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[30Dec2026 01:14:10.466] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[30Dec2026 01:14:10.556] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is neoforgeserverdev
+[30Dec2026 01:14:10.590] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23116!/ Service=ModLauncher Env=SERVER
+[30Dec2026 01:14:10.824] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[30Dec2026 01:14:10.826] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Minecraft 1.21.4 (minecraft)
+		NeoForge 21.4.161 (neoforge)
+		Ore Fish Farming and Pipes 1.10.2 (orefishfarm)
+[30Dec2026 01:14:11.301] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'neoforgeserverdev' with arguments [--gameDir, ., --nogui]
+[30Dec2026 01:14:12.597] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[30Dec2026 01:14:17.088] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[30Dec2026 01:14:17.089] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[30Dec2026 01:14:17.091] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[30Dec2026 01:14:17.092] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[30Dec2026 01:14:17.093] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[30Dec2026 01:14:17.144] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.4.161, for MC 1.21.4
+[30Dec2026 01:14:17.158] [modloading-worker-0/INFO] [IGoByJake.orefishfarm.Metals/]: Ore Fish Farm: no mod adds a zinc ingot, so its fish are left out
+[30Dec2026 01:14:17.158] [modloading-worker-0/INFO] [IGoByJake.orefishfarm.Metals/]: Ore Fish Farm: no mod adds a brass ingot, so its fish are left out
+[30Dec2026 01:14:18.800] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[30Dec2026 01:14:18.834] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.4.161.jar%23149!/assets/.mcassetsroot' uses unexpected schema
+[30Dec2026 01:14:18.834] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.4.161.jar%23149!/data/.mcassetsroot' uses unexpected schema
+[30Dec2026 01:14:19.447] [main/INFO] [net.minecraft.server.Main/]: No existing world data, creating new world
+[30Dec2026 01:14:19.451] [main/ERROR] [net.minecraft.server.dedicated.DedicatedServerProperties/]: No key layers in MapLike[{}]
+[30Dec2026 01:14:19.855] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:raw/calorcanth' from 'orefishfarm:recipe/raw/calorcanth.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.856] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:raw/desh_snapper' from 'orefishfarm:recipe/raw/desh_snapper.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.856] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:raw/oarstrum' from 'orefishfarm:recipe/raw/oarstrum.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.857] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:raw/sturganium' from 'orefishfarm:recipe/raw/sturganium.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.857] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:raw/sturgzinc' from 'orefishfarm:recipe/raw/sturgzinc.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.865] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:smelting/calorcanth' from 'orefishfarm:recipe/smelting/calorcanth.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.866] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:smelting/desh_snapper' from 'orefishfarm:recipe/smelting/desh_snapper.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.867] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:smelting/oarstrum' from 'orefishfarm:recipe/smelting/oarstrum.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.868] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:smelting/sea_brass' from 'orefishfarm:recipe/smelting/sea_brass.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.868] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:smelting/sturganium' from 'orefishfarm:recipe/smelting/sturganium.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.869] [Worker-Main-3/ERROR] [net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener/]: Couldn't parse data file 'orefishfarm:smelting/sturgzinc' from 'orefishfarm:recipe/smelting/sturgzinc.json': DataResult.Error['Unknown registry key in ResourceKey[minecraft:root / neoforge:condition_codecs]: neoforge:item_exists': Optional.empty]
+[30Dec2026 01:14:19.977] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1414 recipes
+[30Dec2026 01:14:19.991] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1481 advancements
+[30Dec2026 01:14:19.995] [main/INFO] [IGoByJake.orefishfarm.data.FishData/]: Ore Fish Farm: 16 fish
+[30Dec2026 01:14:19.996] [main/WARN] [IGoByJake.orefishfarm.data.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[30Dec2026 01:14:19.997] [main/INFO] [IGoByJake.orefishfarm.data.FishData/]: Ore Fish Farm: 2 breeding recipes
+[30Dec2026 01:14:19.999] [main/INFO] [net.neoforged.neoforge.common.crafting.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[30Dec2026 01:14:20.111] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.4
+[30Dec2026 01:14:20.112] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[30Dec2026 01:14:20.113] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[30Dec2026 01:14:20.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[30Dec2026 01:14:20.200] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on *:25565
+[30Dec2026 01:14:20.231] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using epoll channel type
+[30Dec2026 01:14:20.256] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[30Dec2026 01:14:20.256] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[30Dec2026 01:14:20.256] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[30Dec2026 01:14:20.257] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[30Dec2026 01:14:20.294] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[30Dec2026 01:14:20.722] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[30Dec2026 01:14:20.753] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[30Dec2026 01:14:20.944] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 221 ms
+[30Dec2026 01:14:20.946] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (0.678s)! For help, type "help"
+[30Dec2026 01:14:20.976] [Server thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: []
+[30Dec2026 01:14:20.980] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[30Dec2026 01:14:21.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[30Dec2026 01:14:21.600] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[30Dec2026 01:14:21.600] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[30Dec2026 01:14:23.003] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Dec2026 01:14:23.081] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Dec2026 01:14:23.330] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Dec2026 01:14:23.335] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[30Dec2026 01:14:23.335] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[30Dec2026 01:14:23.335] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[30Dec2026 01:14:23.335] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
