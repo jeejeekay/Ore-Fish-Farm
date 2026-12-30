@@ -198,13 +198,11 @@ public final class Demo {
             case 811 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 6.5, java.util.Set.of(), 0F, 10F, true));
             case 813 -> run.accept((l, p) -> {
                 TankBlockEntity c = tank(l, TANK);
-                ItemStack lost = bucket(l, Registry.OBSIDMARLIN.get());
-                FishBucketItem.setHabitat(lost, OreFishFarm.id("heated"));
-                LINES.add((c.insertFishAnywhere(lost) ? "PASS" : "FAIL") + " a lava fish in the water tank");
+                LINES.add((c.insertFishAnywhere(bucket(l, Registry.PEARL_EYE.get())) ? "PASS" : "FAIL") + " a void fish in the water tank");
                 Platform.get().openMenu(p, c, c::writeMenu);
             });
             case 835 -> {
-                if (mc.player.containerMenu instanceof IGoByJake.orefishfarm.menu.AquariumMenu m) for (var x : m.slots) if (x.getItem().is(Registry.OBSIDMARLIN.get()) || m.controller.isForeign(x.getItem()) && x instanceof IGoByJake.orefishfarm.menu.AquariumMenu.FishSlot) mouseOn(mc, x);
+                if (mc.player.containerMenu instanceof IGoByJake.orefishfarm.menu.AquariumMenu m) for (var x : m.slots) if (x instanceof IGoByJake.orefishfarm.menu.AquariumMenu.FishSlot && x.hasItem() && m.controller.isForeign(x.getItem())) mouseOn(mc, x);
             }
             case 845 -> shot(mc, "21_wrong_tank_tooltip_screen");
             case 846 -> run.accept((l, p) -> {

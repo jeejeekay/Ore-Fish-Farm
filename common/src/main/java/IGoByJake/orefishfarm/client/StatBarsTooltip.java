@@ -4,6 +4,7 @@ import IGoByJake.orefishfarm.data.FishGenes;
 import IGoByJake.orefishfarm.data.StatBars;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 
@@ -15,6 +16,18 @@ public class StatBarsTooltip implements ClientTooltipComponent {
 
     public StatBarsTooltip(StatBars bars) {
         this.bars = bars;
+    }
+
+    /** A tooltip about to be drawn, with the stat line swapped for the bars. text: the words of one of vanilla's plain lines. */
+    public static java.util.List<ClientTooltipComponent> swap(java.util.List<ClientTooltipComponent> lines, java.util.function.Function<ClientTextTooltip, net.minecraft.util.FormattedCharSequence> text) {
+        for (int i = 0; i < lines.size(); i++) {
+            StatBars bars = lines.get(i) instanceof ClientTextTooltip t ? StatBars.fromMarker(text.apply(t)) : null;
+            if (bars == null) continue;
+            java.util.List<ClientTooltipComponent> out = new java.util.ArrayList<>(lines);
+            out.set(i, new StatBarsTooltip(bars));
+            return out;
+        }
+        return lines;
     }
 
     private static Component label(String stat) {

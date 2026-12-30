@@ -4,7 +4,9 @@
   "package": "IGoByJake.orefishfarm.neoforge.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "EntityRenderersMixin"
+    "ClientTextTooltipAccessor",
+    "EntityRenderersMixin",
+    "GuiGraphicsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

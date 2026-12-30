@@ -44,7 +44,22 @@ public record StatBars(List<Row> rows) implements TooltipComponent {
     /** The bars a {@link #marker} line stands for, or null for any other line. */
     @org.jetbrains.annotations.Nullable
     public static StatBars fromMarker(Component line) {
-        String code = line.getStyle().getInsertion();
+        return fromCode(line.getStyle().getInsertion());
+    }
+
+    /** The same for a line that was already laid out for drawing (what Minecraft makes of an item's tooltip since 26.4). */
+    @org.jetbrains.annotations.Nullable
+    public static StatBars fromMarker(net.minecraft.util.FormattedCharSequence line) {
+        String[] code = {null};
+        line.accept((i, style, c) -> {
+            code[0] = style.getInsertion();
+            return false; // the first letter is enough
+        });
+        return fromCode(code[0]);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static StatBars fromCode(@org.jetbrains.annotations.Nullable String code) {
         if (code == null || !code.startsWith(MARK)) return null;
         List<Row> rows = new ArrayList<>();
         for (String part : code.substring(MARK.length()).split(";")) {
