@@ -210,7 +210,7 @@ public final class Demo {
                 if (n != null) PipeMenu.open(p, n, new BlockPos(3, Y, 5));
             });
             case 899 -> mouseOn(mc, mc.player.containerMenu.slots.get(0));
-            case 851, 855, 859, 863, 867, 871, 875, 879, 883, 887, 891, 895, 903, 907, 911, 915, 919, 923, 927, 931, 935 -> LINES.add("time " + t + " " + System.currentTimeMillis() % 1000000 + " server tick " + server.getTickCount() + " mspt " + server.getCurrentSmoothedTickTime() + (mc.player.containerMenu instanceof PipeMenu m ? " endpoints " + m.endpoints.size() + " id " + m.containerId : " no pipe menu"));
+            case 870 -> LINES.add((mc.player.containerMenu instanceof PipeMenu m && m.endpoints.size() == 2 && m.commands.size() == 1 ? "PASS" : "FAIL") + " the pipe screen's lists are there soon after it opens");
             case 909 -> shot(mc, "22_pipe_fish_tooltip_screen");
             case 949 -> finish(mc);
             default -> {}
