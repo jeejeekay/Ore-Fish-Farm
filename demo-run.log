@@ -1,0 +1,150 @@
+		at net.minecraft.client.Minecraft.<init>(Minecraft.java:684) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+		at net.minecraft.client.main.Main.main(Main.java:223) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) ~[fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) ~[fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) ~[fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) ~[dev-launch-injector-0.2.1+build.8.jar:?]
+[16:28:48] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-containers-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-events-lifecycle-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-message-api-v1, fabric-mining-level-api-v1, fabric-model-loading-api-v1, fabric-models-v0, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, jei, orefishfarm
+[16:28:48] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-15.1.04.hex, loading
+[16:28:51] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:item.goat_horn.play
+[16:28:51] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[16:28:51] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:entity.generic.wind_burst
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[16:28:52] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:116) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:106) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:126) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.method_18790(SimplePreparableReloadListener.java:13) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.method_18365(SimpleReloadInstance.java:69) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1283) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.client.Minecraft.run(Minecraft.java:888) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:265) ~[minecraft-merged-8d953f6cfa-1.20.4-loom.mappings.1_20_4.layered+hash.2198-v2.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) ~[fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) ~[fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) ~[fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) ~[dev-launch-injector-0.2.1+build.8.jar:?]
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[16:28:52] [Render thread/WARN] (Minecraft) Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[16:28:52] [Render thread/INFO] (Minecraft) Created: 256x128x0 jei:textures/atlas/gui.png-atlas
+[16:28:52] [Render thread/INFO] (orefishfarm) Ore Fish Farming and Pipes: 372 block model parts on their own layers, renderer net.fabricmc.fabric.impl.client.indigo.renderer.IndigoRenderer
+[16:28:53] [Render thread/INFO] (Minecraft) Loaded 7 recipes
+[16:28:53] [Render thread/INFO] (Minecraft) Loaded 1271 advancements
+[16:28:53] [Render thread/INFO] (FishData) Ore Fish Farm: 16 fish
+[16:28:53] [Render thread/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[16:28:53] [Render thread/INFO] (FishData) Ore Fish Farm: 2 breeding recipes
+[16:28:55] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 911.0 μs
+[16:28:55] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 1.20.4
+[16:28:55] [Server thread/INFO] (Minecraft) Generating keypair
+[16:28:55] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[16:28:57] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[16:28:57] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[16:28:57] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[16:28:57] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[16:28:57] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[16:28:57] [Render thread/INFO] (Minecraft) Preparing spawn area: 21%
+[16:28:58] [Render thread/INFO] (Minecraft) Time elapsed: 2941 ms
+[16:28:58] [Server thread/INFO] (Minecraft) Changing view distance to 4, from 10
+[16:28:58] [Server thread/INFO] (Minecraft) Changing simulation distance to 5, from 0
+[16:28:58] [Server thread/ERROR] (Minecraft) Not a string
+[16:28:58] [Server thread/INFO] (Minecraft) Player54[local:E:b2668f22] logged in with entity id 1 at (0.0, 0.0, 0.0)
+[16:28:59] [Server thread/INFO] (Minecraft) Player54 joined the game
+[16:28:59] [Render thread/INFO] (LoggedTimer) Starting JEI...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering item subtypes...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering item subtypes took 1.723 ms
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering fluid subtypes...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering fluid subtypes took 1.047 ms
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering ingredients...
+[16:28:59] [Render thread/INFO] (PluginCallerTimerRunnable) Registering ingredients: jei:minecraft took 34.64 milliseconds
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering ingredients took 35.18 ms
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering Mod Info...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering Mod Info took 448.3 μs
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering categories...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering categories took 9.691 ms
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering vanilla category extensions...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering vanilla category extensions took 824.7 μs
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering recipe catalysts...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering recipe catalysts took 537.8 μs
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering advanced plugins...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering advanced plugins took 1.088 ms
+[16:28:59] [Render thread/INFO] (LoggedTimer) Building recipe registry...
+[16:28:59] [Render thread/INFO] (LoggedTimer) Building recipe registry took 4.643 ms
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering recipes...
+[16:28:59] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:minecraft took 133.6 milliseconds
+[16:28:59] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: orefishfarm:tanks took 13.86 milliseconds
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering recipes took 148.2 ms
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering recipes transfer handlers...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering recipes transfer handlers took 1.485 ms
+[16:28:59] [Render thread/INFO] (LoggedTimer) Building runtime...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering gui handlers...
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering gui handlers took 5.386 ms
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering Runtime...
+[16:28:59] [Render thread/INFO] (JeiGuiStarter) Starting JEI GUI
+[16:28:59] [Render thread/INFO] (LoggedTimer) Building ingredient list...
+[16:28:59] [Render thread/INFO] (LoggedTimer) Building ingredient list took 2.409 ms
+[16:28:59] [Render thread/INFO] (LoggedTimer) Building ingredient filter...
+[16:28:59] [Render thread/INFO] (IngredientFilter) Adding 1582 ingredients
+[16:28:59] [Render thread/INFO] (IngredientFilter) Added 1582 ingredients
+[16:28:59] [Render thread/INFO] (LoggedTimer) Building ingredient filter took 181.0 ms
+[16:28:59] [Render thread/INFO] (PluginCallerTimerRunnable) Registering Runtime: jei:fabric_gui took 236.4 milliseconds
+[16:28:59] [Render thread/INFO] (PluginCaller) Registering Runtime took 239.0 ms
+[16:28:59] [Render thread/INFO] (LoggedTimer) Building runtime took 261.6 ms
+[16:28:59] [Render thread/INFO] (PluginCaller) Sending Runtime...
+[16:28:59] [Render thread/INFO] (PluginCaller) Sending Runtime took 463.1 μs
+[16:28:59] [Render thread/INFO] (LoggedTimer) Starting JEI took 496.5 ms
+[16:28:59] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[16:29:02] [Render thread/INFO] (Minecraft) Loaded 3 advancements
+[16:29:40] [Render thread/INFO] (Minecraft) Stopping!
+[16:29:40] [Server thread/INFO] (Minecraft) Player54 lost connection: Disconnected
+[16:29:40] [Server thread/INFO] (Minecraft) Player54 left the game
+[16:29:40] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[16:29:40] [Server thread/INFO] (Minecraft) Stopping server
+[16:29:40] [Server thread/INFO] (Minecraft) Saving players
+[16:29:40] [Server thread/INFO] (Minecraft) Saving worlds
+[16:29:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:29:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:29:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:29:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (demo): All chunks are saved
+[16:29:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:29:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:29:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798648101691.json
+
+BUILD SUCCESSFUL in 1m 20s
+10 actionable tasks: 4 executed, 6 up-to-date
