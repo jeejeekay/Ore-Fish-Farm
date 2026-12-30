@@ -10,18 +10,12 @@ public final class TooltipEvents {
 
     /** Swaps a fish's plain stat line (FishGenes.tooltip) for the drawn stat bars. */
     /** Called with a tooltip's lines and pictures (Forge/NeoForge: when they are gathered for drawing). */
-    public static void swapStatBars(net.minecraft.world.item.ItemStack stack,
-                                    java.util.List<com.mojang.datafixers.util.Either<net.minecraft.network.chat.FormattedText, net.minecraft.world.inventory.tooltip.TooltipComponent>> list) {
-        if (!FishData.loaded() || !IGoByJake.orefishfarm.data.FishGenes.has(stack)) return;
-        FishData.Fish fish = FishData.fish(stack);
-        if (fish == null) return;
-        var stats = IGoByJake.orefishfarm.data.FishGenes.shownStats(fish);
-        Component marker = IGoByJake.orefishfarm.data.StatBars.marker(stack, stats);
+    public static void swapStatBars(java.util.List<com.mojang.datafixers.util.Either<net.minecraft.network.chat.FormattedText, net.minecraft.world.inventory.tooltip.TooltipComponent>> list) {
         for (int i = 0; i < list.size(); i++) {
-            if (list.get(i).left().map(marker::equals).orElse(false)) {
-                list.set(i, com.mojang.datafixers.util.Either.right(IGoByJake.orefishfarm.data.StatBars.of(stack, stats)));
-                return;
-            }
+            IGoByJake.orefishfarm.data.StatBars bars = list.get(i).left().orElse(null) instanceof Component line ? IGoByJake.orefishfarm.data.StatBars.fromMarker(line) : null;
+            if (bars == null) continue;
+            list.set(i, com.mojang.datafixers.util.Either.right(bars));
+            return;
         }
     }
 
