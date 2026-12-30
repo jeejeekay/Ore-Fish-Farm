@@ -1,0 +1,44 @@
+33:[16:34:41] [main/INFO] [Embeddium/]: Loaded configuration file for Embeddium: 49 options available, 0 override(s) found
+34:[16:34:41] [main/INFO] [Embeddium-GraphicsAdapterProbe/]: Searching for graphics cards...
+35:[16:34:41] [main/WARN] [Embeddium-GraphicsAdapterProbe/]: No graphics cards were found. Either you have no hardware devices supporting 3D acceleration, or something has gone terribly wrong!
+36:[16:34:41] [main/WARN] [Embeddium-Workarounds/]: Unable to determine desktop session type because the environment variable XDG_SESSION_TYPE is not set! Your user session may not be configured correctly.
+37:[16:34:41] [main/WARN] [mixin/]: Reference map 'embeddium-refmap.json' for embeddium.mixins.json could not be read. If this is a development environment you can ignore this message
+50:[16:34:50] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Vendor: Mesa
+51:[16:34:50] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+52:[16:34:50] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Version: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+63:[16:34:54] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+64:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+69:	at TRANSFORMER/minecraft@1.20.6/net.minecraft.client.Minecraft.<init>(Minecraft.java:614) ~[neoforge-20.6.144.jar%23175!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.MinecraftClientMixin from mod embed
+89:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+92:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/arti
+98:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+107:		at TRANSFORMER/minecraft@1.20.6/net.minecraft.client.Minecraft.<init>(Minecraft.java:614) ~[neoforge-20.6.144.jar%23175!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.MinecraftClientMixin from mod emb
+127:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+136:		at TRANSFORMER/minecraft@1.20.6/net.minecraft.client.Minecraft.<init>(Minecraft.java:614) ~[neoforge-20.6.144.jar%23175!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.MinecraftClientMixin from mod emb
+156:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-F
+165:		at TRANSFORMER/minecraft@1.20.6/net.minecraft.client.Minecraft.<init>(Minecraft.java:614) ~[neoforge-20.6.144.jar%23175!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.MinecraftClientMixin from mod emb
+185:[16:34:54] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/orefishfarm, mod/embeddium, mod/neoforge, mod/jei
+202:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+203:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+204:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+205:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+206:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+207:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+208:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+209:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+210:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+211:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+212:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+213:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+214:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+215:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+216:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+217:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+218:[16:35:01] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+219:java.lang.IllegalStateException: Failed to open OpenAL device
+234:	at TRANSFORMER/minecraft@1.20.6/net.minecraft.client.Minecraft.runTick(Minecraft.java:1216) ~[neoforge-20.6.144.jar%23175!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.MinecraftClientMixin from mod em
+235:	at TRANSFORMER/minecraft@1.20.6/net.minecraft.client.Minecraft.run(Minecraft.java:815) ~[neoforge-20.6.144.jar%23175!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.MinecraftClientMixin from mod embeddi
+286:[16:35:05] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+287:[16:35:05] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+303:[16:35:09] [Render thread/WARN] [mixin/]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+304:[16:35:09] [Render thread/WARN] [mixin/]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)

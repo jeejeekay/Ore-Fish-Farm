@@ -1,0 +1,27 @@
+53:[16:33:10] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+54:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+79:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+82:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/arti
+88:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+117:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+146:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-F
+192:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+193:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+194:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+195:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+196:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+197:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+198:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+199:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+200:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+201:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+202:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+203:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+204:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+205:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+206:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+207:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+208:[16:33:17] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+209:java.lang.IllegalStateException: Failed to open OpenAL device
+276:[16:33:20] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+277:[16:33:20] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
