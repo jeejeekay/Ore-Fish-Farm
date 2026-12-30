@@ -67,6 +67,10 @@ jobs:
       - name: Self-test on a dedicated server
         run: bash ../.github/scripts/selftest.sh
 
+      - name: Glass from every side, with and without performance mods
+        if: contains(github.event.head_commit.message, '[glass]')   # slow: only when tanks' or pipes' looks changed
+        run: bash ../.github/scripts/glass.sh
+
       - name: Keep the jar
         if: always()
         run: |

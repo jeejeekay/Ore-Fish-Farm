@@ -94,6 +94,19 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+            // The build's look at the glass (gradlew runDemoClient -Pdemo=glass, see .github/scripts/glass.sh).
+            if (project.hasProperty('demo')) {
+                workingDirectory project.file('run/demo')
+                property 'orefishfarm.demo', project.findProperty('demo') ?: 'true'
+                property 'mixin.env.remapRefMap', 'true'
+                property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+                args '--quickPlaySingleplayer', 'demo', '--width', '854', '--height', '480'
+                mods {
+                    "${mod_id}" {
+                        source sourceSets.selftest
+                    }
+                }
+            }
         }
 
         server {
@@ -135,12 +148,15 @@ repositories {
     // JEI (optional: the tank pages only load when JEI is installed)
     maven { url = "https://maven.blamejared.com/" }
     maven { url = "https://modmaven.dev" }
+    maven { url = "https://api.modrinth.com/maven" }   // performance mods for the build's glass check
     maven { url = "https://maven.shedaniel.me/" }      // REI (optional compat, compile only)
     maven { url = "https://maven.architectury.dev/" }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    if (project.hasProperty('perf')) project.property('perf').split(',').each { runtimeOnly fg.deobf("maven.modrinth:$it") }
 
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.20.0.130")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.20.0.130")
@@ -217,4 +233,7 @@ tasks.withType(JavaCompile).configureEach {
 // The self-test's task name, the same as the Fabric project's (see the server run above).
 tasks.register('runSelftestServer') {
     dependsOn 'runServer'
+}
+tasks.register('runDemoClient') {
+    dependsOn 'runClient'
 }

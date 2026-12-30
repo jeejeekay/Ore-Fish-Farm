@@ -43,10 +43,19 @@ loom {
             property 'orefishfarm.selftest', 'true'
             ideConfigGenerated false
         }
+        demoClient {
+            client()
+            source sourceSets.selftest
+            runDir 'run/demo'
+            property 'orefishfarm.demo', project.findProperty('demo') ?: 'true'
+            programArgs '--quickPlaySingleplayer', 'demo', '--width', '854', '--height', '480'
+            ideConfigGenerated false
+        }
     }
 }
 
 repositories {
+    maven { url = 'https://api.modrinth.com/maven' }     // performance mods for the build's glass check
     maven { url = 'https://maven.blamejared.com/' }      // JEI
     maven { url = 'https://maven.shedaniel.me/' }        // REI, cloth
     maven { url = 'https://maven.architectury.dev/' }    // architectury (REI's)
@@ -54,6 +63,7 @@ repositories {
 }
 
 dependencies {
+    if (project.hasProperty('perf')) project.property('perf').split(',').each { modLocalRuntime("maven.modrinth:$it") { transitive = false } }
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"

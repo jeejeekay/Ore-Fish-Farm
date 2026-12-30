@@ -6,7 +6,8 @@
   "description": "Build-only: runs Ore Fish Farm's checks on a real server. Never released.",
   "environment": "*",
   "entrypoints": {
-    "main": ["IGoByJake.orefishfarm.selftest.FabricSelfTest"]
+    "main": ["IGoByJake.orefishfarm.selftest.FabricSelfTest"],
+    "client": ["IGoByJake.orefishfarm.selftest.FabricDemo"]
   },
   "depends": {
     "orefishfarm": "*"

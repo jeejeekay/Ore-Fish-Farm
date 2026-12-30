@@ -1,0 +1,3 @@
+forge embeddium embeddium:0.3.31+mc1.20.1
+fabric sodium sodium:mc1.20.1-0.5.13-fabric,indium:1.0.36+mc1.20.1
+fabric sodium_alone sodium:mc1.20.1-0.5.13-fabric
