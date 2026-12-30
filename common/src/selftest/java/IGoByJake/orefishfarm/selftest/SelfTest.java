@@ -115,7 +115,7 @@ public final class SelfTest {
 
         // drop tables (their format changed in 26.3)
         for (var b : List.of(Registry.FISH_TANK.get(), Registry.PIPE_TANK.get())) {
-            var drops = net.minecraft.world.level.block.Block.getDrops(b.defaultBlockState(), level, net.minecraft.core.BlockPos.ZERO, null);
+            var drops = net.minecraft.world.level.block.Block.getDrops(b.defaultBlockState(), level, net.minecraft.core.BlockPos.ZERO, null, null, net.minecraft.world.item.ItemStack.EMPTY);
             check("breaking " + BuiltInRegistries.BLOCK.getKey(b).getPath() + " drops it", drops.size() == 1 && drops.get(0).is(b.asItem()), drops.toString());
         }
         var voids = server.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, OreFishFarm.id("gameplay/void_fishing/minecraft/the_end")));

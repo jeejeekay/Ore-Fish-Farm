@@ -307,7 +307,7 @@ public final class NeoPlatform implements Platform {
             }
             waterHeight.setDouble(waterTracker.invoke(fluids, net.minecraft.world.level.material.Fluids.WATER.builtInRegistryHolder()), value ? 1 : 0);
         } catch (ReflectiveOperationException e) {
-            OreFishFarm.LOG.warn("Couldn't put a shown fish in water", e);
+            org.slf4j.LoggerFactory.getLogger("orefishfarm").warn("Couldn't put a shown fish in water", e);
         }
     }
 
