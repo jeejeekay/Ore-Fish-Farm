@@ -139,6 +139,7 @@ public final class TankExtrasModel {
             }
             BakedQuad q = quad(f.from, f.to, uv, sp, dir, cull, tint, shade);
             if (f.glass && (f.cull || dir == Direction.UP)) q = GlassMode.glass(q); // the walls' outside and the outline on top
+            if (f.glass && !f.cull && dir == Direction.UP && GlassMode.NOW == GlassMode.ON_WATER) q = GlassMode.lean(q);
             if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
             if (!f.glass) liquids.add(q);
