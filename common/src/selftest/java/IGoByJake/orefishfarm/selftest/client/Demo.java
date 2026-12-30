@@ -194,8 +194,43 @@ public final class Demo {
             case 790 -> shot(mc, "19_pipe_from_below");
             case 791 -> run.accept((l, p) -> p.teleportTo(l, 5.0, HIGH + 5.6, 8.8, java.util.Set.of(), 0F, 60F, true));
             case 810 -> shot(mc, "20_tank_from_above");
-            case 815 -> finish(mc);
+            // the real mouse on a fish slot: the lines the tank's and the pipes' screens add to a fish's tooltip
+            case 815 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 6.5, java.util.Set.of(), 0F, 10F, true));
+            case 817 -> run.accept((l, p) -> {
+                TankBlockEntity c = tank(l, TANK);
+                LINES.add((c.insertFishAnywhere(bucket(l, Registry.PEARL_EYE.get())) ? "PASS" : "FAIL") + " a void fish in the water tank");
+                Platform.get().openMenu(p, c, c::writeMenu);
+            });
+            case 839 -> {
+                if (mc.player.containerMenu instanceof IGoByJake.orefishfarm.menu.AquariumMenu m) for (var x : m.slots) if (x instanceof IGoByJake.orefishfarm.menu.AquariumMenu.FishSlot && x.hasItem() && m.controller.isForeign(x.getItem())) mouseOn(mc, x);
+            }
+            case 849 -> shot(mc, "21_wrong_tank_tooltip_screen");
+            case 850 -> run.accept((l, p) -> {
+                PipeNet n = PipeNetworks.get(l).netAt(new BlockPos(3, Y, 5));
+                if (n != null) PipeMenu.open(p, n, new BlockPos(3, Y, 5));
+            });
+            case 899 -> mouseOn(mc, mc.player.containerMenu.slots.get(0));
+            case 909 -> shot(mc, "22_pipe_fish_tooltip_screen");
+            case 914 -> finish(mc);
             default -> {}
+        }
+    }
+
+    private static void mouseOn(Minecraft mc, net.minecraft.world.inventory.Slot slot) {
+        var cp = IGoByJake.orefishfarm.platform.ClientPlatform.get();
+        if (!(mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s)) {
+            LINES.add("FAIL no screen for the mouse");
+            return;
+        }
+        double k = mc.getWindow().getScreenWidth() / (double) mc.getWindow().getGuiScaledWidth();
+        try {
+            for (String n : new String[]{"xpos", "ypos"}) {
+                var f = net.minecraft.client.MouseHandler.class.getDeclaredField(n);
+                f.setAccessible(true);
+                f.setDouble(mc.mouseHandler, (n.equals("xpos") ? cp.guiLeft(s) + slot.x + 8 : cp.guiTop(s) + slot.y + 8) * k);
+            }
+        } catch (ReflectiveOperationException e) {
+            LINES.add("FAIL " + e);
         }
     }
 
