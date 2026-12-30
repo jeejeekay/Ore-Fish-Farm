@@ -20,7 +20,7 @@ P
 cp -r run/selftest/world run/demo/saves/demo
 rm -f run/demo/saves/demo/session.lock
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=4.5 MESA_GLSL_VERSION_OVERRIDE=450
-timeout 600 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render" ./gradlew runDemoClient -Pdemo --console=plain > "$RUNNER_TEMP/demo-run.log" 2>&1
+timeout 600 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render" ./gradlew runDemoClient -Pdemo=true --console=plain > "$RUNNER_TEMP/demo-run.log" 2>&1
 echo "client exit code $?"
 tail -150 "$RUNNER_TEMP/demo-run.log" > "$OUT/demo-run.log"
 grep -nE "orefishfarm|Exception|ERROR|FATAL|Caused by|Missing|Unable|JEI|jei" "$RUNNER_TEMP/demo-run.log" | cut -c1-400 | head -300 > "$OUT/demo-notable.log"

@@ -15,7 +15,10 @@ public final class NeoDemo {
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) Demo.tick();
+        if (event.phase == TickEvent.Phase.END) {
+            Demo.tick();
+            IGoByJake.orefishfarm.selftest.client.GlassDemo.tick();
+        }
     }
 
     @SubscribeEvent

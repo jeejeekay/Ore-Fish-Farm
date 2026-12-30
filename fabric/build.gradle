@@ -47,7 +47,7 @@ loom {
             client()
             source sourceSets.selftest
             runDir 'run/demo'
-            property 'orefishfarm.demo', 'true'
+            property 'orefishfarm.demo', project.findProperty('demo') ?: 'true'
             programArgs '--quickPlaySingleplayer', 'demo', '--width', '1280', '--height', '720'
             ideConfigGenerated false
         }
@@ -60,11 +60,13 @@ tasks.withType(net.fabricmc.loom.task.AbstractRunTask).configureEach {
 }
 
 repositories {
+    maven { url = 'https://api.modrinth.com/maven' }     // performance mods for the build's glass check
     maven { url = 'https://maven.blamejared.com/' }      // JEI
     maven { url = 'https://maven.fabricmc.net/' }        // Team Reborn Energy
 }
 
 dependencies {
+    if (project.hasProperty('perf')) project.property('perf').split(',').each { modLocalRuntime("maven.modrinth:$it") { transitive = false } }
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"

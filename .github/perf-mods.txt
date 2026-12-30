@@ -1,0 +1,2 @@
+neoforge embeddium embeddium:0.3.25+mc1.20.4
+fabric sodium sodium:mc1.20.4-0.5.8,indium:1.0.31+mc1.20.4

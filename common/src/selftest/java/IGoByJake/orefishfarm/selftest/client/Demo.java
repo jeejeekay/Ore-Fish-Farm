@@ -39,7 +39,7 @@ import java.util.List;
  * mobs, items), opens the screens and saves pictures of each. Run with {@code -Dorefishfarm.demo=true}.
  */
 public final class Demo {
-    private static final boolean ON = System.getProperty("orefishfarm.demo") != null;
+    private static final boolean ON = "true".equals(System.getProperty("orefishfarm.demo"));
     private static final int Y = 41;
     private static final BlockPos TANK = new BlockPos(3, Y, 9), CHEST_A = new BlockPos(1, Y, 5), CHEST_B = new BlockPos(8, Y, 5);
     private static final List<String> LINES = new ArrayList<>();
