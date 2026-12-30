@@ -80,7 +80,8 @@ public final class TankExtrasModel {
             default -> "minecraft:block/water_still";
         };
         TextureAtlasSprite fill = sprite(liquid);
-        for (TankGeometry.Face f : TankGeometry.faces(shape)) {
+        List<TankGeometry.Face> faces = TankGeometry.faces(shape);
+        for (TankGeometry.Face f : faces) {
             Direction dir = DIRS[f.dir];
             float[] uv = defaultUv(dir, f.from, f.to);
             TextureAtlasSprite sp;
@@ -96,6 +97,10 @@ public final class TankExtrasModel {
                 if (look == TankLook.LAVA) shade = false;
             }
             Direction cull = f.cull ? dir : null;
+            if (f.glass && f.cull && GlassMode.NOW == GlassMode.SORTED) {
+                cut(f, faces, uv, sp, dir, out[0][dir.ordinal()]);
+                continue;
+            }
             BakedQuad q = quad(f.from, f.to, uv, sp, dir, tint, shade);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
         }
@@ -120,6 +125,34 @@ public final class TankExtrasModel {
             else continue;
             uv[a] = flipped ? max : min;
             uv[a + 2] = flipped ? min : max;
+        }
+    }
+
+    /** An outer glass face, cut where the liquid faces behind it (same direction) begin and end. */
+    private static void cut(TankGeometry.Face f, List<TankGeometry.Face> faces, float[] uv, TextureAtlasSprite sprite, Direction dir, List<BakedQuad> out) {
+        int flat = dir.getAxis().ordinal(), a = flat == 0 ? 2 : 0, b = 1; // walls only: a = along the wall, b = up
+        java.util.TreeSet<Float> as = new java.util.TreeSet<>(List.of(f.from[a], f.to[a])), bs = new java.util.TreeSet<>(List.of(f.from[b], f.to[b]));
+        for (TankGeometry.Face w : faces) {
+            if (w.glass || w.dir != f.dir) continue;
+            for (float x : new float[]{w.from[a], w.to[a]}) if (x > f.from[a] && x < f.to[a]) as.add(x);
+            for (float x : new float[]{w.from[b], w.to[b]}) if (x > f.from[b] && x < f.to[b]) bs.add(x);
+        }
+        float[] whole = defaultUv(dir, f.from, f.to);
+        for (float a0 = as.first(); a0 < as.last(); a0 = as.higher(a0)) {
+            for (float b0 = bs.first(); b0 < bs.last(); b0 = bs.higher(b0)) {
+                float[] from = f.from.clone(), to = f.to.clone();
+                from[a] = a0;
+                to[a] = as.higher(a0);
+                from[b] = b0;
+                to[b] = bs.higher(b0);
+                // the same part of the texture this piece had on the whole face
+                float[] own = defaultUv(dir, from, to), at = new float[4];
+                for (int i = 0; i < 4; i++) {
+                    int x = i & 1;
+                    at[i] = uv[x] + (own[i] - whole[x]) / (whole[x + 2] - whole[x]) * (uv[x + 2] - uv[x]);
+                }
+                out.add(quad(from, to, at, sprite, dir, -1, true));
+            }
         }
     }
 

@@ -1,0 +1,2 @@
+neoforge sodium sodium:mc1.21.11-0.8.15-neoforge
+fabric sodium sodium:mc1.21.11-0.8.15-fabric

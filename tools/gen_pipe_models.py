@@ -42,7 +42,7 @@ G0, G1 = 5, 11     # the tube: 6 px across, on whole pixels (2.26.3)
 W0, W1 = 6, 10     # the water: 4 px, 1 px inside the glass all round (2.27.1; 2.26.3 had it on the glass faces)
 R0, R1 = 4, 12     # the rim collar: 8 px across, 14..16 in the block (+2 px out at an inventory)
 SPAN = G1 - G0     # 6
-GLASS_LAYER = 'minecraft:tripwire'
+GLASS_LAYER = 'orefishfarm:glass'  # tripwire, or translucent when a performance mod is there: client/GlassMode.java
 CONNECTED = 'pipe|rim|cap'
 
 DIRS = ['north', 'south', 'west', 'east', 'up', 'down']
