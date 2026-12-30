@@ -195,7 +195,8 @@ public final class Demo {
             case 791 -> run.accept((l, p) -> p.teleportTo(l, 5.0, HIGH + 5.6, 8.8, java.util.Set.of(), 0F, 60F, true));
             case 810 -> shot(mc, "20_tank_from_above");
             // the real mouse on a fish slot: the lines the tank's and the pipes' screens add to a fish's tooltip
-            case 812 -> run.accept((l, p) -> {
+            case 811 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 6.5, java.util.Set.of(), 0F, 10F, true));
+            case 813 -> run.accept((l, p) -> {
                 TankBlockEntity c = tank(l, TANK);
                 ItemStack lost = bucket(l, Registry.OBSIDMARLIN.get());
                 FishBucketItem.setHabitat(lost, OreFishFarm.id("heated"));
