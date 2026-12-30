@@ -149,6 +149,12 @@ public class PipeMenu extends AbstractContainerMenu {
     void sendSnapshot(boolean force) {
         PipeNet n = net();
         if (n == null || this.level == null) return;
+        List<ServerPlayer> viewers = new ArrayList<>();
+        for (var p : this.level.players()) if (p.containerMenu == this) viewers.add(p);
+        if (viewers.isEmpty()) { // still being opened (NeoForge asks before the player counts as looking at it): next tick, or the list stays empty
+            this.timer = 9;
+            return;
+        }
         FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
         n.writeSnapshot(this.level, buf);
         byte[] data = new byte[buf.readableBytes()];
@@ -156,9 +162,7 @@ public class PipeMenu extends AbstractContainerMenu {
         int h = java.util.Arrays.hashCode(data);
         if (!force && h == this.lastHash) return;
         this.lastHash = h;
-        for (var p : this.level.players()) {
-            if (p.containerMenu == this) PipePackets.send(p, new PipePackets.Snapshot(this.containerId, data));
-        }
+        for (ServerPlayer p : viewers) PipePackets.send(p, new PipePackets.Snapshot(this.containerId, data));
     }
 
     /** Client: reads a snapshot. */
