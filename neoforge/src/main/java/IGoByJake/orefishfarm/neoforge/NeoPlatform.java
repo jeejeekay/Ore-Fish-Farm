@@ -84,7 +84,8 @@ public final class NeoPlatform implements Platform {
     private static final List<Consumer<net.neoforged.neoforge.network.registration.PayloadRegistrar>> CHANNELS = new ArrayList<>();
 
     private static Field fishType;
-    private static Field touchingWater;
+    private static java.lang.reflect.Method waterTracker;
+    private static Field waterHeight;
 
     /** One DeferredRegister per registry, hooked to the mod bus when first asked for. */
     @SuppressWarnings("unchecked")
@@ -166,7 +167,22 @@ public final class NeoPlatform implements Platform {
 
     @Override
     public void openMenu(ServerPlayer player, MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
-        player.openMenu(provider, extra);
+        player.openMenu(new MenuProvider() {
+            @Override
+            public net.minecraft.network.chat.Component getDisplayName() {
+                return provider.getDisplayName();
+            }
+
+            @Override
+            public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inv, net.minecraft.world.entity.player.Player p) {
+                return provider.createMenu(id, inv, p);
+            }
+
+            @Override
+            public void writeClientSideData(net.minecraft.world.inventory.AbstractContainerMenu menu, RegistryFriendlyByteBuf buf) {
+                extra.accept(buf);
+            }
+        });
     }
 
     @Override
@@ -282,18 +298,22 @@ public final class NeoPlatform implements Platform {
     @Override
     public void setTouchingWater(Entity entity, boolean value) {
         try {
-            if (touchingWater == null) {
-                touchingWater = Entity.class.getDeclaredField("wasTouchingWater");
-                touchingWater.setAccessible(true);
+            var fluids = entity.getFluidInteraction();
+            if (waterTracker == null) {
+                waterTracker = net.minecraft.world.entity.EntityFluidInteraction.class.getDeclaredMethod("getOrCreateTrackerFor", net.minecraft.core.Holder.class);
+                waterTracker.setAccessible(true);
+                waterHeight = waterTracker.getReturnType().getDeclaredField("height");
+                waterHeight.setAccessible(true);
             }
-            touchingWater.setBoolean(entity, value);
-        } catch (ReflectiveOperationException ignored) {
+            waterHeight.setDouble(waterTracker.invoke(fluids, net.minecraft.world.level.material.Fluids.WATER.builtInRegistryHolder()), value ? 1 : 0);
+        } catch (ReflectiveOperationException e) {
+            OreFishFarm.LOG.warn("Couldn't put a shown fish in water", e);
         }
     }
 
     @Override
     public Fluid bucketFluid(BucketItem bucket) {
-        return bucket.content;
+        return bucket.getContent();
     }
 
     @Override

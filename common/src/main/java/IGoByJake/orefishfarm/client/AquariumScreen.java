@@ -74,7 +74,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     /** Shown only on aquariums big enough to breed in; greyed out when there's no room for a baby. */
     private void updateBreedButton() {
         if (this.breedButton == null) return;
-        this.breedButton.visible = this.menu.blocks >= TankBlockEntity.BREED_MIN_BLOCKS;
+        this.breedButton.setVisible(this.menu.blocks >= TankBlockEntity.BREED_MIN_BLOCKS);
         this.breedButton.active = !breedingFull();
         this.breedButton.pink = breedingOn() && !breedingFull();
         Component label = breedLabel();
@@ -104,7 +104,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         @Override
         protected void extractContents(GuiGraphicsExtractor g) {
             int x = getX(), y = getY();
-            boolean hot = this.active && isHoveredOrFocused();
+            boolean hot = this.active && (isHovered() || isFocused());
             // A raised slot-sized button.
             g.fill(x, y, x + 18, y + 18, 0xFF373737);
             g.fill(x, y, x + 17, y + 17, 0xFFFFFFFF);
@@ -350,9 +350,9 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     private static int shade(int rgb, float f) {
-        int r = Mth.clamp((int) (((rgb >> 16) & 255) * f), 0, 255);
-        int gr = Mth.clamp((int) (((rgb >> 8) & 255) * f), 0, 255);
-        int b = Mth.clamp((int) ((rgb & 255) * f), 0, 255);
+        int r = Math.clamp((int) (((rgb >> 16) & 255) * f), 0, 255);
+        int gr = Math.clamp((int) (((rgb >> 8) & 255) * f), 0, 255);
+        int b = Math.clamp((int) ((rgb & 255) * f), 0, 255);
         return (r << 16) | (gr << 8) | b;
     }
 
@@ -391,7 +391,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     // ---- scrolling
 
     private void scrollTo(int row) {
-        int r = Mth.clamp(row, 0, this.menu.maxRow());
+        int r = Math.clamp(row, 0, this.menu.maxRow());
         if (r == this.menu.row()) return;
         this.menu.setRow(r);
         if (this.minecraft != null && this.minecraft.gameMode != null) this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, r);
@@ -436,6 +436,6 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
 
     private void dragTo(double my) {
         float f = (float) ((my - this.topPos - sy() - 8.5) / (sh() - 17));
-        scrollTo(Math.round(Mth.clamp(f, 0F, 1F) * this.menu.maxRow()));
+        scrollTo(Math.round(Math.clamp(f, 0F, 1F) * this.menu.maxRow()));
     }
 }

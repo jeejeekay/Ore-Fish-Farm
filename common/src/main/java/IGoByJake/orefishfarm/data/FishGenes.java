@@ -96,14 +96,14 @@ public final class FishGenes {
     public static int level(ItemStack stack, String stat) {
         CompoundTag d = data(stack);
         if (d == null) return 3;
-        if (d.getCompoundOrEmpty(LEVELS).contains(stat)) return Mth.clamp(d.getCompoundOrEmpty(LEVELS).getIntOr(stat, 0), 0, MAX_LEVEL);
+        if (d.getCompoundOrEmpty(LEVELS).contains(stat)) return Math.clamp(d.getCompoundOrEmpty(LEVELS).getIntOr(stat, 0), 0, MAX_LEVEL);
         return oldLevel(d, stat);
     }
 
     /** A stat's potential, 0 to 10: the highest level its babies can have in it. */
     public static int potential(ItemStack stack, String stat) {
         CompoundTag d = data(stack);
-        if (d != null && d.getCompoundOrEmpty(POTENTIAL).contains(stat)) return Mth.clamp(d.getCompoundOrEmpty(POTENTIAL).getIntOr(stat, 0), 0, MAX_LEVEL);
+        if (d != null && d.getCompoundOrEmpty(POTENTIAL).contains(stat)) return Math.clamp(d.getCompoundOrEmpty(POTENTIAL).getIntOr(stat, 0), 0, MAX_LEVEL);
         return wildPotential(level(stack, stat), 0);
     }
 
@@ -117,7 +117,7 @@ public final class FishGenes {
         CompoundTag old = d.getCompoundOrEmpty(OLD_STATS);
         String key = stat.equals(SATIETY) ? "hunger" : stat;
         if (!old.contains(key)) return 3;
-        double f = 0.5 + Mth.clamp(old.getFloatOr(key, 0F), 0F, 1F);
+        double f = 0.5 + Math.clamp(old.getFloatOr(key, 0F), 0F, 1F);
         if (stat.equals(SATIETY)) f = 1 / f; // old Hunger: more ate more; Satiety: more eats less
         int best = 3;
         for (int l = 0; l <= MAX_LEVEL; l++) if (Math.abs(Config.statMultiplier(l) - f) < Math.abs(Config.statMultiplier(best) - f)) best = l;
@@ -183,8 +183,8 @@ public final class FishGenes {
     public static void setStats(ItemStack stack, int[] levels, int[] potential) {
         CompoundTag l = new CompoundTag(), p = new CompoundTag();
         for (int i = 0; i < STATS.size(); i++) {
-            l.putInt(STATS.get(i), Mth.clamp(levels[i], 0, MAX_LEVEL));
-            p.putInt(STATS.get(i), Mth.clamp(potential[i], 0, MAX_LEVEL));
+            l.putInt(STATS.get(i), Math.clamp(levels[i], 0, MAX_LEVEL));
+            p.putInt(STATS.get(i), Math.clamp(potential[i], 0, MAX_LEVEL));
         }
         write(stack, d -> {
             d.put(LEVELS, l);
@@ -305,7 +305,7 @@ public final class FishGenes {
     /** round(base - perLevel x level + noise), 0 to 10. */
     private static int wildPotential(int level, double noise) {
         double v = Config.WILD_POTENTIAL_BASE.get() - Config.WILD_POTENTIAL_PER_LEVEL.get() * level + noise;
-        return Mth.clamp((int) Math.floor(v + 0.5), 0, MAX_LEVEL);
+        return Math.clamp((int) Math.floor(v + 0.5), 0, MAX_LEVEL);
     }
 
     /**
@@ -319,7 +319,7 @@ public final class FishGenes {
     /** The same roll with total + extra tries (potential uses breedPotentialBonusRolls). */
     public static int roll(int total, int extra, RandomSource random) {
         int tries = Math.max(0, total + extra);
-        double p = Mth.clamp(Config.BREED_ROLL_CHANCE.get() + Config.BREED_ROLL_CHANCE_PER_LEVEL.get() * total, 0, Config.BREED_ROLL_CHANCE_MAX.get());
+        double p = Math.clamp(Config.BREED_ROLL_CHANCE.get() + Config.BREED_ROLL_CHANCE_PER_LEVEL.get() * total, 0, Config.BREED_ROLL_CHANCE_MAX.get());
         int wins = 0;
         for (int i = 0; i < tries && wins < MAX_LEVEL; i++) if (random.nextDouble() < p) wins++;
         return wins;

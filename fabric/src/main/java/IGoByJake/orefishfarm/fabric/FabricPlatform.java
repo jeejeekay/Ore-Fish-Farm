@@ -273,7 +273,7 @@ public final class FabricPlatform implements Platform {
 
     @Override
     public void setTouchingWater(Entity entity, boolean value) {
-        entity.wasTouchingWater = value;
+        entity.fluidInteraction.getOrCreateTrackerFor(net.minecraft.world.level.material.Fluids.WATER.builtInRegistryHolder()).height = value ? 1 : 0;
     }
 
     @Override

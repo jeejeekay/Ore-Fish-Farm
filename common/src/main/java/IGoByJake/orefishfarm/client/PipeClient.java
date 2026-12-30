@@ -10,7 +10,6 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -91,7 +90,7 @@ public final class PipeClient {
                 continue;
             }
             if (drawn >= MAX_DRAWN) continue;
-            double f = t.end <= t.start ? 1 : Mth.clamp((now - t.start) / (t.end - t.start), 0, 1);
+            double f = t.end <= t.start ? 1 : Math.clamp((now - t.start) / (t.end - t.start), 0, 1);
             int n = t.path.length;
             double along = f * (n - 1);
             int i = Math.min(n - 2, (int) Math.floor(along));

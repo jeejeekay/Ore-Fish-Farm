@@ -81,7 +81,7 @@ public class ItemStackHandler implements IItemHandlerModifiable {
         return true;
     }
 
-    public CompoundTag serializeNBT(net.minecraft.core.HolderLookup.Provider regs) {
+    public CompoundTag serializeNBT(net.minecraft.core.HolderGetter.Provider regs) {
         ListTag items = new ListTag();
         for (int i = 0; i < this.stacks.size(); i++) {
             if (this.stacks.get(i).isEmpty()) continue;
@@ -96,7 +96,7 @@ public class ItemStackHandler implements IItemHandlerModifiable {
         return nbt;
     }
 
-    public void deserializeNBT(net.minecraft.core.HolderLookup.Provider regs, CompoundTag nbt) {
+    public void deserializeNBT(net.minecraft.core.HolderGetter.Provider regs, CompoundTag nbt) {
         setSize(nbt.contains("Size") ? nbt.getIntOr("Size", 0) : this.stacks.size());
         ListTag items = nbt.getListOrEmpty("Items");
         for (int i = 0; i < items.size(); i++) {

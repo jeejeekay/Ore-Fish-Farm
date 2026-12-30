@@ -12,7 +12,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -884,13 +883,13 @@ public final class FishData {
                 out.put(f, new Fish(f, product, 0,
                         breedTime(o) * Math.max(0.01F, GsonHelper.getAsFloat(o, "slow", 1F)), GsonHelper.getAsInt(o, "power", 0), hab, bucket,
                         GsonHelper.getAsFloat(o, "heat", 0F)));
-                if (o.has("scale")) scaleOut.put(f, Mth.clamp(GsonHelper.getAsFloat(o, "scale"), 0.25F, 4F));
+                if (o.has("scale")) scaleOut.put(f, Math.clamp(GsonHelper.getAsFloat(o, "scale"), 0.25F, 4F));
                 if (o.has("slow")) slowOut.put(f, Math.max(0.01F, GsonHelper.getAsFloat(o, "slow")));
                 if (o.has("haul")) haulOut.put(f, Math.max(0F, GsonHelper.getAsFloat(o, "haul")));
                 if (o.has("wild_genes")) {
                     JsonObject w = GsonHelper.getAsJsonObject(o, "wild_genes");
                     List<Identifier> g = ids(GsonHelper.getAsJsonArray(w, "one_of"));
-                    if (!g.isEmpty()) wildOut.put(f, new WildGenes(Mth.clamp(GsonHelper.getAsFloat(w, "chance", 1F), 0F, 1F), g,
+                    if (!g.isEmpty()) wildOut.put(f, new WildGenes(Math.clamp(GsonHelper.getAsFloat(w, "chance", 1F), 0F, 1F), g,
                             w.has("liquid") ? GsonHelper.getAsString(w, "liquid") : null));
                 }
                 if (o.has("product_tag")) tagOut.put(f, Identifier.parse(GsonHelper.getAsString(o, "product_tag")));

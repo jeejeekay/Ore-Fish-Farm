@@ -161,7 +161,7 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
                 double[] at = path.at(time), h = path.heading(time);
                 Vec3 p = new Vec3(at[0], at[1], at[2]);
                 float yaw = (float) Math.atan2(-h[2], h[0]);
-                float pitch = (float) Math.asin(Mth.clamp(h[1], -1, 1));
+                float pitch = (float) Math.asin(Math.clamp(h[1], -1, 1));
                 int lit = net.minecraft.util.LightCoordsUtil.getLightCoords(level, BlockPos.containing(p));
                 float phase = phase(members.get(m), s);
                 pose.pushPose();
@@ -191,14 +191,14 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
         float sc = size / Math.max(0.2F, Math.max(mob.getBbWidth(), mob.getBbHeight()));
         double halfLen = Math.min(0.45, 0.5 * size / Math.max(0.3F, FishLook.modelFix(mob)));
         double halfHt = Math.min(0.3, 0.5 * mob.getBbHeight() * sc);
-        return new SwimPaths.Body(halfLen, Mth.clamp(halfLen * 0.3, 0.04, 0.12), halfHt);
+        return new SwimPaths.Body(halfLen, Math.clamp(halfLen * 0.3, 0.04, 0.12), halfHt);
     }
 
     @Override
     public boolean shouldRender(TankBlockEntity be, Vec3 camera) {
         if (!be.isController()) return false;
         AABB box = be.bounds();
-        double x = Mth.clamp(camera.x, box.minX, box.maxX), y = Mth.clamp(camera.y, box.minY, box.maxY), z = Mth.clamp(camera.z, box.minZ, box.maxZ);
+        double x = Math.clamp(camera.x, box.minX, box.maxX), y = Math.clamp(camera.y, box.minY, box.maxY), z = Math.clamp(camera.z, box.minZ, box.maxZ);
         return camera.distanceToSqr(x, y, z) < MAX_DIST * MAX_DIST;
     }
 

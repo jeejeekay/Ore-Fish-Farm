@@ -228,13 +228,13 @@ public class TankBlock extends BaseEntityBlock {
             Aquarium.convert(level, c, null, TankRole.POWER);
             Aquarium.placeCoil(level, pos); // the harvester stands in the clicked tank
             useUp(player, hand, held);
-            level.playSound(null, pos, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1F, 1F);
+            copperSound(level, pos, true);
             return InteractionResult.CONSUME;
         }
         if (held.isEmpty() && sneak && state.getValue(ROLE) == TankRole.POWER) {
             Aquarium.convert(level, c, null, TankRole.FISH);
             give(player, new ItemStack(Registry.CHARGE_HARVESTER.get()));
-            level.playSound(null, pos, SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 1F, 1F);
+            copperSound(level, pos, false);
             return InteractionResult.CONSUME;
         }
         if (!sneak && !held.isEmpty()) {
@@ -274,5 +274,11 @@ public class TankBlock extends BaseEntityBlock {
     public static List<BlockPos> group(Level level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof TankBlockEntity be) return be.controllerOrSelf().members();
         return new ArrayList<>(List.of(pos));
+    }
+
+    /** The coil going in or coming out. */
+    private static void copperSound(net.minecraft.world.level.Level level, BlockPos pos, boolean in) {
+        var copper = net.minecraft.sounds.SoundEvents.COPPER;
+        (in ? copper.placeSound() : copper.breakSound()).ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1F, 1F));
     }
 }

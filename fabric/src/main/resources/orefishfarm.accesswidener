@@ -1,6 +1,9 @@
 accessWidener v2 official
 # Fish pictures (screens, Patchouli): a fish drawn outside a world counts as in water
-accessible field net/minecraft/world/entity/Entity wasTouchingWater Z
+accessible field net/minecraft/world/entity/Entity fluidInteraction Lnet/minecraft/world/entity/EntityFluidInteraction;
+accessible class net/minecraft/world/entity/EntityFluidInteraction$Tracker
+accessible method net/minecraft/world/entity/EntityFluidInteraction getOrCreateTrackerFor (Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/EntityFluidInteraction$Tracker;
+accessible field net/minecraft/world/entity/EntityFluidInteraction$Tracker height D
 # The liquid a bucket empties; the mob in another mod's mob bucket
 accessible field net/minecraft/world/item/BucketItem content Lnet/minecraft/world/level/material/Fluid;
 accessible field net/minecraft/world/item/MobBucketItem type Lnet/minecraft/world/entity/EntityType;

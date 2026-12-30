@@ -80,7 +80,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
 
     private void drawList(GuiGraphicsExtractor g, int mx, int my) {
         List<PipeMenu.EndpointView> eps = this.menu.endpoints;
-        this.listScroll = Mth.clamp(this.listScroll, 0, Math.max(0, eps.size() - LIST_ROWS));
+        this.listScroll = Math.clamp(this.listScroll, 0, Math.max(0, eps.size() - LIST_ROWS));
         int x = this.leftPos + LIST_X, y0 = this.topPos + LIST_Y;
         if (eps.isEmpty()) {
             g.textWithWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_inventories"), x + 4, y0 + 4, LIST_W - 8, 0xFF404040);
@@ -118,7 +118,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         g.text(this.font, Component.translatable("screen.orefishfarm.pipe.commands"), x, this.topPos + 6, 0xFF404040, false);
         button(g, x + CMD_W - 14, this.topPos + 4, 14, 11, "+", in(mx, my, x + CMD_W - 14, this.topPos + 4, 14, 11), 0xFF60C060);
         List<PipeMenu.CommandView> cmds = this.menu.commands;
-        this.cmdScroll = Mth.clamp(this.cmdScroll, 0, Math.max(0, cmds.size() - CMD_ROWS));
+        this.cmdScroll = Math.clamp(this.cmdScroll, 0, Math.max(0, cmds.size() - CMD_ROWS));
         if (cmds.isEmpty()) {
             g.textWithWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_commands"), x + 4, y0 + 4, CMD_W - 8, 0xFF404040);
             return;
@@ -405,7 +405,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     }
 
     private void playClick() {
-        if (this.minecraft != null) this.minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1F, 0.6F));
+        if (this.minecraft != null) this.minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1F, 0.6F));
     }
 
     // ================================================================== bits

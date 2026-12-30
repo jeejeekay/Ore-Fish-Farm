@@ -70,7 +70,7 @@ public class AquariumMenu extends AbstractContainerMenu {
         this.blocks = members.size();
         int e = this.extra;
         for (int s = 0; s < TankBlockEntity.FISH; s++) for (TankBlockEntity t : members) this.refs.add(new FishRef(t, s));
-        this.visRows = Mth.clamp(rows(), 1, MAX_ROWS);
+        this.visRows = Math.clamp(rows(), 1, MAX_ROWS);
         this.fishY = e + FISH_Y;
         this.lineY = this.fishY + this.visRows * 18 + 8;
         this.invY = this.lineY + 24;
@@ -110,7 +110,7 @@ public class AquariumMenu extends AbstractContainerMenu {
 
     public int row() { return this.row; }
 
-    public void setRow(int r) { this.row = Mth.clamp(r, 0, maxRow()); }
+    public void setRow(int r) { this.row = Math.clamp(r, 0, maxRow()); }
 
     @Nullable
     public FishRef ref(int visible) {

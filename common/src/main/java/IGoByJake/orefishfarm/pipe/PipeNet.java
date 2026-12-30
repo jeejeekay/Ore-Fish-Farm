@@ -15,7 +15,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.WorldlyContainer;
@@ -173,7 +172,7 @@ public final class PipeNet {
         int inv = 0;
         for (Endpoint e : this.endpoints) if (!e.missing) inv++;
         int slots = 1 + Math.min(this.pipes.size() / Config.PIPES_PER_FISH_SLOT.get(), inv / Config.INVENTORIES_PER_FISH_SLOT.get());
-        return Mth.clamp(slots, 1, Math.min(MAX_FISH, Config.PIPE_MAX_FISH.get()));
+        return Math.clamp(slots, 1, Math.min(MAX_FISH, Config.PIPE_MAX_FISH.get()));
     }
 
     public ItemStack fishStack(int slot) {

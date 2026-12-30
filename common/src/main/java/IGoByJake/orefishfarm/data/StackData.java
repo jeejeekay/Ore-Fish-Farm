@@ -37,7 +37,7 @@ public final class StackData {
     }
 
     /** A stack (not an empty one) as saved data. */
-    public static CompoundTag save(ItemStack stack, net.minecraft.core.HolderLookup.Provider regs) {
+    public static CompoundTag save(ItemStack stack, net.minecraft.core.HolderGetter.Provider regs) {
         return save(stack, regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE));
     }
 
@@ -46,7 +46,7 @@ public final class StackData {
     }
 
     /** A stack from {@link #save}'s data; empty if there is none or its item is gone. */
-    public static ItemStack load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
+    public static ItemStack load(CompoundTag tag, net.minecraft.core.HolderGetter.Provider regs) {
         return load(tag, regs.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE));
     }
 

@@ -101,7 +101,7 @@ public final class FishLook {
         float adult = Math.max(e.getBbWidth(), e.getBbHeight()) / Math.max(0.05F, scale);
         double rel = Math.pow(Math.max(0.01, adult) / IGoByJake.orefishfarm.Config.TANK_REFERENCE_SIZE.get(), IGoByJake.orefishfarm.Config.TANK_SIZE_POWER.get());
         double max = lone ? IGoByJake.orefishfarm.Config.TANK_MAX_LONE.get() : IGoByJake.orefishfarm.Config.TANK_MAX_JOINED.get();
-        double d = net.minecraft.util.Mth.clamp(base * rel, Math.min(IGoByJake.orefishfarm.Config.TANK_MIN.get(), max), max);
+        double d = Math.clamp(base * rel, Math.min(IGoByJake.orefishfarm.Config.TANK_MIN.get(), max), max);
         var id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
         if (id != null) d *= IGoByJake.orefishfarm.Config.tankSizeOverride(id.toString());
         return (float) (d * scale);
@@ -123,7 +123,7 @@ public final class FishLook {
         float scale = e instanceof LivingEntity l ? l.getScale() : 1F;
         float adult = Math.max(e.getBbWidth(), e.getBbHeight()) / Math.max(0.05F, scale);
         double rel = Math.pow(Math.max(0.01, adult) / IGoByJake.orefishfarm.Config.TANK_REFERENCE_SIZE.get(), IGoByJake.orefishfarm.Config.TANK_SIZE_POWER.get());
-        double d = net.minecraft.util.Mth.clamp(max * rel, max * 0.5, max);
+        double d = Math.clamp(max * rel, max * 0.5, max);
         var id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
         if (id != null) d *= IGoByJake.orefishfarm.Config.tankSizeOverride(id.toString());
         return (float) (d * Math.min(1F, scale));
