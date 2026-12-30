@@ -11,6 +11,7 @@ one() { # name, mods (comma separated slug:version)
   printf '%s\n' onboardAccessibility:false skipMultiplayerWarning:true tutorialStep:none narrator:0 soundCategory_master:0.0 \
     guiScale:2 renderDistance:3 simulationDistance:5 maxFps:120 fullscreen:false pauseOnLostFocus:false bobView:false \
     renderClouds:\"false\" particles:2 enableVsync:false > run/demo/options.txt
+  mkdir -p run/demo/config; printf "enableB3DValidationLayer = false\n[client]\nenableB3DValidationLayer = false\n" > run/demo/config/neoforge-client.toml # a check of NeoForge for developers that Sodium does not survive
   cp -r run/selftest/world run/demo/saves/demo; rm -f run/demo/saves/demo/session.lock
   if [ -n "$mods" ]; then
     if [ "$LOADER" = neoforge ]; then # runs on Mojang's names, so the released jar goes in as it is
