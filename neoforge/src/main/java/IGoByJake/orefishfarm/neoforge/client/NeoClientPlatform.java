@@ -19,6 +19,6 @@ public final class NeoClientPlatform implements ClientPlatform {
 
     @Override
     public @Nullable Slot hoveredSlot(AbstractContainerScreen<?> screen) {
-        return screen.getHoveredSlot();
+        return screen.getRawHoveredSlot();
     }
 }

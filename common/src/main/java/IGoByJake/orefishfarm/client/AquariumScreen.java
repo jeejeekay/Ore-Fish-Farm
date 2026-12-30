@@ -102,7 +102,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float partial) {
+        protected void extractContents(GuiGraphicsExtractor g) {
             int x = getX(), y = getY();
             boolean hot = this.active && isHoveredOrFocused();
             // A raised slot-sized button.
@@ -146,8 +146,14 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractRenderState(g, mx, my, partial);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        IGoByJake.orefishfarm.TooltipEvents.screenNote = this::note;
+        try {
+            super.extractRenderState(g);
+        } finally {
+            IGoByJake.orefishfarm.TooltipEvents.screenNote = null;
+        }
+        int mx = g.mouseX(), my = g.mouseY();
         int x = mx - this.leftPos, y = my - this.topPos;
         List<Component> tips = new ArrayList<>();
         if (in(x, y, MX, MY, 14, 14)) tips.add(Component.translatable("gui.orefishfarm.food_left", this.menu.get(TankBlockEntity.D_FOOD) / 10));
@@ -162,11 +168,11 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         }
         ItemStack carried = this.menu.getCarried();
         // Hovering a newborn marks it seen (tells the server once).
-        if (this.hoveredSlot instanceof AquariumMenu.FishSlot seen && seen.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(seen.getItem())
+        if (hovered() instanceof AquariumMenu.FishSlot seen && seen.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(seen.getItem())
                 && this.seenSent.add(seen.index()) && this.minecraft != null && this.minecraft.gameMode != null) {
             this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, AquariumMenu.SEEN_BUTTON + seen.index());
         }
-        if (!tips.isEmpty() && this.menu.getCarried().isEmpty() && this.hoveredSlot == null) g.setComponentTooltipForNextFrame(this.font, tips, mx, my);
+        if (!tips.isEmpty() && this.menu.getCarried().isEmpty() && hovered() == null) g.setComponentTooltipForNextFrame(this.font, tips, mx, my);
     }
 
     /**
@@ -174,24 +180,26 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
      * tank" in red, or "kept alive by habitat food" in green), so the normal tooltip (with its stat bars) stays the
      * only one.
      */
-    @Override
-    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
-        List<Component> lines = super.getTooltipFromContainerItem(stack);
-        if (!(this.hoveredSlot instanceof AquariumMenu.FishSlot fs) || !fs.hasItem() || fs.getItem() != stack
-                || !this.menu.controller.isForeign(stack)) return lines;
+    private void note(ItemStack stack, List<Component> lines) {
+        if (!(hovered() instanceof AquariumMenu.FishSlot fs) || !fs.hasItem() || fs.getItem() != stack || !this.menu.controller.isForeign(stack)) return;
         boolean kept = this.menu.get(TankBlockEntity.D_PROTECTED) == 1;
         Component note = kept ? Component.translatable("gui.orefishfarm.kept_alive_short").withStyle(ChatFormatting.GREEN)
                 : Component.translatable("gui.orefishfarm.wrong_habitat_short").withStyle(ChatFormatting.RED);
-        List<Component> out = new ArrayList<>(lines);
-        for (int i = 0; i < out.size(); i++) {
-            if (out.get(i).getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+        for (int i = 0; i < lines.size(); i++) {
+            if (lines.get(i).getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
                     && t.getKey().equals(IGoByJake.orefishfarm.TooltipEvents.HABITAT_KEY)) {
-                out.set(i, out.get(i).copy().append(" ").append(note));
-                return out;
+                lines.set(i, lines.get(i).copy().append(" ").append(note));
+                return;
             }
         }
-        out.add(IGoByJake.orefishfarm.TooltipEvents.habitatLine(FishData.habitatOf(stack)).append(" ").append(note));
-        return out;
+        lines.add(IGoByJake.orefishfarm.TooltipEvents.habitatLine(FishData.habitatOf(stack)).append(" ").append(note));
+    }
+
+    /** The slot under the mouse. */
+    @org.jetbrains.annotations.Nullable
+    private net.minecraft.world.inventory.Slot hovered() {
+        var w = getHoveredSlot();
+        return w == null ? null : w.slot();
     }
 
     private static boolean in(int x, int y, int rx, int ry, int w, int h) {
@@ -199,8 +207,9 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractBackground(g, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
+        int mx = g.mouseX(), my = g.mouseY();
         int l = this.leftPos, t = this.topPos;
         // Background: the top down to the window's last row, that row repeated for a taller window, the window's
         // bottom edge, then a plain panel down to the inventory, which comes from the texture's bottom part.
@@ -337,7 +346,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
 
     /** Part of a 256x256 picture. */
     private static void pic(GuiGraphicsExtractor g, Identifier tex, int x, int y, int u, int v, int w, int h) {
-        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex, x, y, (float) u, (float) v, w, h, 256, 256);
+        g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, tex, x, y, (float) u, (float) v, w, h, 256, 256);
     }
 
     private static int shade(int rgb, float f) {
@@ -348,7 +357,8 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
         // Newborns not yet looked at: a yellow asterisk in the slot's corner.
         for (Slot s : this.menu.slots) {
             if (s instanceof AquariumMenu.FishSlot fs && fs.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(fs.getItem()) && !this.seenSent.contains(fs.index())) {

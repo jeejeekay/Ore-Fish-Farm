@@ -53,14 +53,15 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     // ================================================================== drawing
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractContents(g, mx, my, partial);
-        if (this.edit.isVisible()) this.edit.extractRenderState(g, mx, my, partial);
+    public void extractContents(GuiGraphicsExtractor g) {
+        super.extractContents(g);
+        if (this.edit.isVisible()) this.edit.extractRenderState(g);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractBackground(g, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
+        int mx = g.mouseX(), my = g.mouseY();
         int x = this.leftPos, y = this.topPos;
         panel(g, x, y, this.imageWidth, this.imageHeight);
         sunken(g, x + LIST_X - 1, y + LIST_Y - 1, LIST_W + 2, LIST_ROWS * ROW_H + 2);
@@ -161,23 +162,38 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
         g.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFF404040, false);
         g.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
         g.text(this.font, Component.translatable("screen.orefishfarm.pipe.fish", this.menu.capacity, this.menu.pipeCount),
                 PipeMenu.FISH_X, PipeMenu.FISH_Y - 10, 0xFF404040, false);
     }
 
+    /** The slot under the mouse. */
+    @org.jetbrains.annotations.Nullable
+    private net.minecraft.world.inventory.Slot hovered() {
+        var w = getHoveredSlot();
+        return w == null ? null : w.slot();
+    }
+
+    /** Fish slots: what the fish is doing. */
+    private void note(ItemStack stack, List<Component> lines) {
+        var slot = hovered();
+        if (slot == null || slot.index >= PipeNet.MAX_FISH || slot.getItem() != stack || lines.isEmpty()) return;
+        PipeMenu.FishView f = this.menu.fish[slot.index];
+        if (f != null) lines.add(1, fishStatus(f));
+    }
+
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor g, int mx, int my) {
-        // Fish slots: what the fish is doing.
-        if (this.hoveredSlot != null && this.hoveredSlot.index < PipeNet.MAX_FISH && this.hoveredSlot.hasItem() && this.menu.getCarried().isEmpty()) {
-            List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(this.hoveredSlot.getItem()));
-            PipeMenu.FishView f = this.menu.fish[this.hoveredSlot.index];
-            if (f != null) lines.add(1, fishStatus(f));
-            g.setComponentTooltipForNextFrame(this.font, lines, mx, my);
-            return;
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        IGoByJake.orefishfarm.TooltipEvents.screenNote = this::note;
+        try {
+            super.extractRenderState(g);
+        } finally {
+            IGoByJake.orefishfarm.TooltipEvents.screenNote = null;
         }
+        int mx = g.mouseX(), my = g.mouseY();
         int lx = this.leftPos + LIST_X, ly = this.topPos + LIST_Y;
         if (in(mx, my, lx, ly, LIST_W, LIST_ROWS * ROW_H)) {
             int i = (my - ly) / ROW_H + this.listScroll;
@@ -195,7 +211,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                 Component tip = null;
                 if (rx < 20) {
                     if (!c.filter().isEmpty()) {
-                        List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(c.filter()));
+                        List<Component> lines = new ArrayList<>(getTooltipFromItem(this.minecraft, c.filter()));
                         lines.add(Component.translatable("screen.orefishfarm.pipe.filter_hint").withStyle(ChatFormatting.GRAY));
                         g.setComponentTooltipForNextFrame(this.font, lines, mx, my);
                         return;
@@ -210,7 +226,6 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                 }
             }
         }
-        super.extractTooltip(g, mx, my);
     }
 
     private List<Component> endpointTooltip(PipeMenu.EndpointView e) {

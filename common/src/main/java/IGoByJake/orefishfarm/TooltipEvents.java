@@ -42,8 +42,17 @@ public final class TooltipEvents {
 
     public static final String HABITAT_KEY = "tooltip.orefishfarm.habitat";
 
+    /** What this mod's own open screen adds to the tooltip it is drawing right now (a wrong-tank warning, what a pipe's fish is doing); else null. */
+    @org.jetbrains.annotations.Nullable
+    public static java.util.function.BiConsumer<net.minecraft.world.item.ItemStack, java.util.List<Component>> screenNote;
+
     /** Adds this mod's lines to an item's tooltip (each loader calls it from its tooltip event). */
     public static void addLines(net.minecraft.world.item.ItemStack stack, java.util.List<Component> lines) {
+        ownLines(stack, lines);
+        if (screenNote != null) screenNote.accept(stack, lines);
+    }
+
+    private static void ownLines(net.minecraft.world.item.ItemStack stack, java.util.List<Component> lines) {
         // Lava/void tackle: only fishes there (any item in the tags, so packs can add their own)
         if (stack.is(IGoByJake.orefishfarm.tackle.Tackle.LAVA_TACKLE))
             lines.add(Component.translatable("tooltip.orefishfarm.lava_tackle").withStyle(ChatFormatting.GOLD));

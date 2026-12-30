@@ -13,7 +13,11 @@ public class SlotItemHandler extends Slot {
     private final int index;
 
     public SlotItemHandler(IItemHandler handler, int index, int x, int y) {
-        super(EMPTY, index, x, y);
+        this(handler, index, x, y, Section.CONTAINER);
+    }
+
+    public SlotItemHandler(IItemHandler handler, int index, int x, int y, Section section) {
+        super(EMPTY, index, x, y, section);
         this.handler = handler;
         this.index = index;
     }

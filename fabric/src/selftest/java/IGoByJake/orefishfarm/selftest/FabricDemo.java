@@ -15,7 +15,7 @@ public final class FabricDemo implements ClientModInitializer {
         ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
             var drawn = ScreenEvents.afterExtract(screen);
             drawn.addPhaseOrdering(net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE, last);
-            drawn.register(last, (s, g, mx, my, delta) -> Demo.drawn(s, g));
+            drawn.register(last, (s, g) -> Demo.drawn(s, g));
         });
     }
 }

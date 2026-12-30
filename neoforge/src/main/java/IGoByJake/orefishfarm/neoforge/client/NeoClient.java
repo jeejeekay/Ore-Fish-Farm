@@ -9,6 +9,8 @@ import IGoByJake.orefishfarm.client.TackleBubble;
 import IGoByJake.orefishfarm.client.TankOutline;
 import IGoByJake.orefishfarm.data.StatBars;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
@@ -16,7 +18,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -25,7 +26,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 
 /** Hooks NeoForge's client events up to the shared client code. */
@@ -33,20 +34,35 @@ public final class NeoClient {
     private NeoClient() {}
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterItemModelsEvent e) -> ClientSetup.itemModels(e::register));
-        modBus.addListener((RegisterMenuScreensEvent e) -> ClientSetup.screens(e::register));
-        modBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) -> e.register(StatBars.class, StatBarsTooltip::new));
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> ClientSetup.renderers(new ClientSetup.Renderers() {
-            @Override
-            public <E extends Entity> void entity(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
-                e.registerEntityRenderer(type, provider);
-            }
+        modBus.addListener((RegisterEvent e) -> {
+            e.register(ClientRegistries.ITEM_MODEL_TYPE, r -> ClientSetup.itemModels(r::register));
+            e.register(ClientRegistries.MENU_SCREEN, r -> ClientSetup.screens(new ClientSetup.Screens() {
+                @Override
+                public <M extends net.minecraft.world.inventory.AbstractContainerMenu, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+                void register(net.minecraft.world.inventory.MenuType<? extends M> type, net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> screen) {
+                    r.register(BuiltInRegistries.MENU.getKey(type), screen);
+                }
+            }));
+            e.register(ClientRegistries.ENTITY_RENDERER, r -> ClientSetup.renderers(new ClientSetup.Renderers() {
+                @Override
+                public <E extends Entity> void entity(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
+                    r.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+                }
 
-            @Override
-            public <B extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B, S> provider) {
-                e.registerBlockEntityRenderer(type, provider);
-            }
-        }));
+                @Override
+                public <B extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B, S> provider) {}
+            }));
+            e.register(ClientRegistries.BLOCK_ENTITY_RENDERER, r -> ClientSetup.renderers(new ClientSetup.Renderers() {
+                @Override
+                public <E extends Entity> void entity(EntityType<? extends E> type, EntityRendererProvider<E> provider) {}
+
+                @Override
+                public <B extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B, S> provider) {
+                    r.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+                }
+            }));
+        });
+        modBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) -> e.register(StatBars.class, StatBarsTooltip::new));
         modBus.addListener(NeoTankModel::register);
         modBus.addListener(NeoTankModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
@@ -64,7 +80,7 @@ public final class NeoClient {
         bus.addListener((net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent e) -> PipeClient.render(e.getPoseStack(), e.getSubmitNodeCollector(), e.getLevelRenderState().cameraRenderState, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
         bus.addListener((net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent e) -> TankOutline.render(e.getPoseStack(), e.getSubmitNodeCollector(), e.getLevelRenderState().cameraRenderState.pos));
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PipeClient.logout());
-        bus.addListener((ScreenEvent.Render.Post e) -> TackleBubble.render(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY()));
+        bus.addListener((ScreenEvent.Render.Post e) -> TackleBubble.render(e.getScreen(), e.getGuiGraphics(), e.getGuiGraphics().mouseX(), e.getGuiGraphics().mouseY()));
         bus.addListener((RenderTooltipEvent.Pre e) -> {
             if (TackleBubble.hideTooltip(e.getX(), e.getY())) e.setCanceled(true);
         });

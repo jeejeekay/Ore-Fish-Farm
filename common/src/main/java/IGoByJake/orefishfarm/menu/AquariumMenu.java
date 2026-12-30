@@ -78,12 +78,12 @@ public class AquariumMenu extends AbstractContainerMenu {
         ItemStackHandler shared = controller.sharedHandler();
         this.foodCount = TankBlockEntity.foodSlots(members.size());
         this.outputCount = TankBlockEntity.outputSlots(members.size());
-        for (int i = 0; i < this.foodCount; i++) addSlot(new SlotItemHandler(shared, TankBlockEntity.FOOD_START + i, 8 + i * 18, this.lineY));
+        for (int i = 0; i < this.foodCount; i++) addSlot(new SlotItemHandler(shared, TankBlockEntity.FOOD_START + i, 8 + i * 18, this.lineY, Slot.Section.INPUT));
         for (int i = 0; i < this.outputCount; i++)
-            addSlot(new SlotItemHandler(shared, TankBlockEntity.OUTPUT_START + i, 8 + (COLS - this.outputCount + i) * 18, this.lineY));
+            addSlot(new SlotItemHandler(shared, TankBlockEntity.OUTPUT_START + i, 8 + (COLS - this.outputCount + i) * 18, this.lineY, Slot.Section.RESULT));
         this.playerStart = this.slots.size();
-        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, this.invY + 12 + r * 18));
-        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, this.invY + 70));
+        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, this.invY + 12 + r * 18, Slot.Section.INVENTORY));
+        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, this.invY + 70, Slot.Section.HOTBAR));
         addDataSlots(data);
     }
 
@@ -242,7 +242,7 @@ public class AquariumMenu extends AbstractContainerMenu {
         public final int visible;
 
         FishSlot(AquariumMenu menu, int visible, int x, int y) {
-            super(EMPTY, visible, x, y);
+            super(EMPTY, visible, x, y, Section.CONTAINER);
             this.menu = menu;
             this.visible = visible;
         }

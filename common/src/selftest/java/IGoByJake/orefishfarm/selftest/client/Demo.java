@@ -345,7 +345,7 @@ public final class Demo {
         }
         if (ON && !tooltip.isEmpty()) {
             g.setTooltipForNextFrame(Minecraft.getInstance().font, tooltip, 20, 40);
-            g.extractDeferredElements(0, 0, 0F);
+            g.extractDeferredElements();
         }
     }
 

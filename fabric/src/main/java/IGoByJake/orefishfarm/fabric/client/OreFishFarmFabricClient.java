@@ -14,9 +14,9 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -43,20 +43,25 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         for (var m : FabricPlatform.TO_CLIENT) listen(m);
         FabricPlatform.clientSender = ClientPlayNetworking::send;
 
-        ClientSetup.screens(net.minecraft.client.gui.screens.MenuScreens::register);
+        ClientSetup.screens(new ClientSetup.Screens() {
+            @Override
+            public <M extends net.minecraft.world.inventory.AbstractContainerMenu, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void register(net.minecraft.world.inventory.MenuType<? extends M> type, net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> screen) {
+                net.minecraft.core.Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type), screen);
+            }
+        });
         ClientSetup.renderers(new ClientSetup.Renderers() {
             @Override
             public <E extends Entity> void entity(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
-                EntityRendererRegistry.register(type, provider);
+                net.minecraft.core.Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
             }
 
             @Override
-            @SuppressWarnings("deprecation")
             public <B extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B, S> provider) {
-                BlockEntityRenderers.register(type, provider);
+                net.minecraft.core.Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
             }
         });
-        ClientSetup.itemModels(net.minecraft.client.renderer.item.ItemModels.ID_MAPPER::put);
+        ClientSetup.itemModels((id, codec) -> net.minecraft.core.Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, id, codec));
         ClientTooltipComponentCallback.EVENT.register(data -> data instanceof StatBars bars ? new StatBarsTooltip(bars) : null);
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> TooltipEvents.addLines(stack, lines));
 
@@ -83,7 +88,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
 
         // The tackle bubble on container screens.
         ScreenEvents.AFTER_INIT.register((mc, screen, width, height) -> {
-            ScreenEvents.afterExtract(screen).register((s, graphics, mx, my, delta) -> TackleBubble.render(s, graphics, mx, my));
+            ScreenEvents.afterExtract(screen).register((s, graphics) -> TackleBubble.render(s, graphics, graphics.mouseX(), graphics.mouseY()));
             ScreenMouseEvents.allowMouseClick(screen).register((s, click) -> !TackleBubble.click(s, click.x(), click.y()));
             ScreenMouseEvents.allowMouseScroll(screen).register((s, mx, my, across, delta) -> !TackleBubble.scroll(s, mx, my, delta));
             ScreenMouseEvents.allowMouseRelease(screen).register((s, click) -> !TackleBubble.release(s, click.x(), click.y()));

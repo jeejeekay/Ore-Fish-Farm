@@ -19,6 +19,7 @@ public final class FabricClientPlatform implements ClientPlatform {
 
     @Override
     public @Nullable Slot hoveredSlot(AbstractContainerScreen<?> screen) {
-        return screen.hoveredSlot;
+        var w = screen.getHoveredSlot();
+        return w == null ? null : w.slot();
     }
 }

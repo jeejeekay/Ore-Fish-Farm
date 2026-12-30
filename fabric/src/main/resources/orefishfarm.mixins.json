@@ -10,6 +10,7 @@
     "ServerLevelMixin"
   ],
   "client": [
+    "EntityRenderersMixin",
     "GuiGraphicsMixin"
   ],
   "injectors": {
