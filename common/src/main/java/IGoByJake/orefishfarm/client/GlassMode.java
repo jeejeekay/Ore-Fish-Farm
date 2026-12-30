@@ -1,6 +1,8 @@
 package IGoByJake.orefishfarm.client;
 
 import IGoByJake.orefishfarm.platform.ClientPlatform;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.core.Direction;
 
 /**
  * How the outer glass of tanks and pipes gets drawn after the water behind it. Minecraft has a layer for that
@@ -19,4 +21,22 @@ public enum GlassMode {
     ON_WATER;
 
     public static final GlassMode NOW = ClientPlatform.get().glassMode();
+
+    private static final float LEAN = 0.0056F;
+
+    /** The face with its upper (or eastern) end moved a hair inwards: Embeddium and Sodium 0.5 draw those last if they don't sort. */
+    static BakedQuad lean(BakedQuad q) {
+        Direction d = q.getDirection();
+        int flat = d.getAxis().ordinal(), along = flat == 1 ? 0 : 1; // x, y, z = 0, 1, 2
+        int[] v = q.getVertices().clone();
+        int stride = v.length / 4;
+        float from = Float.MAX_VALUE;
+        for (int i = 0; i < 4; i++) from = Math.min(from, Float.intBitsToFloat(v[i * stride + along]));
+        for (int i = 0; i < 4; i++) {
+            float in = (Float.intBitsToFloat(v[i * stride + along]) - from) * LEAN;
+            v[i * stride + flat] = Float.floatToRawIntBits(Float.intBitsToFloat(v[i * stride + flat]) - in * d.getAxisDirection().getStep());
+        }
+        return new BakedQuad(v, q.getTintIndex(), q.getDirection(), q.getSprite(), q.isShade(), q.getLightEmission());
+    }
 }
+
