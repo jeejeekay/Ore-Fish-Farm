@@ -84,6 +84,22 @@ public final class TankExtrasModel {
         return s;
     }
 
+    /** A guess for a renderer that never says where the block is: whatever lies between two joined sides is a tank as well. */
+    public static int guess(BlockState state) {
+        int s = lone(state);
+        boolean up = state.getValue(TankBlock.UP);
+        for (int i = 0; i < 4; i++) {
+            if ((s & TankGeometry.joined(i)) == 0) continue;
+            if (up) s |= TankGeometry.joinedAbove(i);
+            for (int e = 0; e < 4; e++) {
+                if ((i + e) % 2 == 0 || (s & TankGeometry.joined(e)) == 0) continue; // only the two sides next to it
+                s |= TankGeometry.diagonal(i, e);
+                if (up) s |= TankGeometry.diagonalAbove(i, e);
+            }
+        }
+        return s;
+    }
+
     // ------------------------------------------------------------------ baking
 
     private static TextureAtlasSprite sprite(String id) {
@@ -122,7 +138,7 @@ public final class TankExtrasModel {
                 continue;
             }
             BakedQuad q = quad(f.from, f.to, uv, sp, dir, cull, tint, shade);
-            if (f.glass && f.cull) q = GlassMode.glass(q);
+            if (f.glass && (f.cull || dir == Direction.UP)) q = GlassMode.glass(q); // the walls' outside and the outline on top
             if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
         }
