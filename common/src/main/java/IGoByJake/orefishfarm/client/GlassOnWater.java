@@ -10,7 +10,8 @@ import java.util.TreeSet;
 /**
  * Outer glass that can't be drawn in the wrong order ({@link GlassMode#ON_WATER}). The part of it with water right behind
  * goes onto the water itself: the same four corners, so the same place and the same distance, and a renderer keeps
- * those in the order they were given, water first. The rest of the glass is cut out round it and stays where it was.
+ * those in the order they were given, water first. The rest of the glass is cut out round it and leans a hair, so that it
+ * comes last with sorting switched off (as it is by default on Minecraft 1.20.6).
  */
 public final class GlassOnWater {
     /** How far behind the glass its water may be (the tank's and the pipes' is one pixel). */
@@ -86,7 +87,7 @@ public final class GlassOnWater {
         for (Flat g : panes) {
             List<Flat> behind = waters.stream().filter(w -> w.behind(g) && w.a1 > g.a0 + SLACK && w.a0 < g.a1 - SLACK && w.b1 > g.b0 + SLACK && w.b0 < g.b1 - SLACK).toList();
             if (behind.isEmpty()) {
-                out.add(g.q);
+                out.add(GlassMode.lean(g.q));
                 continue;
             }
             TreeSet<Float> as = new TreeSet<>(List.of(g.a0, g.a1)), bs = new TreeSet<>(List.of(g.b0, g.b1));
@@ -105,7 +106,7 @@ public final class GlassOnWater {
                         v[i * g.stride + g.b] = Float.floatToRawIntBits(py);
                         for (int uv = 4; uv < 6; uv++) v[i * g.stride + uv] = Float.floatToRawIntBits(g.texture(uv, px, py));
                     }
-                    out.add(new BakedQuad(v, -1, g.q.getDirection(), g.q.getSprite(), g.q.isShade(), g.q.getLightEmission()));
+                    out.add(GlassMode.lean(new BakedQuad(v, -1, g.q.getDirection(), g.q.getSprite(), g.q.isShade(), g.q.getLightEmission())));
                 }
             }
         }
