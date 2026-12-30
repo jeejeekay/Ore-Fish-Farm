@@ -1,0 +1,38 @@
+36:[01:16:19] [ForkJoinPool.commonPool-worker-2/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest:oref
+42:		Just Enough Items 32.5.0.18 (jei)
+46:		Ore Fish Farming and Pipes 1.10.2 (orefishfarm)
+51: - jei (jar(/home/runner/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-26.4.1-neoforge/32.5.0.18/792bbc6ff4c4de3c5ae837905e0f61e73f2515c9/jei-26.4.1-neoforge-32.5.0.18.jar))
+57: - orefishfarm (composite(folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest)))
+83:[01:16:26] [Render thread/ERROR] [minecraft/Minecraft]: Failed to create backend Vulkan
+84:com.mojang.renderpearl.api.device.BackendCreationException: No Vulkan capable devices
+100:[01:16:27] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+101:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+112:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+115:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.4-beta.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neofo
+151:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.4-beta.jar:/home/runner/.gradle/ca
+167:[01:16:27] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/orefishfarm, mod/mezz_config, mod/neoforge, mod/jei
+171:[01:16:28] [resourceLoad/WARN] [minecraft/MaterialBaker]: Missing textures in model orefishfarm:block/tank/decor/void_small_3:
+173:[01:16:28] [resourceLoad/WARN] [minecraft/MaterialBaker]: Missing textures in model orefishfarm:block/tank/decor/void_small_0:
+175:[01:16:28] [resourceLoad/WARN] [minecraft/MaterialBaker]: Missing textures in model orefishfarm:block/tank/decor/void_large_4:
+177:[01:16:28] [resourceLoad/WARN] [minecraft/MaterialBaker]: Missing textures in model orefishfarm:block/tank/decor/void_medium_4:
+179:[01:16:28] [resourceLoad/WARN] [minecraft/MaterialBaker]: Missing textures in model orefishfarm:block/tank/decor/void_small_4:
+181:[01:16:28] [resourceLoad/WARN] [minecraft/MaterialBaker]: Missing textures in model orefishfarm:block/tank/decor/void_medium_0:
+183:[01:16:28] [resourceLoad/WARN] [minecraft/MaterialBaker]: Missing textures in model orefishfarm:block/tank/decor/void_medium_1:
+185:[01:16:28] [resourceLoad/WARN] [minecraft/MaterialBaker]: Missing textures in model orefishfarm:block/tank/decor/void_large_0:
+195:[01:16:29] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+196:java.lang.IllegalStateException: Failed to open OpenAL device
+242:[01:16:30] [Render thread/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+260:[01:16:33] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+261:[01:16:33] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI...
+262:[01:16:33] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI took 1.088 milliseconds
+268:[01:16:33] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 216.0 milliseconds
+289:[01:16:34] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+290:[01:16:34] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:minecraft took 15.35 milliseconds
+293:[01:16:34] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 363.4 milliseconds
+294:[01:16:34] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:internal took 43.94 milliseconds
+302:[01:16:34] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+307:Dec 30, 2026 1:16:34 AM mezz.jei.modshade.org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+311:[01:16:34] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 465.6 milliseconds
+316:[01:16:34] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 1.267 seconds
+333:[01:17:21] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+335:[01:17:21] [Render thread/INFO] [me.je.ne.pl.ne.NeoForgeGuiPlugin/]: Stopping JEI GUI
