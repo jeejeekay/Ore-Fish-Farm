@@ -1,0 +1,29 @@
+91:[16:28:47] [Render thread/ERROR] (Minecraft) No data fixer registered for obsidmarlin
+92:[16:28:47] [Render thread/ERROR] (Minecraft) No data fixer registered for ironpaima
+93:[16:28:47] [Render thread/ERROR] (Minecraft) No data fixer registered for dorado
+94:[16:28:47] [Render thread/ERROR] (Minecraft) No data fixer registered for cuprum_eel
+95:[16:28:47] [Render thread/ERROR] (Minecraft) No data fixer registered for data_fish
+99:[16:28:50] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+100:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+111:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+120:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+135:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+150:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/O
+169:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+170:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+171:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+172:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+173:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+174:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+175:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+176:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+177:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+178:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+179:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+180:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+181:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+182:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+183:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+184:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+185:[16:28:55] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+186:java.lang.IllegalStateException: Failed to open OpenAL device

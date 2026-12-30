@@ -1,0 +1,36 @@
+83:	- sodium 0.5.13+mc1.20.1
+86:[16:31:19] [main/INFO] (Sodium) Loaded configuration file for Sodium: 42 options available, 0 override(s) found
+87:[16:31:19] [main/INFO] (Sodium-GraphicsAdapterProbe) Searching for graphics cards...
+88:[16:31:19] [main/WARN] (Sodium-GraphicsAdapterProbe) Could not find any graphics adapters! Probably the device is not on a bus we can probe, or there are no devices supporting 3D acceleration.
+89:[16:31:20] [main/WARN] (Sodium-Workarounds) Unable to determine desktop session type because the environment variable XDG_SESSION_TYPE is not set! Your user session may not be configured correctly.
+96:[16:31:25] [Render thread/ERROR] (Minecraft) No data fixer registered for obsidmarlin
+97:[16:31:25] [Render thread/ERROR] (Minecraft) No data fixer registered for ironpaima
+98:[16:31:25] [Render thread/ERROR] (Minecraft) No data fixer registered for dorado
+99:[16:31:25] [Render thread/ERROR] (Minecraft) No data fixer registered for cuprum_eel
+100:[16:31:25] [Render thread/ERROR] (Minecraft) No data fixer registered for data_fish
+107:[16:31:27] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+108:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+119:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+122:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/
+128:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+143:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+158:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/O
+173:[16:31:27] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric (fabricloader, fabric-models-v0, fabric-item-api-v1, fabric-renderer-registries-v1, fabric-item-group-api-v1, fabric-content-registries-v0, fabric-block-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v
+177:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+178:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+179:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+180:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+181:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+182:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+183:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+184:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+185:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+186:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+187:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+188:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+189:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+190:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+191:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+192:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+193:[16:31:31] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+194:java.lang.IllegalStateException: Failed to open OpenAL device
