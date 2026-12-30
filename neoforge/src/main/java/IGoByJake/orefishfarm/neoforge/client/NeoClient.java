@@ -67,7 +67,7 @@ public final class NeoClient {
 
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener((ItemTooltipEvent e) -> TooltipEvents.addLines(e.getItemStack(), e.getToolTip()));
-        bus.addListener((RenderTooltipEvent.GatherComponents e) -> TooltipEvents.swapStatBars(e.getItemStack(), e.getTooltipElements()));
+        bus.addListener((RenderTooltipEvent.GatherComponents e) -> TooltipEvents.swapStatBars(e.getTooltipElements()));
         bus.addListener((RenderHighlightEvent.Block e) -> {
             if (TankOutline.skipVanilla(e.getTarget().getBlockPos())) e.setCanceled(true);
         });
