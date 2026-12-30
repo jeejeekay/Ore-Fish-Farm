@@ -76,7 +76,8 @@ for look in LOOKS:
             name = f'{look}_{tier}_{i}'
             json.dump(build(look, parts), open(os.path.join(ddir, name + '.json'), 'w'), indent=2)
             written.append(name)
-json.dump({'textures': {'particle': 'minecraft:block/sand'}, 'elements': []}, open(os.path.join(ddir, 'none.json'), 'w'), indent=2)
+# (Same layer as the other picks: without one Embeddium draws another pick there, solid.)
+json.dump({'render_type': 'minecraft:cutout', 'textures': {'particle': 'minecraft:block/sand'}, 'elements': []}, open(os.path.join(ddir, 'none.json'), 'w'), indent=2)
 
 # Blockstate: decor entries for every look and tier, picked per position from a weighted list, in 4 rotations.
 SIDES = ['north', 'east', 'south', 'west']
