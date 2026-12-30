@@ -45,8 +45,13 @@ public final class ClientSetup {
         r.blockEntity(Registry.FISH_TANK_BE.get(), AquariumRenderer::new);
         r.entity(Registry.ORE_FISHING_HOOK.get(), TackleBobberRenderer::new);
         // vanilla's bobber: swapped where Minecraft makes its renderers (each loader's EntityRenderersMixin), a renderer can only be registered once
-        for (var fish : Registry.FISH_MOBS) r.entity(fish.get(), OreFishRenderer::new);
+        for (var fish : Registry.FISH_MOBS) r.entity(fish.get(), own(OreFishRenderer::new));
         r.entity(Registry.DATA_FISH_MOB.get(), OreFishRenderer::new);
+    }
+
+    /** A factory of its own for each mob: Minecraft won't register the same object twice. */
+    private static <E extends Entity> EntityRendererProvider<E> own(EntityRendererProvider<E> provider) {
+        return context -> provider.create(context);
     }
 
     /** The item model types used in assets/orefishfarm/items. */

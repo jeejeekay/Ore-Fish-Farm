@@ -53,12 +53,12 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         ClientSetup.renderers(new ClientSetup.Renderers() {
             @Override
             public <E extends Entity> void entity(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
-                net.minecraft.core.Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), context -> provider.create(context)); // (its own object: one can only be registered once)
+                net.minecraft.core.Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
             }
 
             @Override
             public <B extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B, S> provider) {
-                net.minecraft.core.Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), context -> provider.create(context)); // (its own object: one can only be registered once)
+                net.minecraft.core.Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
             }
         });
         ClientSetup.itemModels((id, codec) -> net.minecraft.core.Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, id, codec));
