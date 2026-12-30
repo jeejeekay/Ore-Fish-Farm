@@ -209,9 +209,9 @@ public final class Demo {
                 PipeNet n = PipeNetworks.get(l).netAt(new BlockPos(3, Y, 5));
                 if (n != null) PipeMenu.open(p, n, new BlockPos(3, Y, 5));
             });
-            case 865 -> mouseOn(mc, mc.player.containerMenu.slots.get(0));
-            case 875 -> shot(mc, "22_pipe_fish_tooltip_screen");
-            case 880 -> finish(mc);
+            case 895 -> mouseOn(mc, mc.player.containerMenu.slots.get(0));
+            case 905 -> shot(mc, "22_pipe_fish_tooltip_screen");
+            case 910 -> finish(mc);
             default -> {}
         }
     }
