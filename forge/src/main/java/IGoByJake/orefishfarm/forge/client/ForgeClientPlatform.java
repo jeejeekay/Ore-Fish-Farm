@@ -18,7 +18,7 @@ public final class ForgeClientPlatform implements ClientPlatform {
     @Override
     public IGoByJake.orefishfarm.client.GlassMode glassMode() {
         var mods = net.minecraftforge.fml.ModList.get();
-        if (mods.isLoaded("embeddium")) return IGoByJake.orefishfarm.client.GlassMode.SORTED; // (it also calls itself rubidium)
+        if (mods.isLoaded("embeddium")) return IGoByJake.orefishfarm.client.GlassMode.ON_WATER; // (it also calls itself rubidium)
         return mods.isLoaded("rubidium") ? IGoByJake.orefishfarm.client.GlassMode.LAST : IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER;
     }
 

@@ -55,6 +55,7 @@ public final class ForgeClient {
                 IGoByJake.orefishfarm.client.GlassMode.NOW == IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER ? net.minecraft.client.renderer.RenderType.tripwire() : net.minecraft.client.renderer.RenderType.translucent(),
                 net.minecraftforge.client.ForgeRenderTypes.ITEM_LAYERED_TRANSLUCENT.get()));
         modBus.addListener(ForgeTankModel::wrap);
+        modBus.addListener(ForgePipeModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> {
             e.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
