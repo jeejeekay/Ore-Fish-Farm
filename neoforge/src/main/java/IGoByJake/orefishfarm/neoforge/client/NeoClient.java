@@ -46,7 +46,7 @@ public final class NeoClient {
             e.register(ClientRegistries.ENTITY_RENDERER, r -> ClientSetup.renderers(new ClientSetup.Renderers() {
                 @Override
                 public <E extends Entity> void entity(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
-                    r.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+                    r.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), context -> provider.create(context)); // (its own object: one can only be registered once)
                 }
 
                 @Override
@@ -58,7 +58,7 @@ public final class NeoClient {
 
                 @Override
                 public <B extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntity(BlockEntityType<? extends B> type, BlockEntityRendererProvider<B, S> provider) {
-                    r.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+                    r.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), context -> provider.create(context)); // (its own object: one can only be registered once)
                 }
             }));
         });
