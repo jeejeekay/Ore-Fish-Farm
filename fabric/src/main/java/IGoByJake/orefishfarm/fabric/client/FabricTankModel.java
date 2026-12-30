@@ -84,7 +84,7 @@ public class FabricTankModel extends ForwardingBakedModel {
     public List<BakedQuad> getQuads(@org.jetbrains.annotations.Nullable BlockState state, @org.jetbrains.annotations.Nullable Direction side, RandomSource random) {
         List<BakedQuad> base = super.getQuads(state, side, random);
         if (state == null || RendererAccess.INSTANCE.hasRenderer()) return base;
-        List<BakedQuad>[][] quads = TankExtrasModel.quads(state, null);
+        List<BakedQuad>[][] quads = TankExtrasModel.quads(state, TankExtrasModel.guess(state));
         int slot = side == null ? 6 : side.ordinal();
         return TankExtrasModel.concat(TankExtrasModel.concat(base, quads[1][slot]), quads[0][slot]);
     }
