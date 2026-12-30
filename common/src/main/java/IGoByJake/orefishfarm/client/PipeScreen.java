@@ -179,7 +179,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(this.hoveredSlot.getItem()));
             PipeMenu.FishView f = this.menu.fish[this.hoveredSlot.index];
             if (f != null) lines.add(1, fishStatus(f));
-            g.renderComponentTooltip(this.font, lines, mx, my);
+            g.renderTooltip(this.font, lines, java.util.Optional.empty(), mx, my);
             return;
         }
         int lx = this.leftPos + LIST_X, ly = this.topPos + LIST_Y;
@@ -201,7 +201,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                     if (!c.filter().isEmpty()) {
                         List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(c.filter()));
                         lines.add(Component.translatable("screen.orefishfarm.pipe.filter_hint").withStyle(ChatFormatting.GRAY));
-                        g.renderComponentTooltip(this.font, lines, mx, my);
+                        g.renderTooltip(this.font, lines, java.util.Optional.empty(), mx, my);
                         return;
                     }
                     tip = Component.translatable("screen.orefishfarm.pipe.any_item");
