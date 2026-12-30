@@ -44,7 +44,7 @@ public final class TankOutline {
         pose.translate(pos.getX() - cam.x + 0.5, pos.getY() - cam.y + 0.5, pos.getZ() - cam.z + 0.5);
         pose.scale(1.004F, 1.004F, 1.004F);
         pose.translate(-0.5, -0.5, -0.5);
-        out.submitShapeOutline(pose, shape, RenderTypes.lines(), 0x66000000, mc.getWindow().getAppropriateLineWidth(), true);
+        out.submitShapeOutline(pose, shape, RenderTypes.linesTranslucent(), 0x66000000, mc.getWindow().getAppropriateLineWidth(), true);
         pose.popPose();
     }
 }
