@@ -71,9 +71,22 @@ public class FabricTankModel extends ForwardingBakedModel {
         List<BakedQuad>[][] quads = TankExtrasModel.quads(state, look == null ? null : look.shape());
         for (int side = 0; side < 7; side++) {
             Direction cull = side == 6 ? null : Direction.values()[side];
-            for (BakedQuad q : quads[0][side]) out.fromVanilla(q, layer, cull).emit();
             for (BakedQuad q : quads[1][side]) out.fromVanilla(q, translucent, cull).emit();
         }
+        for (int side = 0; side < 7; side++) for (BakedQuad q : quads[0][side]) out.fromVanilla(q, layer, side == 6 ? null : Direction.values()[side]).emit();
+    }
+
+    /**
+     * Sodium 0.5 without Indium has no Fabric renderer and never asks for the quads above, only for these: all on the
+     * block's own layer, and without knowing the tank's corners or coil. Not perfect, but a tank with glass and water.
+     */
+    @Override
+    public List<BakedQuad> getQuads(@org.jetbrains.annotations.Nullable BlockState state, @org.jetbrains.annotations.Nullable Direction side, RandomSource random) {
+        List<BakedQuad> base = super.getQuads(state, side, random);
+        if (state == null || RendererAccess.INSTANCE.hasRenderer()) return base;
+        List<BakedQuad>[][] quads = TankExtrasModel.quads(state, null);
+        int slot = side == null ? 6 : side.ordinal();
+        return TankExtrasModel.concat(TankExtrasModel.concat(base, quads[1][slot]), quads[0][slot]);
     }
 
     private static void emitModel(QuadEmitter out, BakedModel model, BlockState state, RandomSource random, RenderMaterial material) {

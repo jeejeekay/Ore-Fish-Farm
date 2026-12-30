@@ -17,7 +17,7 @@ one() { # name, mods (comma separated slug:version)
       for m in ${mods//,/ }; do s=${m%%:*}; v=${m#*:}; u=${v//+/%2B}; curl -sSfL -o "run/demo/mods/$s.jar" "https://api.modrinth.com/maven/maven/modrinth/$s/$u/$s-$u.jar" || echo "::error::no $m"; done
     else perf=("-Pperf=$mods"); fi
   fi
-  timeout 900 xvfb-run -a -s "-screen 0 854x480x24 +extension GLX +render" ./gradlew runDemoClient -Pdemo=glass "${perf[@]}" --console=plain > "$RUNNER_TEMP/glass.log" 2>&1
+  timeout 900 xvfb-run -a -s "-screen 0 854x480x24 +extension GLX +render" ./gradlew runDemoClient -Pdemo=glass "${perf[@]}" --console=plain > "$RUNNER_TEMP/glass.log" 2>&1 < /dev/null
   echo "$name: client exit code $?"
   tail -120 "$RUNNER_TEMP/glass.log" > "$OUT/glass/$name/run.log"
   grep -niE "sodium|embeddium|indium|Exception|ERROR|FATAL|Caused by" "$RUNNER_TEMP/glass.log" | cut -c1-300 | head -120 > "$OUT/glass/$name/notable.log"

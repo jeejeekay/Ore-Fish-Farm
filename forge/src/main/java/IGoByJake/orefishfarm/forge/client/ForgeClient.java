@@ -50,6 +50,10 @@ public final class ForgeClient {
             }
         }));
         modBus.addListener((ModelEvent.RegisterAdditional e) -> ClientSetup.extraModels(Minecraft.getInstance().getResourceManager(), e::register));
+        // the pipes' glass: their models name this layer
+        modBus.addListener((net.minecraftforge.client.event.RegisterNamedRenderTypesEvent e) -> e.register("glass",
+                IGoByJake.orefishfarm.client.GlassMode.NOW == IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER ? net.minecraft.client.renderer.RenderType.tripwire() : net.minecraft.client.renderer.RenderType.translucent(),
+                net.minecraftforge.client.ForgeRenderTypes.ITEM_LAYERED_TRANSLUCENT.get()));
         modBus.addListener(ForgeTankModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> {

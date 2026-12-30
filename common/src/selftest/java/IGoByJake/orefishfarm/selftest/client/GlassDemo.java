@@ -174,7 +174,7 @@ public final class GlassDemo {
     }
 
     private static void finish(Minecraft mc) {
-        LINES.add("glass switch " + System.getProperty("orefishfarm.glass.seen", "?"));
+        LINES.add("glass switch " + IGoByJake.orefishfarm.client.GlassMode.NOW);
         LINES.add(LINES.stream().anyMatch(s -> s.startsWith("FAIL")) ? "RESULT FAIL" : "RESULT PASS");
         try {
             Files.write(Path.of("demo.txt"), LINES);
