@@ -1,6 +1,6 @@
 # Ore Fish Farming and Pipes
 
-Minecraft 1.21.1, NeoForge (Fabric for 1.21.1 not made yet). Ore fish you keep in tanks.
+Minecraft 1.20.6, NeoForge and Fabric. Ore fish you keep in tanks.
 
 - **Fish Tank**: one fish + fish food. One piece of food feeds one fish for 4 minutes. Every 20 seconds of eating is a bite, and each bite rolls the fish's product chance (scales, teeth). One output slot: pipe it out.
 - **Rarity tiers** (chance per bite): common 90% (Obsidmarlin), uncommon 75% (Ironpaima, Sturgzinc, Cuprum Eel), rare 60% (Dorado, Sea Brass). Rarer tiers for new fish: epic 45%, legendary 25%, mythic 10%.
@@ -30,6 +30,6 @@ Minecraft 1.21.1, NeoForge (Fabric for 1.21.1 not made yet). Ore fish you keep i
 
 ## How the code is laid out (since 1.5.0)
 - `common/`: everything that only uses Minecraft itself (code, art, data, and the Blockbench fish shapes in `common/src/main/fishmodels`). Both loader projects build it in through `common/common.gradle`.
-- `neoforge/`: the Gradle project (`gradlew build` makes `build/libs/orefishfarmingandpipes-neoforge-mc1.21.1-<version>.jar`). Fabric 1.21.1 will be a `fabric/` project made from 1.20.1's. Each holds only what its loader does its own way, behind `platform.Platform` / `platform.ClientPlatform` (registration, networking, inventories and power, loot changes, events, models).
+- `neoforge/` and `fabric/`: one Gradle project each (`gradlew build` makes `build/libs/orefishfarmingandpipes-<loader>-mc1.20.6-<version>.jar`). Each holds only what its loader does its own way, behind `platform.Platform` / `platform.ClientPlatform` (registration, networking, inventories and power, loot changes, events, models).
 - Recipes are read by both loaders: on this branch NeoForge's keys (`"neoforge:conditions"`) next to Fabric's (`"fabric:load_conditions"`), a fish in a bucket as the `orefishfarm:fish` ingredient (there is no partial-NBT ingredient any more), and `c:` tags. A stack's own data is the `minecraft:custom_data` component (`data/StackData`); a rod's tackle is `orefishfarm:tackle`.
 - `src/selftest` (each loader, plus `common/src/selftest`): checks run on a real dedicated server by the GitHub build (`gradlew runSelftestServer -Pselftest`); never in the jar.
