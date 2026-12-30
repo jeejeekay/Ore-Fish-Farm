@@ -115,6 +115,7 @@ public final class TankExtrasModel {
             default -> "minecraft:block/water_still";
         };
         TextureAtlasSprite fill = sprite(liquid);
+        List<BakedQuad> liquids = new ArrayList<>();
         List<TankGeometry.Face> faces = TankGeometry.faces(shape);
         for (TankGeometry.Face f : faces) {
             Direction dir = DIRS[f.dir];
@@ -140,6 +141,15 @@ public final class TankExtrasModel {
             if (f.glass && (f.cull || dir == Direction.UP)) q = GlassMode.glass(q); // the walls' outside and the outline on top
             if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
+            if (!f.glass) liquids.add(q);
+        }
+        if (GlassMode.NOW == GlassMode.ON_WATER) {
+            List<BakedQuad> glass = new ArrayList<>();
+            for (int k = 0; k < 7; k++) {
+                glass.addAll(out[0][k]);
+                out[0][k].clear();
+            }
+            out[0][6].addAll(GlassOnWater.glass(glass, liquids)); // (no cull side: it has to come after the liquid)
         }
         for (int l = 0; l < 2; l++) for (int k = 0; k < 7; k++) out[l][k] = List.copyOf(out[l][k]);
         return out;

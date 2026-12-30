@@ -21,7 +21,7 @@ public final class FabricClientPlatform implements ClientPlatform {
     @Override
     public IGoByJake.orefishfarm.client.GlassMode glassMode() {
         var loader = net.fabricmc.loader.api.FabricLoader.getInstance();
-        if (loader.isModLoaded("embeddium")) return IGoByJake.orefishfarm.client.GlassMode.SORTED; // (it also calls itself sodium)
+        if (loader.isModLoaded("embeddium")) return IGoByJake.orefishfarm.client.GlassMode.ON_WATER; // (it also calls itself sodium)
         var sodium = loader.getModContainer("sodium");
         if (sodium.isEmpty()) return IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER;
         String version = sodium.get().getMetadata().getVersion().getFriendlyString();
