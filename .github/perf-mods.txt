@@ -1,0 +1,4 @@
+neoforge embeddium embeddium:1.0.15+mc1.21.1
+neoforge sodium sodium:mc1.21.1-0.8.15-neoforge
+fabric sodium sodium:mc1.21.1-0.8.15-fabric
+fabric sodium_old sodium:mc1.21-0.5.11,indium:1.0.35+mc1.21

@@ -49,6 +49,10 @@ public final class NeoClient {
             }
         }));
         modBus.addListener((ModelEvent.RegisterAdditional e) -> ClientSetup.extraModels(Minecraft.getInstance().getResourceManager(), id -> e.register(net.minecraft.client.resources.model.ModelResourceLocation.standalone(id))));
+        // the pipes' glass: their models name this layer
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterNamedRenderTypesEvent e) -> e.register(IGoByJake.orefishfarm.OreFishFarm.id("glass"),
+                IGoByJake.orefishfarm.client.GlassMode.NOW == IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER ? net.minecraft.client.renderer.RenderType.tripwire() : net.minecraft.client.renderer.RenderType.translucent(),
+                net.neoforged.neoforge.client.NeoForgeRenderTypes.ITEM_LAYERED_TRANSLUCENT.get()));
         modBus.addListener(NeoTankModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> {

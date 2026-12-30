@@ -2,6 +2,7 @@ package IGoByJake.orefishfarm.fabric.client;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import IGoByJake.orefishfarm.client.GlassMode;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
@@ -26,7 +27,7 @@ import java.util.function.Supplier;
 
 /**
  * A block model part drawn on the layer its JSON names in "render_type" (Forge reads that key itself; Fabric
- * doesn't). Used for the Pipe Tank's parts (glass on tripwire, water translucent, rims cutout) and the tank's base,
+ * doesn't). Used for the Pipe Tank's parts (glass on the block's own layer, water translucent, rims cutout) and the tank's base,
  * floor and decor, so a block's parts each sit on their own layer as on Forge.
  */
 public class FabricLayerModel extends ForwardingBakedModel {
@@ -54,7 +55,7 @@ public class FabricLayerModel extends ForwardingBakedModel {
 
     private static final Map<String, RenderMaterial> MATERIALS = new HashMap<>();
 
-    /** tripwire = the block's own layer (the client entry point puts these blocks on tripwire). */
+    /** orefishfarm:glass = the block's own layer (the client entry point puts these blocks on tripwire, or see GlassMode). */
     @SuppressWarnings("deprecation")
     private static RenderMaterial material(String layer) {
         return MATERIALS.computeIfAbsent(layer, k -> {
@@ -84,7 +85,18 @@ public class FabricLayerModel extends ForwardingBakedModel {
             return;
         }
         QuadEmitter out = context.getEmitter();
-        for (Direction d : Direction.values()) for (BakedQuad q : this.wrapped.getQuads(state, d, random.get())) out.fromVanilla(q, m, d).emit();
-        for (BakedQuad q : this.wrapped.getQuads(state, null, random.get())) out.fromVanilla(q, m, null).emit();
+        for (Direction d : Direction.values()) for (BakedQuad q : this.wrapped.getQuads(state, d, random.get())) out.fromVanilla(glass(q), m, d).emit();
+        for (BakedQuad q : this.wrapped.getQuads(state, null, random.get())) out.fromVanilla(glass(q), m, null).emit();
+    }
+
+    private BakedQuad glass(BakedQuad q) {
+        return this.layer.equals("orefishfarm:glass") ? GlassMode.glass(q) : q;
+    }
+
+    /** Asked for only by Sodium 0.5 without Indium (no Fabric renderer). */
+    @Override
+    public java.util.List<BakedQuad> getQuads(@org.jetbrains.annotations.Nullable BlockState state, @org.jetbrains.annotations.Nullable Direction side, RandomSource random) {
+        java.util.List<BakedQuad> quads = super.getQuads(state, side, random);
+        return GlassMode.NOW == GlassMode.LAST && this.layer.equals("orefishfarm:glass") ? quads.stream().map(GlassMode::glass).toList() : quads;
     }
 }
