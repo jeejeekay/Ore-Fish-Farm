@@ -1,0 +1,87 @@
+75:		Ore Fish Farming and Pipes 1.10.3 (orefishfarm)
+77:[16:30:04] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+90:[16:30:12] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+94:[16:30:12] [main/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+113:[selftest] PASS loader neoforge
+114:[selftest] PASS item orefishfarm:ironpaima
+115:[selftest] PASS item orefishfarm:glass_eel
+116:[selftest] PASS item orefishfarm:fish_bucket
+117:[selftest] PASS item orefishfarm:fish_tank
+118:[selftest] PASS item orefishfarm:pipe_tank
+119:[selftest] PASS item orefishfarm:void_bucket
+120:[selftest] PASS no void liquid
+121:[selftest] PASS void bucket holds no liquid
+122:[selftest] PASS creative tab
+123:[selftest] PASS fish files loaded (16 fish)
+124:[selftest] PASS config file
+125:[selftest] PASS recipe orefishfarm:raw/ironpaima
+126:[selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+127:[selftest] PASS recipe orefishfarm:squid_spinner
+128:[selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+129:[selftest] PASS recipe orefishfarm:pipe_tank
+130:[selftest] PASS fish bucket ingredient matches its fish
+131:[selftest] PASS fish bucket ingredient refuses other fish
+132:[selftest] PASS fish mob
+133:[selftest] PASS data fish mob (NeoDataFish)
+134:[selftest] PASS fish tank block entity (NeoTankBlockEntity)
+135:[selftest] PASS fish tank block entity is the loader's
+136:[selftest] PASS fish bucket item is the loader's (NeoFishBucketItem)
+137:[selftest] PASS fish tank inventory (17 slots)
+138:[selftest] PASS fish tank takes a live fish (orefishfarm:stonefish)
+139:[selftest] PASS tank item capability
+140:[selftest] PASS void habitat's bucket
+141:[selftest] PASS our fish in ordinary fishing (366 in 3000 catches)
+142:[selftest] PASS fish caught alive without a bucket (to fly out as mobs) (2597 marked)
+143:[selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+144:[selftest] PASS ore fish keeps the stats it was caught with when scooped
+145:[selftest] PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+146:[selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.76)
+147:[selftest] PASS caught alive in a water bucket
+148:[selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+149:[selftest] PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+150:[selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.76)
+151:[selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+152:[selftest] PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+153:[selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.76)
+154:[selftest] PASS slime snail caught alive flies out as the mob (orefishfarm:data_fish)
+155:[selftest] PASS slime snail lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+156:[selftest] PASS slime snail takes no fall damage (3.0/3.0, fall 0.76)
+157:[selftest] PASS tank placed again for the baby checks
+158:[selftest] PASS changing a fish leaves its copies alone
+159:[selftest] PASS tank refuses a plain fish item from outside
+160:[selftest] PASS newborn fish item sits in the tank
+161:[selftest] PASS newborn out of the tank by click (1 minecraft:cod)
+162:[selftest] PASS newborn out of the tank by shift-click (1 minecraft:cod)
+163:[selftest] PASS newborn out of the tank by number key (1 minecraft:cod)
+164:[selftest] PASS newborn out of the tank by drop (1 minecraft:cod)
+165:[selftest] PASS newborn out of the tank by bucket (1 minecraft:cod_bucket)
+166:[selftest] PASS pipe takes a newborn out as a plain fish item ({})
+167:[selftest] PASS fish grow 1 level per half hour up to their potential (5 5 6 8/8)
+168:[selftest] PASS bucket of cod filter matches any bucket of cod
+169:[selftest] PASS raw cod filter doesn't match a bucket of cod
+170:[selftest] PASS tank keeps its fish and their stats through a save
+171:[selftest] PASS pipe takes a bucketed fish out with its stats (1 minecraft:cod_bucket)
+172:[selftest] PASS slime_snail is a fish with a file
+173:[selftest] PASS debris_snail is a fish with a file
+174:[selftest] PASS anglowfish is a fish with a file
+175:[selftest] PASS lazulionfish is a fish with a file
+176:[selftest] PASS desh_snapper only with ad_astra
+177:[selftest] PASS oarstrum only with ad_astra
+178:[selftest] PASS calorcanth only with ad_astra
+179:[selftest] PASS shardine only with ad_astra
+180:[selftest] PASS sturganium only with alexscaves
+181:[selftest] PASS debris snail takes 10x as long to drop and breed (4000 ticks, breed 1800.0 / 180.0)
+182:[selftest] PASS snails crawl and feed on the bottom
+183:[selftest] PASS the acid tank needs its mod
+184:[selftest] PASS quicreate's acid is this acid
+185:[selftest] PASS snail crawls up a wall (rose 3.012000000000114)
+186:[selftest] PASS snail is at home on land (3.0/3.0)
+187:[selftest] PASS a mutagenic parent's babies vary more (1.5010716172121819 plain, 1.813222269883093 mutagenic)
+188:[selftest] PASS lava tackle casts our bobber (OreFishingHook['Bobber'/16, l='ServerLevel[world]', x=2.50, y=-2.50, z=2.50])
+189:[selftest] PASS something bites in lava (330 ticks)
+190:[selftest] PASS lava catch reaches the angler (in the inventory: true, flying: 0)
+191:[selftest] PASS tackle stays on the rod through a save (1 orefishfarm:squid_spinner)
+192:[selftest] PASS tackle comes off the rod clean ({})
+193:[selftest] PASS config read (400)
+194:[selftest] PASS tank_fish tag
+195:[selftest] RESULT PASS
