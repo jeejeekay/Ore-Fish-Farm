@@ -1,5 +1,5 @@
 {
- "render_type": "minecraft:tripwire",
+ "render_type": "orefishfarm:glass",
  "ambientocclusion": false,
  "textures": {
   "g6": "orefishfarm:block/pipe_glass_6",

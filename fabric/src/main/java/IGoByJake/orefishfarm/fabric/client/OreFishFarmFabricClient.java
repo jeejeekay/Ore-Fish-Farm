@@ -5,6 +5,7 @@ import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.TooltipEvents;
 import IGoByJake.orefishfarm.client.ClientSetup;
 import IGoByJake.orefishfarm.client.FishBucketRenderer;
+import IGoByJake.orefishfarm.client.GlassMode;
 import IGoByJake.orefishfarm.client.PipeClient;
 import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
@@ -77,8 +78,10 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
         ItemTooltipCallback.EVENT.register((stack, context, lines) -> TooltipEvents.addLines(stack, lines));
 
         // The tank: glass outside on the tripwire layer (drawn after the translucent one), the rest set per quad.
-        BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), RenderType.tripwire());
-        BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), RenderType.tripwire());
+        // Performance mods without that layer get it on the translucent one (GlassMode).
+        RenderType glass = GlassMode.NOW == GlassMode.OWN_LAYER ? RenderType.tripwire() : RenderType.translucent();
+        BlockRenderLayerMap.INSTANCE.putBlock(Registry.FISH_TANK.get(), glass);
+        BlockRenderLayerMap.INSTANCE.putBlock(Registry.PIPE_TANK.get(), glass);
         // No putItem for these: on Fabric 1.20.1 putItem of a block's item sets the BLOCK's layer, which put the
         // pipe glass on translucent with its water (sorted together, so water vanished in patches). The items get
         // their layers from FabricTankItemModel instead.

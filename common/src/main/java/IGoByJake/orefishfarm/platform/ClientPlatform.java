@@ -24,6 +24,9 @@ public interface ClientPlatform {
     /** A baked model registered by its plain id (an extra model, not a block or item's own); the missing model if none. */
     BakedModel model(ResourceLocation id);
 
+    /** How the outer glass is drawn: depends on the renderer mod installed, if any. */
+    IGoByJake.orefishfarm.client.GlassMode glassMode();
+
     /** Where a container screen's panel starts. */
     int guiLeft(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen);
 
