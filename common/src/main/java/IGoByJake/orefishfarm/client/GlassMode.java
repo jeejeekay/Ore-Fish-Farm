@@ -34,8 +34,8 @@ public enum GlassMode {
         return NOW == LAST ? lean(q) : q;
     }
 
-    /** The face with its upper (or eastern) end moved a hair inwards. */
-    private static BakedQuad lean(BakedQuad q) {
+    /** The face with its upper (or eastern) end moved a hair inwards: Embeddium and Sodium 0.5 draw those last if they don't sort. */
+    static BakedQuad lean(BakedQuad q) {
         Direction d = q.getDirection();
         int flat = d.getAxis().ordinal(), along = flat == 1 ? 0 : 1; // x, y, z = 0, 1, 2
         int[] v = q.getVertices().clone();
