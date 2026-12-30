@@ -43,7 +43,7 @@ neoForge {
         demoClient {
             client()
             gameDirectory = project.file('run/demo')
-            systemProperty 'orefishfarm.demo', 'true'
+            systemProperty 'orefishfarm.demo', project.findProperty('demo') ?: 'true'
             programArguments.addAll '--quickPlaySingleplayer', 'demo', '--width', '1280', '--height', '720'
         }
         configureEach {

@@ -1,6 +1,7 @@
 package IGoByJake.orefishfarm.neoforge.client;
 
 import IGoByJake.orefishfarm.Registry;
+import IGoByJake.orefishfarm.client.GlassMode;
 import IGoByJake.orefishfarm.client.TankExtrasModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
@@ -54,11 +55,12 @@ public class NeoTankModel extends BakedModelWrapper<BakedModel> {
             BakedModel coil = Minecraft.getInstance().getModelManager().getModel(net.minecraft.client.resources.model.ModelResourceLocation.standalone(TankExtrasModel.COIL));
             base = TankExtrasModel.concat(base, coil.getQuads(state, side, rand, ModelData.EMPTY, RenderType.cutout()));
         }
-        boolean glass = renderType == null || renderType == RenderType.tripwire(), liquid = renderType == null || renderType == RenderType.translucent();
+        boolean own = GlassMode.NOW == GlassMode.OWN_LAYER; // else the outer glass is on the translucent layer too, after the liquid
+        boolean glass = renderType == null || renderType == (own ? RenderType.tripwire() : RenderType.translucent()), liquid = renderType == null || renderType == RenderType.translucent();
         if (!glass && !liquid) return base;
         List<BakedQuad>[][] baked = TankExtrasModel.quads(state, data.get(EXTRAS));
         int slot = side == null ? 6 : side.ordinal();
-        List<BakedQuad> add = glass && liquid ? TankExtrasModel.concat(baked[0][slot], baked[1][slot]) : baked[glass ? 0 : 1][slot];
+        List<BakedQuad> add = glass && liquid ? TankExtrasModel.concat(baked[1][slot], baked[0][slot]) : baked[glass ? 0 : 1][slot];
         if (add.isEmpty()) return base;
         if (base.isEmpty()) return add;
         return TankExtrasModel.concat(base, add);
@@ -72,6 +74,6 @@ public class NeoTankModel extends BakedModelWrapper<BakedModel> {
 
     @Override
     public @NotNull ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data) {
-        return ChunkRenderTypeSet.union(super.getRenderTypes(state, rand, data), ChunkRenderTypeSet.of(RenderType.cutout(), RenderType.translucent(), RenderType.tripwire()));
+        return ChunkRenderTypeSet.union(super.getRenderTypes(state, rand, data), GlassMode.NOW == GlassMode.OWN_LAYER ? ChunkRenderTypeSet.of(RenderType.cutout(), RenderType.translucent(), RenderType.tripwire()) : ChunkRenderTypeSet.of(RenderType.cutout(), RenderType.translucent()));
     }
 }
