@@ -18,7 +18,7 @@ public final class NeoClientPlatform implements ClientPlatform {
     @Override
     public IGoByJake.orefishfarm.client.GlassMode glassMode() {
         var mods = net.neoforged.fml.ModList.get();
-        return mods.isLoaded("embeddium") || mods.isLoaded("sodium") ? IGoByJake.orefishfarm.client.GlassMode.SORTED : IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER;
+        return mods.isLoaded("embeddium") ? IGoByJake.orefishfarm.client.GlassMode.ON_WATER : mods.isLoaded("sodium") ? IGoByJake.orefishfarm.client.GlassMode.SORTED : IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER;
     }
 
     @Override
