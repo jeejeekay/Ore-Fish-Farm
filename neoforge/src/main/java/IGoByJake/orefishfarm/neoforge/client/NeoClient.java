@@ -60,6 +60,7 @@ public final class NeoClient {
                 IGoByJake.orefishfarm.client.GlassMode.NOW == IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER ? net.minecraft.client.renderer.RenderType.tripwire() : net.minecraft.client.renderer.RenderType.translucent(),
                 net.neoforged.neoforge.client.NeoForgeRenderTypes.ITEM_LAYERED_TRANSLUCENT.get()));
         modBus.addListener(NeoTankModel::wrap);
+        modBus.addListener(NeoPipeModel::wrap);
         modBus.addListener((ModelEvent.BakingCompleted e) -> ClientSetup.modelsBaked());
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> {
             e.register(ClientSetup::tankColor, Registry.FISH_TANK.get());
