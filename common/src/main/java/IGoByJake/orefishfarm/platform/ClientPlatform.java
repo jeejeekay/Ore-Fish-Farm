@@ -19,6 +19,9 @@ public interface ClientPlatform {
                 .orElseThrow(() -> new IllegalStateException("Ore Fish Farm: no client platform for this loader"));
     }
 
+    /** How the outer glass is drawn: depends on the renderer mod installed, if any. */
+    IGoByJake.orefishfarm.client.GlassMode glassMode();
+
     /** Where a container screen's panel starts. */
     int guiLeft(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen);
 
