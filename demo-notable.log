@@ -1,0 +1,32 @@
+71:	- jei 26.3.0.31
+74:	- orefishfarm 1.10.3
+75:	- orefishfarm_selftest 1.0.0
+78:[16:28:52] [main/WARN] (FabricLoader/Mixin) Reference map 'orefishfarm-fabric-refmap.json' for orefishfarm.mixins.json could not be read. If this is a development environment you can ignore this message
+90:[16:29:01] [Render thread/WARN] (Minecraft) Removed resource pack jei from options because it is no longer compatible
+91:[16:29:01] [Render thread/WARN] (Minecraft) Removed resource pack orefishfarm from options because it is no longer compatible
+96:[16:29:02] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+97:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+108:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+111:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/main:/home/runner/.gr
+147:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/bui
+162:[16:29:02] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+163:[16:29:02] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attach
+164:[16:29:02] [Render thread/WARN] (ResourceLoaderImpl) The resource reloader at mezz.jei.common.gui.textures.JeiAtlasManager does not use identifiable registration making ordering support more difficult for other modders.
+184:[16:29:04] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+185:java.lang.IllegalStateException: Failed to open OpenAL device
+220:[16:29:04] [Render thread/INFO] (Minecraft) Created: 256x256x0 jei:textures/atlas/gui.png-atlas
+223:[16:29:06] [Render thread/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+226:[16:29:06] [Render thread/INFO] (ClientLifecycleHandler) Stopping JEI
+227:[16:29:06] [Render thread/INFO] (JeiStarter) Stopping JEI
+229:[16:29:06] [Render thread/INFO] (FabricGuiPlugin) Stopping JEI GUI
+253:[16:29:10] [Render thread/INFO] (LoggedTimer) Starting JEI...
+261:[16:29:10] [Render thread/INFO] (PluginCallerTimerRunnable) Registering ingredients: jei:minecraft took 110.0 milliseconds
+282:[16:29:10] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:minecraft took 433.7 milliseconds
+283:[16:29:10] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: orefishfarm:tanks took 17.60 milliseconds
+284:[16:29:10] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:internal took 22.41 milliseconds
+292:[16:29:10] [Render thread/INFO] (JeiGuiStarter) Starting JEI GUI
+299:[16:29:11] [Render thread/INFO] (PluginCallerTimerRunnable) Registering Runtime: jei:fabric_gui took 282.1 milliseconds
+304:[16:29:11] [Render thread/INFO] (LoggedTimer) Starting JEI took 1.046 seconds
+312:[16:29:52] [Render thread/INFO] (ClientLifecycleHandler) Stopping JEI
+313:[16:29:52] [Render thread/INFO] (JeiStarter) Stopping JEI
+315:[16:29:52] [Render thread/INFO] (FabricGuiPlugin) Stopping JEI GUI
