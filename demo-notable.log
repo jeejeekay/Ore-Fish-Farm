@@ -1,0 +1,33 @@
+76:	- jei 19.21.2.313
+79:	- orefishfarm 1.10.3
+80:	- orefishfarm_selftest 1.0.0
+83:[16:29:04] [main/WARN] (FabricLoader/Mixin) Reference map 'orefishfarm-fabric-refmap.json' for orefishfarm.mixins.json could not be read. If this is a development environment you can ignore this message
+90:[16:29:12] [Render thread/ERROR] (Minecraft) No data fixer registered for obsidmarlin
+91:[16:29:12] [Render thread/ERROR] (Minecraft) No data fixer registered for ironpaima
+92:[16:29:12] [Render thread/ERROR] (Minecraft) No data fixer registered for dorado
+93:[16:29:12] [Render thread/ERROR] (Minecraft) No data fixer registered for cuprum_eel
+94:[16:29:12] [Render thread/ERROR] (Minecraft) No data fixer registered for data_fish
+99:[16:29:14] [Render thread/WARN] (Minecraft) Removed resource pack orefishfarm from options because it is no longer compatible
+100:[16:29:14] [Render thread/WARN] (Minecraft) Removed resource pack jei from options because it is no longer compatible
+105:[16:29:15] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+106:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+117:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+120:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/main:/home/runner/.gr
+156:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/bui
+171:[16:29:15] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-
+174:[16:29:21] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:item.goat_horn.play
+175:[16:29:21] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:entity.goat.screaming.horn_break
+176:[16:29:21] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+177:java.lang.IllegalStateException: Failed to open OpenAL device
+230:[16:29:21] [Render thread/INFO] (Minecraft) Created: 256x256x0 jei:textures/atlas/gui.png-atlas
+231:[16:29:21] [Render thread/INFO] (orefishfarm) Ore Fish Farming and Pipes: 372 block model parts on their own layers, renderer net.fabricmc.fabric.impl.client.indigo.renderer.IndigoRenderer
+235:[16:29:23] [Render thread/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+254:[16:29:28] [Render thread/INFO] (LoggedTimer) Starting JEI...
+260:[16:29:28] [Render thread/INFO] (PluginCallerTimerRunnable) Registering ingredients: jei:minecraft took 84.10 milliseconds
+269:[16:29:28] [Render thread/INFO] (PluginCallerTimerRunnable) Registering categories: jei:minecraft took 13.38 milliseconds
+280:[16:29:29] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:minecraft took 264.6 milliseconds
+281:[16:29:29] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: orefishfarm:tanks took 18.81 milliseconds
+282:[16:29:29] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:internal took 77.64 milliseconds
+290:[16:29:29] [Render thread/INFO] (JeiGuiStarter) Starting JEI GUI
+297:[16:29:29] [Render thread/INFO] (PluginCallerTimerRunnable) Registering Runtime: jei:fabric_gui took 460.8 milliseconds
+302:[16:29:29] [Render thread/INFO] (LoggedTimer) Starting JEI took 1.182 seconds

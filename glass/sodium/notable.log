@@ -1,0 +1,38 @@
+85:	- sodium 0.8.15+mc1.21.1
+88:[16:34:55] [main/INFO] (Sodium) Loaded configuration file for Sodium: 45 options available, 0 override(s) found
+90:[16:34:56] [main/INFO] (Sodium-GraphicsAdapterProbe) Searching for graphics cards...
+91:[16:34:56] [main/WARN] (Sodium-GraphicsAdapterProbe) Could not find any graphics adapters! Probably the device is not on a bus we can probe, or there are no devices supporting 3D acceleration.
+92:[16:34:56] [main/WARN] (Sodium-Workarounds) Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+93:[16:34:56] [main/WARN] (Sodium-Workarounds) This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
+100:[16:35:04] [Render thread/ERROR] (Minecraft) No data fixer registered for obsidmarlin
+101:[16:35:04] [Render thread/ERROR] (Minecraft) No data fixer registered for ironpaima
+102:[16:35:04] [Render thread/ERROR] (Minecraft) No data fixer registered for dorado
+103:[16:35:04] [Render thread/ERROR] (Minecraft) No data fixer registered for cuprum_eel
+104:[16:35:04] [Render thread/ERROR] (Minecraft) No data fixer registered for data_fish
+118:[16:35:06] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+119:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+130:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+133:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/
+139:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+154:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+169:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/O
+184:[16:35:06] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-
+189:[16:35:13] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+190:java.lang.IllegalStateException: Failed to open OpenAL device
+212:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+213:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+214:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+215:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+216:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+217:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+218:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+219:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+220:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+221:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+222:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+223:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+224:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+225:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+226:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+227:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+244:[16:35:14] [Render thread/INFO] (orefishfarm) Ore Fish Farming and Pipes: 372 block model parts on their own layers, renderer net.caffeinemc.mods.sodium.client.render.frapi.SodiumRenderer
