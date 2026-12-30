@@ -1,0 +1,96 @@
+9:The mixin annotation is no longer enabled by default, you should remove any loom.mixin configuration. If you wish to continue to use the mixin AP you can set useLegacyMixinAp = true.
+70:	- orefishfarm 1.10.2
+71:	- orefishfarm_selftest 1.0.0
+72:[01:15:52] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+73:[01:15:52] [main/WARN] (FabricLoader/Mixin) Reference map 'orefishfarm-fabric-refmap.json' for orefishfarm.mixins.json could not be read. If this is a development environment you can ignore this message
+74:[01:15:53] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+79:[01:16:04] [Worker-Main-1/ERROR] (Minecraft) No key layers in MapLike[{}]
+81:[01:16:05] [main/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+109:[01:16:07] [Server thread/INFO] (orefishfarm) Read this world's pipe networks from ./world/./DIM1/data/orefishfarm_pipes.dat
+110:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS loader fabric
+111:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:ironpaima
+112:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:glass_eel
+113:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:fish_bucket
+114:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:fish_tank
+115:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:pipe_tank
+116:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS item orefishfarm:void_bucket
+117:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS no void liquid
+118:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS void bucket holds no liquid
+119:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS creative tab
+120:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish files loaded (16 fish)
+121:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS config file
+122:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS pipes of a world from an older Minecraft are read
+123:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS breaking fish_tank drops it ([1 orefishfarm:fish_tank])
+124:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS breaking pipe_tank drops it ([1 orefishfarm:pipe_tank])
+125:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS void fishing in the End gives up to several of an item (most 2)
+126:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:raw/ironpaima
+127:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+128:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:squid_spinner
+129:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+130:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS recipe orefishfarm:pipe_tank
+131:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish bucket ingredient matches its fish
+132:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish bucket ingredient refuses other fish
+133:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish mob
+134:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS data fish mob (DataFish)
+135:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish tank block entity (FabricTankBlockEntity)
+136:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish tank block entity is the loader's
+137:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish bucket item is the loader's (FabricFishBucketItem)
+138:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish tank inventory (17 slots)
+139:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish tank takes a live fish (orefishfarm:glass_eel)
+140:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tank item storage
+141:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS void habitat's bucket
+142:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS our fish in ordinary fishing (353 in 3000 catches)
+143:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish caught alive without a bucket (to fly out as mobs) (2578 marked)
+144:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+145:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS ore fish keeps the stats it was caught with when scooped
+146:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+147:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.7599999999999909)
+148:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS caught alive in a water bucket
+149:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+150:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+151:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.7599999999999909)
+152:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+153:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+154:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.7599999999999909)
+155:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS slime snail caught alive flies out as the mob (orefishfarm:data_fish)
+156:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS slime snail lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+157:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS slime snail takes no fall damage (3.0/3.0, fall 0.7599999999999909)
+158:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tank placed again for the baby checks
+159:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS changing a fish leaves its copies alone
+160:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tank refuses a plain fish item from outside
+161:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS newborn fish item sits in the tank
+162:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS newborn out of the tank by click (1 minecraft:cod)
+163:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS newborn out of the tank by shift-click (1 minecraft:cod)
+164:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS newborn out of the tank by number key (1 minecraft:cod)
+165:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS newborn out of the tank by drop (1 minecraft:cod)
+166:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS newborn out of the tank by bucket (1 minecraft:cod_bucket)
+167:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS pipe takes a newborn out as a plain fish item ({})
+168:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS fish grow 1 level per half hour up to their potential (3 3 4 9/9)
+169:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS bucket of cod filter matches any bucket of cod
+170:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS raw cod filter doesn't match a bucket of cod
+171:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tank keeps its fish and their stats through a save
+172:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS pipe takes a bucketed fish out with its stats (1 minecraft:cod_bucket)
+173:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS slime_snail is a fish with a file
+174:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS debris_snail is a fish with a file
+175:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS anglowfish is a fish with a file
+176:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS lazulionfish is a fish with a file
+177:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS desh_snapper only with ad_astra
+178:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS oarstrum only with ad_astra
+179:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS calorcanth only with ad_astra
+180:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS shardine only with ad_astra
+181:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS sturganium only with alexscaves
+182:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS debris snail takes 10x as long to drop and breed (4000 ticks, breed 1800.0 / 180.0)
+183:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS snails crawl and feed on the bottom
+184:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS the acid tank needs its mod
+185:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS quicreate's acid is this acid
+186:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS snail crawls up a wall (rose 3.012000000000114)
+187:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS snail is at home on land (3.0/3.0)
+188:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS a mutagenic parent's babies vary more (1.5010716172121819 plain, 1.813222269883093 mutagenic)
+189:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS lava tackle casts our bobber (OreFishingHook['Bobber'/16, l='ServerLevel[world]', x=2.50, y=-2.50, z=2.50])
+190:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS something bites in lava (590 ticks)
+191:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS lava catch reaches the angler (in the inventory: true, flying: 0)
+192:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tackle stays on the rod through a save (1 orefishfarm:squid_spinner)
+193:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tackle comes off the rod clean ({})
+194:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS config read (400)
+195:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] PASS tank_fish tag
+196:[01:16:08] [Server thread/INFO] (Minecraft) [STDOUT]: [selftest] RESULT PASS
