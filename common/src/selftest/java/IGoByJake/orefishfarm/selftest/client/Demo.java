@@ -210,6 +210,7 @@ public final class Demo {
                 if (n != null) PipeMenu.open(p, n, new BlockPos(3, Y, 5));
             });
             case 899 -> mouseOn(mc, mc.player.containerMenu.slots.get(0));
+            case 870 -> LINES.add((mc.player.containerMenu instanceof PipeMenu m && m.endpoints.size() == 2 && m.commands.size() == 1 ? "PASS" : "FAIL") + " the pipe screen's lists are there soon after it opens");
             case 909 -> shot(mc, "22_pipe_fish_tooltip_screen");
             case 914 -> finish(mc);
             default -> {}
