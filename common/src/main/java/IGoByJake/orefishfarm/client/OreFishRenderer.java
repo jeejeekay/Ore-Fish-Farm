@@ -19,6 +19,8 @@ import net.minecraft.util.Mth;
  */
 public class OreFishRenderer extends EntityRenderer<OreFish> {
     private static final float SCALE = 0.55F;
+    /** Pictures only: the display of all the fish shows them a little larger. */
+    public static float show = 1F;
 
     public OreFishRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -36,11 +38,11 @@ public class OreFishRenderer extends EntityRenderer<OreFish> {
         float age = shown ? (net.minecraft.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
         boolean crawls = fish.crawls();
         boolean wet = shown || crawls || fish.swimming(); // a snail never lies on its side
-        float big = SCALE * fish.sizeScale();
+        float big = SCALE * fish.sizeScale() * show;
         String variant = fish instanceof IGoByJake.orefishfarm.entity.DataFish df && df.isSheared() ? "_sheared" : "";
         pose.pushPose();
         // Lifted so the model fills its hitbox and never pokes below it (into the ground or a tank's floor).
-        pose.translate(0, crawls ? FishRender.stand(fish.fishItem(), big) : FishRender.lift(fish.fishItem(), variant, big, fish.getBbHeight()), 0);
+        pose.translate(0, crawls ? FishRender.stand(fish.fishItem(), big) : FishRender.lift(fish.fishItem(), variant, big, fish.getBbHeight() * show), 0);
         // Entity yaw 0 faces +z; the model's head is +x, so turn it a quarter.
         pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, fish.yBodyRotO, fish.yBodyRot) - 90F));
         float climb = crawls ? fish.climbTilt(partial) : 0;
