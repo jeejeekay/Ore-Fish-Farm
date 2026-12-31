@@ -44,7 +44,7 @@ neoForge {
             client()
             gameDirectory = project.file('run/demo')
             systemProperty 'orefishfarm.demo', project.findProperty('demo') ?: 'true'
-            programArguments.addAll '--quickPlaySingleplayer', 'demo', '--width', '1280', '--height', '720'
+            programArguments.addAll '--quickPlaySingleplayer', 'demo', '--width', project.findProperty('demoWidth') ?: '1280', '--height', project.findProperty('demoHeight') ?: '720'
         }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
@@ -67,7 +67,7 @@ dependencies {
     selftestImplementation sourceSets.main.output
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    if (project.hasProperty('demo')) runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}" // the build's client check, with JEI
+    if (project.findProperty('demo') == 'true') runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}" // the build's client check, with JEI
 }
 
 // REI pages aren't built for this version yet (no REI dependency here).

@@ -18,7 +18,13 @@ public final class NeoDemo {
         {
             Demo.tick();
             IGoByJake.orefishfarm.selftest.client.GlassDemo.tick();
+            IGoByJake.orefishfarm.selftest.client.Gallery.tick();
         }
+    }
+
+    @SubscribeEvent
+    public static void serverTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        IGoByJake.orefishfarm.selftest.client.Gallery.serverTick(event.getServer());
     }
 
     @SubscribeEvent

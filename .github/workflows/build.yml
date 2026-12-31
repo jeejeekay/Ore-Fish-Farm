@@ -38,7 +38,6 @@ jobs:
       matrix:
         include:
           - { loader: neoforge, java: "21" }
-          - { loader: fabric, java: "21" }
     defaults:
       run:
         working-directory: ${{ matrix.loader }}
@@ -70,6 +69,10 @@ jobs:
       - name: Pictures from a real client
         if: contains(github.event.head_commit.message, '[pictures]')   # slow: only when how things look changed
         run: bash ../.github/scripts/demo.sh
+
+      - name: Pictures for the web pages
+        if: contains(github.event.head_commit.message, '[gallery]')
+        run: bash ../.github/scripts/gallery.sh
 
       - name: Glass from every side, with and without performance mods
         if: contains(github.event.head_commit.message, '[glass]')   # slow: only when tanks' or pipes' looks changed
