@@ -8,6 +8,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 public final class FabricDemo implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        ClientTickEvents.END_CLIENT_TICK.register(mc -> GlassDemo.tick());
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            GlassDemo.tick();
+            IGoByJake.orefishfarm.selftest.client.ScreenDemo.tick();
+        });
     }
 }

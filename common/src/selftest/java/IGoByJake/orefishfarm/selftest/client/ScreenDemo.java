@@ -1,0 +1,199 @@
+package IGoByJake.orefishfarm.selftest.client;
+
+import IGoByJake.orefishfarm.FishBucketItem;
+import IGoByJake.orefishfarm.OreFishFarm;
+import IGoByJake.orefishfarm.Registry;
+import IGoByJake.orefishfarm.block.Aquarium;
+import IGoByJake.orefishfarm.block.TankBlockEntity;
+import IGoByJake.orefishfarm.block.TankRole;
+import IGoByJake.orefishfarm.data.FishData;
+import IGoByJake.orefishfarm.data.FishGenes;
+import IGoByJake.orefishfarm.menu.AquariumMenu;
+import IGoByJake.orefishfarm.platform.Platform;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
+
+/** Build-only: opens the tank screen on every kind of tank and saves pictures. Run with -Dorefishfarm.demo=screens. */
+public final class ScreenDemo {
+    private static final boolean ON = "screens".equals(System.getProperty("orefishfarm.demo"));
+    private static final int Y = 71;
+    private static final List<String> LINES = new ArrayList<>();
+    private static final List<Runnable> STEPS = new ArrayList<>();
+    private static int at;
+    private static long last;
+    private static boolean done;
+
+    private ScreenDemo() {}
+
+    /** Every client tick (each loader calls this). */
+    public static void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        if (!ON || done || mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) return;
+        if (STEPS.isEmpty()) script(mc);
+        if (System.currentTimeMillis() - last < 2000) return;
+        try {
+            if (at < STEPS.size()) STEPS.get(at++).run();
+            else {
+                done = true;
+                LINES.add("RESULT " + (LINES.stream().anyMatch(s -> s.startsWith("FAIL")) ? "FAIL" : "PASS"));
+                Files.write(Path.of("demo.txt"), LINES);
+                mc.stop();
+            }
+        } catch (Throwable e) {
+            LINES.add("FAIL step " + at + ": " + e);
+            e.printStackTrace();
+        }
+        last = System.currentTimeMillis();
+    }
+
+    private static void server(BiConsumer<ServerLevel, ServerPlayer> r) {
+        STEPS.add(() -> {
+            var s = Minecraft.getInstance().getSingleplayerServer();
+            s.execute(() -> {
+                try {
+                    r.accept(s.overworld(), s.getPlayerList().getPlayers().get(0));
+                } catch (Throwable e) {
+                    LINES.add("FAIL server: " + e);
+                    e.printStackTrace();
+                }
+            });
+        });
+    }
+
+    private static void shot(String name) {
+        STEPS.add(() -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (!(mc.screen instanceof AbstractContainerScreen<?>)) LINES.add("FAIL no screen for " + name);
+            Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), c -> {});
+        });
+    }
+
+    private static void open(int x) {
+        server((l, p) -> {
+            p.teleportTo(l, x + 0.5, Y + 1, -1.5, 0F, 20F);
+            TankBlockEntity t = tank(l, x);
+            Platform.get().openMenu(p, t, t::writeMenu);
+        });
+    }
+
+    private static TankBlockEntity tank(ServerLevel l, int x) {
+        return ((TankBlockEntity) l.getBlockEntity(new BlockPos(x, Y, 0))).controllerOrSelf();
+    }
+
+    private static void fill(ServerLevel l, int x, int w, int h, int d) {
+        for (int i = 0; i < w; i++) for (int j = 0; j < h; j++) for (int k = 0; k < d; k++) l.setBlockAndUpdate(new BlockPos(x + i, Y + j, k), Registry.FISH_TANK.get().defaultBlockState());
+    }
+
+    private static ItemStack bucket(ServerLevel l, Item f) {
+        ItemStack s = f == Items.COD ? new ItemStack(Items.COD_BUCKET) : f == Items.SALMON ? new ItemStack(Items.SALMON_BUCKET) : FishBucketItem.of(f);
+        FishGenes.ensure(s, l.random);
+        return s;
+    }
+
+    private static void add(ServerLevel l, int x, ItemStack food, Item... fish) {
+        TankBlockEntity t = tank(l, x);
+        for (Item f : fish) if (!t.insertFishAnywhere(bucket(l, f))) LINES.add("FAIL no room for " + f);
+        if (!food.isEmpty()) t.insertShared(food);
+    }
+
+    private static void script(Minecraft mc) {
+        server((l, p) -> {
+            p.setGameMode(GameType.CREATIVE);
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
+            p.teleportTo(l, 0.5, Y + 1, -1.5, 0F, 20F);
+            for (int x = -2; x < 44; x++) for (int z = -3; z < 0; z++) l.setBlockAndUpdate(new BlockPos(x, Y - 1, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            fill(l, 0, 6, 2, 3);
+            fill(l, 10, 2, 1, 1);
+            fill(l, 16, 1, 1, 1);
+            fill(l, 22, 3, 1, 1);
+            fill(l, 30, 3, 2, 3);
+        });
+        server((l, p) -> {
+            Aquarium.convert(l, tank(l, 10), OreFishFarm.id("heated"), null);
+            Aquarium.convert(l, tank(l, 16), OreFishFarm.id("void"), null);
+            Aquarium.convert(l, tank(l, 22), null, TankRole.POWER);
+        });
+        server((l, p) -> {
+            ItemStack food = new ItemStack(Registry.FISH_FOOD.get(), 40);
+            add(l, 0, food.copy(), Registry.DORADO.get(), Registry.IRONPAIMA.get(), Registry.CUPRUM_EEL.get(), Registry.LAZULIONFISH.get(), Registry.RED_LAMPFISH.get(), Registry.OBSIDMARLIN.get(), Registry.STONEFISH.get(),
+                    Registry.GLASS_EEL.get(), Registry.SANDSHARK.get(), Registry.MUDSKIPPER.get(), Registry.BARKACUDA.get(), Registry.FUR_BEARING_TROUT.get(), Registry.SLIME_SNAIL.get(), Items.COD, Items.SALMON, Registry.DORADO.get(), Registry.IRONPAIMA.get());
+            ItemStack baby = new ItemStack(Registry.DORADO.get());
+            FishGenes.ensure(baby, l.random);
+            baby.getOrCreateTag().getCompound(FishGenes.KEY).putBoolean("Newborn", true);
+            baby.getOrCreateTag().getCompound(FishGenes.KEY).putBoolean("Unseen", true);
+            if (!tank(l, 0).insertFishAnywhere(baby)) LINES.add("FAIL no room for the baby");
+            tank(l, 0).insertShared(new ItemStack(Registry.GOLD_SCALE.get(), 5));
+            add(l, 10, food.copy(), Registry.OBSIDMARLIN.get(), Registry.ANGLOWFISH.get(), Registry.DEBRIS_SNAIL.get());
+            add(l, 16, ItemStack.EMPTY, Registry.PEARL_EYE.get());
+            add(l, 22, food.copy(), Registry.CUPRUM_EEL.get(), Registry.CUPRUM_EEL.get());
+            add(l, 30, food.copy(), Registry.DORADO.get(), Registry.IRONPAIMA.get());
+        });
+        for (int i = 0; i < 6; i++) STEPS.add(() -> {}); // some food eaten, some power made
+        open(0);
+        shot("1_water_big");
+        STEPS.add(() -> mouseOn(1));
+        shot("2_water_stats");
+        STEPS.add(() -> {
+            // drawn as the plain fish, but still the bucket to everything else
+            if (mc.player.containerMenu instanceof AquariumMenu m) {
+                ItemStack s = m.getSlot(0).getItem();
+                LINES.add((FishData.isFish(s) ? "ok" : "FAIL") + " slot 0 holds " + s);
+                if (m.drawing) LINES.add("FAIL still in drawing mode");
+                mc.gameMode.handleInventoryMouseClick(m.containerId, 0, 0, net.minecraft.world.inventory.ClickType.PICKUP, mc.player);
+            }
+        });
+        STEPS.add(() -> {
+            ItemStack s = mc.player.containerMenu.getCarried();
+            LINES.add((FishData.isFish(s) ? "ok" : "FAIL") + " picked up " + s);
+        });
+        shot("3_water_carrying");
+        STEPS.add(() -> mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, 30, 0, net.minecraft.world.inventory.ClickType.PICKUP, mc.player));
+        shot("4_water_put_back");
+        STEPS.add(() -> mouseOn(-1));
+        String[] names = {"5_lava_small", "6_void_single", "7_power", "8_water_mid"};
+        int[] xs = {10, 16, 22, 30};
+        for (int i = 0; i < 4; i++) {
+            STEPS.add(() -> mc.player.closeContainer());
+            open(xs[i]);
+            shot(names[i]);
+        }
+        STEPS.add(() -> {});
+    }
+
+    /** Puts the mouse on a slot of the open screen, or away from it (-1). */
+    private static void mouseOn(int index) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!(mc.screen instanceof AbstractContainerScreen<?> s)) return;
+        var slot = s.getMenu().slots.get(Math.max(0, index));
+        double k = mc.getWindow().getGuiScale();
+        int w = 194, h = ((AquariumMenu) s.getMenu()).invY + 100;
+        double x = index < 0 ? 2 : (mc.getWindow().getGuiScaledWidth() - w) / 2 + slot.x + 8, y = index < 0 ? 2 : (mc.getWindow().getGuiScaledHeight() - h) / 2 + slot.y + 8;
+        try {
+            // the mouse's place: the only two doubles that hold it, whatever they are called here
+            int n = 0;
+            for (var f : MouseHandler.class.getDeclaredFields()) {
+                if (f.getType() != double.class || n > 1) continue;
+                f.setAccessible(true);
+                f.setDouble(mc.mouseHandler, (n++ == 0 ? x : y) * k);
+            }
+        } catch (ReflectiveOperationException e) {
+            LINES.add("FAIL " + e);
+        }
+    }
+}

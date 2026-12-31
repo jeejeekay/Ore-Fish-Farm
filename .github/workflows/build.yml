@@ -67,6 +67,10 @@ jobs:
       - name: Self-test on a dedicated server
         run: bash ../.github/scripts/selftest.sh
 
+      - name: Tank screens in a real client
+        if: contains(github.event.head_commit.message, '[screens]')
+        run: bash ../.github/scripts/screens.sh
+
       - name: Glass from every side, with and without performance mods
         if: contains(github.event.head_commit.message, '[glass]')   # slow: only when tanks' or pipes' looks changed
         run: bash ../.github/scripts/glass.sh

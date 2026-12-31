@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The aquarium screen. Fish slots: two per block, nine to a row, at most three rows on show with a scroll bar when
+ * The aquarium screen. Fish slots: two per block, nine to a row, at most four rows on show with a scroll bar when
  * there are more (the scroll position is a menu button, so the server's slots follow); only as many slots as the
  * aquarium has. Then one line: the food slots on the left and the output slots on the right (one of each per block,
  * up to four), with the breeding heart between them; then the player's inventory.
@@ -34,16 +34,9 @@ import java.util.List;
  * {@link #SEEN_BUTTON} + fish index marks a newborn as seen (its asterisk goes).
  */
 public class AquariumMenu extends AbstractContainerMenu {
-    public static final int COLS = 9, MAX_ROWS = 3, VISIBLE = COLS * MAX_ROWS;
-    public static final int FISH_X = 8, FISH_Y = 54;
-    /** How much taller the aquarium window is for bigger aquariums: four sizes. */
-    public static int extraFor(int blocks) {
-        return blocks <= 1 ? 0 : blocks <= 8 ? 20 : blocks <= 64 ? 40 : 60;
-    }
-
-    /** This screen's window growth (all slots below the window move down by it). */
-    public final int extra;
-    /** Fish rows on show (1 to 3), and the y of the first fish row, the food/output line and the inventory label. */
+    public static final int COLS = 9, MAX_ROWS = 4, VISIBLE = COLS * MAX_ROWS;
+    public static final int FISH_X = 8, FISH_Y = 21;
+    /** Fish rows on show (1 to 4), and the y of the first fish row, the food/output line and the inventory label. */
     public final int visRows, fishY, lineY, invY;
     /** The breeding heart's slot-sized spot: the middle column of the food/output line. */
     public static final int BREED_COL = 4;
@@ -54,6 +47,8 @@ public class AquariumMenu extends AbstractContainerMenu {
     /** Every fish slot in the aquarium: block, slot. */
     private final List<FishRef> refs = new ArrayList<>();
     private int row;
+    /** Only while the client draws the slots: the fish show as the plain fish in the water, not as their buckets. */
+    public boolean drawing;
     public final int fishStart = 0, sharedStart = VISIBLE, playerStart;
     /** Food and output slots shown: one per tank block, up to four each. */
     public final int foodCount, outputCount;
@@ -66,14 +61,12 @@ public class AquariumMenu extends AbstractContainerMenu {
         super(Registry.AQUARIUM_MENU.get(), id);
         this.controller = controller;
         this.data = data;
-        this.extra = extraFor(members.size());
         this.blocks = members.size();
-        int e = this.extra;
         for (int s = 0; s < TankBlockEntity.FISH; s++) for (TankBlockEntity t : members) this.refs.add(new FishRef(t, s));
         this.visRows = Mth.clamp(rows(), 1, MAX_ROWS);
-        this.fishY = e + FISH_Y;
-        this.lineY = this.fishY + this.visRows * 18 + 8;
-        this.invY = this.lineY + 24;
+        this.fishY = FISH_Y;
+        this.lineY = this.fishY + this.visRows * 18 + 18; // the sand, then the wooden base
+        this.invY = this.lineY + 22;
         for (int i = 0; i < VISIBLE; i++) addSlot(new FishSlot(this, i, FISH_X + (i % COLS) * 18, this.fishY + (i / COLS) * 18));
         ItemStackHandler shared = controller.sharedHandler();
         this.foodCount = TankBlockEntity.foodSlots(members.size());
@@ -82,8 +75,8 @@ public class AquariumMenu extends AbstractContainerMenu {
         for (int i = 0; i < this.outputCount; i++)
             addSlot(new SlotItemHandler(shared, TankBlockEntity.OUTPUT_START + i, 8 + (COLS - this.outputCount + i) * 18, this.lineY));
         this.playerStart = this.slots.size();
-        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, this.invY + 12 + r * 18));
-        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, this.invY + 70));
+        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, this.invY + 15 + r * 18));
+        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, this.invY + 73));
         addDataSlots(data);
     }
 
@@ -253,7 +246,10 @@ public class AquariumMenu extends AbstractContainerMenu {
         @Override
         public ItemStack getItem() {
             FishRef r = target();
-            return r == null ? ItemStack.EMPTY : r.be().fishHandler().getStackInSlot(r.slot());
+            ItemStack fish = r == null ? ItemStack.EMPTY : r.be().fishHandler().getStackInSlot(r.slot());
+            if (!this.menu.drawing || fish.isEmpty()) return fish;
+            ItemStack plain = FishData.deadItem(fish);
+            return plain.isEmpty() ? fish : plain;
         }
 
         @Override

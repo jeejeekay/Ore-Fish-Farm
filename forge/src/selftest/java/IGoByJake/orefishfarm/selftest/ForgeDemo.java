@@ -14,6 +14,9 @@ public final class ForgeDemo {
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) GlassDemo.tick();
+        if (event.phase == TickEvent.Phase.END) {
+            GlassDemo.tick();
+            IGoByJake.orefishfarm.selftest.client.ScreenDemo.tick();
+        }
     }
 }
