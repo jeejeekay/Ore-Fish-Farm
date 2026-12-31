@@ -23,6 +23,11 @@ public final class NeoDemo {
     }
 
     @SubscribeEvent
+    public static void camera(net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent event) {
+        if (IGoByJake.orefishfarm.selftest.client.Gallery.ON) event.setDistance(0F);
+    }
+
+    @SubscribeEvent
     public static void serverTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
         IGoByJake.orefishfarm.selftest.client.Gallery.serverTick(event.getServer());
     }

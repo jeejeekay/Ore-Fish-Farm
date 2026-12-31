@@ -47,7 +47,7 @@ import java.util.function.BiConsumer;
 
 /** Build-only: furnished scenes and pictures of them for the mod's web pages. Run with -Dorefishfarm.demo=gallery. */
 public final class Gallery {
-    private static final boolean ON = "gallery".equals(System.getProperty("orefishfarm.demo"));
+    public static final boolean ON = "gallery".equals(System.getProperty("orefishfarm.demo"));
     private static final int G = -60; // the first block above the flat world's grass
     private static final List<String> LINES = new ArrayList<>();
 
@@ -267,12 +267,12 @@ public final class Gallery {
         Minecraft mc = Minecraft.getInstance();
         step(3000, 5, () -> {
             mc.options.hideGui = true;
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); // or the fishing line ends at the camera, not at the rod
             mc.getToasts().clear();
         });
         server(0, (l, p) -> cmd(l, "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "gamerule sendCommandFeedback false",
                 "gamerule announceAdvancements false", "gamerule randomTickSpeed 0", "gamerule doFireTick false", "gamerule commandModificationBlockLimit 200000", "difficulty peaceful", "weather clear", "time set 6000"));
 
-        workshop();
         pond();
         nether();
         end();
@@ -587,7 +587,7 @@ public final class Gallery {
             LINES.add(shot + " bobber " + (p.fishing == null ? "gone" : p.fishing.getClass().getSimpleName() + " at " + p.fishing.position()) + " player " + p.position());
         });
         shots(shot + "_waiting", 3, 1500, 800);
-        for (int k : new int[]{4, 6, 8, 10, 13, 16, 19, 21}) {
+        for (int k : new int[]{2, 3, 4, 5, 7, 18, 20, 21, 22, 23}) {
             Entity[] jumped = {null};
             server(300, (l, p) -> {
                 if (p.fishing == null) return;
@@ -633,7 +633,7 @@ public final class Gallery {
             p.onUpdateAbilities();
         });
         server(1000, (l, p) -> add(l, tank(l, X + 1, G, 2), Registry.IRONPAIMA.get()));
-        cam(X + 7.6, G + 2.3, 4.6, X + 0.4, G + 2.1, 7.0, 66);
+        cam(X + 6.4, G + 5.2, 5.4, X + 0.1, G + 1.3, 7.3, 62);
         castAndCatch("20_pond", Registry.SQUID_SPINNER.get(), Registry.DORADO.get());
     }
 
@@ -667,7 +667,7 @@ public final class Gallery {
             p.getAbilities().flying = false;
             p.onUpdateAbilities();
             Minecraft.getInstance().execute(() -> {
-                camNow(x + 7.2, 34.9, z - 2.4, x + 0.2, 34.4, z + 0.6, 66);
+                camNow(x + 6.6, 37.4, z - 1.8, x + 0.1, 33.9, z + 0.8, 64);
                 arrived = true;
             });
         });
@@ -723,7 +723,7 @@ public final class Gallery {
             p.getAbilities().flying = false;
             p.onUpdateAbilities();
             Minecraft.getInstance().execute(() -> {
-                camNow(x + 9.5, y + 1.8, z + 4.4, x + 0.4, y - 0.4, z + 6.2, 70);
+                camNow(x + 8.6, y + 2.6, z + 6.6, x + 0.2, y - 0.6, z + 6.4, 70);
                 arrived = true;
             });
         });
