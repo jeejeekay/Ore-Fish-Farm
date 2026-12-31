@@ -64,6 +64,9 @@ public final class Gallery {
     private record Later(int tick, Runnable run) {}
     private static final List<Later> LATER = new ArrayList<>();
 
+    /** The server has found its spot in the other dimension and sent the player there. */
+    private static volatile boolean arrived;
+
     private Gallery() {}
 
     // ------------------------------------------------------------------ running
@@ -100,7 +103,10 @@ public final class Gallery {
             for (int id : SHELF) if (mc.level.getEntity(id) instanceof Mob m) wet(m);
             if (at < STEPS.size()) {
                 Step s = STEPS.get(at);
-                if (System.currentTimeMillis() - last < s.ms || frames - since < s.frames || s.loaded && mc.screen != null) return;
+                if (System.currentTimeMillis() - last < s.ms || frames - since < s.frames || s.loaded && (!arrived || mc.screen != null)) {
+                    if (s.loaded && (!arrived || mc.screen != null)) last = System.currentTimeMillis();
+                    return;
+                }
                 at++;
                 s.run.run();
                 last = System.currentTimeMillis();
@@ -326,12 +332,12 @@ public final class Gallery {
         shots("02_hall_angle", 5, 2500, 1500);
         cam(10, G + 2.7, 4.3, 10, G + 2.55, 9, 53);
         shots("03_big_tank", 6, 2500, 1500);
-        cam(8.2, G + 2.4, 6.9, 9.6, G + 2.2, 9.5, 56);
-        shots("04_big_tank_close", 6, 2000, 1500);
+        cam(8.4, G + 2.3, 7.7, 9.8, G + 2.15, 9.6, 62);
+        shots("04_big_tank_close", 12, 2000, 1500);
         cam(4.2, G + 2.5, 5.6, 2, G + 1.8, 9.6, 50);
         shots("05_lava_tank", 5, 2000, 1500);
-        cam(15.6, G + 2.5, 5.6, 18, G + 1.8, 9.6, 50);
-        shots("06_void_tank", 5, 2000, 1500);
+        cam(16.2, G + 2.4, 6.8, 18, G + 1.95, 9.7, 50);
+        shots("06_void_tank", 8, 2000, 1500);
         server(0, (l, p) -> cmd(l, "time set 12900"));
         cam(14.8, G + 2.8, 1.8, 9.2, G + 2.0, 9, 64);
         shots("07_hall_dusk", 5, 3000, 1500);
@@ -346,7 +352,7 @@ public final class Gallery {
             TankBlockEntity c = tank(l, 6, G + 1, 9);
             Platform.get().openMenu(p, c, c::writeMenu);
         });
-        step(1500, 2, () -> mouseOn(0));
+        step(1500, 2, () -> mouseOn(-1));
         shots("08_tank_screen", 3, 1500, 1200);
         step(500, 1, () -> Minecraft.getInstance().player.closeContainer());
         server(500, (l, p) -> {
@@ -407,14 +413,14 @@ public final class Gallery {
         go("overworld", W + 7, G + 3, 2);
         server(5000, (l, p) -> {
             cmd(l, box(W - 1, G - 1, -1, W + 16, G + 7, 9, "spruce_planks"), box(W, G, 0, W + 15, G + 6, 8, "air"), box(W, G - 1, 0, W + 15, G - 1, 8, "polished_andesite"),
-                    box(W, G, 9, W + 15, G + 5, 9, "stone_bricks"), box(W, G + 6, 9, W + 15, G + 6, 9, "stripped_spruce_log[axis=x]"), box(W, G, 9, W + 15, G, 9, "deepslate_bricks"));
+                    box(W, G, 9, W + 15, G + 5, 9, "birch_planks"), box(W, G + 6, 9, W + 15, G + 6, 9, "stripped_spruce_log[axis=x]"), box(W, G, 9, W + 15, G, 9, "spruce_planks"));
             for (int x : new int[]{0, 5, 10, 15}) cmd(l, box(W + x, G, 9, W + x, G + 6, 9, "stripped_spruce_log"), box(W + x, G + 6, 0, W + x, G + 6, 8, "stripped_spruce_log[axis=z]"));
             cmd(l, box(W, G, 7, W + 15, G, 8, "dark_oak_planks"), box(W, G, 6, W + 15, G, 6, "dark_oak_stairs[facing=south]"));
             cmd(l, box(W + 1, G + 1, 7, W + 3, G + 2, 8, TANK),
                     set(W + 6, G + 1, 7, "chest[facing=north]"), set(W + 10, G + 1, 7, "chest[facing=north]"), set(W + 13, G + 1, 7, "blast_furnace[facing=north]"),
                     // out of the aquarium's top, along the wall, down to each
                     box(W + 2, G + 4, 7, W + 13, G + 4, 7, PIPE), set(W + 2, G + 3, 7, PIPE), box(W + 6, G + 2, 7, W + 6, G + 3, 7, PIPE), box(W + 10, G + 2, 7, W + 10, G + 3, 7, PIPE), box(W + 13, G + 2, 7, W + 13, G + 3, 7, PIPE), box(W + 8, G + 2, 7, W + 8, G + 3, 7, PIPE));
-            cmd(l, set(W + 5, G + 1, 7, "potted_fern"), set(W + 8, G + 1, 7, "barrel[facing=up]"), set(W + 8, G + 1, 8, "potted_azalea_bush"), set(W + 9, G + 1, 8, "lantern"), set(W + 11, G + 1, 7, "potted_red_tulip"), set(W + 12, G + 1, 8, "smithing_table"), set(W + 15, G + 1, 7, "barrel[facing=north]"), set(W + 15, G + 2, 7, "lantern"), set(W + 0, G + 1, 7, "barrel[facing=north]"), set(W + 0, G + 2, 7, "lantern"));
+            cmd(l, set(W + 5, G + 1, 7, "potted_fern"), set(W + 8, G + 1, 7, "barrel[facing=up]"), set(W + 9, G + 1, 8, "lantern"), set(W + 11, G + 1, 7, "potted_red_tulip"), set(W + 12, G + 1, 8, "smithing_table"), set(W + 15, G + 1, 7, "barrel[facing=north]"), set(W + 15, G + 2, 7, "lantern"), set(W + 0, G + 1, 7, "barrel[facing=north]"), set(W + 0, G + 2, 7, "lantern"));
             for (int x : new int[]{4, 11}) cmd(l, set(W + x, G + 6, 4, "chain"), set(W + x, G + 5, 4, "lantern[hanging=true]"));
             for (int x = 0; x <= 15; x += 3) cmd(l, set(W + x, G + 5, 6, LIGHT), set(W + x, G + 3, 2, LIGHT));
         });
@@ -446,8 +452,8 @@ public final class Gallery {
         shots("14_pipes_wide", 8, 6000, 900);
         cam(W + 12.6, G + 3.6, 3.4, W + 6.2, G + 2.9, 7.4, 62);
         shots("15_pipes_angle", 8, 2500, 900);
-        cam(W + 8.6, G + 4.5, 5.2, W + 8.2, G + 3.95, 7.5, 54);
-        shots("16_pipes_close", 16, 2500, 600);
+        cam(W + 8.4, G + 4.4, 5.0, W + 8.1, G + 3.9, 7.5, 48);
+        shots("16_pipes_close", 24, 2500, 500);
         server(0, (l, p) -> {
             p.setGameMode(GameType.CREATIVE);
             p.teleportTo(l, W + 8, G + 1, 4, 0F, 0F);
@@ -516,14 +522,14 @@ public final class Gallery {
                     box(X, G, Z + 6, X + 8, G + 4, Z + 6, "waxed_cut_copper"), box(X, G, Z + 4, X + 8, G, Z + 5, "waxed_copper_block"), box(X, G, Z + 3, X + 8, G, Z + 3, "waxed_cut_copper_stairs[facing=south]"));
             for (int x : new int[]{0, 8}) cmd(l, box(X + x, G, Z + 6, X + x, G + 4, Z + 6, "waxed_oxidized_copper"), set(X + x, G + 1, Z + 5, "waxed_copper_bulb[lit=true]"), set(X + x, G + 2, Z + 5, "lightning_rod[facing=up]"));
             for (int x : new int[]{2, 6}) cmd(l, set(X + x, G + 3, Z + 6, "waxed_copper_bulb[lit=true]"));
-            cmd(l, box(X + 3, G + 1, Z + 4, X + 5, G + 1, Z + 5, TANK), box(X + 3, G + 2, Z + 5, X + 5, G + 2, Z + 5, "air"), box(X, G + 4, Z + 2, X + 8, G + 4, Z + 2, "light[level=12]"));
+            cmd(l, box(X + 3, G + 1, Z + 4, X + 5, G + 1, Z + 5, TANK), box(X + 3, G + 2, Z + 4, X + 5, G + 2, Z + 5, TANK), box(X, G + 4, Z + 2, X + 8, G + 4, Z + 2, "light[level=12]"));
         });
         server(1500, (l, p) -> {
             Aquarium.convert(l, tank(l, X + 4, G + 1, Z + 4), null, TankRole.POWER);
             Aquarium.placeCoil(l, new BlockPos(X + 4, G + 1, Z + 4));
-            add(l, tank(l, X + 4, G + 1, Z + 4), Registry.CUPRUM_EEL.get(), Registry.CUPRUM_EEL.get(), Registry.CUPRUM_EEL.get());
+            add(l, tank(l, X + 4, G + 1, Z + 4), Registry.CUPRUM_EEL.get(), Registry.CUPRUM_EEL.get(), Registry.CUPRUM_EEL.get(), Registry.CUPRUM_EEL.get(), Registry.CUPRUM_EEL.get());
         });
-        cam(X + 5.7, G + 2.5, Z + 1.7, X + 4.45, G + 1.45, Z + 4.8, 52);
+        cam(X + 5.7, G + 2.7, Z + 1.1, X + 4.45, G + 1.95, Z + 4.8, 54);
         shots("18_power_tank", 9, 5000, 1500);
     }
 
@@ -558,7 +564,7 @@ public final class Gallery {
             }
         });
         step(0, 0, () -> IGoByJake.orefishfarm.client.OreFishRenderer.show = 1.3F);
-        cam(X + 6.5, G + 5.95, Z - 13, X + 6.5, G + 5.95, Z, 36);
+        cam(X + 6.5, G + 6.2, Z - 13.6, X + 6.5, G + 6.2, Z, 36);
         shots("19_all_fish", 6, 6000, 700);
         step(0, 0, () -> {
             SHELF.clear();
@@ -584,18 +590,18 @@ public final class Gallery {
         server(5000, (l, p) -> {
             LINES.add(shot + " bobber " + (p.fishing == null ? "gone" : p.fishing.getClass().getSimpleName() + " at " + p.fishing.position()) + " player " + p.position());
         });
-        shots(shot + "_waiting", 2, 1500, 800);
+        shots(shot + "_waiting", 3, 1500, 800);
         server(300, (l, p) -> {
             if (p.fishing == null) return;
             ItemStack f = new ItemStack(fish);
             FishGenes.ensure(f, l.random);
             Vec3 from = p.fishing.position().add(0, 0.3, 0);
             LINES.add(shot + " fling " + LiveCatch.fling(l, f, from, p.position()));
-            later(l, 4, () -> cmd(l, "tick freeze"));
+            later(l, 3, () -> cmd(l, "tick freeze"));
         });
-        for (int i = 0; i < 9; i++) {
-            shots(shot + "_catch" + i, 1, i == 0 ? 2500 : 900, 0);
-            server(200, (l, p) -> cmd(l, "tick step 3"));
+        for (int i = 0; i < 14; i++) {
+            shots(shot + "_catch" + (char) ('a' + i), 1, i == 0 ? 2500 : 900, 0);
+            server(200, (l, p) -> cmd(l, "tick step 2"));
         }
         server(0, (l, p) -> cmd(l, "tick unfreeze"));
         server(3000, (l, p) -> {
@@ -619,15 +625,15 @@ public final class Gallery {
             cmd(l, set(X + 1, G, 2, TANK));
             stand = new Vec3(X + 0.5, G, 4.6);
             standYaw = 12F;
-            standPitch = 2F;
+            standPitch = 22F;
             p.teleportTo(l, X + 0.5, G, 4.6, standYaw, standPitch);
             p.setGameMode(GameType.CREATIVE);
             p.getAbilities().flying = false;
             p.onUpdateAbilities();
         });
         server(1000, (l, p) -> add(l, tank(l, X + 1, G, 2), Registry.IRONPAIMA.get()));
-        cam(X + 4.8, G + 2.2, 2.0, X - 0.6, G + 1.9, 8.2, 70);
-        castAndCatch("20_pond", Registry.PUFFLOATER.get(), Registry.CUPRUM_EEL.get());
+        cam(X + 4.7, G + 2.0, 2.4, X - 0.5, G + 2.0, 7.4, 68);
+        castAndCatch("20_pond", Registry.SQUID_SPINNER.get(), Registry.DORADO.get());
     }
 
     private static void nether() {
@@ -654,14 +660,17 @@ public final class Gallery {
                     set(x, 35, z - 1, "light[level=15]"), set(x + 3, 34, z - 4, "light[level=15]"));
             stand = new Vec3(x + 0.5, 32.5, z - 2.2);
             standYaw = 8F;
-            standPitch = 0F;
+            standPitch = 22F;
             p.teleportTo(n, x + 0.5, 32.5, z - 2.2, standYaw, standPitch);
             p.setGameMode(GameType.CREATIVE);
             p.getAbilities().flying = false;
             p.onUpdateAbilities();
-            Minecraft.getInstance().execute(() -> camNow(x + 5.0, 34.9, z - 5.2, x - 0.6, 34.2, z + 1.6, 70));
+            Minecraft.getInstance().execute(() -> {
+                camNow(x + 4.6, 34.7, z - 4.6, x - 0.6, 34.4, z + 1.8, 68);
+                arrived = true;
+            });
         });
-        STEPS.add(new Step(6000, 10, () -> {}, true));
+        STEPS.add(new Step(9000, 10, () -> arrived = false, true));
         castAndCatch("21_lava", Registry.OBSIDIAN_SINKER.get(), Registry.ANGLOWFISH.get());
     }
 
@@ -686,6 +695,11 @@ public final class Gallery {
                 if (h < 40) continue;
                 boolean edge = true;
                 for (int d = 3; d <= 16 && edge; d += 2) for (int s = -4; s <= 4; s += 4) if (e.getHeight(Heightmap.Types.MOTION_BLOCKING, x + s, z + d) > e.getMinBuildHeight()) edge = false;
+                // flat enough behind it to stand on and for the camera beside it
+                for (int dx = -5; dx <= 6 && edge; dx++) for (int dz = -5; dz <= 1; dz++) {
+                    int q = e.getHeight(Heightmap.Types.MOTION_BLOCKING, x + dx, z + dz);
+                    if (q > h + 1 || Math.abs(dx) <= 2 && dz <= 0 && q < h - 3) edge = false;
+                }
                 if (!edge) continue;
                 double land = 0;
                 for (int dx = -40; dx <= 40; dx += 8) for (int dz = 20; dz <= 60; dz += 8) if (e.getHeight(Heightmap.Types.MOTION_BLOCKING, x + dx, z + dz) > e.getMinBuildHeight()) land++;
@@ -702,14 +716,17 @@ public final class Gallery {
             cmd(e, set(x + 2, y + 2, z, "light[level=15]"), set(x, y + 3, z + 3, "light[level=15]"), set(x, y - 2, z + 5, "light[level=15]"));
             stand = new Vec3(x + 0.5, y, z + 1.8);
             standYaw = 5F;
-            standPitch = 10F;
+            standPitch = 20F;
             p.teleportTo(e, x + 0.5, y, z + 1.8, standYaw, standPitch);
             p.setGameMode(GameType.CREATIVE);
             p.getAbilities().flying = false;
             p.onUpdateAbilities();
-            Minecraft.getInstance().execute(() -> camNow(x + 5.4, y + 2.6, z - 1.6, x - 0.6, y + 0.4, z + 5.2, 74));
+            Minecraft.getInstance().execute(() -> {
+                camNow(x + 4.8, y + 2.7, z - 1.6, x - 0.8, y + 0.9, z + 4.6, 72);
+                arrived = true;
+            });
         });
-        STEPS.add(new Step(6000, 10, () -> {}, true));
+        STEPS.add(new Step(9000, 10, () -> arrived = false, true));
         castAndCatch("22_void", Registry.CHORUS_FLOAT.get(), Registry.PEARL_EYE.get());
     }
 
@@ -720,14 +737,15 @@ public final class Gallery {
             LINES.add("FAIL no screen for the mouse");
             return;
         }
-        Slot slot = s.getMenu().slots.get(index);
+        Slot slot = s.getMenu().slots.get(Math.max(index, 0));
+        int away = index < 0 ? -1000 : 0;
         double k = mc.getWindow().getScreenWidth() / (double) mc.getWindow().getGuiScaledWidth();
         var cp = ClientPlatform.get();
         try {
             for (String n : new String[]{"xpos", "ypos"}) {
                 var f = net.minecraft.client.MouseHandler.class.getDeclaredField(n);
                 f.setAccessible(true);
-                f.setDouble(mc.mouseHandler, (n.equals("xpos") ? cp.guiLeft(s) + slot.x + 8 : cp.guiTop(s) + slot.y + 8) * k);
+                f.setDouble(mc.mouseHandler, (n.equals("xpos") ? cp.guiLeft(s) + slot.x + 8 + away : cp.guiTop(s) + slot.y + 8) * k);
             }
         } catch (ReflectiveOperationException e) {
             LINES.add("FAIL " + e);
