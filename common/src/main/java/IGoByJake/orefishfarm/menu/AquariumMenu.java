@@ -245,11 +245,16 @@ public class AquariumMenu extends AbstractContainerMenu {
 
         @Override
         public ItemStack getItem() {
-            FishRef r = target();
-            ItemStack fish = r == null ? ItemStack.EMPTY : r.be().fishHandler().getStackInSlot(r.slot());
+            ItemStack fish = fish();
             if (!this.menu.drawing || fish.isEmpty()) return fish;
             ItemStack plain = FishData.deadItem(fish);
             return plain.isEmpty() ? fish : plain;
+        }
+
+        /** The fish as the tank holds it (bucket or newborn, with its data), also while drawing. */
+        public ItemStack fish() {
+            FishRef r = target();
+            return r == null ? ItemStack.EMPTY : r.be().fishHandler().getStackInSlot(r.slot());
         }
 
         @Override

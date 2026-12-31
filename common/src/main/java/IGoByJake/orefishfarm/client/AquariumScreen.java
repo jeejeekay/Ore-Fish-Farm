@@ -226,6 +226,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             g.blit(ICONS, bx, by, k % 2 == 0 ? 204 : 210, 18, k % 2 == 0 ? 4 : 6, k % 2 == 0 ? 4 : 6);
         }
         g.disableScissor();
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend(); // the picture is partly see-through
         // The tank: lid to the last row of water on show, then the sand, the wood and the inventory.
         g.blit(tex, l, t, 0, 0, this.imageWidth, WATER_Y + wh);
         g.blit(tex, l, t + WATER_Y + wh, 0, FLOOR, this.imageWidth, END - FLOOR);
@@ -269,7 +270,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             int sx = l + s.x, sy = t + s.y;
             if (s instanceof AquariumMenu.FishSlot fs) {
                 if (!fs.isActive()) continue;
-                if (fs.hasItem() && this.menu.controller.isForeign(fs.getItem())) {
+                if (fs.hasItem() && this.menu.controller.isForeign(fs.fish())) {
                     boolean flash = !safe && (Util.getMillis() / 300) % 2 == 0;
                     g.fill(sx, sy, sx + 16, sy + 16, safe ? 0x5040A0FF : flash ? 0x90FF2020 : 0x60FF2020);
                 }
@@ -292,7 +293,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
         for (Slot s : this.menu.slots) {
-            if (s instanceof AquariumMenu.FishSlot fs && fs.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(fs.getItem()) && !this.seenSent.contains(fs.index())) {
+            if (s instanceof AquariumMenu.FishSlot fs && fs.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(fs.fish()) && !this.seenSent.contains(fs.index())) {
                 g.drawString(this.font, "*", s.x + 11, s.y - 1, 0xFFFF55, true);
             }
         }
@@ -304,7 +305,9 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             int w = this.font.width(s);
             g.pose().pushPose();
             g.pose().translate(0, 0, 300);
-            g.drawString(this.font, s, (this.imageWidth - w) / 2, WATER_Y + waterH() + 2, 0xFFFFFF, true);
+            int x = (this.imageWidth - w) / 2, y = WATER_Y + waterH();
+            g.fill(x - 4, y, x + w + 4, y + 11, 0xB0101820);
+            g.drawString(this.font, s, x, y + 2, 0xFFFFFF, false);
             g.pose().popPose();
         }
     }
