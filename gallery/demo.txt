@@ -1,0 +1,77 @@
+20_pond bobber FishingHook at (799.4096973505712, -60.14380302618493, 9.730424110097523) player (800.5, -60.0, 4.6)
+shot 20_pond_waiting_a
+shot 20_pond_waiting_b
+shot 20_pond_waiting_c
+shot 20_pond_catchc_a
+20_pond tick 2: (799.5045062735533, -58.17593288647386, 9.284300288813299) removed false
+shot 20_pond_catchd_a
+20_pond tick 3: (799.5519107367173, -57.410195418999635, 9.061238370298383) removed false
+shot 20_pond_catche_a
+20_pond tick 4: (799.5993151998814, -56.82817253868506, 8.838176451783465) removed false
+shot 20_pond_catchf_a
+20_pond tick 5: (799.6467196630455, -56.217483112246185, 8.615114533268546) removed false
+shot 20_pond_catchh_a
+20_pond tick 7: (799.7415285893736, -55.396223555423276, 8.168990696238708) removed false
+shot 20_pond_catchs_a
+20_pond tick 18: (800.2629776841784, -56.36292164734751, 5.715309592574602) removed false
+shot 20_pond_catchu_a
+20_pond tick 20: (800.3577866105065, -57.750789558749666, 5.269185755544765) removed false
+shot 20_pond_catchv_a
+20_pond tick 21: (800.4051910736706, -58.30138451448625, 5.046123837029846) removed false
+shot 20_pond_catchw_a
+20_pond tick 22: (800.4525955368347, -59.113904122452084, 4.823061918514927) removed false
+shot 20_pond_catchx_a
+20_pond tick 23: (800.4999999999987, -60.0, 4.6000000000000085) removed false
+nether spot BlockPos{x=144, y=31, z=144} score 69.0
+note: did nothing: fill 143 32 138 145 32 141 air
+21_lava bobber OreFishingHook at (143.67525286512839, 31.856705281606427, 147.64795349448073) player (144.5, 32.5, 141.8)
+shot 21_lava_waiting_a
+shot 21_lava_waiting_b
+shot 21_lava_waiting_c
+shot 21_lava_catchc_a
+21_lava tick 2: (143.7439817907866, 33.93721030940301, 147.16062405254186) removed false
+shot 21_lava_catchd_a
+21_lava tick 3: (143.77834625484175, 34.786039210934305, 146.91695932288087) removed false
+shot 21_lava_catche_a
+21_lava tick 4: (143.8127107188969, 35.42038793515796, 146.67329459321988) removed false
+shot 21_lava_catchf_a
+21_lava tick 5: (143.84707518295207, 36.085085935060974, 146.4296298635589) removed false
+shot 21_lava_catchh_a
+21_lava tick 7: (143.91580411106239, 37.05117190602935, 145.9423004042369) removed false
+shot 21_lava_catchs_a
+21_lava tick 18: (144.29381321566913, 36.75279411195868, 143.261988377966) removed false
+shot 21_lava_catchu_a
+21_lava tick 20: (144.36254214377945, 35.63693459280926, 142.774658918644) removed false
+shot 21_lava_catchv_a
+21_lava tick 21: (144.3969066078346, 34.981102317374614, 142.53099418898302) removed false
+shot 21_lava_catchw_a
+21_lava tick 22: (144.43127107188977, 34.23805257617451, 142.28732945932202) removed false
+shot 21_lava_catchx_a
+21_lava tick 23: (144.46563553594493, 33.408975668194074, 142.04366472966103) removed false
+end spot BlockPos{x=1230, y=62, z=-3} score 18.0
+note: did nothing: fill 1229 62 -6 1231 65 -1 air
+22_void bobber OreFishingHook at (1229.6550379530029, 58.06941027366139, 8.396803891295827) player (1230.5, 62.0, -1.2)
+shot 22_void_waiting_a
+shot 22_void_waiting_b
+shot 22_void_waiting_c
+shot 22_void_catchc_a
+22_void tick 2: (1229.7133111976234, 60.777230158929015, 7.734955347068885) removed false
+shot 22_void_catchd_a
+22_void tick 3: (1229.7424478199337, 61.856370279150696, 7.404031074955222) removed false
+shot 22_void_catche_a
+22_void tick 4: (1229.771584442244, 62.81667562932297, 7.07310680284156) removed false
+shot 22_void_catchf_a
+22_void tick 5: (1229.8007210645542, 63.68911422014908, 6.742182530727897) removed false
+shot 22_void_catchh_a
+22_void tick 7: (1229.8589943091747, 65.29341640935586, 6.080333986500571) removed false
+shot 22_void_catchs_a
+22_void tick 18: (1230.1794971545876, 68.50885063694517, 2.440166993250284) removed false
+shot 22_void_catchu_a
+22_void tick 20: (1230.237770399208, 68.07218562882666, 1.7783184490229593) removed false
+shot 22_void_catchv_a
+22_void tick 21: (1230.2669070215184, 67.68045118902667, 1.447394176909297) removed false
+shot 22_void_catchw_a
+22_void tick 22: (1230.2960436438286, 67.26844942793875, 1.1164699047956348) removed false
+shot 22_void_catchx_a
+22_void tick 23: (1230.325180266139, 66.76184965698597, 0.7855456326819724) removed false
+RESULT PASS
