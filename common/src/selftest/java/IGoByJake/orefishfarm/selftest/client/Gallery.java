@@ -272,11 +272,7 @@ public final class Gallery {
         server(0, (l, p) -> cmd(l, "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "gamerule sendCommandFeedback false",
                 "gamerule announceAdvancements false", "gamerule randomTickSpeed 0", "gamerule doFireTick false", "gamerule commandModificationBlockLimit 200000", "difficulty peaceful", "weather clear", "time set 6000"));
 
-        hall();
-        garden();
         workshop();
-        power();
-        shelf();
         pond();
         nether();
         end();
@@ -448,7 +444,7 @@ public final class Gallery {
                 throw new RuntimeException(e);
             }
         });
-        cam(W + 7.6, G + 3.1, 1.6, W + 7.6, G + 2.75, 7, 70);
+        cam(W + 7.6, G + 3.1, 1.4, W + 7.6, G + 3.2, 7, 68);
         shots("14_pipes_wide", 8, 6000, 900);
         cam(W + 12.6, G + 3.6, 3.4, W + 6.2, G + 2.9, 7.4, 62);
         shots("15_pipes_angle", 8, 2500, 900);
@@ -591,20 +587,25 @@ public final class Gallery {
             LINES.add(shot + " bobber " + (p.fishing == null ? "gone" : p.fishing.getClass().getSimpleName() + " at " + p.fishing.position()) + " player " + p.position());
         });
         shots(shot + "_waiting", 3, 1500, 800);
-        server(300, (l, p) -> {
-            if (p.fishing == null) return;
-            ItemStack f = new ItemStack(fish);
-            FishGenes.ensure(f, l.random);
-            Vec3 from = p.fishing.position().add(0, 0.3, 0);
-            LINES.add(shot + " fling " + LiveCatch.fling(l, f, from, p.position()));
-            later(l, 3, () -> cmd(l, "tick freeze"));
-        });
-        for (int i = 0; i < 14; i++) {
-            shots(shot + "_catch" + (char) ('a' + i), 1, i == 0 ? 2500 : 900, 0);
-            server(200, (l, p) -> cmd(l, "tick step 2"));
+        for (int k : new int[]{4, 6, 8, 10, 13, 16, 19, 21}) {
+            Entity[] jumped = {null};
+            server(300, (l, p) -> {
+                if (p.fishing == null) return;
+                ItemStack f = new ItemStack(fish);
+                FishGenes.ensure(f, l.random);
+                Vec3 from = p.fishing.position().add(0, 0.3, 0);
+                LiveCatch.fling(l, f, from, p.position());
+                for (Entity e : l.getEntities(p, new net.minecraft.world.phys.AABB(from, from).inflate(2), x -> LiveCatch.flying(x))) jumped[0] = e;
+                later(l, k, () -> cmd(l, "tick freeze"));
+            });
+            shots(shot + "_catch" + (char) ('a' + k), 1, 3000, 0);
+            server(0, (l, p) -> {
+                LINES.add(shot + " tick " + k + ": " + (jumped[0] == null ? "no fish" : jumped[0].position() + " removed " + jumped[0].isRemoved()));
+                cmd(l, "tick unfreeze");
+                if (jumped[0] != null) jumped[0].discard();
+            });
         }
-        server(0, (l, p) -> cmd(l, "tick unfreeze"));
-        server(3000, (l, p) -> {
+        server(1000, (l, p) -> {
             if (p.fishing != null) p.fishing.discard();
         });
     }
@@ -621,7 +622,7 @@ public final class Gallery {
             for (int i = 0; i < 5; i++) cmd(l, "place feature minecraft:patch_grass " + (X - 14 + i * 7) + " " + G + " " + (i % 2 == 0 ? 18 : 1), "place feature minecraft:flower_plain " + (X - 11 + i * 6) + " " + G + " " + (i % 2 == 0 ? 0 : 19));
             for (int[] t : new int[][]{{-6, 7}, {-5, 11}, {4, 14}, {6, 12}, {-3, 14}, {7, 8}}) cmd(l, set(X + t[0], G, t[1], "lily_pad"));
             for (int[] t : new int[][]{{-7, 5}, {-4, 9}, {3, 9}, {5, 6}, {0, 12}, {-2, 7}}) cmd(l, set(X + t[0], G - 2, t[1], "seagrass"));
-            cmd(l, box(X - 1, G - 1, 0, X + 1, G - 1, 5, "spruce_planks"), set(X - 1, G, 5, "spruce_fence"), set(X + 1, G, 5, "spruce_fence"), set(X + 1, G + 1, 5, "lantern"), set(X - 1, G, 2, "barrel[facing=up]"), set(X - 1, G + 1, 2, "potted_cornflower"));
+            cmd(l, box(X - 1, G - 1, 0, X + 1, G - 1, 5, "spruce_planks"), set(X - 1, G, 5, "spruce_fence"), set(X - 1, G + 1, 5, "lantern"), set(X - 1, G, 2, "barrel[facing=up]"), set(X - 1, G + 1, 2, "potted_cornflower"));
             cmd(l, set(X + 1, G, 2, TANK));
             stand = new Vec3(X + 0.5, G, 4.6);
             standYaw = 12F;
@@ -632,7 +633,7 @@ public final class Gallery {
             p.onUpdateAbilities();
         });
         server(1000, (l, p) -> add(l, tank(l, X + 1, G, 2), Registry.IRONPAIMA.get()));
-        cam(X + 4.7, G + 2.0, 2.4, X - 0.5, G + 2.0, 7.4, 68);
+        cam(X + 7.6, G + 2.3, 4.6, X + 0.4, G + 2.1, 7.0, 66);
         castAndCatch("20_pond", Registry.SQUID_SPINNER.get(), Registry.DORADO.get());
     }
 
@@ -656,7 +657,7 @@ public final class Gallery {
             if (best == null) best = new BlockPos(0, 31, 0);
             int x = best.getX(), z = best.getZ();
             cmd(n, box(x - 2, 31, z - 7, x + 2, 31, z - 2, "polished_blackstone_bricks"), box(x - 1, 32, z - 6, x + 1, 32, z - 3, "air"), box(x - 1, 32, z - 7, x + 1, 32, z - 2, "crimson_slab[type=bottom]"),
-                    set(x - 2, 32, z - 2, "crimson_fence"), set(x - 2, 33, z - 2, "soul_lantern"), set(x + 2, 32, z - 2, "crimson_fence"), set(x + 2, 33, z - 2, "lantern"), set(x - 2, 32, z - 5, "potted_crimson_fungus"), set(x + 2, 32, z - 6, "gilded_blackstone"),
+                    set(x - 2, 32, z - 2, "crimson_fence"), set(x - 2, 33, z - 2, "soul_lantern"), set(x - 2, 32, z - 5, "potted_crimson_fungus"), set(x + 2, 32, z - 6, "gilded_blackstone"),
                     set(x, 35, z - 1, "light[level=15]"), set(x + 3, 34, z - 4, "light[level=15]"));
             stand = new Vec3(x + 0.5, 32.5, z - 2.2);
             standYaw = 8F;
@@ -666,7 +667,7 @@ public final class Gallery {
             p.getAbilities().flying = false;
             p.onUpdateAbilities();
             Minecraft.getInstance().execute(() -> {
-                camNow(x + 4.6, 34.7, z - 4.6, x - 0.6, 34.4, z + 1.8, 68);
+                camNow(x + 7.2, 34.9, z - 2.4, x + 0.2, 34.4, z + 0.6, 66);
                 arrived = true;
             });
         });
@@ -694,7 +695,7 @@ public final class Gallery {
                 int h = e.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
                 if (h < 40) continue;
                 boolean edge = true;
-                for (int d = 3; d <= 16 && edge; d += 2) for (int s = -4; s <= 4; s += 4) if (e.getHeight(Heightmap.Types.MOTION_BLOCKING, x + s, z + d) > e.getMinBuildHeight()) edge = false;
+                for (int d = 3; d <= 16 && edge; d += 2) for (int s : new int[]{-4, 0, 4, 7, 10}) if (e.getHeight(Heightmap.Types.MOTION_BLOCKING, x + s, z + d) > e.getMinBuildHeight()) edge = false;
                 // flat enough behind it to stand on and for the camera beside it
                 for (int dx = -5; dx <= 6 && edge; dx++) for (int dz = -5; dz <= 1; dz++) {
                     int q = e.getHeight(Heightmap.Types.MOTION_BLOCKING, x + dx, z + dz);
@@ -722,7 +723,7 @@ public final class Gallery {
             p.getAbilities().flying = false;
             p.onUpdateAbilities();
             Minecraft.getInstance().execute(() -> {
-                camNow(x + 4.8, y + 2.7, z - 1.6, x - 0.8, y + 0.9, z + 4.6, 72);
+                camNow(x + 9.5, y + 1.8, z + 4.4, x + 0.4, y - 0.4, z + 6.2, 70);
                 arrived = true;
             });
         });
