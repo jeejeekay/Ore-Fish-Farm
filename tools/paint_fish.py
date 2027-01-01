@@ -165,7 +165,7 @@ def obsidmarlin():
     return 'obsidmarlin', 'obsidmarlin', paint
 
 
-# the Ironpaima, the Dorado, the Obsidmarlin, the Cuprum Eel, the Mudskipper and the Barkacuda are painted by paint_soft.py and paint_soft_<fish>.py now
+# the Ironpaima, the Dorado, the Obsidmarlin, the Cuprum Eel, the Mudskipper, the Barkacuda and the Sandshark are painted by paint_soft.py and paint_soft_<fish>.py now
 FISH = {}
 
 
@@ -437,7 +437,7 @@ def fur_bearing_trout():
 # "nostril" dots on the snout where a fish's eyes would be, wide smoky see-through pectoral wings, a forked tail
 
 FISH.update({'sea_brass': sea_brass, 'glass_eel': glass_eel,
-             'red_lampfish': red_lampfish, 'sandshark': sandshark, 'stonefish': stonefish,
+             'red_lampfish': red_lampfish, 'stonefish': stonefish,
              'sturgzinc': sturgzinc, 'fur_bearing_trout': fur_bearing_trout})
 
 def soft(paint, p, n, e, face, s, t):
