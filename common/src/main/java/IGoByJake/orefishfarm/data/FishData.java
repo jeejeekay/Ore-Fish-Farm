@@ -664,7 +664,7 @@ public final class FishData {
         return sp != null && sp != net.minecraft.world.item.Items.AIR && vanillaBucket(sp) == bucket ? sp : null;
     }
 
-    /** A live fish in a bucket: what tanks hold. */
+    /** A live fish in a bucket. */
     public static boolean isBucketed(ItemStack stack) {
         if (stack.isEmpty()) return false;
         Item species = IGoByJake.orefishfarm.FishBucketItem.species(stack);
@@ -675,27 +675,57 @@ public final class FishData {
     /**
      * Whether a stack counts as a pipe command's filter item: the same item with the same data, or (for fish, whose
      * stats make every one different) the same species in the same form: any bucket of that species for a bucketed
-     * filter, any newborn of it for a plain fish item filter.
+     * filter. A fish swimming in a tank is named by its bucket and by the plain fish item alike.
      */
     public static boolean sameKind(ItemStack stack, ItemStack filter) {
         if (ItemStack.isSameItemSameTags(stack, filter)) return true;
         if (!loaded || stack.isEmpty() || filter.isEmpty()) return false;
         Fish a = fish(stack), b = fish(filter);
         if (a == null || b == null || a.item() != b.item()) return false;
+        if (isLive(stack) || isLive(filter)) return true; // in a tank or on its way in a pipe: any form names it
         boolean bs = isBucketed(stack), bf = isBucketed(filter);
         if (bs != bf) return false;
         if (bs) return true;
         return stack.getItem() == filter.getItem() && (IGoByJake.orefishfarm.data.FishGenes.has(stack) || IGoByJake.orefishfarm.data.FishGenes.has(filter));
     }
 
-    /** The live fish a newborn is, in its bucket with its stats and genes: what scooping it gives. */
-    public static ItemStack scooped(ItemStack newborn) {
-        Fish f = fish(newborn);
-        if (f == null) return newborn.copy();
-        ItemStack out = isBucketed(newborn) ? newborn.copy() : bucketOf(f);
-        if (!isBucketed(newborn)) FishGenes.copyData(newborn, out);
+    /** A live fish of a tank or pipe in its bucket, with its stats, genes and look: what scooping it gives. */
+    public static ItemStack scooped(ItemStack live) {
+        Fish f = fish(live);
+        if (f == null) return live.copy();
+        ItemStack out = isBucketed(live) ? live.copy() : bucketOf(f);
+        if (!isBucketed(live) && live.getTag() != null) out.getOrCreateTag().merge(live.getTag().copy());
         FishGenes.clearNewborn(out);
         return out;
+    }
+
+    /**
+     * A live fish swimming in a tank or pipe: the plain fish item with its stats in its data, no bucket. Only a bucket
+     * takes it out alive; any other way out it is a {@link #deadItem}.
+     */
+    public static boolean isLive(ItemStack stack) {
+        return loaded && !stack.isEmpty() && IGoByJake.orefishfarm.data.FishGenes.has(stack) && !isBucketed(stack) && fish(stack) != null;
+    }
+
+    /** Whether the fish in this bucket can swim without it: not a mob that has no item of its own (an axolotl). */
+    public static boolean leavesBucket(ItemStack bucket) {
+        if (!loaded || !isBucketed(bucket)) return false;
+        Fish f = fish(bucket);
+        return f != null && !(f.item() instanceof net.minecraft.world.item.MobBucketItem);
+    }
+
+    /** The fish out of this bucket, as tanks and pipes hold it: the plain fish item with everything the bucket knew. */
+    public static ItemStack loose(ItemStack bucket) {
+        if (!leavesBucket(bucket)) return bucket.copyWithCount(1);
+        ItemStack out = new ItemStack(fish(bucket).item());
+        if (bucket.getTag() != null) out.setTag(bucket.getTag().copy());
+        IGoByJake.orefishfarm.FishBucketItem.forget(out);
+        return out;
+    }
+
+    /** What is in your hand when the fish of this bucket has gone into a tank: the water (lava, void) bucket. */
+    public static ItemStack bucketLeft(ItemStack bucket) {
+        return leavesBucket(bucket) ? new ItemStack(habitat(bucketHabitat(bucket)).bucket()) : ItemStack.EMPTY;
     }
 
     /** A fish that left its tank without a bucket: dead, so the plain fish item with none of a live fish's data. */

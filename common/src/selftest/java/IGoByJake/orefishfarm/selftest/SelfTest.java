@@ -180,7 +180,7 @@ public final class SelfTest {
             FakeHands.newbornByHand(level, angler, tbe, baby);
             tbe.controllerOrSelf().insertFishAnywhere(baby.copy());
             ItemStack outBaby = tbe.pipeTakeFish(new ItemStack(Items.COD), false);
-            check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && !outBaby.hasTag(), String.valueOf(outBaby.getTag()));
+            check("pipe takes a newborn out alive", FishData.isLive(outBaby), String.valueOf(outBaby.getTag()));
             ItemStack adult = new ItemStack(Items.COD_BUCKET);
             IGoByJake.orefishfarm.data.FishGenes.ensure(adult, level.random);
             {
@@ -204,7 +204,11 @@ public final class SelfTest {
             check("raw cod filter doesn't match a bucket of cod", !FishData.sameKind(adult, new ItemStack(Items.COD)), "");
             boolean put = tbe.controllerOrSelf().insertFishAnywhere(adult.copy());
             ItemStack outAdult = tbe.pipeTakeFish(new ItemStack(Items.COD_BUCKET), false);
-            check("pipe takes a bucketed fish out with its stats", put && outAdult.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(outAdult), String.valueOf(outAdult));
+            check("a fish swims in the tank without its bucket, stats kept", put && outAdult.is(Items.COD) && sameGenes(adult, outAdult), String.valueOf(outAdult.getTag()));
+            FakeHands.newbornByHand(level, angler, tbe, FishData.loose(adult));
+            FakeHands.bucketIn(level, angler, tbe, adult);
+            oldTank(level, tank, adult);
+            pipes(level, adult);
         }
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
@@ -317,8 +321,163 @@ public final class SelfTest {
         mob.discard();
     }
 
-    /** Takes a newborn out through the tank's screen in every way a player can. */
+    private static boolean sameGenes(ItemStack a, ItemStack b) {
+        for (String stat : IGoByJake.orefishfarm.data.FishGenes.STATS)
+            if (IGoByJake.orefishfarm.data.FishGenes.level(a, stat) != IGoByJake.orefishfarm.data.FishGenes.level(b, stat)
+                    || IGoByJake.orefishfarm.data.FishGenes.potential(a, stat) != IGoByJake.orefishfarm.data.FishGenes.potential(b, stat)) return false;
+        return IGoByJake.orefishfarm.data.FishGenes.has(b) && IGoByJake.orefishfarm.data.FishGenes.genes(a).equals(IGoByJake.orefishfarm.data.FishGenes.genes(b));
+    }
+
+    /** A bucket put in by a hopper, a tank saved by 1.10 with buckets in it, and a tank broken with a fish inside. */
+    private static void oldTank(net.minecraft.server.level.ServerLevel level, BlockPos pos, ItemStack adult) {
+        TankBlockEntity t = (TankBlockEntity) level.getBlockEntity(pos);
+        IItemHandler h = Platform.get().itemHandler(level, pos, Direction.UP);
+        check("hopper tries a bucket of fish: nothing changes", h.insertItem(0, adult.copy(), true).isEmpty() && t.fishOfKind(adult) == 0, "");
+        check("hopper puts a bucket of fish in", h.insertItem(0, adult.copy(), false).isEmpty(), "");
+        check("one bucket at a time", !h.insertItem(1, adult.copy(), true).isEmpty(), "");
+        TankBlockEntity.serverTick(level, pos, level.getBlockState(pos), t);
+        int waters = 0;
+        for (int i = 0; i < h.getSlots(); i++) if (h.extractItem(i, 1, true).is(Items.WATER_BUCKET)) waters++;
+        ItemStack swims = t.pipeTakeFish(new ItemStack(Items.COD), false);
+        check("the fish swims, its water bucket is in the output", waters == 1 && swims.is(Items.COD) && sameGenes(adult, swims), waters + " " + swims);
+
+        t.insertFishAnywhere(adult.copy());
+        net.minecraft.nbt.CompoundTag old = t.saveWithoutMetadata();
+        old.putInt("Version", 3);
+        net.minecraft.nbt.CompoundTag slot = (net.minecraft.nbt.CompoundTag) old.getCompound("Fish").getList("Items", 10).get(0);
+        int index = slot.getInt("Slot");
+        adult.copy().save(slot);
+        slot.putInt("Slot", index);
+        t.load(old);
+        ItemStack f = t.pipeTakeFish(new ItemStack(Items.COD_BUCKET), true);
+        net.minecraft.nbt.ListTag owed = t.saveWithoutMetadata().getList("OldBuckets", 10);
+        check("a 1.10 tank's fish come out of their buckets, stats kept", f.is(Items.COD) && sameGenes(adult, f), String.valueOf(f));
+        check("and their empty buckets are kept for the player", owed.size() == 1 && ItemStack.of(owed.getCompound(0)).is(Items.BUCKET), owed.toString());
+    }
+
+    /** One hauling fish on a command, step by step: from tank to tank alive, from tank to chest as a plain fish. */
+    private static void pipes(net.minecraft.server.level.ServerLevel level, ItemStack adult) {
+        BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 100, 2);
+        try {
+            level.setBlock(a, Registry.FISH_TANK.get().defaultBlockState(), 3);
+            for (int i = 1; i <= 3; i++) level.setBlock(a.east(i), Registry.PIPE_TANK.get().defaultBlockState(), 3);
+            level.setBlock(a.east(4), Registry.FISH_TANK.get().defaultBlockState(), 3);
+            level.setBlock(a.east(2).above(), Blocks.CHEST.defaultBlockState(), 3);
+            var nets = IGoByJake.orefishfarm.pipe.PipeNetworks.get(level);
+            var flush = nets.getClass().getDeclaredMethod("flush");
+            flush.setAccessible(true);
+            flush.invoke(nets);
+            var netAt = nets.getClass().getDeclaredMethod("netAt", BlockPos.class);
+            netAt.setAccessible(true);
+            Object net = netAt.invoke(nets, a.east(1));
+            TankBlockEntity ta = (TankBlockEntity) level.getBlockEntity(a), tb = (TankBlockEntity) level.getBlockEntity(a.east(4));
+            check("pipe network between two tanks and a chest", net != null && ((java.util.List<?>) get(net, "endpoints")).size() == 3, "");
+            if (net == null) return;
+            check("a hauling fish goes in", ((IGoByJake.orefishfarm.pipe.PipeNet) net).addFish(level, adult.copy()), "");
+            ItemStack hauler = ((IGoByJake.orefishfarm.pipe.PipeNet) net).fishStack(0);
+            check("it swims without its bucket too", hauler.is(Items.COD) && sameGenes(adult, hauler), String.valueOf(hauler));
+            java.util.Map<Object, Integer> ids = new java.util.HashMap<>();
+            for (Object e : (java.util.List<?>) get(net, "endpoints")) {
+                long key = ((long[]) ((java.util.List<?>) get(e, "access")).get(0))[0];
+                BlockPos p = BlockPos.of(key);
+                int face = (int) ((long[]) ((java.util.List<?>) get(e, "access")).get(0))[1];
+                ids.put(p.relative(Direction.from3DDataValue(face)), (Integer) get(e, "id"));
+            }
+            for (boolean toTank : new boolean[]{true, false}) {
+                ta.insertFishAnywhere(adult.copy());
+                ((java.util.List<?>) get(net, "commands")).clear();
+                call(net, "addCommand");
+                Object c = ((java.util.List<?>) get(net, "commands")).get(0), f = java.lang.reflect.Array.get(get(net, "fish"), 0);
+                set(c, "filter", new ItemStack(Items.COD));
+                set(c, "from", ids.get(a));
+                set(c, "to", ids.get(toTank ? a.east(4) : a.east(2).above()));
+                set(c, "on", true);
+                long now = level.getGameTime();
+                boolean sent = false;
+                for (int i = 0; i < 40 && !sent; i++) { // a haul can roll 0 and try again
+                    call(net, "scan", level, now);
+                    sent = (int) get(f, "amount") > 0;
+                }
+                check("sent to fetch a fish" + (toTank ? " for a tank" : " for a chest"), sent, "");
+                call(net, "arrive", level, f, now);
+                check("it carries the fish alive", FishData.isLive((ItemStack) get(f, "cargo")) && ta.fishOfKind(adult) == 0, String.valueOf(get(f, "cargo")));
+                call(net, "arrive", level, f, now);
+                if (toTank) {
+                    ItemStack got = tb.pipeTakeFish(new ItemStack(Items.COD), true);
+                    check("into another tank alive, stats kept", tb.fishOfKind(adult) == 1 && sameGenes(adult, got), String.valueOf(got));
+                } else {
+                    var chest = (net.minecraft.world.Container) level.getBlockEntity(a.east(2).above());
+                    int plain = 0, other = 0;
+                    for (int i = 0; i < chest.getContainerSize(); i++) {
+                        ItemStack s = chest.getItem(i);
+                        if (ItemStack.matches(s, new ItemStack(Items.COD))) plain++;
+                        else if (!s.isEmpty()) other++;
+                    }
+                    check("into a chest as a plain fish, no bucket", plain == 1 && other == 0, plain + " plain, " + other + " other");
+                }
+                check("nothing left on the hauler", (int) get(f, "amount") == 0, "");
+            }
+        } catch (ReflectiveOperationException e) {
+            check("pipe steps", false, e + " " + e.getCause());
+        } finally {
+            for (int i = 0; i <= 4; i++) level.setBlock(a.east(i), Blocks.AIR.defaultBlockState(), 3);
+            level.setBlock(a.east(2).above(), Blocks.AIR.defaultBlockState(), 3);
+        }
+    }
+
+    private static Object get(Object o, String field) throws ReflectiveOperationException {
+        var f = o.getClass().getDeclaredField(field);
+        f.setAccessible(true);
+        return f.get(o);
+    }
+
+    private static void set(Object o, String field, Object value) throws ReflectiveOperationException {
+        var f = o.getClass().getDeclaredField(field);
+        f.setAccessible(true);
+        f.set(o, value);
+    }
+
+    private static void call(Object o, String name, Object... args) throws ReflectiveOperationException {
+        for (var m : o.getClass().getDeclaredMethods()) {
+            if (!m.getName().equals(name) || m.getParameterCount() != args.length) continue;
+            m.setAccessible(true);
+            m.invoke(o, args);
+            return;
+        }
+        throw new NoSuchMethodException(name);
+    }
+
+    /** Takes a newborn (or any fish) out through the tank's screen in every way a player can. */
     private static final class FakeHands {
+        /** A bucket of fish put in through the screen: the fish swims, the water bucket stays. */
+        static void bucketIn(net.minecraft.server.level.ServerLevel level, ServerPlayer player, TankBlockEntity tank, ItemStack adult) {
+            TankBlockEntity c = tank.controllerOrSelf();
+            for (String how : new String[]{"click", "shift-click", "number key", "click on a fish"}) {
+                player.getInventory().clearContent();
+                while (!c.pipeTakeFish(new ItemStack(Items.COD), false).isEmpty());
+                boolean full = how.equals("click on a fish");
+                if (full) c.insertFishAnywhere(adult.copy());
+                var menu = (IGoByJake.orefishfarm.menu.AquariumMenu) c.createMenu(1, player.getInventory(), player);
+                int slot = 0;
+                if (how.startsWith("click")) menu.setCarried(adult.copy());
+                else player.getInventory().setItem(3, adult.copy());
+                int hotbar = menu.slots.size() - 9 + 3;
+                switch (how) {
+                    case "shift-click" -> menu.clicked(hotbar, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, player);
+                    case "number key" -> menu.clicked(slot, 3, net.minecraft.world.inventory.ClickType.SWAP, player);
+                    default -> menu.clicked(slot, 0, net.minecraft.world.inventory.ClickType.PICKUP, player);
+                }
+                ItemStack left = how.startsWith("click") ? menu.getCarried() : player.getInventory().getItem(3);
+                ItemStack in = c.pipeTakeFish(new ItemStack(Items.COD), true);
+                boolean ok = full ? ItemStack.matches(left, adult) && c.fishOfKind(adult) == 1
+                        : left.is(Items.WATER_BUCKET) && in.is(Items.COD) && sameGenes(adult, in) && c.fishOfKind(adult) == 1;
+                check("bucket of fish into the tank by " + how, ok, left + " in hand, " + c.fishOfKind(adult) + " in the tank");
+                menu.setCarried(ItemStack.EMPTY);
+            }
+            while (!c.pipeTakeFish(new ItemStack(Items.COD), false).isEmpty());
+            player.getInventory().clearContent();
+        }
+
         static void newbornByHand(net.minecraft.server.level.ServerLevel level, ServerPlayer player, TankBlockEntity tank, ItemStack baby) {
             TankBlockEntity c = tank.controllerOrSelf();
             tank.pipeTakeFish(new ItemStack(Items.COD), false);
@@ -328,7 +487,7 @@ public final class SelfTest {
                 var menu = (IGoByJake.orefishfarm.menu.AquariumMenu) c.createMenu(1, player.getInventory(), player);
                 int slot = -1;
                 for (int i = 0; i < menu.slots.size() && slot < 0; i++)
-                    if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(menu.slots.get(i).getItem())) slot = i;
+                    if (FishData.isLive(menu.slots.get(i).getItem())) slot = i;
                 if (slot < 0) {
                     check("newborn shows in the tank screen", false, how);
                     return;
@@ -353,7 +512,7 @@ public final class SelfTest {
                 boolean ok = how.equals("bucket")
                         ? got.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(got) && !IGoByJake.orefishfarm.data.FishGenes.isNewborn(got)
                         : ItemStack.matches(got, new ItemStack(Items.COD));
-                check("newborn out of the tank by " + how, gone && ok, got + (gone ? "" : ", still in the tank"));
+                check((IGoByJake.orefishfarm.data.FishGenes.isNewborn(baby) ? "newborn" : "fish") + " out of the tank by " + how, gone && ok, got + (gone ? "" : ", still in the tank"));
             }
             player.getInventory().clearContent();
         }

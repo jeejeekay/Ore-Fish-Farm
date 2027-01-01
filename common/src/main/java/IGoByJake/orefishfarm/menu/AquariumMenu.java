@@ -47,8 +47,6 @@ public class AquariumMenu extends AbstractContainerMenu {
     /** Every fish slot in the aquarium: block, slot. */
     private final List<FishRef> refs = new ArrayList<>();
     private int row;
-    /** Only while the client draws the slots: the fish show as the plain fish in the water, not as their buckets. */
-    public boolean drawing;
     public final int fishStart = 0, sharedStart = VISIBLE, playerStart;
     /** Food and output slots shown: one per tank block, up to four each. */
     public final int foodCount, outputCount;
@@ -141,49 +139,11 @@ public class AquariumMenu extends AbstractContainerMenu {
     /** Index of the last food slot among the menu's slots, plus one. */
     public int foodEnd() { return this.sharedStart + this.foodCount; }
 
-    /**
-     * A newborn comes out alive when scooped: click its slot holding the bucket of a habitat it can live in (a water
-     * bucket, a lava bucket, or a Void Bucket for void fish). The bucket becomes the fish in that bucket. Taken like
-     * any other item (click, shift-click, number keys, drop) it is a plain fish item, with nothing of the live fish.
-     */
     @Override
     public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
-        if (slotId >= 0 && slotId < VISIBLE && this.slots.get(slotId) instanceof FishSlot fs) {
-            ItemStack fish = fs.getItem();
-            if (FishGenes.isNewborn(fish)) {
-                ItemStack carried = getCarried();
-                net.minecraft.resources.ResourceLocation into = FishData.scoopHabitat(fish, carried);
-                if (type == net.minecraft.world.inventory.ClickType.PICKUP && into != null) {
-                    // A newborn is the plain fish item until now: here it becomes the fish in that bucket.
-                    ItemStack out = FishData.scooped(fish);
-                    IGoByJake.orefishfarm.FishBucketItem.setHabitat(out, into);
-                    fs.set(ItemStack.EMPTY);
-                    if (carried.getCount() == 1) {
-                        setCarried(out);
-                    } else {
-                        carried.shrink(1);
-                        give(player, out);
-                    }
-                    return;
-                }
-                // These two copy the slot's stack as it is, instead of taking it through FishSlot.remove.
-                if (type == net.minecraft.world.inventory.ClickType.SWAP) {
-                    if ((button >= 0 && button < 9 || button == 40) && player.getInventory().getItem(button).isEmpty()) {
-                        player.getInventory().setItem(button, fs.remove(1));
-                    }
-                    return;
-                }
-                if (type == net.minecraft.world.inventory.ClickType.CLONE) {
-                    if (player.getAbilities().instabuild && carried.isEmpty()) setCarried(FishData.deadItem(fish));
-                    return;
-                }
-            }
-        }
+        if (slotId >= 0 && slotId < VISIBLE && this.slots.get(slotId) instanceof FishSlot fs && fs.target() != null
+                && FishHands.clicked(this, fs, button, type, player, fs::takes)) return;
         super.clicked(slotId, button, type, player);
-    }
-
-    private static void give(Player player, ItemStack s) {
-        if (!player.getInventory().add(s)) player.drop(s, false);
     }
 
     @Override
@@ -193,7 +153,7 @@ public class AquariumMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
         if (index < this.playerStart) {
-            if (index < VISIBLE && FishGenes.isNewborn(stack)) {
+            if (index < VISIBLE && FishData.isLive(stack)) {
                 if (moveItemStackTo(FishData.deadItem(stack), this.playerStart, this.slots.size(), true)) slot.set(ItemStack.EMPTY);
                 return ItemStack.EMPTY;
             }
@@ -204,17 +164,22 @@ public class AquariumMenu extends AbstractContainerMenu {
                 return ItemStack.EMPTY;
             }
         } else if (FishData.isFish(stack)) {
-            // A bucket of fish goes into the first free fish slot anywhere in the aquarium, not just the rows on show.
-            boolean moved = false;
+            // The fish goes into the first free fish slot anywhere in the aquarium, not just the rows on show; its water
+            // bucket stays where it was.
             for (FishRef r : this.refs) {
-                if (stack.isEmpty()) break;
                 ItemStackHandler h = r.be().fishHandler();
-                if (h.getStackInSlot(r.slot()).isEmpty() && h.isItemValid(r.slot(), stack)) {
-                    h.setStackInSlot(r.slot(), stack.split(1));
-                    moved = true;
+                if (!h.getStackInSlot(r.slot()).isEmpty() || !h.isItemValid(r.slot(), stack)) continue;
+                ItemStack left = FishData.bucketLeft(stack);
+                h.setStackInSlot(r.slot(), FishData.loose(stack));
+                stack.shrink(1);
+                if (stack.isEmpty()) slot.set(left);
+                else {
+                    slot.setChanged();
+                    if (!left.isEmpty() && !player.getInventory().add(left)) player.drop(left, false);
                 }
+                break;
             }
-            if (!moved) return ItemStack.EMPTY;
+            return ItemStack.EMPTY;
         } else {
             if (!moveItemStackTo(stack, this.sharedStart, foodEnd(), false)) return ItemStack.EMPTY;
         }
@@ -243,16 +208,9 @@ public class AquariumMenu extends AbstractContainerMenu {
         @Nullable
         public FishRef target() { return this.menu.ref(this.visible); }
 
+        /** The fish as it swims there: the plain fish item with its stats. */
         @Override
         public ItemStack getItem() {
-            ItemStack fish = fish();
-            if (!this.menu.drawing || fish.isEmpty()) return fish;
-            ItemStack plain = FishData.deadItem(fish);
-            return plain.isEmpty() ? fish : plain;
-        }
-
-        /** The fish as the tank holds it (bucket or newborn, with its data), also while drawing. */
-        public ItemStack fish() {
             FishRef r = target();
             return r == null ? ItemStack.EMPTY : r.be().fishHandler().getStackInSlot(r.slot());
         }
@@ -267,8 +225,13 @@ public class AquariumMenu extends AbstractContainerMenu {
         @Override
         public void setChanged() {}
 
+        /** Fish go in through {@link FishHands} only, which leaves their bucket in the hand. */
         @Override
         public boolean mayPlace(ItemStack stack) {
+            return false;
+        }
+
+        boolean takes(ItemStack stack) {
             FishRef r = target();
             return r != null && r.be().fishHandler().isItemValid(r.slot(), stack);
         }
@@ -289,7 +252,7 @@ public class AquariumMenu extends AbstractContainerMenu {
             FishRef r = target();
             if (r == null) return ItemStack.EMPTY;
             ItemStack out = r.be().fishHandler().extractItem(r.slot(), amount, false);
-            return FishGenes.isNewborn(out) ? FishData.deadItem(out) : out; // out of the tank without a bucket: dead
+            return FishHands.taken(out); // out of the tank without a bucket: dead
         }
 
         @Override

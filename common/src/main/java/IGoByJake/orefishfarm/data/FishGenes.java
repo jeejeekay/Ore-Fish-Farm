@@ -481,6 +481,7 @@ public final class FishGenes {
     public static void tooltip(ItemStack stack, List<Component> lines, List<String> stats) {
         if (!has(stack)) return;
         if (isNewborn(stack)) lines.add(Component.translatable("tooltip.orefishfarm.newborn").withStyle(ChatFormatting.YELLOW));
+        else if (FishData.isLive(stack)) lines.add(Component.translatable("tooltip.orefishfarm.live_fish").withStyle(ChatFormatting.DARK_GRAY));
         lines.add(StatBars.marker(stack, stats));
         List<ResourceLocation> genes = genes(stack);
         if (!genes.isEmpty()) {

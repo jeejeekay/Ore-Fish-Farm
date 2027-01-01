@@ -150,12 +150,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g);
-        this.menu.drawing = true;
-        try {
-            super.render(g, mx, my, partial);
-        } finally {
-            this.menu.drawing = false;
-        }
+        super.render(g, mx, my, partial);
         renderTooltip(g, mx, my);
         int x = mx - this.leftPos, y = my - this.topPos;
         List<Component> tips = new ArrayList<>();
@@ -270,7 +265,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             int sx = l + s.x, sy = t + s.y;
             if (s instanceof AquariumMenu.FishSlot fs) {
                 if (!fs.isActive()) continue;
-                if (fs.hasItem() && this.menu.controller.isForeign(fs.fish())) {
+                if (fs.hasItem() && this.menu.controller.isForeign(fs.getItem())) {
                     boolean flash = !safe && (Util.getMillis() / 300) % 2 == 0;
                     g.fill(sx, sy, sx + 16, sy + 16, safe ? 0x5040A0FF : flash ? 0x90FF2020 : 0x60FF2020);
                 }
@@ -293,7 +288,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
         for (Slot s : this.menu.slots) {
-            if (s instanceof AquariumMenu.FishSlot fs && fs.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(fs.fish()) && !this.seenSent.contains(fs.index())) {
+            if (s instanceof AquariumMenu.FishSlot fs && fs.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(fs.getItem()) && !this.seenSent.contains(fs.index())) {
                 g.drawString(this.font, "*", s.x + 11, s.y - 1, 0xFFFF55, true);
             }
         }

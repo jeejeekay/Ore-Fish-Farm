@@ -92,6 +92,17 @@ public class PipeMenu extends AbstractContainerMenu {
                 public int getMaxStackSize() {
                     return 1;
                 }
+
+                /** Fish go in through FishHands only, which leaves their bucket in the hand. */
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return false;
+                }
+
+                @Override
+                public ItemStack remove(int amount) {
+                    return IGoByJake.orefishfarm.menu.FishHands.taken(super.remove(amount));
+                }
             });
         }
         for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, INV_X + c * 18, INV_Y + r * 18));
@@ -120,20 +131,37 @@ public class PipeMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
+        if (slotId >= 0 && slotId < PipeNet.MAX_FISH && this.slots.get(slotId).isActive()
+                && IGoByJake.orefishfarm.menu.FishHands.clicked(this, this.slots.get(slotId), button, type, player, FishData::isHaulingFish)) return;
+        super.clicked(slotId, button, type, player);
+    }
+
+    @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = this.slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
-        ItemStack copy = stack.copy();
         int fishEnd = PipeNet.MAX_FISH;
         if (index < fishEnd) {
-            if (!moveItemStackTo(stack, fishEnd, this.slots.size(), true)) return ItemStack.EMPTY;
-        } else {
-            if (!FishData.isHaulingFish(stack) || !moveItemStackTo(stack, 0, fishEnd, false)) return ItemStack.EMPTY;
+            if (moveItemStackTo(IGoByJake.orefishfarm.menu.FishHands.taken(stack.copy()), fishEnd, this.slots.size(), true)) slot.set(ItemStack.EMPTY);
+            return ItemStack.EMPTY;
         }
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
-        else slot.setChanged();
-        return copy;
+        if (!FishData.isHaulingFish(stack)) return ItemStack.EMPTY;
+        for (int i = 0; i < fishEnd; i++) {
+            Slot to = this.slots.get(i);
+            if (!to.isActive() || to.hasItem()) continue;
+            ItemStack left = FishData.bucketLeft(stack);
+            to.set(FishData.loose(stack));
+            stack.shrink(1);
+            if (stack.isEmpty()) slot.set(left);
+            else {
+                slot.setChanged();
+                if (!left.isEmpty() && !player.getInventory().add(left)) player.drop(left, false);
+            }
+            break;
+        }
+        return ItemStack.EMPTY;
     }
 
     // ------------------------------------------------------------------ snapshot
@@ -244,7 +272,7 @@ public class PipeMenu extends AbstractContainerMenu {
             PipeNet n = n();
             if (n == null || this.menu.level == null) return;
             if (!n.fishStack(slot).isEmpty()) n.removeFish(this.menu.level, slot);
-            if (!stack.isEmpty() && slot < n.capacity() && FishData.isHaulingFish(stack)) n.setFish(this.menu.level, slot, stack);
+            if (!stack.isEmpty() && slot < n.capacity() && FishData.fish(stack) != null && FishData.isHauler(FishData.fish(stack))) n.setFish(this.menu.level, slot, stack);
         }
 
         @Override

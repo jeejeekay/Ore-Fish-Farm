@@ -37,7 +37,7 @@ public final class FishLook {
         return IGoByJake.orefishfarm.data.FishGenes.isNewborn(fish) ? NEWBORN_SIZE : 1F;
     }
 
-    /** The mob in this bucket (or the mob a newborn, still a plain fish item, will be), posed and ready to draw; null if there is none. */
+    /** The mob in this bucket (or the mob a tank's fish, a plain fish item with stats, is), posed and ready to draw; null if there is none. */
     @Nullable
     public static Entity mob(ItemStack bucket) {
         var level = Minecraft.getInstance().level;
@@ -46,7 +46,7 @@ public final class FishLook {
         Entity e = CACHE.get(key);
         if (e != null && e.level() == level) return e;
         if (CACHE.size() > 256) CACHE.clear();
-        if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(bucket)) bucket = IGoByJake.orefishfarm.data.FishData.scooped(bucket);
+        if (IGoByJake.orefishfarm.data.FishData.isLive(bucket)) bucket = IGoByJake.orefishfarm.data.FishData.scooped(bucket);
         EntityType<?> type = typeOf(bucket);
         if (type == null) return null;
         e = type.create(level);

@@ -244,7 +244,7 @@ public class PipeTankBlock extends Block {
                 return InteractionResult.CONSUME;
             }
             if (!player.getAbilities().instabuild) {
-                ItemStack empty = new ItemStack(FishData.habitat(FishData.bucketHabitat(held)).empty());
+                ItemStack empty = FishData.bucketLeft(held);
                 held.shrink(1);
                 if (held.isEmpty()) player.setItemInHand(hand, empty);
                 else if (!player.getInventory().add(empty)) player.drop(empty, false);
@@ -252,6 +252,7 @@ public class PipeTankBlock extends Block {
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;
         }
+        net.giveOldBuckets(sp);
         PipeMenu.open(sp, net, pos);
         return InteractionResult.CONSUME;
     }

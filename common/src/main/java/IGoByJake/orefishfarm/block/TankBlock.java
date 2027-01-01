@@ -121,17 +121,17 @@ public class TankBlock extends BaseEntityBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof TankBlockEntity be) {
-            // Its own fish drop (in their buckets). If it was running the aquarium, the shared food, upgrades and output
+            // Its fish swim to the nearest free fish slots in the rest of the aquarium; those without one come out as
+            // plain (dead) fish. If it was running the aquarium, the shared food, upgrades and output
             // pass to a neighbour that was part of it (the rebuild then hands them to the new controller); else they drop.
-            // A newborn hasn't been scooped into a bucket yet: it swims to the nearest free fish slot in the rest of the
-            // aquarium, and only if there is none does it come out as a plain (dead) fish.
             for (int i = 0; i < TankBlockEntity.FISH; i++) {
                 ItemStack f = be.fish.getStackInSlot(i);
                 if (f.isEmpty()) continue;
-                if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(f)) {
-                    if (!rehome(level, pos, be, f)) drop(level, pos, FishData.display(f));
+                if (FishData.isLive(f)) {
+                    if (!rehome(level, pos, be, f)) drop(level, pos, FishData.deadItem(f));
                 } else drop(level, pos, f);
             }
+            for (ItemStack b : be.takeOldBuckets()) drop(level, pos, b);
             TankBlockEntity heir = null;
             for (Direction d : Direction.values()) {
                 if (be.isMemberOfSameGroup(pos.relative(d)) && level.getBlockEntity(pos.relative(d)) instanceof TankBlockEntity n) {
@@ -202,7 +202,12 @@ public class TankBlock extends BaseEntityBlock {
                 player.displayClientMessage(Component.translatable("message.orefishfarm.tank_full"), true);
                 return InteractionResult.CONSUME;
             }
-            if (!player.getAbilities().instabuild) held.shrink(1);
+            if (!player.getAbilities().instabuild) {
+                ItemStack left = FishData.bucketLeft(held);
+                held.shrink(1);
+                if (held.isEmpty()) player.setItemInHand(hand, left);
+                else if (!left.isEmpty()) give(player, left);
+            }
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;
         }
@@ -249,6 +254,7 @@ public class TankBlock extends BaseEntityBlock {
                 }
             }
         }
+        c.giveOldBuckets(player);
         if (player instanceof ServerPlayer sp) IGoByJake.orefishfarm.platform.Platform.get().openMenu(sp, c, c::writeMenu);
         return InteractionResult.CONSUME;
     }

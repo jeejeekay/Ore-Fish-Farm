@@ -149,12 +149,16 @@ public final class ScreenDemo {
         shot("1_water_big");
         STEPS.add(() -> mouseOn(1));
         shot("2_water_stats");
+        server((l, p) -> {
+            p.containerMenu.setCarried(new ItemStack(Items.WATER_BUCKET));
+            p.containerMenu.broadcastChanges();
+        });
+        STEPS.add(() -> {});
         STEPS.add(() -> {
-            // drawn as the plain fish, but still the bucket to everything else
+            // the fish itself, not its bucket; a water bucket takes it out alive and brings it back in
             if (mc.player.containerMenu instanceof AquariumMenu m) {
                 ItemStack s = m.getSlot(0).getItem();
-                LINES.add((FishData.isFish(s) ? "ok" : "FAIL") + " slot 0 holds " + s);
-                if (m.drawing) LINES.add("FAIL still in drawing mode");
+                LINES.add((FishData.isLive(s) ? "ok" : "FAIL") + " slot 0 holds " + s);
                 mc.gameMode.handleInventoryMouseClick(m.containerId, 0, 0, net.minecraft.world.inventory.ClickType.PICKUP, mc.player);
             }
         });
@@ -164,6 +168,10 @@ public final class ScreenDemo {
         });
         shot("3_water_carrying");
         STEPS.add(() -> mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, 30, 0, net.minecraft.world.inventory.ClickType.PICKUP, mc.player));
+        STEPS.add(() -> {
+            ItemStack s = mc.player.containerMenu.getCarried();
+            LINES.add((s.is(Items.WATER_BUCKET) ? "ok" : "FAIL") + " in the hand after putting it back: " + s);
+        });
         shot("4_water_put_back");
         STEPS.add(() -> mouseOn(-1));
         String[] names = {"5_lava_small", "6_void_single", "7_power", "8_water_mid"};
