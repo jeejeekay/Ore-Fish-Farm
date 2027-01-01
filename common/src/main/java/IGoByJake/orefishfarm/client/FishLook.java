@@ -126,6 +126,9 @@ public final class FishLook {
         return (float) (d * Math.min(1F, scale));
     }
 
+    /** While a tank's or pipe's fish is drawn: it isn't an entity of the level, but it is in the world, not on a screen. */
+    static boolean inWorld;
+
     /**
      * Draws the mob centred on the current pose origin, side-on (its length along x), its hitbox's longest side
      * fitted to {@code size} (from {@link #tankSize}).
@@ -141,7 +144,12 @@ public final class FishLook {
         // Mobs face +z at yaw 0; turn them side-on.
         pose.mulPose(Axis.YP.rotationDegrees(90));
         d.setRenderShadow(false);
-        d.render(e, 0, 0, 0, 0, partial, pose, buffers, light);
+        inWorld = true;
+        try {
+            d.render(e, 0, 0, 0, 0, partial, pose, buffers, light);
+        } finally {
+            inWorld = false;
+        }
         d.setRenderShadow(true);
         pose.popPose();
     }

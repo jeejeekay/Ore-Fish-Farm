@@ -210,6 +210,7 @@ public final class SelfTest {
             oldTank(level, tank, adult);
             pipes(level, adult);
             flopOut(level, angler, adult);
+            growTank(level, angler);
         }
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
@@ -430,6 +431,33 @@ public final class SelfTest {
     }
 
     /** Tanks and pipes broken with fish in them: the fish lie there alive, for a while, and go back into a bucket. */
+    /** A tank placed against a void power tank grows it; a water tank already beside it, or placed off the ground, doesn't join. */
+    private static void growTank(net.minecraft.server.level.ServerLevel level, ServerPlayer player) {
+        BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 120, 2), water = a.west();
+        var item = new ItemStack(Registry.FISH_TANK.get());
+        var voids = new net.minecraft.resources.ResourceLocation("orefishfarm", "void");
+        for (BlockPos p : new BlockPos[]{a, water}) level.setBlock(p, Registry.FISH_TANK.get().defaultBlockState(), 3);
+        IGoByJake.orefishfarm.block.Aquarium.convert(level, (TankBlockEntity) level.getBlockEntity(a), voids, IGoByJake.orefishfarm.block.TankRole.POWER);
+        level.setBlock(a.north(2).below(), Blocks.STONE.defaultBlockState(), 3);
+        BlockPos[] on = {a, water, a.north(2).below()};
+        Direction[] face = {Direction.EAST, Direction.WEST, Direction.UP};
+        for (int i = 0; i < on.length; i++) {
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, item.copy());
+            var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(on[i]), face[i], on[i], false);
+            ((net.minecraft.world.item.BlockItem) item.getItem()).place(new net.minecraft.world.item.context.BlockPlaceContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, item.copy(), hit));
+            BlockPos at = on[i].relative(face[i]);
+            if (level.getBlockEntity(at) instanceof TankBlockEntity) IGoByJake.orefishfarm.block.Aquarium.rebuild(level, java.util.List.of(at));
+        }
+        var grown = IGoByJake.orefishfarm.block.TankBlock.group(level, a);
+        check("a tank placed on a void power tank grows it", grown.size() == 2 && grown.contains(a.east()), grown.toString());
+        check("the grown block is a void power tank too", level.getBlockEntity(a.east()) instanceof TankBlockEntity t && t.habitat().equals(voids) && t.role() == IGoByJake.orefishfarm.block.TankRole.POWER, level.getBlockState(a.east()).toString());
+        var plain = IGoByJake.orefishfarm.block.TankBlock.group(level, water);
+        check("the water tank beside it stays water, and grows as water", plain.size() == 2 && plain.contains(water.west()), plain.toString());
+        check("a tank placed on the ground is a plain one", level.getBlockEntity(a.north(2)) instanceof TankBlockEntity t && !t.habitat().equals(voids) && t.role() == IGoByJake.orefishfarm.block.TankRole.FISH, level.getBlockState(a.north(2)).toString());
+        for (BlockPos p : new BlockPos[]{a, a.east(), water, water.west(), a.north(2), a.north(2).below()}) level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+        player.getInventory().clearContent();
+    }
+
     private static void flopOut(net.minecraft.server.level.ServerLevel level, ServerPlayer player, ItemStack adult) {
         BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 110, 2);
         for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++)

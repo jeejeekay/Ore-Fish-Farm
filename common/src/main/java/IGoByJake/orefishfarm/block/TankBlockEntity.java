@@ -512,7 +512,6 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             f.be.fish.setStackInSlot(f.slot, ItemStack.EMPTY);
             this.level.playSound(null, f.be.worldPosition, SoundEvents.TROPICAL_FISH_DEATH, SoundSource.BLOCKS, 1F, 1F);
             f.be.drop(addOutput(new ItemStack(Registry.FISH_BONE.get())));
-            f.be.drop(addOutput(new ItemStack(net.minecraft.world.item.Items.BUCKET))); // the bucket it lived in
             fishes.remove(f);
         }
 

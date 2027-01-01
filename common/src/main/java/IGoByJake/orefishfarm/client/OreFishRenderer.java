@@ -56,7 +56,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish> {
         }
         pose.scale(big, big, big);
         float wag = crawls ? Mth.sin(age * 0.05F) * 4F : Mth.sin(age * (wet ? 0.6F : 1.4F)) * (wet ? 18F : 28F);
-        FishRender.render(fish.fishItem(), variant, pose, buffers, light, wag, !shown);
+        FishRender.render(fish.fishItem(), variant, pose, buffers, light, wag, !shown || FishLook.inWorld); // both sides of a flat fin drawn at once flicker
         pose.popPose();
         super.render(fish, yaw, partial, pose, buffers, light);
     }

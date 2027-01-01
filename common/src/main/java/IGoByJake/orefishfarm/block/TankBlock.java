@@ -37,7 +37,8 @@ import java.util.List;
 /**
  * The one Fish Tank block. Kits change it in place: a habitat kit (water bucket, Heating Coil, Void Lens, or any
  * item a habitat file names) changes what it is filled with; a Charge Harvester makes it a power tank
- * (sneak-use with an empty hand takes it back out). Tanks of the same habitat and role that touch join into one aquarium,
+ * (sneak-use with an empty hand takes it back out). A new tank placed against a tank takes on that one's habitat and
+ * role, so it grows that aquarium. Tanks of the same habitat and role that touch join into one aquarium,
  * up to 8x8x8; the six connection properties hide the glass and frame between joined blocks. Inside corners and
  * steps (where an aquarium turns inward, sideways or upward) get extra pieces from the block entity's model data
  * ({@link TankBlockEntity#extras}), so they don't multiply the block states.
@@ -103,6 +104,34 @@ public class TankBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> t) {
         return level.isClientSide ? null : createTickerHelper(t, Registry.FISH_TANK_BE.get(), TankBlockEntity::serverTick);
+    }
+
+    // ---- growing a converted aquarium: a new tank placed against one is filled and fitted like it
+
+    /** Where a tank is being placed and the tank it was placed against (server thread; placing is one go). */
+    @Nullable private static BlockPos placing, against;
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+        BlockState state = super.getStateForPlacement(ctx);
+        BlockPos on = ctx.replacingClickedOnBlock() ? null : ctx.getClickedPos().relative(ctx.getClickedFace().getOpposite());
+        BlockState there = on == null ? null : ctx.getLevel().getBlockState(on);
+        boolean tank = state != null && there != null && there.is(this);
+        if (!ctx.getLevel().isClientSide) {
+            placing = tank ? ctx.getClickedPos().immutable() : null;
+            against = tank ? on : null;
+        }
+        return tank ? state.setValue(ROLE, there.getValue(ROLE)).setValue(LOOK, there.getValue(LOOK)) : state;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide || !pos.equals(placing)) return;
+        // (The two are joined a tick later, by the tick onPlace asked for.)
+        if (level.getBlockEntity(pos) instanceof TankBlockEntity now && level.getBlockEntity(against) instanceof TankBlockEntity old) now.setHabitat(old.habitat());
+        placing = against = null;
     }
 
     // ---- joining: re-worked a tick after a tank appears or disappears, so the block entities all exist
