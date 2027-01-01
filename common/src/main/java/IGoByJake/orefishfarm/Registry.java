@@ -127,6 +127,8 @@ public final class Registry {
     public static final Reg<Item> BRINE_FLAKES = item("brine_flakes");
     public static final Reg<Item> EMBER_PELLETS = item("ember_pellets");
     public static final Reg<Item> VOID_FLAKES = item("void_flakes");
+    /** Only with Alex's Caves, like the acid tank; null otherwise. */
+    public static final Reg<Item> ACID_FLAKES = Metals.ALEXS_CAVES ? item("acid_flakes") : null;
     public static final Reg<Item> FISH_BONE = item("fish_bone");
 
     // The bobber any rod casts with lava or void tackle on it (see fishing/FishingEvents).

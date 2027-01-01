@@ -234,6 +234,7 @@ public final class SelfTest {
                     && Math.abs(snail.breedTime() - 10 * slime.breedTime()) < 0.01, FishData.growthTicks(snail) + " ticks, breed " + snail.breedTime() + " / " + slime.breedTime());
             check("snails crawl and feed on the bottom", FishData.crawls(new ItemStack(snail.item())) && new ItemStack(slime.item()).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, OreFishFarm.id("bottom_feeders"))), "");
         }
+        check("acid flakes need its mod too", BuiltInRegistries.ITEM.containsKey(OreFishFarm.id("acid_flakes")) == Platform.get().isModLoaded("alexscaves"), "");
         check("the acid tank needs its mod", FishData.habitatIds().contains(FishData.ACID) == Platform.get().isModLoaded("alexscaves"), "");
         check("quicreate's acid is this acid", FishData.habitatId(new ResourceLocation("quicreate", "acid")).equals(FishData.ACID), "");
 
