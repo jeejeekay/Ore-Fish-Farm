@@ -45,7 +45,7 @@ def cuprum_eel():
     f.box('body_1',9.4,12.4,6.1,8.7,1.0,'front'); f.box('body_2',6.2,9.4,6.2,8.6,.9,'body'); f.box('body_3',3.4,6.2,6.4,8.4,.75,'body')
     f.box('tail_body',1.2,3.4,6.7,8.1,.5,'tail')
     f.fin('fin_1',9.4,12.0,8.2,9.8,'front'); f.fin('fin_2',6.2,9.4,8.2,9.8,'body'); f.fin('fin_3',3.4,6.2,8.0,9.8,'body')
-    f.fin('anal',3.4,8.0,5.2,6.6,'body'); f.fin('tail_fin',-.9,3.4,5.2,9.8,'tail'); f.sides('pectoral',10.6,12.0,6.5,7.5,1.0,'front',flare=25)
+    f.fin('anal',3.4,8.0,5.2,6.6,'body'); f.fin('tail_fin',-.9,3.4,5.2,9.8,'tail'); f.sides('pectoral',10.6,12.0,6.5,7.5,1.0,'front',flare=22.5)
     def edge(x): return 9.1+(.5 if x<8.3 else 0)
     def cut(part,x,y,z):
         if part.startswith('fin'): return y<=min(edge(x),8.5+(12.1-x)*.75)

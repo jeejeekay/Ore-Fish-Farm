@@ -46,7 +46,7 @@ def barkacuda():
     f.box('head',11.8,14.0,6.1,8.2,.95,'front'); f.box('snout',14.0,16.4,6.1,7.6,.7,'front',skip=('west',))
     f.box('body_front',8.0,11.8,5.9,8.4,1.05,'front'); f.box('body_rear',3.8,8.0,6.1,8.2,.9,'body'); f.box('stalk',1.8,3.8,6.6,7.7,.5,'body')
     f.fin('dorsal_1',8.6,10.6,8.1,10.2,'front'); f.fin('dorsal_2',3.8,5.8,7.9,9.9,'body'); f.fin('anal',3.8,5.8,4.5,6.3,'body'); f.fin('pelvic',8.8,10.0,5.0,6.1,'front')
-    f.fin('tail',-1.1,2.1,4.2,10.1,'tail'); f.sides('pectoral',9.5,11.3,6.2,7.2,1.05,'front',flare=25)
+    f.fin('tail',-1.1,2.1,4.2,10.1,'tail'); f.sides('pectoral',9.5,11.3,6.2,7.2,1.05,'front',flare=22.5)
     def cut(part,x,y,z):
         if part=='dorsal_1': b=10.6-x; u=(y-8.3)/1.9; return u<=0 or u*.8-.1<=b<=1.95-u*.9+(.5 if int(y*2)%2 else 0)
         if part=='dorsal_2': b=5.8-x; u=(y-8.1)/1.8; return u<=0 or u*1.1-.1<=b<=1.1+.9*(1-u)**1.5

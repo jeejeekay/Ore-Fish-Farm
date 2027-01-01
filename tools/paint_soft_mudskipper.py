@@ -46,7 +46,7 @@ def mudskipper():
     f.box('body_front',6.6,10.6,5.4,7.8,1.0,'front'); f.box('body_rear',3.0,6.6,5.8,7.4,.7,'body')
     f.pair('eye',11.8,13.1,8.0,9.1,0,1.0,'front')
     f.fin('dorsal_front',7.2,10.2,7.5,10.9,'front'); f.fin('dorsal_rear',3.2,7.0,7.1,8.9,'body'); f.fin('pelvic',7.6,9.0,4.7,5.6,'front'); f.fin('anal',3.6,6.0,5.0,6.0,'body')
-    f.fin('tail',-.2,3.1,4.7,8.6,'tail'); f.pair('arm',9.4,10.6,5.0,6.1,1.0,1.6,'front'); f.wings('hand',8.4,10.8,5.05,1.2,2.8,'front',-15)
+    f.fin('tail',-.2,3.1,4.7,8.6,'tail'); f.pair('arm',9.4,10.6,5.0,6.1,1.0,1.6,'front'); f.wings('hand',8.4,10.8,5.05,1.2,2.8,'front',-22.5)
     def cut(part,x,y,z):
         if part=='dorsal_front': b=10.2-x; return y<=min(10.95,8.3+b*3.2)-max(0,b-1.0)*.95
         if part=='dorsal_rear': return y<=8.55-abs(x-5.4)*.22

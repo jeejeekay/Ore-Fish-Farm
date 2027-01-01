@@ -592,7 +592,7 @@
     7.0
    ],
    "rotation": {
-    "angle": -25,
+    "angle": -22.5,
     "axis": "y",
     "origin": [
      12.0,
@@ -634,7 +634,7 @@
     9.0
    ],
    "rotation": {
-    "angle": 25,
+    "angle": 22.5,
     "axis": "y",
     "origin": [
      12.0,

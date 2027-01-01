@@ -111,9 +111,24 @@ public final class ScreenDemo {
         if (!food.isEmpty()) t.insertShared(food);
     }
 
+    /** A fish model Minecraft refuses (a fin at an angle it doesn't take, say) is dropped with no crash; find those here. */
+    private static void models(Minecraft mc) {
+        int n = 0;
+        var missing = mc.getModelManager().getMissingModel();
+        for (var file : mc.getResourceManager().listResources("models/fish", r -> r.getNamespace().equals(OreFishFarm.MODID) && r.getPath().endsWith(".json")).keySet()) {
+            String path = file.getPath().substring("models/".length(), file.getPath().length() - ".json".length());
+            var m = IGoByJake.orefishfarm.platform.ClientPlatform.get().model(OreFishFarm.id(path));
+            n++;
+            if (path.startsWith("fish/") && (m == null || m == missing)) LINES.add("FAIL missing model " + path);
+        }
+        LINES.add((n > 30 ? "ok " : "FAIL only ") + n + " fish models looked at");
+    }
+
     private static void script(Minecraft mc) {
+        STEPS.add(() -> models(mc));
         server((l, p) -> {
             p.setGameMode(GameType.CREATIVE);
+            l.setDayTime(6000);
             p.getAbilities().flying = true;
             p.onUpdateAbilities();
             p.teleportTo(l, 0.5, Y + 1, -1.5, 0F, 20F);
@@ -199,7 +214,7 @@ public final class ScreenDemo {
         server((l, p) -> {
             p.teleportTo(l, 31.5, Y + 2, -3.5, 0F, 35F);
             for (int x = 28; x < 36; x++) for (int z = 0; z < 5; z++) l.setBlockAndUpdate(new BlockPos(x, Y - 1, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
-            add(l, 30, ItemStack.EMPTY, Registry.CUPRUM_EEL.get(), Registry.SLIME_SNAIL.get(), Items.COD, Items.SALMON);
+            add(l, 30, ItemStack.EMPTY, Registry.CUPRUM_EEL.get(), Registry.MUDSKIPPER.get(), Registry.BARKACUDA.get(), Registry.OBSIDMARLIN.get());
         });
         STEPS.add(() -> {});
         server((l, p) -> {
