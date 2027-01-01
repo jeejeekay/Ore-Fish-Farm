@@ -80,8 +80,7 @@ def fur_bearing_trout(kind=LOOK,show='wool'):
                 if top or y>8.9: return mix(P(WL,t-.1),P(TR,.55+st*.5),.42)
             return P(WL,t)
         if part in('tail_fin','dorsal_fin','belly_fin','pectoral','pectoral_bare'):
-            if not part.startswith('pectoral') and c<.24: return P(TR,.05)
-            return P(TR,.42+fs*.45+(.08 if int(x*2)%2 else -.03))
+            return P(TR,.40+fs*.4+(.08 if int(x*2)%2 else -.03))
         yt=dict(head=9.4,snout=9.0,body_f=9.9,body_b=9.7,stalk=9.4)[part]; h=0 if top else 1 if low else max(0,min(1,(yt-y)/3.2))
         if part=='head' and o['side']:
             if abs(x-13.27)<.2 and abs(y-8.63)<.25: return (14,14,12)
@@ -90,7 +89,7 @@ def fur_bearing_trout(kind=LOOK,show='wool'):
         if low: return P(TR,.95)
         t=.24+.72*h+st*.45
         if o['side'] and 7.8<y<8.45 and part!='snout': return P(PK,.5+st*.8)
-        if (top or h<.42) and c<.25 and part not in('head','snout'): return P(TR,.03)
+        if top or h<.42: t=.33+.3*h+st*.28-(.07 if c<.25 and part not in('head','snout') else 0)      # soft freckles, close to the green around them
         return P(TR,t)
     return soft(f,paint,cut)
 

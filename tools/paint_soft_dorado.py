@@ -67,7 +67,7 @@ def skin():
         if part=='head':
             if o['side'] and abs(x-13.2)<.26 and abs(y-8.72)<.26: return (24,18,12)
             tone=.3+.54*h+st*.34
-            if o['top']: return gold(.5+st*.3,.62-(x-11)*.3+st*.3)
+            if o['top']: return gold(.5+st*.3,.62-(x-11)*.3+st*.3) if part=='head' else gold(.44+.3*h+st*.3,.1)
             if o['front']: return gold(tone+(.13 if o['z']<.5 else -.03),.3-h*1.5+st*.4)           # a worn stripe down the forehead
             if x<11.5: tone-=.1                                                     # behind the gill cover
             elif x<12.1 and h>.3: tone+=.09
@@ -85,10 +85,17 @@ def skin():
         return gold(tone,r)
     return paint
 
-def dorado():
+FACE = 'none'      # A, B and C are faces waiting for Jake's pick
+
+
+def dorado(kind=None):
+    kind=kind or FACE
     f=Fish('dorado',7.4,2.4); old=json.load(open(OLD+'fishmodels/dorado.json')); im=Image.open(OLD+'fish/dorado.png').convert('RGBA')   # the fins' outlines come from the old picture
     E={e['name']:e for e in old['elements']}
     f.box('head',11.0,14.0,5.7,11.0,1.35,'front')
+    if kind=='A': f.box('face',14.0,14.8,5.9,8.2,1.05,'front',skip=('west',))                                   # one low muzzle under a steep forehead
+    if kind=='B': f.box('face',14.0,14.7,5.8,9.6,1.1,'front',skip=('west',)); f.box('muzzle',14.7,15.3,5.9,7.6,.8,'front',skip=('west',))      # the forehead steps down to the muzzle
+    if kind=='C': f.box('face',14.0,15.1,6.2,7.9,.85,'front',skip=('west',))                                   # smaller and longer
     f.box('throat',11.0,13.4,5.2,5.7,1.05,'front',skip=('up',))
     f.box('brow',10.6,13.2,11.0,11.6,.95,'front',skip=('down',))
     f.box('body',7.4,11.0,5.2,10.4,1.3,'body'); f.box('rear',4.4,7.4,5.9,9.6,1.0,'body'); f.box('stalk',2.4,4.4,6.8,8.6,.55,'body')
@@ -105,11 +112,11 @@ def dorado():
     def paint(o):
         x,y,part=o['x'],o['y'],o['part']
         if part=='throat': return P(GOLD,.86 if not o['front'] else .7)
-        if part=='head':
+        if part in('head','face','muzzle'):
             st=max(-.34,min(.3,stroke(x,11-y,-.62,1.6,.5,n1))); h=(11-y)/5.5
             if o['low']: return P(GOLD,.88)
             if o['side'] and abs(x-13.25)<.26 and abs(y-8.72)<.26: return (24,18,12)
-            if o['top']: return gold(.5+st*.3,.62-(x-11)*.3+st*.3)
+            if o['top']: return gold(.5+st*.3,.62-(x-11)*.3+st*.3) if part=='head' else gold(.44+.3*h+st*.3,.1)
             tone=.3+.54*h+st*.34
             if o['front']: return gold(tone+(.13 if o['z']<.5 else -.03),.3-h*1.5+st*.4)
             if x<11.5: tone-=.1
