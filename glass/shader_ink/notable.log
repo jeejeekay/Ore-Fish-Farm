@@ -1,0 +1,120 @@
+122:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar
+123:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar with {embeddium,rubidium} mods - versions {0.3.31+mc1.20.1,0.7.1}
+124:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/oculus/1.20.1-1.8.0_mapped_official_1.20.1/oculus-1.20.1-1.8.0_mapped_official_1.20.1.jar
+125:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file oculus-1.20.1-1.8.0_mapped_official_1.20.1.jar with {oculus} mods - versions {1.8.0}
+128:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar
+129:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar with {embeddium,rubidium} mods - versions {0.3.31+mc1.20.1,0.7.1}
+130:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/oculus/1.20.1-1.8.0_mapped_official_1.20.1/oculus-1.20.1-1.8.0_mapped_official_1.20.1.jar
+131:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file oculus-1.20.1-1.8.0_mapped_official_1.20.1.jar with {oculus} mods - versions {1.8.0}
+134:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.UniqueModListBuilder/]: Found 2 mods for first modid oculus, selecting most recent based on version data
+135:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.UniqueModListBuilder/]: Selected file oculus-1.20.1-1.8.0_mapped_official_1.20.1.jar for modid oculus with version 1.8.0
+136:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.UniqueModListBuilder/]: Found 2 mods for first modid embeddium, selecting most recent based on version data
+137:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.UniqueModListBuilder/]: Selected file embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar for modid embeddium with version 0.3.31+mc1.20.1
+171:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar
+172:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar with {embeddium,rubidium} mods - versions {0.3.31+mc1.20.1,0.7.1}
+173:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFile/LOADING]: Loading mod file /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar with languages [LanguageSpec[languageName=ja
+174:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/oculus/1.20.1-1.8.0_mapped_official_1.20.1/oculus-1.20.1-1.8.0_mapped_official_1.20.1.jar
+175:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file oculus-1.20.1-1.8.0_mapped_official_1.20.1.jar with {oculus} mods - versions {1.8.0}
+176:[00:02:42] [main/DEBUG] [ne.mi.fm.lo.mo.ModFile/LOADING]: Loading mod file /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/oculus/1.20.1-1.8.0_mapped_official_1.20.1/oculus-1.20.1-1.8.0_mapped_official_1.20.1.jar with languages [LanguageSpec[languageName=javafml, accep
+274:[00:02:44] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(embeddium)
+275:[00:02:44] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(embeddium)
+276:[00:02:44] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(embeddium)
+277:[00:02:44] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(embeddium)
+278:[00:02:44] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(embeddium)
+279:[00:02:44] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(embeddium)]
+280:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: embeddium.mixins.json
+281:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_17 specified by embeddium.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+283:[00:02:44] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(oculus)
+284:[00:02:44] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(oculus)
+285:[00:02:44] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(oculus)
+286:[00:02:44] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(oculus)
+287:[00:02:44] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(oculus)
+288:[00:02:44] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(oculus)]
+289:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.json
+290:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.json is lower than the default level supported by the current mixin service (JAVA_16).
+291:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.fantastic.json
+292:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.fantastic.json is lower than the default level supported by the current mixin service (JAVA_16).
+293:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.vertexformat.json
+294:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.vertexformat.json is lower than the default level supported by the current mixin service (JAVA_16).
+295:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.bettermipmaps.json
+296:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.bettermipmaps.json is lower than the default level supported by the current mixin service (JAVA_16).
+297:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.fixes.maxfpscrash.json
+298:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.fixes.maxfpscrash.json is lower than the default level supported by the current mixin service (JAVA_16).
+299:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: oculus-batched-entity-rendering.mixins.json
+300:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by oculus-batched-entity-rendering.mixins.json is lower than the default level supported by the current mixin service (JAVA_16).
+301:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.sodium.json
+302:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.sodium.json is lower than the default level supported by the current mixin service (JAVA_16).
+303:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.indigo.json
+304:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.indigo.json is lower than the default level supported by the current mixin service (JAVA_16).
+305:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.indium.json
+306:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.indium.json is lower than the default level supported by the current mixin service (JAVA_16).
+307:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.dh.json
+308:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.dh.json is lower than the default level supported by the current mixin service (JAVA_16).
+309:[00:02:44] [main/DEBUG] [mixin/]: Registering mixin config: mixins.oculus.compat.pixelmon.json
+310:[00:02:44] [main/DEBUG] [mixin/]: Compatibility level JAVA_8 specified by mixins.oculus.compat.pixelmon.json is lower than the default level supported by the current mixin service (JAVA_16).
+340:[00:02:44] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(embeddium)]
+341:[00:02:44] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(oculus)]
+347:[00:02:44] [main/DEBUG] [mixin/]: Error cleaning class output directory: .mixin.out
+357:[00:02:44] [main/DEBUG] [mixin/]: Selecting config embeddium.mixins.json
+358:[00:02:44] [main/INFO] [Embeddium/]: Loaded configuration file for Embeddium: 52 options available, 3 override(s) found
+359:[00:02:44] [main/INFO] [Embeddium-GraphicsAdapterProbe/]: Searching for graphics cards...
+360:[00:02:44] [main/WARN] [Embeddium-GraphicsAdapterProbe/]: No graphics cards were found. Either you have no hardware devices supporting 3D acceleration, or something has gone terribly wrong!
+361:[00:02:44] [main/WARN] [Embeddium-Workarounds/]: Unable to determine desktop session type because the environment variable XDG_SESSION_TYPE is not set! Your user session may not be configured correctly.
+362:[00:02:44] [main/INFO] [mixin/]: Remapping refMap embeddium-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+363:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.json
+364:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+365:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.fantastic.json
+366:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+367:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.vertexformat.json
+368:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+369:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.bettermipmaps.json
+370:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+371:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.fixes.maxfpscrash.json
+372:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+373:[00:02:44] [main/DEBUG] [mixin/]: Selecting config oculus-batched-entity-rendering.mixins.json
+374:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+375:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.sodium.json
+376:[00:02:44] [main/INFO] [mixin/]: Remapping refMap sodiumCompatibility-oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+377:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.indigo.json
+378:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+379:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.indium.json
+380:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+381:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.dh.json
+382:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+383:[00:02:44] [main/DEBUG] [mixin/]: Selecting config mixins.oculus.compat.pixelmon.json
+384:[00:02:44] [main/INFO] [mixin/]: Remapping refMap oculus-mixins-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+386:[00:02:44] [main/DEBUG] [mixin/]: Preparing embeddium.mixins.json (0)
+387:[00:02:44] [main/DEBUG] [mixin/]: Preparing mixins.oculus.json (88)
+389:[00:02:45] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+390:[00:02:45] [main/DEBUG] [mixin/]: Skipping virtual target mekanism/client/render/entity/RenderFlame for mixins.oculus.json:entity_render_context.MixinRenderFlame
+391:[00:02:45] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+392:[00:02:45] [main/DEBUG] [mixin/]: Skipping virtual target mekanism/client/render/armor/MekaSuitArmor for mixins.oculus.json:entity_render_context.MixinRenderMekasuit
+393:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.fantastic.json (5)
+394:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.vertexformat.json (8)
+395:[00:02:45] [main/DEBUG] [mixin/]: @Mixin target net/minecraft/client/renderer/chunk/ChunkRenderDispatcher$RenderChunk$RebuildTask is public in mixins.oculus.vertexformat.json:block_rendering.MixinChunkRebuildTask and should be specified in value
+396:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.bettermipmaps.json (0)
+397:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.fixes.maxfpscrash.json (1)
+398:[00:02:45] [main/DEBUG] [mixin/]: Preparing oculus-batched-entity-rendering.mixins.json (17)
+399:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.sodium.json (49)
+400:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.indigo.json (1)
+401:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.indium.json (1)
+402:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.dh.json (4)
+403:[00:02:45] [main/DEBUG] [mixin/]: Preparing mixins.oculus.compat.pixelmon.json (1)
+404:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.world.sky.WorldRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [oculus]) disables it and children
+405:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.world.sky.ClientWorldMixin' as rule 'mixin.features.render.world.sky' (added by mods [oculus]) disables it and children
+406:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.world.sky.BackgroundRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [oculus]) disables it and children
+407:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.gui.font.GlyphRendererMixin' as rule 'mixin.features.render.gui.font' (added by mods [oculus]) disables it and children
+408:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.gui.font.FontSetMixin' as rule 'mixin.features.render.gui.font' (added by mods [oculus]) disables it and children
+409:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.shadows.EntityRenderDispatcherMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+410:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.remove_streams.ModelPartMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+411:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.remove_streams.HierarchicalModelMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+412:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.fast_render.ModelPartMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+413:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.fast_render.CuboidMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+414:[00:02:45] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.cull.EntityRendererMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+419:[00:02:45] [main/DEBUG] [mixin/]: Mixing texture.MixinAbstractTexture from mixins.oculus.json into net.minecraft.client.renderer.texture.AbstractTexture
+420:[00:02:45] [main/DEBUG] [mixin/]: mixins.oculus.json:texture.MixinAbstractTexture: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_8 supports class version 52)
+421:[00:02:45] [main/DEBUG] [mixin/]: Mixing texture.SimpleTextureAccessor from mixins.oculus.json into net.minecraft.client.renderer.texture.SimpleTexture
+422:[00:02:45] [main/DEBUG] [mixin/]: mixins.oculus.json:texture.SimpleTextureAccessor: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_8 supports class version 52)
+423:[00:02:45] [main/DEBUG] [mixin/]: Mixing features.render.immediate.matrix_stack.VertexConsumerMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.VertexConsumer
+424:[00:02:45] [main/DEBUG] [mixin/]: Mixing features.textures.animations.tracking.DrawContextMixin from embeddium.mixins.json into net.minecraft.client.gui.GuiGraphics
+425:[00:02:45] [main/DEBUG] [mixin/]: Mixing MixinMinecraft_PipelineManagement from mixins.oculus.json into net.minecraft.client.Minecraft
