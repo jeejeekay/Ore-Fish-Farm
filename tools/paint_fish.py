@@ -165,7 +165,7 @@ def obsidmarlin():
     return 'obsidmarlin', 'obsidmarlin', paint
 
 
-# the Ironpaima, the Dorado, the Obsidmarlin, the Cuprum Eel, the Mudskipper, the Barkacuda and the Sandshark are painted by paint_soft.py and paint_soft_<fish>.py now
+# the fish that are missing here are painted by paint_soft.py and paint_soft_<fish>.py now
 FISH = {}
 
 
@@ -436,9 +436,9 @@ def fur_bearing_trout():
 # see-through dome over the head, two ender-pearl tube eyes inside it looking up (pearl lenses on top), pearly
 # "nostril" dots on the snout where a fish's eyes would be, wide smoky see-through pectoral wings, a forked tail
 
-FISH.update({'sea_brass': sea_brass, 'glass_eel': glass_eel,
+FISH.update({'sea_brass': sea_brass, 
              'red_lampfish': red_lampfish, 'stonefish': stonefish,
-             'sturgzinc': sturgzinc, 'fur_bearing_trout': fur_bearing_trout})
+             'fur_bearing_trout': fur_bearing_trout})
 
 def soft(paint, p, n, e, face, s, t):
     """The texel's colour blended with 8 points around it on the same face (unless it is Sharp)."""
