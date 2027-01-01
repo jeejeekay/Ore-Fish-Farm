@@ -34,7 +34,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.Sta
         net.minecraft.world.item.ItemStack fish = net.minecraft.world.item.ItemStack.EMPTY;
         String variant = "";
         float big, height, yaw, climb, halfLength, wag;
-        boolean crawls, wet, shown;
+        boolean crawls, wet, shown, cull;
     }
 
     @Override
@@ -47,6 +47,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.Sta
         super.extractRenderState(fish, s, partial);
         s.fish = fish.fishItem();
         s.shown = fish.level().getEntity(fish.getId()) != fish; // a picture of a fish, not one in the world
+        s.cull = !s.shown || FishLook.inWorld; // both sides of a flat fin drawn at once flicker
         float age = s.shown ? (net.minecraft.Util.getMillis() % 1_000_000L) / 50F : fish.tickCount + partial;
         s.crawls = fish.crawls();
         s.wet = s.shown || s.crawls || fish.swimming(); // a snail never lies on its side
@@ -77,7 +78,7 @@ public class OreFishRenderer extends EntityRenderer<OreFish, OreFishRenderer.Sta
             pose.mulPose(Axis.XP.rotationDegrees(90)); // flopping on its side
         }
         pose.scale(s.big, s.big, s.big);
-        FishRender.render(s.fish, s.variant, pose, new Brush(out, camera), s.lightCoords, s.wag, !s.shown);
+        FishRender.render(s.fish, s.variant, pose, new Brush(out, camera), s.lightCoords, s.wag, s.cull);
         pose.popPose();
         super.submit(s, pose, out, camera);
     }
