@@ -121,14 +121,15 @@ public class TankBlock extends BaseEntityBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof TankBlockEntity be) {
-            // Its fish swim to the nearest free fish slots in the rest of the aquarium; those without one come out as
-            // plain (dead) fish. If it was running the aquarium, the shared food, upgrades and output
+            // Its fish swim to the nearest free fish slots in the rest of the aquarium; those without one flop
+            // out alive (Stranded). If it was running the aquarium, the shared food, upgrades and output
             // pass to a neighbour that was part of it (the rebuild then hands them to the new controller); else they drop.
             for (int i = 0; i < TankBlockEntity.FISH; i++) {
                 ItemStack f = be.fish.getStackInSlot(i);
                 if (f.isEmpty()) continue;
                 if (FishData.isLive(f)) {
-                    if (!rehome(level, pos, be, f)) drop(level, pos, FishData.deadItem(f));
+                    if (!rehome(level, pos, be, f) && level instanceof net.minecraft.server.level.ServerLevel sl)
+                        IGoByJake.orefishfarm.entity.Stranded.letOut(sl, pos, f);
                 } else drop(level, pos, f);
             }
             for (ItemStack b : be.takeOldBuckets()) drop(level, pos, b);

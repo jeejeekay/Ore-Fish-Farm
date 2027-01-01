@@ -209,6 +209,7 @@ public final class SelfTest {
             FakeHands.bucketIn(level, angler, tbe, adult);
             oldTank(level, tank, adult);
             pipes(level, adult);
+            flopOut(level, angler, adult);
         }
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
@@ -424,6 +425,64 @@ public final class SelfTest {
             for (int i = 0; i <= 4; i++) level.setBlock(a.east(i), Blocks.AIR.defaultBlockState(), 3);
             level.setBlock(a.east(2).above(), Blocks.AIR.defaultBlockState(), 3);
         }
+    }
+
+    /** Tanks and pipes broken with fish in them: the fish lie there alive, for a while, and go back into a bucket. */
+    private static void flopOut(net.minecraft.server.level.ServerLevel level, ServerPlayer player, ItemStack adult) {
+        BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 110, 2);
+        for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++)
+            if (x != 0 || y != 0 || z != 0) level.setBlock(a.offset(x, y, z), Blocks.STONE.defaultBlockState(), 3);
+        var box = new net.minecraft.world.phys.AABB(a).inflate(2);
+        ItemStack ours = FishBucketItem.of(Registry.IRONPAIMA.get()), voids = FishBucketItem.of(Registry.PEARL_EYE.get());
+        IGoByJake.orefishfarm.data.FishGenes.ensure(ours, level.random);
+        IGoByJake.orefishfarm.data.FishGenes.ensure(voids, level.random);
+        ItemStack[] fish = {adult, ours, voids, adult};
+        ItemStack[] scoop = {new ItemStack(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET), new ItemStack(Registry.VOID_BUCKET.get()), new ItemStack(Items.WATER_BUCKET)};
+        String[] name = {"cod", "ironpaima", "pearl-eye", "hauling cod"};
+        for (int i = 0; i < fish.length; i++) {
+            boolean pipe = i == 3;
+            level.setBlock(a, (pipe ? Registry.PIPE_TANK : Registry.FISH_TANK).get().defaultBlockState(), 3);
+            if (pipe) {
+                var nets = IGoByJake.orefishfarm.pipe.PipeNetworks.get(level);
+                nets.flush();
+                nets.netAt(a).addFish(level, fish[i].copy());
+                level.removeBlock(a, false);
+                nets.flush();
+            } else {
+                ((TankBlockEntity) level.getBlockEntity(a)).insertFishAnywhere(fish[i].copy());
+                level.removeBlock(a, false);
+            }
+            var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box);
+            var items = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box);
+            check(name[i] + " flops out alive when its block is broken", mobs.size() == 1 && items.isEmpty(), mobs.size() + " mobs, " + items.size() + " items");
+            items.forEach(Entity::discard);
+            if (mobs.isEmpty()) continue;
+            var mob = mobs.get(0);
+            for (int t = 0; t < 2300; t++) mob.tick();
+            check(name[i] + " is unhurt after 115 seconds", mob.isAlive() && mob.getHealth() == mob.getMaxHealth(), mob.getHealth() + " health, air " + mob.getAirSupply());
+            // scooped the way a player does it, through the loader's event
+            player.getInventory().clearContent();
+            player.setPos(mob.getX(), mob.getY(), mob.getZ());
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, scoop[i]);
+            net.minecraft.world.InteractionResult r = IGoByJake.orefishfarm.entity.Stranded.interact(player, mob, net.minecraft.world.InteractionHand.MAIN_HAND);
+            if (r == null) mob.interact(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            ItemStack got = player.getMainHandItem();
+            check(name[i] + " goes back into its bucket with its stats", FishData.isBucketed(got) && sameGenes(fish[i], got) && mob.isRemoved(), String.valueOf(got));
+            player.getInventory().clearContent();
+            mob.discard();
+            if (i != 0) continue;
+            // left too long
+            level.setBlock(a, Registry.FISH_TANK.get().defaultBlockState(), 3);
+            ((TankBlockEntity) level.getBlockEntity(a)).insertFishAnywhere(adult.copy());
+            level.removeBlock(a, false);
+            for (var m : level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box)) {
+                for (int t = 0; t < 2600 && m.isAlive(); t++) m.tick();
+                check("left too long it suffocates", !m.isAlive(), m.getHealth() + "");
+                m.discard();
+            }
+            level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).forEach(Entity::discard);
+        }
+        for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) level.setBlock(a.offset(x, y, z), Blocks.AIR.defaultBlockState(), 3);
     }
 
     private static Object get(Object o, String field) throws ReflectiveOperationException {

@@ -607,7 +607,10 @@ public final class PipeNet {
 
     static void drop(ServerLevel level, BlockPos pos, ItemStack item, int amount) {
         if (item.isEmpty() || amount <= 0 || !level.isLoaded(pos)) return;
-        if (FishData.isLive(item)) item = FishData.deadItem(item);
+        if (FishData.isLive(item)) { // a fish on its way between tanks flops out like the one that carried it
+            while (amount-- > 0) IGoByJake.orefishfarm.entity.Stranded.letOut(level, pos, item);
+            return;
+        }
         while (amount > 0) {
             int n = Math.min(amount, item.getMaxStackSize());
             Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, item.copyWithCount(n));
@@ -857,7 +860,7 @@ public final class PipeNet {
             if (f == null) continue;
             if (i >= cap) {
                 this.fish[i] = null;
-                dropFish(level, f, BlockPos.of(this.pipes.contains(f.at) ? f.at : anyPipe()));
+                dropFish(level, f, BlockPos.of(brokenHint));
                 continue;
             }
             boolean lost = !this.pipes.contains(f.at) || (f.moving() && !this.pipes.contains(f.from));
@@ -870,10 +873,10 @@ public final class PipeNet {
         }
     }
 
-    /** A fish with nowhere to be: it and its load drop as items. */
+    /** A fish with nowhere to be: it flops out alive, its load drops. */
     static void dropFish(ServerLevel level, HaulFish f, BlockPos pos) {
         drop(level, pos, f.cargo, f.amount);
-        if (level.isLoaded(pos)) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, IGoByJake.orefishfarm.menu.FishHands.taken(f.bucket.copy()));
+        IGoByJake.orefishfarm.entity.Stranded.letOut(level, pos, f.bucket);
         PipePackets.sendLegEnd(level, null, f);
     }
 

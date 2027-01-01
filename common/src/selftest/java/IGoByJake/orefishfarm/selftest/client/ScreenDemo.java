@@ -184,7 +184,60 @@ public final class ScreenDemo {
             open(xs[i]);
             shot(names[i]);
         }
+        STEPS.add(() -> mc.player.closeContainer());
+        pipes(mc);
+        // tanks broken with fish in them
+        server((l, p) -> {
+            p.teleportTo(l, 31.5, Y + 2, -3.5, 0F, 35F);
+            for (int x = 28; x < 36; x++) for (int z = 0; z < 5; z++) l.setBlockAndUpdate(new BlockPos(x, Y - 1, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            add(l, 30, ItemStack.EMPTY, Registry.CUPRUM_EEL.get(), Registry.SLIME_SNAIL.get(), Items.COD, Items.SALMON);
+        });
         STEPS.add(() -> {});
+        server((l, p) -> {
+            for (int i = 0; i < 3; i++) for (int j = 0; j < 2; j++) for (int k = 0; k < 3; k++) l.removeBlock(new BlockPos(30 + i, Y + j, k), false);
+        });
+        for (int i = 0; i < 3; i++) STEPS.add(() -> {});
+        STEPS.add(() -> Screenshot.grab(mc.gameDirectory, "11_flopped_out.png", mc.getMainRenderTarget(), c -> {}));
+        STEPS.add(() -> {});
+    }
+
+    /** A pipe network with named inventories, commands and fish. */
+    private static void pipes(Minecraft mc) {
+        BlockPos at = new BlockPos(40, Y, 0);
+        server((l, p) -> {
+            p.teleportTo(l, 40.5, Y + 1, -1.5, 0F, 20F);
+            for (int i = 0; i < 9; i++) l.setBlockAndUpdate(at.east(i), Registry.PIPE_TANK.get().defaultBlockState());
+            var b = new net.minecraft.world.level.block.Block[]{net.minecraft.world.level.block.Blocks.FURNACE, net.minecraft.world.level.block.Blocks.CHEST, net.minecraft.world.level.block.Blocks.BARREL,
+                    Registry.FISH_TANK.get(), net.minecraft.world.level.block.Blocks.HOPPER, net.minecraft.world.level.block.Blocks.SMOKER};
+            for (int i = 0; i < b.length; i++) l.setBlockAndUpdate(at.east(i + i / 2).south(), b[i].defaultBlockState());
+        });
+        STEPS.add(() -> {});
+        server((l, p) -> {
+            var net = IGoByJake.orefishfarm.pipe.PipeNetworks.get(l).netAt(at);
+            for (Item f : new Item[]{Registry.CUPRUM_EEL.get(), Items.COD, Registry.MUDSKIPPER.get()}) LINES.add((net.addFish(l, bucket(l, f)) ? "ok" : "note: no slot") + " hauling " + f);
+            IGoByJake.orefishfarm.pipe.PipeMenu.open(p, net, at);
+        });
+        STEPS.add(() -> {});
+        Item[] what = {Registry.GOLD_SCALE.get(), Items.IRON_INGOT, Items.COD};
+        for (int i = 0; i < 3; i++) {
+            final int n = i;
+            STEPS.add(() -> edit(mc, IGoByJake.orefishfarm.pipe.PipePackets.ADD, 0, 0, ItemStack.EMPTY));
+            STEPS.add(() -> {
+                edit(mc, IGoByJake.orefishfarm.pipe.PipePackets.FILTER, n, 0, new ItemStack(what[n]));
+                edit(mc, IGoByJake.orefishfarm.pipe.PipePackets.FROM, n, n + 1, ItemStack.EMPTY);
+                edit(mc, IGoByJake.orefishfarm.pipe.PipePackets.TO, n, n + 2, ItemStack.EMPTY);
+                if (n == 1) edit(mc, IGoByJake.orefishfarm.pipe.PipePackets.KEEP, n, 32, ItemStack.EMPTY);
+                if (n < 2) edit(mc, IGoByJake.orefishfarm.pipe.PipePackets.TOGGLE, n, 0, ItemStack.EMPTY);
+            });
+        }
+        STEPS.add(() -> {});
+        shot("9_pipes");
+        STEPS.add(() -> LINES.add((FishData.isLive(mc.player.containerMenu.getSlot(0).getItem()) ? "ok" : "FAIL") + " pipe slot 0 holds " + mc.player.containerMenu.getSlot(0).getItem()));
+        STEPS.add(() -> mc.player.closeContainer());
+    }
+
+    private static void edit(Minecraft mc, int op, int a, int b, ItemStack item) {
+        IGoByJake.orefishfarm.pipe.PipePackets.edit(mc.player.containerMenu.containerId, op, a, b, "", item);
     }
 
     /** Puts the mouse on a slot of the open screen, or away from it (-1). */

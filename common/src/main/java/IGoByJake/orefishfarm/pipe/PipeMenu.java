@@ -33,7 +33,7 @@ import java.util.List;
  */
 public class PipeMenu extends AbstractContainerMenu {
     public static final int W = 330, H = 246;
-    public static final int FISH_X = 8, FISH_Y = 132, FISH_COLS = PipeNet.MAX_FISH; // one row
+    public static final int FISH_X = 8, FISH_Y = 131, FISH_COLS = PipeNet.MAX_FISH; // one row
     public static final int INV_X = (W - 162) / 2, INV_Y = 164;
 
     private final BlockPos pos;
