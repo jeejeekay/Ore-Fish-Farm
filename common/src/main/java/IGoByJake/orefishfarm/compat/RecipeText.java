@@ -104,6 +104,7 @@ public final class RecipeText {
         m.put(IGoByJake.orefishfarm.Registry.BRINE_FLAKES.get(), "habitat_food");
         m.put(IGoByJake.orefishfarm.Registry.EMBER_PELLETS.get(), "habitat_food");
         m.put(IGoByJake.orefishfarm.Registry.VOID_FLAKES.get(), "habitat_food");
+        if (IGoByJake.orefishfarm.Registry.ACID_FLAKES != null) m.put(IGoByJake.orefishfarm.Registry.ACID_FLAKES.get(), "habitat_food");
         m.put(IGoByJake.orefishfarm.Registry.FISH_BONE.get(), "fish_bone");
         m.put(IGoByJake.orefishfarm.Registry.OBSIDIAN_SINKER.get(), "obsidian_sinker");
         m.put(IGoByJake.orefishfarm.Registry.FISH_BUCKET.get(), "fish_bucket");
