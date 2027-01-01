@@ -185,6 +185,15 @@ public final class ScreenDemo {
             shot(names[i]);
         }
         STEPS.add(() -> mc.player.closeContainer());
+        server((l, p) -> { // room to stand lower than the tank
+            for (int x = 13; x < 20; x++) for (int z = -3; z < 0; z++) l.removeBlock(new BlockPos(x, Y - 1, z), false);
+        });
+        for (int i = 0; i < 6; i++) { // the void tank's fish from close by
+            final int n = i;
+            server((l, p) -> p.teleportTo(l, 16.5 + (n - 2.5) * 0.35, Y - 1.0 + n * 0.12, -0.75, (float) (n - 2.5) * 16F, 2F + n * 7F));
+            STEPS.add(() -> {});
+            STEPS.add(() -> Screenshot.grab(mc.gameDirectory, "12_void_fish_" + n + ".png", mc.getMainRenderTarget(), c -> {}));
+        }
         pipes(mc);
         // tanks broken with fish in them
         server((l, p) -> {
