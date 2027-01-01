@@ -138,11 +138,13 @@ public final class ScreenDemo {
             fill(l, 16, 1, 1, 1);
             fill(l, 22, 3, 1, 1);
             fill(l, 30, 3, 2, 3);
+            fill(l, 38, 3, 2, 2);
         });
         server((l, p) -> {
             Aquarium.convert(l, tank(l, 10), OreFishFarm.id("heated"), null);
             Aquarium.convert(l, tank(l, 16), OreFishFarm.id("void"), null);
             Aquarium.convert(l, tank(l, 22), null, TankRole.POWER);
+            Aquarium.convert(l, tank(l, 38), OreFishFarm.id("void"), null);
         });
         server((l, p) -> {
             ItemStack food = new ItemStack(Registry.FISH_FOOD.get(), 40);
@@ -220,6 +222,12 @@ public final class ScreenDemo {
             server((l, p) -> p.teleportTo(l, 16.5 + (n - 2.5) * 0.35, Y - 1.0 + n * 0.12, -0.75, (float) (n - 2.5) * 16F, 2F + n * 7F));
             STEPS.add(() -> {});
             STEPS.add(() -> Screenshot.grab(mc.gameDirectory, "12_void_fish_" + n + ".png", mc.getMainRenderTarget(), c -> {}));
+        }
+        for (int i = 0; i < 2; i++) { // a bigger void tank's decor
+            final int n = i;
+            server((l, p) -> p.teleportTo(l, 38.6 + n * 1.8, Y + 0.6, -2.2, -18F + n * 36F, 32F));
+            STEPS.add(() -> {});
+            STEPS.add(() -> Screenshot.grab(mc.gameDirectory, "14_void_decor_" + n + ".png", mc.getMainRenderTarget(), c -> {}));
         }
         // the Pearl-eye at midnight: its eyes and lights stay bright
         for (int i = 0; i < 2; i++) {
