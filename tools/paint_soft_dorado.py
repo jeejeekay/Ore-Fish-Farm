@@ -114,10 +114,10 @@ def dorado():
             if o['top']: return gold(.5+st*.3,.62-(x-11)*.3+st*.3)
             tone=.3+.54*h+st*.34
             lip=6.72; back=fx-x
-            if o['front'] or o['side'] and back<1.5:       # the mouth: one thin line round the front, turned down at the corners
+            if o['front'] or o['side'] and back<1.5:       # the mouth: one thin line round the front, turned up at the corners
                 if abs(y-lip)<.27: return P(GOLD,.02 if o['front'] or back<1.0 else .1)
                 if 0<lip-y<.8: return P(GOLD,.74+st*.15)
-            if o['side'] and 1.5<=back<2.0 and abs(y-lip+.5)<.27: return P(GOLD,.14)
+            if o['side'] and 1.5<=back<2.0 and abs(y-lip-.5)<.27: return P(GOLD,.14)      # the corners turn up: a small smile
             if o['front']: return gold(tone+(.13 if o['z']<.5 else -.03),.3-h*1.5+st*.4)
             if x<11.5: tone-=.1
             elif x<12.1 and h>.3: tone+=.09

@@ -165,8 +165,8 @@ def obsidmarlin():
     return 'obsidmarlin', 'obsidmarlin', paint
 
 
-# the Ironpaima and the Dorado are painted by paint_soft.py and paint_soft_dorado.py now
-FISH = {'obsidmarlin': obsidmarlin}
+# the Ironpaima, the Dorado and the Obsidmarlin are painted by paint_soft.py and paint_soft_<fish>.py now
+FISH = {}
 
 
 # ---------------------------------------------------------------- shared bits for the rest
