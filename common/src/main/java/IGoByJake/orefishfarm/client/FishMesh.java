@@ -123,6 +123,8 @@ public final class FishMesh {
     private static void box(JsonObject e, Map<String, String> textures, Map<ResourceLocation, Builder> out) {
         Vector3f f = vec(e.getAsJsonArray("from")), t = vec(e.getAsJsonArray("to"));
         int glow = e.has("light_emission") ? e.get("light_emission").getAsInt() : 0;
+        // "shade": false marks a fish's lights (the Pearl-eye's, the Red Lampfish's, the Anglowfish's lure): full bright
+        if (e.has("shade") && !e.get("shade").getAsBoolean()) glow = 15;
         for (String key : new String[]{"forge_data", "neoforge_data"})
             if (e.has(key) && e.getAsJsonObject(key).has("block_light")) glow = Math.max(glow, e.getAsJsonObject(key).get("block_light").getAsInt());
         Matrix4f turn = turn(e);

@@ -42,6 +42,10 @@
       "required": false
     },
     "orefishfarm:debris_snail",
+    {
+      "id": "orefishfarm:rubber_snail",
+      "required": false
+    },
     "orefishfarm:slime_snail",
     "orefishfarm:anglowfish",
     "orefishfarm:lazulionfish"
