@@ -25,6 +25,8 @@ import java.util.Set;
  * Works out which tanks form one aquarium. Touching tanks with the same habitat and role join, as long as the
  * aquarium stays within maxAquariumSize blocks on each axis; past that a new aquarium starts. Only runs when a
  * tank is placed, broken or converted (and once per controller after loading), never per tick.
+ * A power aquarium is powered by the one block that holds its Charge Harvester: a part cut off from it goes back to
+ * being a fish aquarium (its habitat and fish stay as they are), and where two join, the spare harvester pops out.
  */
 public final class Aquarium {
     private static final int SEARCH_CAP = 4096;
@@ -113,6 +115,7 @@ public final class Aquarium {
         BlockPos ctrlPos = group.get(0);
         TankBlockEntity c = tank(level, ctrlPos);
         if (c == null) return;
+        if (c.role() == TankRole.POWER && powerLost(level, group)) return;
         Set<BlockPos> set = new HashSet<>(group);
         List<BlockPos> members = List.copyOf(group);
         int energy = 0;
@@ -168,8 +171,48 @@ public final class Aquarium {
     }
 
     /**
-     * Where a power aquarium's Charge Harvester shows: the block that already has it (moved down to its column's
-     * floor), else the first that had it, else the lowest block. Null for a fish aquarium. One per aquarium.
+     * A power aquarium without its harvester (split off, or past the size limit) turns into a fish aquarium and joins
+     * whatever it then matches: true. Spare harvesters, where several aquariums joined, drop.
+     */
+    private static boolean powerLost(Level level, List<BlockPos> group) {
+        boolean found = false, all = true;
+        for (BlockPos p : group) {
+            TankBlockEntity t = tank(level, p);
+            if (t != null && t.coil) {
+                if (found) {
+                    t.coil = false;
+                    dropHarvester(level, p);
+                }
+                found = true;
+            }
+            for (Direction d : Direction.values()) all &= level.isLoaded(p.relative(d));
+        }
+        if (found || !all) return false; // the rest of it may be in a chunk that isn't loaded
+        for (BlockPos p : group) {
+            TankBlockEntity t = tank(level, p);
+            if (t != null) t.energy = 0;
+            level.setBlock(p, level.getBlockState(p).setValue(TankBlock.ROLE, TankRole.FISH), Block.UPDATE_ALL);
+        }
+        rebuild(level, group);
+        return true;
+    }
+
+    static void dropHarvester(Level level, BlockPos p) {
+        Containers.dropItemStack(level, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, new ItemStack(IGoByJake.orefishfarm.Registry.CHARGE_HARVESTER.get()));
+    }
+
+    /** Whether this aquarium holds a Charge Harvester. */
+    static boolean hasHarvester(Level level, TankBlockEntity controller) {
+        for (BlockPos p : controller.members()) {
+            TankBlockEntity t = tank(level, p);
+            if (t != null && t.coil) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Where a power aquarium's Charge Harvester stands: the block that already has it, moved down to its column's
+     * floor. Null for a fish aquarium. One per aquarium.
      */
     @Nullable
     private static BlockPos coilSpot(Level level, List<BlockPos> group, Set<BlockPos> set, boolean power) {
@@ -178,7 +221,7 @@ public final class Aquarium {
             TankBlockEntity t = tank(level, p);
             if (t != null && t.coil) return floor(set, p);
         }
-        return group.get(0);
+        return null;
     }
 
     /** The bottom block of this block's column in the aquarium. */
@@ -212,10 +255,12 @@ public final class Aquarium {
         List<BlockPos> members = new ArrayList<>(controller.members());
         Set<BlockPos> touched = new LinkedHashSet<>(members);
         TankLook look = habitat == null ? null : TankLook.of(FishData.habitat(habitat).look());
+        if (role == TankRole.POWER && !hasHarvester(level, controller)) controller.coil = true;
         for (BlockPos p : members) {
             TankBlockEntity t = tank(level, p);
             if (t == null) continue;
             if (habitat != null) t.setHabitat(habitat);
+            if (role == TankRole.FISH) t.coil = false;
             BlockState state = level.getBlockState(p);
             BlockState ns = state;
             if (look != null) ns = ns.setValue(TankBlock.LOOK, look);
