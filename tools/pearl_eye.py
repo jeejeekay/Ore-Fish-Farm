@@ -14,7 +14,8 @@ from fishkit import Fish, Sharp, hexes
 
 BODY = hexes('#0f0c1a', '#191428', '#261f3c', '#372d55')
 FIN = hexes('#15303a', '#1f4a50', '#2f6e6c', '#63ccb5')
-PEARL = hexes('#0c4a46', '#12665d', '#1d8577', '#35a893', '#63ccb5', '#a4ecd6', '#f0fffa')
+# Much lighter than they look in the game: side shading and the void liquid take about half of it.
+PEARL = hexes('#0c4a46', '#1d8577', '#3cc4a8', '#6fe8cc', '#a6fbe6', '#d2fff4', '#ffffff')
 DOME = hexes('#b2aad6', '#d4cef0', '#f3f0fc')
 LIGHT, LIGHT2 = hexes('#a4ecd6', '#2b8577')
 INSIDE, INSIDE2 = hexes('#16323a', '#235552')    # under and behind the floating eyes
@@ -24,7 +25,7 @@ HW, TOP, BOT, FLOOR = 1.9, 9.3, 4.5, 6.5         # half width, back, belly, bott
 
 def pearl_eye():
     f = Fish('pearl_eye', 9.6, 1.6)
-    f.pair('lens', 10.65, 12.15, 7.15, 8.5, .22, 1.5, 'front', glow=True)     # full bright; before the dome, which is laid over them
+    f.pair('lens', 10.45, 12.2, 7.1, 8.75, .2, 1.65, 'front', glow=True)     # full bright; before the dome, which is laid over them
     f.box('body', 6.2, 9.6, BOT, TOP, HW, 'body')
     f.box('back', 6.6, 9.6, TOP, TOP + .5, HW - .7, 'body', skip=('down',))
     f.box('belly', 6.4, 11.0, BOT - .5, BOT, HW - .7, 'body', skip=('up',))
