@@ -147,10 +147,25 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         return this.menu.controller.role() == TankRole.POWER;
     }
 
+    private final FishSouls souls = new FishSouls();
+
+    @Override
+    protected void slotClicked(net.minecraft.world.inventory.Slot slot, int id, int button, net.minecraft.world.inventory.ClickType type) {
+        if (slot instanceof AquariumMenu.FishSlot) this.souls.click(slot, this.menu.getCarried().copy(), type, this.leftPos + slot.x, this.topPos + slot.y, () -> super.slotClicked(slot, id, button, type));
+        else super.slotClicked(slot, id, button, type);
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        this.souls.close();
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g);
         super.render(g, mx, my, partial);
+        this.souls.render(g);
         renderTooltip(g, mx, my);
         int x = mx - this.leftPos, y = my - this.topPos;
         List<Component> tips = new ArrayList<>();

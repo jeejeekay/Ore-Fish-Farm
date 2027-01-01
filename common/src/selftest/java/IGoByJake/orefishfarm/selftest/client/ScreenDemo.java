@@ -199,6 +199,18 @@ public final class ScreenDemo {
             open(xs[i]);
             shot(names[i]);
         }
+        STEPS.add(() -> { // a fish picked up by hand: it dies, and its soul floats off
+            var s = (AbstractContainerScreen<?>) mc.screen;
+            double x = (s.width - 194) / 2 + AquariumMenu.FISH_X + 8, y = (s.height - ((AquariumMenu) s.getMenu()).invY - 100) / 2 + AquariumMenu.FISH_Y + 8;
+            s.mouseClicked(x, y, 0);
+            s.mouseReleased(x, y, 0);
+            LINES.add((s.getMenu().getCarried().is(Registry.DORADO.get()) && !s.getMenu().getSlot(0).hasItem() ? "ok" : "FAIL") + " dead fish in the hand: " + s.getMenu().getCarried());
+            for (int i = 0; i < 3; i++) { // part of the way up (a step is longer than a soul lasts)
+                final int n = i;
+                java.util.concurrent.CompletableFuture.delayedExecutor(300 + 450 * i, java.util.concurrent.TimeUnit.MILLISECONDS)
+                        .execute(() -> mc.execute(() -> Screenshot.grab(mc.gameDirectory, "9_soul_" + n + ".png", mc.getMainRenderTarget(), c -> {})));
+            }
+        });
         STEPS.add(() -> mc.player.closeContainer());
         server((l, p) -> { // room to stand lower than the tank
             for (int x = 13; x < 20; x++) for (int z = -3; z < 0; z++) l.removeBlock(new BlockPos(x, Y - 1, z), false);

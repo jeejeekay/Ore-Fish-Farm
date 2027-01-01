@@ -57,11 +57,26 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
 
     // ================================================================== drawing
 
+    private final FishSouls souls = new FishSouls();
+
+    @Override
+    protected void slotClicked(net.minecraft.world.inventory.Slot slot, int id, int button, net.minecraft.world.inventory.ClickType type) {
+        if (slot != null && slot.index < PipeNet.MAX_FISH) this.souls.click(slot, this.menu.getCarried().copy(), type, this.leftPos + slot.x, this.topPos + slot.y, () -> super.slotClicked(slot, id, button, type));
+        else super.slotClicked(slot, id, button, type);
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        this.souls.close();
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g);
         super.render(g, mx, my, partial);
         if (this.edit.isVisible()) this.edit.render(g, mx, my, partial);
+        this.souls.render(g);
         renderTooltip(g, mx, my);
     }
 
