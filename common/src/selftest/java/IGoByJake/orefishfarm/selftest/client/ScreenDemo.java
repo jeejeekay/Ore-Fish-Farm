@@ -159,6 +159,9 @@ public final class ScreenDemo {
             if (mc.player.containerMenu instanceof AquariumMenu m) {
                 ItemStack s = m.getSlot(0).getItem();
                 LINES.add((FishData.isLive(s) ? "ok" : "FAIL") + " slot 0 holds " + s);
+                boolean habitat = net.minecraft.client.gui.screens.Screen.getTooltipFromItem(mc, s).stream().anyMatch(t -> t.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents c
+                        && c.getKey().equals(IGoByJake.orefishfarm.TooltipEvents.HABITAT_KEY));
+                LINES.add((habitat ? "ok" : "FAIL") + " its tooltip names its habitat");
                 mc.gameMode.handleInventoryMouseClick(m.containerId, 0, 0, net.minecraft.world.inventory.ClickType.PICKUP, mc.player);
             }
         });
