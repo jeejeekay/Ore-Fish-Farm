@@ -58,10 +58,9 @@ def mudskipper():
     def paint(o):
         x,y,G,part=o['x'],o['y'],o['G'],o['part']; fs=stroke(x,y,-1.1,1.2,.5,n1); top,low=o['top'],o['low']
         st=max(-.36,min(.34,stroke(x,G,-.5,1.5,.5,n1))); m=n2(x*.8,G,2,sc=1.2)-.5; c=n3(math.floor(x*2)*3.1,math.floor(G*2)*2.7,1,sc=1.0)
-        if part=='eye':                                 # small dull eyes on the sides of the bumps, under a heavy lid: no whites, nothing looking forward
+        if part=='eye':                                 # one dark pixel on the outside of each bump
             out=o['n'][2]*(o['e']['a'][2]+o['e']['b'][2]-16)>0
-            if out and abs(y-8.325)<.28 and 12.2<x<12.7: return (13,10,9)
-            if out and abs(y-8.325)<.28 and x>12.7: return (122,92,48)
+            if out and 8.4<y<8.7 and 12.2<x<12.7: return (13,10,9)
             if o['z']<.5 and not o['side']: return P(MU,.16+.1*top)                # a dark fold between the two bumps
             return P(MU,.44+st*.2 if top else .26+st*.25 if y>8.55 else .34+st*.25)
         if part.startswith('dorsal'):
@@ -76,10 +75,6 @@ def mudskipper():
         if part=='arm': return P(MU,.42+.1*top+st*.3)
         h=0 if top else 1 if low else max(0,min(1,(8.0-y)/2.5))
         if part in('head','snout'):
-            lip=6.2                                     # a wide, easy mouth, curling up at the back
-            if part=='snout' and not top and not low and abs(y-lip)<.27: return P(MU,.02)
-            if part=='head' and o['side'] and x>12.8 and abs(y-lip)<.27: return P(MU,.05)
-            if part=='head' and o['side'] and 12.3<x<12.8 and abs(y-lip-.5)<.27: return P(MU,.12)
             if o['side'] and x<11.15 and .2<h<.9: return P(MU,.2+.3*h)                                         # gill edge
         if o['n'][0]<0: return P(MU,.2)
         tone=.28+.5*smooth(.15,1.0,h)+st*.4

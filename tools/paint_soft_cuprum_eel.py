@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Cuprum Eel (1.11.0): polished copper with a shine along its side, a painted mouth and one fin running round the tail.
+"""The Cuprum Eel (1.11.0): polished copper with a shine along its side, and one fin running round the tail.
 Writes its shape and its texture. Run from the repository root.
 """
 import json
@@ -66,15 +66,9 @@ def cuprum_eel():
         top,low=o['top'],o['low']; yy=(y-6.1)/2.6; h=0 if top else 1 if low else max(0,min(1,1-yy))
         if part in('head','snout'):
             if o['side'] and abs(x-14.25)<.27 and abs(y-7.85)<.27 and part=='head': return (18,14,14)
-            if o['side'] and abs(x-13.75)<.27 and abs(y-7.85)<.27 and part=='head': return P(CU,.95)            # a bright ring behind the eye
-            lip=6.85
-            if (part=='snout' and not top and not low and abs(y-lip)<.27): return P(CU,.03)
-            if part=='head' and o['side'] and x>14.0 and abs(y-lip)<.27: return P(CU,.06)
-            if part=='head' and o['side'] and 13.5<x<14.0 and abs(y-lip)<.27: return P(CU,.2)
-            if part=='snout' and o['front'] and .2<o['z']<.55 and abs(y-7.4)<.27: return P(CU,.2)              # nostrils
         if o['n'][0]<0: return P(CU,.2)
         # polished copper: a light runs along the flank, over slow dark clouds
-        lit=math.exp(-((h-.38)/.15)**2)*(.75+.5*math.sin(x*1.4)*.5); tone=.34+.3*h+lit*.34+st*.5-.14*smooth(.05,.3,m)
+        lit=math.exp(-((h-.38)/.15)**2)*(.75+.5*math.sin(x*1.4)*.5)*(x<12.4); tone=.34+.3*h+lit*.34+st*.5-.14*smooth(.05,.3,m)
         if top: tone=.34+st*.45+(.16 if o['z']<.35 else 0)-.12*smooth(.0,.3,m)
         return P(CU,tone+(.05 if part in('head','snout') else 0))
     return soft(f,paint,cut)

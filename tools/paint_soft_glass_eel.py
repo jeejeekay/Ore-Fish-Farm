@@ -64,9 +64,6 @@ def glass_eel(kind=LOOK):
             edge=not cut(part,x,y+.5,0) or not cut(part,x,y-.5,0) or not cut(part,x-.5,y,0) if part=='tail_fin' else y>8.8 or y<6.45
             return P(pal,.8+fs*.3+(.1 if int(x*2)%3==0 else 0))+((140 if int(x*2)%3==0 else 95),)
         if part=='head' and o['side'] and abs(x-13.95)<.27 and abs(y-7.85)<.27: return (12,16,20,255)
-        lip=7.2
-        if part=='snout' and not top and not low and abs(y-lip)<.24: return P(pal,.12)+(225,)
-        if part=='head' and o['side'] and x>14.1 and abs(y-lip)<.27: return P(pal,.12)+(225,)
         h=0 if top else 1 if low else max(0,min(1,(8.4-y)/1.6)); hd=part in('head','snout')
         if kind in 'AB':                                # clear glass: bright along the edges, nearly empty in the middle
             rim=abs(h-.5)*2; gl=((x+h*1.5)%2.7<.5)*(h<.7)

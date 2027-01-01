@@ -76,14 +76,11 @@ def ironpaima():
         if part in('head','mid'):
             if part=='head':
                 if n[0]>0:
-                    lip=.34<t<.67
                     edge=abs(p[2]-8)>.55
-                    return P(IRON,.1 if lip and not edge else .22 if lip else .34+.12*(not edge) if t<.34 else .72)
+                    return P(IRON,.34+.12*(not edge)+.36*t)
                 if side:
                     col=int((x-12.15)/.47); row=int(t*3)
                     if col==2 and row==0: return BLACK
-                    if row==1 and col==4: return P(IRON,.2)                     # the mouth runs round the corner
-                    if row==1 and col==3: return P(IRON,.36)
                     return P(IRON,base+st*.18+(.08 if row==0 and col==3 else 0)-(.05 if row==2 and col>3 else 0))
             if part=='mid' and side:
                 col=int((x-9.8)/.47)                                            # gill cover: a dark slit, a lit curved plate in front

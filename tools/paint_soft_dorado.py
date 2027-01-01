@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""The Dorado (1.11.0): soft gold scales with teal in their rims, painted round the body in one piece, and a mouth that is
-part of the head. Writes its shape and its texture. Run from the repository root.
+"""The Dorado (1.11.0): soft gold scales with teal in their rims, painted round the body in one piece. Writes its shape and its texture. Run from the repository root.
 """
 import json
 import math
@@ -63,7 +62,6 @@ def skin():
             return gold((.56 if o['top'] else .4)+st*.35+.1*(o['top'] and o['z']<.5),(.62 if o['top'] else .5)-(x-10.6)*.3+st*.3-(.3 if o['front'] else 0))
         if part=='chin':
             if o['top']: return P(GOLD,.16 if x<14.0 else .42)
-            if o['row']==0: return P(GOLD,.1+.1*(x<11.6)+.06*(o['front'] and o['z']>.8))     # the mouth, all the way round
             if o['row']==1: return P(GOLD,.5+st*.2+(.14 if o['front'] or x>13.8 else 0))
             return P(GOLD,.84+st*.15)
         if part=='head':
@@ -103,7 +101,7 @@ def dorado():
     def cut(part,x,y,z):
         e=E.get(part) or E[part+'_n']; u0,v0,u1,v1=[c*4 for c in e['faces']['south']['uv']]; a,b=e['from'],e['to']
         return im.getpixel((int(u0+(x-a[0])/(b[0]-a[0])*(u1-u0)-1e-6),int(v0+(b[1]-y)/(b[1]-a[1])*(v1-v0)-1e-6)))[3]>0
-    base=skin(); fx=14.0
+    base=skin()
     def paint(o):
         x,y,part=o['x'],o['y'],o['part']
         if part=='throat': return P(GOLD,.86 if not o['front'] else .7)
@@ -113,11 +111,6 @@ def dorado():
             if o['side'] and abs(x-13.25)<.26 and abs(y-8.72)<.26: return (24,18,12)
             if o['top']: return gold(.5+st*.3,.62-(x-11)*.3+st*.3)
             tone=.3+.54*h+st*.34
-            lip=6.72; back=fx-x
-            if o['front'] or o['side'] and back<1.5:       # the mouth: one thin line round the front, turned up at the corners
-                if abs(y-lip)<.27: return P(GOLD,.02 if o['front'] or back<1.0 else .1)
-                if 0<lip-y<.8: return P(GOLD,.74+st*.15)
-            if o['side'] and 1.5<=back<2.0 and abs(y-lip-.5)<.27: return P(GOLD,.14)      # the corners turn up: a small smile
             if o['front']: return gold(tone+(.13 if o['z']<.5 else -.03),.3-h*1.5+st*.4)
             if x<11.5: tone-=.1
             elif x<12.1 and h>.3: tone+=.09

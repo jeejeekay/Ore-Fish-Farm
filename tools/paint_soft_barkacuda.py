@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Barkacuda (1.11.0): furrowed bark with moss along its back and fin tips, and a long painted mouth with teeth.
+"""The Barkacuda (1.11.0): furrowed bark with moss along its back and fin tips.
 Writes its shape and its texture. Run from the repository root.
 """
 import json
@@ -67,21 +67,15 @@ def barkacuda():
             if r>.55: return P(MO,.3+.4*r+fs*.4)
             return P(BA,.26+.16*r+fs*.4+(.08 if int(x*2)%2 else -.03))
         ytop=dict(head=8.2,snout=8.2,chin=8.2,body_front=8.4,body_rear=8.3,stalk=8.1)[part]; h=0 if top else 1 if low else max(0,min(1,(ytop-y)/2.3))
-        if part=='snout' and not top and not low:       # a long mouth along the bottom of the snout, teeth showing
-            if y<6.6: return P(BA,.68+st*.3)
-            if y<7.1:
-                if o['front']: return P(BA,.0)
-                return (240,232,208) if int((x-14)*2)%2==0 else P(BA,.0)
         if part=='head':
             if o['side'] and abs(x-13.25)<.27 and abs(y-7.45)<.27: return (12,9,6)
-            if o['side'] and (abs(x-12.75)<.27 and abs(y-7.45)<.27): return P(WO,.45)
-            if o['side'] and x>12.9 and 6.55<y<6.9: return P(BA,.02)
             if o['side'] and x<12.3 and .25<h<.9: return P(BA,.1+.2*h)
         if o['n'][0]<0: return P(BA,.18)
         if low: return P(BA,.9+st*.2)
         k,pl,gap=grain(x,G if not top else -o['z']*1.1); belly=smooth(.55,.95,h+st*.25); ridge=.36+.34*(1-abs(k-.62)*1.7)+pl*.3+st*.2
         if k<.36: ridge=.12+st*.15
         elif gap: ridge-=.17
+        if part=='snout' and o['front']: ridge=.5+st*.3            # no furrow across the nose, it reads as a mouth
         if part=='head' and o['side'] and x>12.3 and 6.9<y<7.95: ridge=.5+st*.3        # calmer bark round the eye
         # moss gathers in the furrows along the back
         g=smooth(.55,.05,h-m*.7+st*.25)

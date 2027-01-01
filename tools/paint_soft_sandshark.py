@@ -74,12 +74,8 @@ def sandshark():
         hw=o['hw']
         if part=='head':
             if top and abs(x-13.39)<.2 and 1.1<z<1.5: return (20,15,11)                          # small eyes on top of the head, looking up
-            if top and abs(x-13.87)<.2 and 1.0<z<1.5: return P(SA,.84)
             if top and abs(x-12.41)<.2 and 1.05<z<1.5: return P(SA,.1)                            # breathing holes behind them
-            if o['side'] and x>13.3 and 5.9<y<6.4: return P(SA,.04)
             if o['side'] and x<11.8 and y<6.8: return P(SA,.16)
-        if part=='snout' and not top and 5.9<y<6.45: return P(SA,.03)                            # a wide mouth right at the front
-        if part=='snout' and o['front'] and y<5.9: return (244,238,220) if int((z+.02)*2)%2==0 else P(SA,.7)
         if o['n'][0]<0: return P(SA,.24)
         h=0 if top else max(0,min(1,(7.3-y)/1.9)); belly=smooth(.45,.8,h+st*.3)
         return P(SA,(dune(z if top else hw)+(.06 if top and z<.5 else 0)+st*.2)*(1-belly)+(.9+st*.15)*belly)

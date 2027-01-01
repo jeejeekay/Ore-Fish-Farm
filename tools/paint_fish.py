@@ -438,7 +438,7 @@ def fur_bearing_trout():
 
 FISH.update({'sea_brass': sea_brass, 
              'red_lampfish': red_lampfish, 'stonefish': stonefish,
-             'fur_bearing_trout': fur_bearing_trout})
+             })
 
 def soft(paint, p, n, e, face, s, t):
     """The texel's colour blended with 8 points around it on the same face (unless it is Sharp)."""

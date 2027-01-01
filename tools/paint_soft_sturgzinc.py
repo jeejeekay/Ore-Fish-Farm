@@ -77,7 +77,6 @@ def sturgzinc(kind=LOOK):
         if part=='head':
             if o['side'] and abs(x-13.21)<.2 and abs(y-8.01)<.2: return (13,14,17)
             if o['side'] and x<12.15 and .2<h<.85: return P(ZI,.2+.25*h)
-            if o['side'] and x>13.4 and y<6.8: return P(ZI,.32)                                # the small mouth sits low, behind the whiskers
         if part=='snout' and low: return P(ZI,.8)
         if o['n'][0]<0: return P(ZI,.2)
         if low: return P(ZI,.93+st*.15)

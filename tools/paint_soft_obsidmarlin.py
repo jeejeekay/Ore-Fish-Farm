@@ -79,7 +79,7 @@ def obsidmarlin():
         if part=='bill_base':
             if o['low']: return P(PALE,.55)
             if o['top']: return P(OBS,.42+.14*(o['z']<.3))
-            return P(OBS,.36) if o['row']==0 else P(OBS,.06)                                    # lower edge dark: the mouth starts here
+            return P(OBS,.36) if o['row']==0 else P(OBS,.27)
         if part=='hump': return P(OBS,(.44 if o['top'] else .3)+st*.5+.1*(o['top'] and o['z']<.4))
         if part=='stalk': return skin(.3+fs*.3+(.15 if o['top'] and o['z']<.3 else 0),.4,1.2-.7*(h>.6)*(x>2.3))
         if o['low']: return P(PALE,.86+st*.15)
@@ -89,7 +89,6 @@ def obsidmarlin():
             if o['top']: return P(OBS,.38+.16*(o['z']<.5)+st*.3-(.1 if x<11.1 else 0))
             if o['front']: return P(OBS,.3) if y>7.0 else P(PALE,.6)
             m=6.95
-            if x>11.3 and abs(y-m)<.27: return P(OBS,.08)                                       # the mouth runs on from the bill
             if x<11.1: return skin(.24+st*.2,.4,1.1-h*1.0)                                      # gill cover edge
             return skin(.36+st*.3,.45+.45*h,1.3-h*1.45+st*.25)
         # body: the border between black and pale falls gently toward the tail
