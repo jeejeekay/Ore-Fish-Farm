@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The pipe network screen. Left: the inventories the network touches, lettered (click one to rename it). Right: the
+ * The pipe network screen, like looking into a pipe: water with dark sides (drawn by tools/pipe_gui.py). Left: the inventories the network touches, lettered (click one to rename it). Right: the
  * commands, top one first: item (click with an item to set it, with an empty hand to clear it = any item), From and
  * To (click for the next inventory, right-click for the previous one), Keep (click to type an amount; empty = move
  * everything), On/Off, move up/down, delete. Below: the fish slots and the player's inventory.
@@ -28,6 +28,8 @@ import java.util.List;
 public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
     private static final int LIST_X = 6, LIST_Y = 18, LIST_W = 114, ROW_H = 18, LIST_ROWS = 5;
     private static final int CMD_X = 126, CMD_Y = 18, CMD_W = 198, CMD_ROW = 20, CMD_ROWS = 5;
+    private static final net.minecraft.resources.ResourceLocation PICTURE = IGoByJake.orefishfarm.OreFishFarm.id("textures/gui/pipe_screen.png");
+    private static final int TEXT = 0xFFEAF6FB, DIM = 0xFFA9C6D4, BUTTON = 0xFF2B5870, ROW_A = 0xFF0B1C28, ROW_B = 0xFF0E2330, ROW_HOVER = 0xFF1A3C50;
     private static final int EDIT_NONE = 0, EDIT_NAME = 1, EDIT_KEEP = 2;
 
     private int listScroll, cmdScroll;
@@ -55,28 +57,41 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
 
     // ================================================================== drawing
 
+    private final FishSouls souls = new FishSouls();
+
+    @Override
+    protected void slotClicked(net.minecraft.world.inventory.Slot slot, int id, int button, net.minecraft.world.inventory.ClickType type) {
+        if (slot != null && slot.index < PipeNet.MAX_FISH) this.souls.click(slot, this.menu.getCarried().copy(), type, this.leftPos + slot.x, this.topPos + slot.y, () -> super.slotClicked(slot, id, button, type));
+        else super.slotClicked(slot, id, button, type);
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        this.souls.close();
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g, mx, my, partial);
         super.render(g, mx, my, partial);
         if (this.edit.isVisible()) this.edit.render(g, mx, my, partial);
+        this.souls.render(g);
         renderTooltip(g, mx, my);
     }
 
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         int x = this.leftPos, y = this.topPos;
-        panel(g, x, y, this.imageWidth, this.imageHeight);
-        sunken(g, x + LIST_X - 1, y + LIST_Y - 1, LIST_W + 2, LIST_ROWS * ROW_H + 2);
-        sunken(g, x + CMD_X - 1, y + CMD_Y - 1, CMD_W + 2, CMD_ROWS * CMD_ROW + 2);
-        // Fish slots: as many as the network has; the rest shown locked.
+        g.blit(PICTURE, x, y, 0F, 0F, this.imageWidth, this.imageHeight, 512, 256);
+        box(g, x + LIST_X - 1, y + LIST_Y - 1, LIST_W + 2, LIST_ROWS * ROW_H + 2, ROW_A);
+        box(g, x + CMD_X - 1, y + CMD_Y - 1, CMD_W + 2, CMD_ROWS * CMD_ROW + 2, ROW_A);
+        // Fish slots: as many as the network has; the rest shown as hatched water.
         for (int i = 0; i < PipeNet.MAX_FISH; i++) {
             int sx = x + PipeMenu.FISH_X - 1 + (i % PipeMenu.FISH_COLS) * 18, sy = y + PipeMenu.FISH_Y - 1 + (i / PipeMenu.FISH_COLS) * 18;
             if (i < this.menu.capacity) slot(g, sx, sy);
-            else g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0xFF9A9A9A);
+            else g.blit(PICTURE, sx, sy, 332F, 0F, 18, 18, 512, 256);
         }
-        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) slot(g, x + PipeMenu.INV_X - 1 + c * 18, y + PipeMenu.INV_Y - 1 + r * 18);
-        for (int c = 0; c < 9; c++) slot(g, x + PipeMenu.INV_X - 1 + c * 18, y + PipeMenu.INV_Y + 57);
         drawList(g, mx, my);
         drawCommands(g, mx, my);
     }
@@ -86,7 +101,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         this.listScroll = Mth.clamp(this.listScroll, 0, Math.max(0, eps.size() - LIST_ROWS));
         int x = this.leftPos + LIST_X, y0 = this.topPos + LIST_Y;
         if (eps.isEmpty()) {
-            g.drawWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_inventories"), x + 4, y0 + 4, LIST_W - 8, 0xFF404040);
+            g.drawWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_inventories"), x + 4, y0 + 4, LIST_W - 8, DIM);
             return;
         }
         for (int r = 0; r < LIST_ROWS; r++) {
@@ -95,12 +110,12 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             PipeMenu.EndpointView e = eps.get(i);
             int y = y0 + r * ROW_H;
             boolean hover = in(mx, my, x, y, LIST_W, ROW_H);
-            g.fill(x, y, x + LIST_W, y + ROW_H, hover ? 0xFFA8A8A8 : (r % 2 == 0 ? 0xFF8F8F8F : 0xFF969696));
+            g.fill(x, y, x + LIST_W, y + ROW_H, hover ? ROW_HOVER : r % 2 == 0 ? ROW_A : ROW_B);
             badge(g, x + 2, y + 2, e.letter());
             Block block = e.block() == null ? null : net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(e.block());
             if (block != null) g.renderItem(new ItemStack(block), x + 18, y + 1);
             String name = e.name().isEmpty() ? (block == null ? "?" : block.getName().getString()) : e.name();
-            int color = e.missing() ? 0xFFFF6060 : e.name().isEmpty() ? 0xFFE0E0E0 : 0xFFFFFFFF;
+            int color = e.missing() ? 0xFFFF6060 : e.name().isEmpty() ? DIM : 0xFFFFFFFF;
             if (!(this.editKind == EDIT_NAME && this.editTarget == e.id()))
                 g.drawString(this.font, this.font.plainSubstrByWidth(name, LIST_W - 40), x + 36, y + 5, color, true);
         }
@@ -118,12 +133,12 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
 
     private void drawCommands(GuiGraphics g, int mx, int my) {
         int x = this.leftPos + CMD_X, y0 = this.topPos + CMD_Y;
-        g.drawString(this.font, Component.translatable("screen.orefishfarm.pipe.commands"), x, this.topPos + 6, 0xFF404040, false);
-        button(g, x + CMD_W - 14, this.topPos + 4, 14, 11, "+", in(mx, my, x + CMD_W - 14, this.topPos + 4, 14, 11), 0xFF60C060);
+        g.drawString(this.font, Component.translatable("screen.orefishfarm.pipe.commands"), x, this.topPos + 6, TEXT, true);
+        button(g, x + CMD_W - 14, this.topPos + 4, 14, 11, "+", in(mx, my, x + CMD_W - 14, this.topPos + 4, 14, 11), 0xFF3F8F4A);
         List<PipeMenu.CommandView> cmds = this.menu.commands;
         this.cmdScroll = Mth.clamp(this.cmdScroll, 0, Math.max(0, cmds.size() - CMD_ROWS));
         if (cmds.isEmpty()) {
-            g.drawWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_commands"), x + 4, y0 + 4, CMD_W - 8, 0xFF404040);
+            g.drawWordWrap(this.font, Component.translatable("screen.orefishfarm.pipe.no_commands"), x + 4, y0 + 4, CMD_W - 8, DIM);
             return;
         }
         for (int r = 0; r < CMD_ROWS; r++) {
@@ -131,7 +146,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
             if (i >= cmds.size()) break;
             PipeMenu.CommandView c = cmds.get(i);
             int y = y0 + r * CMD_ROW;
-            g.fill(x, y, x + CMD_W, y + CMD_ROW, r % 2 == 0 ? 0xFF8F8F8F : 0xFF969696);
+            g.fill(x, y, x + CMD_W, y + CMD_ROW, r % 2 == 0 ? ROW_A : ROW_B);
             // item
             slot(g, x + 1, y + 1);
             if (c.filter().isEmpty()) g.drawCenteredString(this.font, "*", x + 10, y + 6, 0xFFD0D0D0);
@@ -156,20 +171,20 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
                 button(g, x + 80, y + 3, 48, 14, this.font.plainSubstrByWidth(keep, 44), in(mx, my, x + 80, y + 3, 48, 14), 0);
             }
             // on / off
-            button(g, x + 132, y + 3, 22, 14, c.on() ? "On" : "Off", in(mx, my, x + 132, y + 3, 22, 14), c.on() ? 0xFF4FA04F : 0xFFA04F4F);
+            button(g, x + 132, y + 3, 22, 14, c.on() ? "On" : "Off", in(mx, my, x + 132, y + 3, 22, 14), c.on() ? 0xFF3F8F4A : 0xFF7A4038);
             button(g, x + 158, y + 3, 10, 14, "▲", in(mx, my, x + 158, y + 3, 10, 14), 0);
             button(g, x + 169, y + 3, 10, 14, "▼", in(mx, my, x + 169, y + 3, 10, 14), 0);
-            button(g, x + 183, y + 3, 12, 14, "x", in(mx, my, x + 183, y + 3, 12, 14), 0xFF904040);
+            button(g, x + 183, y + 3, 12, 14, "x", in(mx, my, x + 183, y + 3, 12, 14), 0xFFA04038);
         }
         scrollbar(g, x + CMD_W - 2, y0, CMD_ROWS * CMD_ROW, this.cmdScroll, cmds.size(), CMD_ROWS);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFF404040, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, TEXT, true);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
         g.drawString(this.font, Component.translatable("screen.orefishfarm.pipe.fish", this.menu.capacity, this.menu.pipeCount),
-                PipeMenu.FISH_X, PipeMenu.FISH_Y - 10, 0xFF404040, false);
+                PipeMenu.FISH_X, PipeMenu.FISH_Y - 10, TEXT, true);
     }
 
     @Override
@@ -397,35 +412,27 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         return mx >= x && my >= y && mx < x + w && my < y + h;
     }
 
-    /** A vanilla-style raised window. */
-    private static void panel(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x + 1, y, x + w - 1, y + h, 0xFF000000);
-        g.fill(x, y + 1, x + w, y + h - 1, 0xFF000000);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFFC6C6C6);
-        g.fill(x + 1, y + 1, x + w - 2, y + 3, 0xFFFFFFFF);
-        g.fill(x + 1, y + 1, x + 3, y + h - 2, 0xFFFFFFFF);
-        g.fill(x + 2, y + h - 3, x + w - 1, y + h - 1, 0xFF555555);
-        g.fill(x + w - 3, y + 2, x + w - 1, y + h - 1, 0xFF555555);
-        g.fill(x + 3, y + 3, x + w - 3, y + h - 3, 0xFFC6C6C6);
-    }
-
-    /** A sunken box, like a slot. */
-    private static void sunken(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x, y, x + w, y + h, 0xFF373737);
-        g.fill(x + 1, y + 1, x + w, y + h, 0xFFFFFFFF);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF8B8B8B);
+    /** A dark box sunk into the water, lit along its lower edge. */
+    private static void box(GuiGraphics g, int x, int y, int w, int h, int fill) {
+        g.fill(x, y, x + w, y + h, 0xFF050507);
+        g.fill(x + 1, y + h - 1, x + w, y + h, 0xFF2F4D5E);
+        g.fill(x + w - 1, y + 1, x + w, y + h, 0xFF2F4D5E);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
     }
 
     private static void slot(GuiGraphics g, int x, int y) {
-        sunken(g, x, y, 18, 18);
+        g.fill(x, y, x + 18, y + 18, 0xFF08141C);
+        g.fill(x + 1, y + 17, x + 18, y + 18, 0xFF6FA3BA);
+        g.fill(x + 17, y + 1, x + 18, y + 18, 0xFF6FA3BA);
+        g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF163B50);
     }
 
     private void button(GuiGraphics g, int x, int y, int w, int h, String text, boolean hover, int tint) {
-        int top = hover ? 0xFFFFFFFF : 0xFFDDDDDD, face = tint != 0 ? tint : (hover ? 0xFFB8B8DC : 0xFFAAAAAA), bottom = 0xFF555555;
-        g.fill(x, y, x + w, y + h, 0xFF000000);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, bottom);
-        g.fill(x + 1, y + 1, x + w - 2, y + h - 2, top);
-        g.fill(x + 2, y + 2, x + w - 2, y + h - 2, hover && tint != 0 ? brighter(face) : face);
+        int face = tint != 0 ? tint : BUTTON;
+        if (hover) face = brighter(face);
+        g.fill(x, y, x + w, y + h, 0xFF0A1A24);
+        g.fill(x, y, x + w - 1, y + h - 1, brighter(brighter(brighter(face))));
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, face);
         g.drawCenteredString(this.font, text, x + w / 2, y + (h - 8) / 2, 0xFFFFFFFF);
     }
 
@@ -447,7 +454,7 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
         if (total <= shown) return;
         int bar = Math.max(8, h * shown / total);
         int top = y + (h - bar) * scroll / Math.max(1, total - shown);
-        g.fill(x, y, x + 2, y + h, 0xFF606060);
-        g.fill(x, top, x + 2, top + bar, 0xFFE0E0E0);
+        g.fill(x, y, x + 2, y + h, 0xFF1D3A4A);
+        g.fill(x, top, x + 2, top + bar, 0xFF8FC0D4);
     }
 }
