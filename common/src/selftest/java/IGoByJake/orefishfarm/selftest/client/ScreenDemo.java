@@ -209,12 +209,23 @@ public final class ScreenDemo {
             STEPS.add(() -> {});
             STEPS.add(() -> Screenshot.grab(mc.gameDirectory, "12_void_fish_" + n + ".png", mc.getMainRenderTarget(), c -> {}));
         }
+        // the Pearl-eye at midnight: its eyes and lights stay bright
+        for (int i = 0; i < 2; i++) {
+            final int n = i;
+            server((l, p) -> {
+                l.setDayTime(18000);
+                p.teleportTo(l, 16.5 + (n - 0.5) * 0.9, Y - 0.9, -0.75, (float) (n - 0.5) * 36F, 8F);
+            });
+            STEPS.add(() -> {});
+            STEPS.add(() -> Screenshot.grab(mc.gameDirectory, "13_void_fish_night_" + n + ".png", mc.getMainRenderTarget(), c -> {}));
+        }
+        server((l, p) -> l.setDayTime(6000));
         pipes(mc);
         // tanks broken with fish in them
         server((l, p) -> {
             p.teleportTo(l, 31.5, Y + 2, -3.5, 0F, 35F);
             for (int x = 28; x < 36; x++) for (int z = 0; z < 5; z++) l.setBlockAndUpdate(new BlockPos(x, Y - 1, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
-            add(l, 30, ItemStack.EMPTY, Registry.CUPRUM_EEL.get(), Registry.MUDSKIPPER.get(), Registry.BARKACUDA.get(), Registry.OBSIDMARLIN.get());
+            add(l, 30, ItemStack.EMPTY, Registry.LAZULIONFISH.get(), Registry.SANDSHARK.get(), Registry.STONEFISH.get(), Registry.FUR_BEARING_TROUT.get());
         });
         STEPS.add(() -> {});
         server((l, p) -> {

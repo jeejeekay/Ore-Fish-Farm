@@ -106,7 +106,32 @@ def retint(p, pal):
 
 REAL = {'heated': '{ref}/lava_bucket.png', 'lava': '{ref}/lava_bucket.png', 'void': 'common/src/main/resources/assets/orefishfarm/textures/item/void_bucket.png'}
 
+# the acid, drawn by hand in the greens of Alex's Caves' acid bucket: rows 3-11, columns 3-12
+ACID = ({'a': (0, 255, 0), 'b': (0, 223, 0), 'c': (0, 207, 0), 'd': (0, 190, 0), 'e': (0, 171, 23), 'r': (41, 77, 41), 's': (69, 151, 69)}, """
+.sbabbcas.
+ebacdbabcs
+eacbadcabe
+rcabcabacr
+..rrrrrba.
+.......ae.
+.......cs.
+.......s..
+.......b..
+""")
+
+def acid_bucket(ref):
+    out = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    out.paste(Image.open(f'{ref}/water_bucket.png').convert('RGBA'), (0, 1))
+    for y, row in enumerate(ACID[1].strip('\n').split('\n')):
+        for x, c in enumerate(row):
+            if c != '.': out.putpixel((3 + x, 3 + y), ACID[0][c] + (255,))
+    return out
+
 def bucket(ref, fish_img, habitat):
+    if habitat == 'acid':
+        out = acid_bucket(ref)
+        out.alpha_composite(fish_img, (3, 1))
+        return out
     if habitat in REAL:     # the liquid's own bucket, a pixel lower like vanilla's fish buckets, with the fish on top
         out = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
         out.paste(Image.open(REAL[habitat].format(ref=ref)).convert('RGBA'), (0, 1))
