@@ -120,10 +120,15 @@ public final class LiveCatch {
         FishData.Fish f = FishData.fish(fish);
         if (f == null) return null;
         ItemStack bucket = FishData.bucketOf(f);
-        if (!(bucket.getItem() instanceof MobBucketItem mb)) return null;
         FishGenes.copyData(fish, bucket); // its stats and genes only, not the mark
         FishBucketItem.setHabitat(bucket, FishData.habitats(f).isEmpty() ? null : FishData.habitats(f).get(0));
-        BlockPos at = BlockPos.containing(pos);
+        return releaseBucket(level, bucket, BlockPos.containing(pos));
+    }
+
+    /** The mob in this bucket let out at this block, or null if it holds none. */
+    @Nullable
+    public static Entity releaseBucket(ServerLevel level, ItemStack bucket, BlockPos at) {
+        if (!(bucket.getItem() instanceof MobBucketItem mb)) return null;
         if (mb instanceof FishBucketItem) return FishBucketItem.release(level, bucket, at);
         captured = null;
         capturing = true;

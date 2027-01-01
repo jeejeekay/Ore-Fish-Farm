@@ -43,6 +43,7 @@ import java.util.Map;
 public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, AquariumRenderer.State> {
     private static final float SIZE_ALONE = 0.5F, SIZE_PAIR = 0.38F, SIZE_ROAM = 0.45F;
     private static final int MAX_FISH = 24;
+    private static final double CRAWL_GAP = 1 / 256.0;
     private static final double MAX_DIST = 32;
     private static final Map<BlockPos, SwimPaths> CACHE = new HashMap<>();
     private static final Map<SwimPaths, Map<String, SnailPaths>> CRAWLS = new java.util.WeakHashMap<>();
@@ -70,7 +71,9 @@ public class AquariumRenderer implements BlockEntityRenderer<TankBlockEntity, Aq
         org.joml.Matrix3f m = new org.joml.Matrix3f((float) a[3], (float) a[4], (float) a[5], (float) a[6], (float) a[7], (float) a[8],
                 (float) (a[4] * a[8] - a[5] * a[7]), (float) (a[5] * a[6] - a[3] * a[8]), (float) (a[3] * a[7] - a[4] * a[6]));
         pose.rotate(m.getNormalizedRotation(new org.joml.Quaternionf()));
-        pose.translate(0, mob.getBbHeight() * sc / 2, 0); // draw() centres the hitbox; a crawler's foot is at its bottom
+        // draw() centres the hitbox; a crawler's foot is at its bottom. Held a sixteenth of a pixel off the surface: the glass,
+        // the liquid against it and the foot would all be on one plane, and flicker.
+        pose.translate(0, mob.getBbHeight() * sc / 2 + CRAWL_GAP, 0);
         draw(bucket, mob, size, level, phase, partial, pose, buffers, lit);
         pose.popPose();
     }
