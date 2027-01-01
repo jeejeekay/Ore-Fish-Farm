@@ -1,0 +1,170 @@
+3603:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/selftest/java/IGoByJake/orefishfarm/selftest/SelfTest.java:240: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+3606:Note: /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/selftest/java/IGoByJake/orefishfarm/selftest/SelfTest.java uses or overrides a deprecated API.
+3653:[03:47:03] [main/DEBUG] [mixin/]: MixinService [ModLauncher] was successfully booted in cpw.mods.cl.ModuleClassLoader@527e5409
+3655:[03:47:03] [main/DEBUG] [mixin/]: Initialising Mixin Platform Manager
+3657:[03:47:03] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for ModLauncher Root Container(ModLauncher:4f56a0a2)
+3658:[03:47:03] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container ModLauncher Root Container(ModLauncher:4f56a0a2)
+3659:[03:47:03] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for ModLauncher Root Container(ModLauncher:4f56a0a2)
+3660:[03:47:03] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container ModLauncher Root Container(ModLauncher:4f56a0a2)
+3684:[03:47:03] [main/DEBUG] [ne.mi.fm.lo.ta.CommonLaunchHandler/CORE]: Got mod coordinates orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/selftest:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/selftest from env
+3685:[03:47:03] [main/DEBUG] [ne.mi.fm.lo.ta.CommonLaunchHandler/CORE]: Found supplied mod coordinates [{orefishfarm=[/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main, /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/main, /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/selftest, /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/selftest]}]
+3696:[03:47:04] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file main with {orefishfarm} mods - versions {1.11.0}
+3728:[03:47:04] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file main with {orefishfarm} mods - versions {1.11.0}
+3790:[03:47:05] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+3791:[03:47:05] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+3793:[03:47:05] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(minecraft)
+3794:[03:47:05] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(minecraft)
+3795:[03:47:05] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(minecraft)
+3796:[03:47:05] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(minecraft)
+3797:[03:47:05] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(minecraft)]
+3799:[03:47:05] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(forge)
+3800:[03:47:05] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(forge)
+3801:[03:47:05] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(forge)
+3802:[03:47:05] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(forge)
+3803:[03:47:05] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(forge)]
+3804:[03:47:05] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(orefishfarm)
+3805:[03:47:05] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(orefishfarm)
+3806:[03:47:05] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(orefishfarm)
+3807:[03:47:05] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(orefishfarm)
+3808:[03:47:05] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(orefishfarm)
+3809:[03:47:05] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(orefishfarm)]
+3811:[03:47:05] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(jei)
+3812:[03:47:05] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(jei)
+3813:[03:47:05] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(jei)
+3814:[03:47:05] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(jei)
+3815:[03:47:05] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(jei)]
+3817:[03:47:05] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:ModLauncher Root Container(ModLauncher:4f56a0a2)]
+3818:[03:47:05] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(minecraft)]
+3819:[03:47:05] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(forge)]
+3820:[03:47:05] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(orefishfarm)]
+3821:[03:47:05] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(jei)]
+3824:[03:47:05] [main/DEBUG] [mixin/]: Preparing mixins for MixinEnvironment[DEFAULT]
+3921:java.lang.UnsupportedOperationException: Reflective setAccessible(true) disabled
+3953:java.lang.IllegalAccessException: class io.netty.util.internal.PlatformDependent0$7 (in module io.netty.common) cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to module io.netty.common
+3954:	at jdk.internal.reflect.Reflection.newIllegalAccessException(Reflection.java:392) ~[?:?] {}
+4000:[03:47:09] [main/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for IGoByJake.orefishfarm.forge.OreFishFarmForge
+4022:[03:47:09] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for orefishfarm
+4023:[03:47:09] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing IGoByJake.orefishfarm.selftest.ForgeSelfTest to FORGE
+4024:[03:47:09] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing IGoByJake.orefishfarm.forge.ForgeEntitySetup to MOD
+4025:[03:47:09] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing IGoByJake.orefishfarm.forge.ForgeRenamed to FORGE
+4355:[03:47:12] [main/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:orefishfarm for mod file /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main
+4357:[03:47:12] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+4363:[03:47:13] [main/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+4462:[03:47:16] [Server thread/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [orefishfarm]
+4469:[selftest] PASS loader forge
+4470:[selftest] PASS item orefishfarm:ironpaima
+4471:[selftest] PASS item orefishfarm:glass_eel
+4472:[selftest] PASS item orefishfarm:fish_bucket
+4473:[selftest] PASS item orefishfarm:fish_tank
+4474:[selftest] PASS item orefishfarm:pipe_tank
+4475:[selftest] PASS item orefishfarm:void_bucket
+4476:[selftest] PASS no void liquid
+4477:[selftest] PASS void bucket holds no liquid
+4478:[selftest] PASS creative tab
+4479:[selftest] PASS fish files loaded (16 fish)
+4480:[selftest] PASS config file
+4481:[selftest] PASS recipe orefishfarm:raw/ironpaima
+4482:[selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+4483:[selftest] PASS recipe orefishfarm:squid_spinner
+4484:[selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+4485:[selftest] PASS recipe orefishfarm:pipe_tank
+4486:[selftest] PASS fish bucket ingredient matches its fish
+4487:[selftest] PASS fish bucket ingredient refuses other fish
+4488:[selftest] PASS fish mob
+4489:[selftest] PASS data fish mob (ForgeDataFish)
+4490:[selftest] PASS fish tank block entity (ForgeTankBlockEntity)
+4491:[selftest] PASS fish tank block entity is the loader's
+4492:[selftest] PASS fish bucket item is the loader's (ForgeFishBucketItem)
+4493:[selftest] PASS fish tank inventory (17 slots)
+4494:[selftest] PASS fish tank takes a live fish (orefishfarm:stonefish)
+4495:[selftest] PASS tank item capability
+4496:[selftest] PASS void habitat's bucket
+4497:[selftest] PASS our fish in ordinary fishing (351 in 3000 catches)
+4498:[selftest] PASS fish caught alive without a bucket (to fly out as mobs) (2602 marked)
+4499:[selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+4500:[selftest] PASS ore fish keeps the stats it was caught with when scooped
+4501:[selftest] PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+4502:[selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.76)
+4503:[selftest] PASS caught alive in a water bucket
+4504:[selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+4505:[selftest] PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+4506:[selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.76)
+4507:[selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+4508:[selftest] PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+4509:[selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.76)
+4510:[selftest] PASS slime snail caught alive flies out as the mob (orefishfarm:data_fish)
+4511:[selftest] PASS slime snail lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+4512:[selftest] PASS slime snail takes no fall damage (3.0/3.0, fall 0.76)
+4513:[selftest] PASS tank placed again for the baby checks
+4514:[selftest] PASS tank refuses a plain fish item from outside
+4515:[selftest] PASS newborn fish item sits in the tank
+4516:[selftest] PASS newborn out of the tank by click (1 cod)
+4517:[selftest] PASS newborn out of the tank by shift-click (1 cod)
+4518:[selftest] PASS newborn out of the tank by number key (1 cod)
+4519:[selftest] PASS newborn out of the tank by drop (1 cod)
+4520:[selftest] PASS newborn out of the tank by bucket (1 cod_bucket)
+4521:[selftest] PASS pipe takes a newborn out alive ({OreFishGenes:{Genes:[],Levels:{charge:4,haul:3,heat:4,satiety:3,yield:1},Newborn:1b,Potential:{charge:8,haul:8,heat:7,satiety:8,yield:9}}})
+4522:[selftest] PASS fish grow 1 level per half hour up to their potential (3 3 4 8/8)
+4523:[selftest] PASS bucket of cod filter matches any bucket of cod
+4524:[selftest] PASS raw cod filter doesn't match a bucket of cod
+4525:[selftest] PASS a fish swims in the tank without its bucket, stats kept ({OreFishGenes:{Genes:[],Levels:{charge:3,haul:3,heat:4,satiety:4,yield:4},Potential:{charge:8,haul:7,heat:6,satiety:8,yield:7}}})
+4526:[selftest] PASS fish out of the tank by click (1 cod)
+4527:[selftest] PASS fish out of the tank by shift-click (1 cod)
+4528:[selftest] PASS fish out of the tank by number key (1 cod)
+4529:[selftest] PASS fish out of the tank by drop (1 cod)
+4530:[selftest] PASS fish out of the tank by bucket (1 cod_bucket)
+4531:[selftest] PASS bucket of fish into the tank by click (1 water_bucket in hand, 1 in the tank)
+4532:[selftest] PASS bucket of fish into the tank by shift-click (1 water_bucket in hand, 1 in the tank)
+4533:[selftest] PASS bucket of fish into the tank by number key (1 water_bucket in hand, 1 in the tank)
+4534:[selftest] PASS bucket of fish into the tank by click on a fish (1 cod_bucket in hand, 1 in the tank)
+4535:[selftest] PASS hopper tries a bucket of fish: nothing changes
+4536:[selftest] PASS hopper puts a bucket of fish in
+4537:[selftest] PASS one bucket at a time
+4538:[selftest] PASS the fish swims, its water bucket is in the output (1 1 cod)
+4539:[selftest] PASS a 1.10 tank's fish come out of their buckets, stats kept (1 cod)
+4540:[selftest] PASS and their empty buckets are kept for the player ([{Count:1b,id:"minecraft:bucket"}])
+4541:[selftest] PASS pipe network between two tanks and a chest
+4542:[selftest] PASS a hauling fish goes in
+4543:[selftest] PASS it swims without its bucket too (1 cod)
+4544:[selftest] PASS sent to fetch a fish for a tank
+4545:[selftest] PASS it carries the fish alive (1 cod)
+4546:[selftest] PASS into another tank alive, stats kept (1 cod)
+4547:[selftest] PASS nothing left on the hauler
+4548:[selftest] PASS sent to fetch a fish for a chest
+4549:[selftest] PASS it carries the fish alive (1 cod)
+4550:[selftest] PASS into a chest as a plain fish, no bucket (1 plain, 0 other)
+4551:[selftest] PASS nothing left on the hauler
+4552:[selftest] PASS cod flops out alive when its block is broken (1 mobs, 0 items)
+4553:[selftest] PASS cod is unhurt after 115 seconds (3.0 health, air 100)
+4554:[selftest] PASS cod goes back into its bucket with its stats (1 cod_bucket)
+4555:[selftest] PASS left too long it suffocates (0.0)
+4556:[selftest] PASS ironpaima flops out alive when its block is broken (1 mobs, 0 items)
+4557:[selftest] PASS ironpaima is unhurt after 115 seconds (3.0 health, air 100)
+4558:[selftest] PASS ironpaima goes back into its bucket with its stats (1 fish_bucket)
+4559:[selftest] PASS pearl-eye flops out alive when its block is broken (1 mobs, 0 items)
+4560:[selftest] PASS pearl-eye is unhurt after 115 seconds (3.0 health, air 100)
+4561:[selftest] PASS pearl-eye goes back into its bucket with its stats (1 fish_bucket)
+4562:[selftest] PASS hauling cod flops out alive when its block is broken (1 mobs, 0 items)
+4563:[selftest] PASS hauling cod is unhurt after 115 seconds (3.0 health, air 100)
+4564:[selftest] PASS hauling cod goes back into its bucket with its stats (1 cod_bucket)
+4565:[selftest] PASS slime_snail is a fish with a file
+4566:[selftest] PASS debris_snail is a fish with a file
+4567:[selftest] PASS anglowfish is a fish with a file
+4568:[selftest] PASS lazulionfish is a fish with a file
+4569:[selftest] PASS desh_snapper only with ad_astra
+4570:[selftest] PASS oarstrum only with ad_astra
+4571:[selftest] PASS calorcanth only with ad_astra
+4572:[selftest] PASS shardine only with ad_astra
+4573:[selftest] PASS sturganium only with alexscaves
+4574:[selftest] PASS debris snail takes 10x as long to drop and breed (4000 ticks, breed 1800.0 / 180.0)
+4575:[selftest] PASS snails crawl and feed on the bottom
+4576:[selftest] PASS rubber snail only with rubber
+4577:[selftest] PASS acid flakes need its mod too
+4578:[selftest] PASS the acid tank needs its mod
+4579:[selftest] PASS quicreate's acid is this acid
+4580:[selftest] PASS snail crawls up a wall (rose 3.012000000000114)
+4581:[selftest] PASS snail is at home on land (3.0/3.0)
+4582:[selftest] PASS a mutagenic parent's babies vary more (1.5010716172121819 plain, 1.813222269883093 mutagenic)
+4583:[selftest] PASS config read (400)
+4584:[selftest] PASS tank_fish tag
+4585:[selftest] RESULT PASS
