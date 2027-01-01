@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "orefishfarm:debris_snail",
+    {
+      "id": "orefishfarm:rubber_snail",
+      "required": false
+    },
     "orefishfarm:slime_snail"
   ]
 }

@@ -82,6 +82,8 @@ public final class Registry {
     // Snails: crawl along the floor and glass (#orefishfarm:crawlers)
     public static final Reg<Item> SLIME_SNAIL = fish("slime_snail");
     public static final Reg<Item> DEBRIS_SNAIL = tabbed("debris_snail", () -> new FishItem(new Item.Properties().fireResistant()));
+    /** Only when another mod has an item tagged as rubber (see Metals); null otherwise. */
+    public static final Reg<Item> RUBBER_SNAIL = Metals.RUBBER ? fish("rubber_snail") : null;
     // Only with the mod they belong to; null otherwise.
     public static final Reg<Item> DESH_SNAPPER = Metals.AD_ASTRA ? fish("desh_snapper") : null;
     public static final Reg<Item> OARSTRUM = Metals.AD_ASTRA ? fish("oarstrum") : null;

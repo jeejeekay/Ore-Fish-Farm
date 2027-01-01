@@ -43,7 +43,7 @@ import java.util.Map;
  *                               Obsidmarlin is Hot Blooded only when it comes out of lava, see obsidmarlin.json).
  *                               Pair it with "products" entries that need those genes (see barkacuda.json).
  *     "product_tag": "orefishfarm:bark_scales",   optional: shed a random item of this tag instead (product = the count
- *                                                 and what shows when the tag is empty)
+ *                                                 and what shows when the tag is empty; may be left out)
  *                               A fish in a Fish Tank drops its product every growth timer while it eats (config
  *                               [growth]: 20 seconds unless set for that fish), times its Yield stat.
  *     "breed_time": 180,        seconds of eating between this fish's breeding tries (optional; config default 180).
@@ -313,7 +313,8 @@ public final class FishData {
         /** A power fish: a "power" in its file, or in #orefishfarm:power_fish (then {@link #TAG_POWER} FE/t). */
         public boolean makesPower() { return this.power > 0 || new ItemStack(this.item).is(IGoByJake.orefishfarm.FishItem.POWER_FISH); }
         public boolean makesHeat() { return this.heat > 0; }
-        public boolean makesProduct() { return !this.product.isEmpty(); }
+        /** A product of its own, or a product tag with something in it (then the product may be left out). */
+        public boolean makesProduct() { return !this.product.isEmpty() || !productChoices(this).get(0).isEmpty(); }
     }
 
     /** FE/t for a fish that is only in #orefishfarm:power_fish, with no "power" in its file. */
