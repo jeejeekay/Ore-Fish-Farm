@@ -5,6 +5,7 @@
   "name": "${mod_name}",
   "description": "${mod_description}",
   "authors": ["${mod_authors}"],
+  "icon": "orefishfarm_icon.png",
   "contact": {
     "homepage": "https://github.com/jeejeekay/ore-fish-farm",
     "sources": "https://github.com/jeejeekay/ore-fish-farm",
