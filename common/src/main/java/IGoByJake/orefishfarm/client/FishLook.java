@@ -37,7 +37,7 @@ public final class FishLook {
         return IGoByJake.orefishfarm.data.FishGenes.isNewborn(fish) ? NEWBORN_SIZE : 1F;
     }
 
-    /** The mob in this bucket (or the mob a newborn, still a plain fish item, will be), posed and ready to draw; null if there is none. */
+    /** The mob in this bucket (or the mob a tank's fish, a plain fish item with stats, is), posed and ready to draw; null if there is none. */
     @Nullable
     public static Entity mob(ItemStack bucket) {
         var level = Minecraft.getInstance().level;
@@ -46,7 +46,7 @@ public final class FishLook {
         Entity e = CACHE.get(key);
         if (e != null && e.level() == level) return e;
         if (CACHE.size() > 256) CACHE.clear();
-        if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(bucket)) bucket = IGoByJake.orefishfarm.data.FishData.scooped(bucket);
+        if (IGoByJake.orefishfarm.data.FishData.isLive(bucket)) bucket = IGoByJake.orefishfarm.data.FishData.scooped(bucket);
         EntityType<?> type = typeOf(bucket);
         if (type == null) return null;
         e = type.create(level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
@@ -126,6 +126,9 @@ public final class FishLook {
         return (float) (d * Math.min(1F, scale));
     }
 
+    /** While a tank's or pipe's fish is drawn: it isn't an entity of the level, but it is in the world, not on a screen. */
+    static boolean inWorld;
+
     /**
      * Draws the mob centred on the current pose origin, side-on (its length along x), its hitbox's longest side
      * fitted to {@code size} (from {@link #tankSize}).
@@ -141,7 +144,12 @@ public final class FishLook {
         // Mobs face +z at yaw 0; turn them side-on.
         pose.mulPose(Axis.YP.rotationDegrees(90));
         d.setRenderShadow(false);
-        d.render(e, 0, 0, 0, partial, pose, buffers, light);
+        inWorld = true;
+        try {
+            d.render(e, 0, 0, 0, partial, pose, buffers, light);
+        } finally {
+            inWorld = false;
+        }
         d.setRenderShadow(true);
         pose.popPose();
     }
