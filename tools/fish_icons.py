@@ -283,23 +283,23 @@ aecjja.b........
 ..aaaaa.........
 ................
 '''),
-    'sea_brass': ({'a': '5a3510', 'b': 'a5651f', 'c': '7a4517', 'd': '8a4f1a', 'e': 'c8982c', 'f': 'e0b848', 'g': 'faf0cd', 'h': 'f2da86', 'i': '140d06'}, '''
-............aa..
-......a.a.a.aba.
-.....abababaaba.
-....abbbbbaaabba
-...accdeeefabbaa
-...aefedefffaa..
-..aefeegdfffa...
-..aefeeefdfha.a.
-.aedegeffgdhaba.
-.aeideefffhdaaba
-.aeeedefghha.aa.
-aefeeedffhha....
-affeeffdha......
-.afhhhhaa.......
-..aaaa..........
-................
+    'sea_brass': ({'a': '5e3c0e', 'b': 'a57a22', 'e': 'c8982c', 'f': 'e0b848', 'g': 'c9d5cf', 'z': '9fb0a8', 'Z': 'd3ded8', 'y': '55655f', 'i': '140d06'}, '''
+.............aa.
+.....a......aba.
+....aba.aa.abba.
+...abbbaabaaba..
+...abagbbaeabaaa
+....abbbaeefabba
+..a.abaeeefya.a.
+..abaaeefeZya...
+...aaeefezZyba..
+..aeefefezZyaba.
+.aeeefbbzZya.a..
+.aeieebbZya.....
+aeefefgzZya.....
+affezgZZyaba....
+.yzZZzyy.aba....
+..yyyy....a.....
 '''),
     'sandshark': ({'a': '6b5634', 'b': 'a3864f', 'c': 'd0b57c', 'd': 'e6d3a2', 'e': '17110b'}, '''
 ............a...
@@ -428,12 +428,12 @@ oYYtYtytY.
 okYsYYYYoY
 .oYllllo.o
 '''),
-    'sea_brass': ({'o': '5a3510', 'f': 'a5651f', 'y': 'c8982c', 'Y': 'e0b848', 'l': 'f2da86', 'k': '140d06', 'b': '8a4f1a', 'r': 'faf0cd'}, '''
-...fofof.o
-.oobyybyof
-oyybryrbf.
-okYbYYYbof
-.olbllbo.o
+    'sea_brass': ({'o': '5e3c0e', 'f': 'a57a22', 'y': 'c8982c', 'Y': 'e0b848', 'z': '9fb0a8', 'Z': 'd3ded8', 'k': '140d06', 'w': '55655f'}, '''
+...f.fof.o
+..ofofofof
+.oyYyyYyf.
+oykYyffyof
+.wZZZzzw.o
 '''),
     'sandshark': ({'o': '6b5532', 's': 'a68a52', 'S': 'cfb47c', 'l': 'e8d8a6', 'k': '15110a'}, '''
 ...oo.o..o
