@@ -70,6 +70,10 @@ public class OreFishFarmFabric implements ModInitializer {
             if (r == null) r = VoidBucket.useItem(player, level, hand);
             return r == null ? InteractionResult.PASS : r;
         });
+        net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
+            net.minecraft.world.InteractionResult r = IGoByJake.orefishfarm.entity.Stranded.interact(player, entity, hand);
+            return r == null ? net.minecraft.world.InteractionResult.PASS : r;
+        });
         ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> TackleEvents.entityLeft(entity));
         ServerTickEvents.END_LEVEL_TICK.register(PipeNetworks::levelTick);
         ServerTickEvents.START_LEVEL_TICK.register(IGoByJake.orefishfarm.fishing.LiveCatch::tick);

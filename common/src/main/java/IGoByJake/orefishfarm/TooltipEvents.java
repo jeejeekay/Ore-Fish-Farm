@@ -68,8 +68,8 @@ public final class TooltipEvents {
             lines.add(Component.literal("⚡ ").withStyle(ChatFormatting.YELLOW)
                     .append(Component.translatable("tooltip.orefishfarm.power_fish").withStyle(ChatFormatting.GOLD)));
         }
-        // Habitat: only on a fish in a bucket (a live fish); the tank screen adds its wrong-habitat warning to this line.
-        if (fish != null && stack.getItem() instanceof net.minecraft.world.item.BucketItem) {
+        // Habitat: only on a live fish (in a bucket, or swimming in a tank or pipe); the tank screen adds its wrong-habitat warning to this line.
+        if (fish != null && (FishData.isLive(stack) || stack.getItem() instanceof net.minecraft.world.item.BucketItem)) {
             lines.add(habitatLine(FishData.habitats(fish)));
         }
         net.minecraft.resources.Identifier foodHab = FishData.loaded() ? FishData.foodHabitat(stack) : null;
@@ -83,7 +83,7 @@ public final class TooltipEvents {
         if (stack.is(Registry.CHARGE_HARVESTER.get())) {
             lines.add(Component.translatable("tooltip.orefishfarm.charge_harvester").withStyle(ChatFormatting.GOLD));
         }
-        if (fish != null && FishData.isHauler(fish) && stack.getItem() instanceof net.minecraft.world.item.BucketItem) {
+        if (fish != null && FishData.isHauler(fish) && (FishData.isLive(stack) || stack.getItem() instanceof net.minecraft.world.item.BucketItem)) {
             lines.add(Component.translatable("tooltip.orefishfarm.hauler").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
         if (fish != null) IGoByJake.orefishfarm.data.FishGenes.tooltip(stack, lines, IGoByJake.orefishfarm.data.FishGenes.shownStats(fish));
