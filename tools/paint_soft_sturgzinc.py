@@ -96,6 +96,7 @@ def sturgzinc(kind=LOOK):
         t=.36+.26*h+st*.5+(.1 if snout else 0)+(-.08 if .42<c<.5 else 0)
         col=mix(P(ZI,t),P(WP,.45+st*.9+.3*(c-.55)+.2*h),round(w*3)/3)
         return mix(col,P(WP,.72+st*.3),belly*.8)
+    f.cut=cut                                           # the Sturganium is the same shape with its own paint
     return soft(f,paint,cut)
 
 

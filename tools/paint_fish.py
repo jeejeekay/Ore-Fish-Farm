@@ -436,8 +436,8 @@ def fur_bearing_trout():
 # see-through dome over the head, two ender-pearl tube eyes inside it looking up (pearl lenses on top), pearly
 # "nostril" dots on the snout where a fish's eyes would be, wide smoky see-through pectoral wings, a forked tail
 
-FISH.update({'sea_brass': sea_brass, 
-             'red_lampfish': red_lampfish, 'stonefish': stonefish,
+FISH.update({
+             'red_lampfish': red_lampfish, 
              })
 
 def soft(paint, p, n, e, face, s, t):
