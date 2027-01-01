@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:rubber",
+      "required": false
+    },
+    {
+      "id": "#c:rubbers",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/rubber",
+      "required": false
+    },
+    {
+      "id": "#c:rubber_ingots",
+      "required": false
+    }
+  ]
+}

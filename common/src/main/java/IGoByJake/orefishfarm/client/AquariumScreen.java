@@ -20,33 +20,39 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The aquarium screen: a window with up to six of its fish swimming in the habitat's colour, a status line, the
- * fish slots (only as many as the aquarium has, at most three rows, a scroll bar only when there are more), then one
- * line with the food slots, the breeding heart and the output slots. The middle of the screen is drawn here, so it
- * fits any row count; the top (title, window, food meter, energy) and the inventory come from the texture.
- * Empty fish slots show a faded bucket of cod, empty food slots a faded fish food. A newborn is
- * the plain fish item, with a yellow asterisk until it is hovered.
+ * The aquarium screen is the tank itself: the fish are in the water as plain fish items (their slots; up to four rows, a
+ * scroll bar when there are more), over the sand and the wooden base with the food slots, the breeding heart, the output
+ * slots and a power tank's energy bar; then the inventory. The liquid is drawn here in the habitat's colour, everything
+ * else comes from the picture of the habitat's look (tools/tank_gui.py), without the rows of water a small tank lacks.
+ * A newborn has a yellow asterisk until it is hovered.
  */
 public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
-    private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/aquarium.png");
+    private static final ResourceLocation WATER = tex("water"), LAVA = tex("lava"), VOID = tex("void");
     private static final ResourceLocation ICONS = ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank.png");
-    private static final int WX = 8, WY = 16, WW = 162, WH = 34;
-    private static final int SX = 174;
-    /** Texture rows: a plain panel row (for the drawn middle), and where the inventory part starts and ends. */
-    private static final int PLAIN_ROW = 141, TEX_INV_Y = 144, TEX_H = 238;
-    private static final int MX = 174, MY = 16; // food meter
-    private static final int EX = 177, EY = 33, EH = 17; // energy bar
+    /** Rows of the picture: the water's first, the sand's, the wood's, the inventory's, its end. */
+    private static final int WATER_Y = 20, FLOOR = 92, BASE = 103, INV = 133, END = 233;
+    /** The liquid's top and bottom shades, as parts of the habitat's colour (red, green, blue). */
+    private static final float[][] SHADE_WATER = {{1.17F, 0.92F, 0.83F}, {0.57F, 0.52F, 0.53F}}, SHADE_LAVA = {{0.93F, 1.13F, 1.35F}, {0.64F, 0.49F, 0.55F}},
+            SHADE_VOID = {{1.38F, 2.3F, 1.37F}, {0.6F, 0.94F, 0.69F}};
+    private static final int BANDS = 5, POWER_WATER = 0x36A6BD;
+    private static final int SX = 172, SCROLL_Y = 42; // scroll bar
+    private static final int MX = 171, MY = 20; // food meter
+    private static final int EX = 175; // energy bar
     private boolean dragging;
     private BreedHeart breedButton;
     /** Newborns already reported as seen (so the server is told once). */
     private final java.util.Set<Integer> seenSent = new java.util.HashSet<>();
 
+    private static ResourceLocation tex(String look) {
+        return ResourceLocation.fromNamespaceAndPath(OreFishFarm.MODID, "textures/gui/tank_screen_" + look + ".png");
+    }
+
     public AquariumScreen(AquariumMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
         this.imageWidth = 194;
-        this.imageHeight = menu.invY + (TEX_H - TEX_INV_Y);
-        this.inventoryLabelY = menu.invY + 2;
-        this.titleLabelY = 5;
+        this.imageHeight = menu.invY + (END - INV);
+        this.inventoryLabelY = menu.invY + 4;
+        this.titleLabelY = 7;
     }
 
     @Override
@@ -107,12 +113,9 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         protected void renderWidget(GuiGraphics g, int mx, int my, float partial) {
             int x = getX(), y = getY();
             boolean hot = this.active && isHoveredOrFocused();
-            // A raised slot-sized button.
-            g.fill(x, y, x + 18, y + 18, 0xFF373737);
-            g.fill(x, y, x + 17, y + 17, 0xFFFFFFFF);
-            g.fill(x + 1, y + 1, x + 17, y + 17, hot ? 0xFFD8D8D8 : 0xFFC6C6C6);
-            int fill = this.pink ? (hot ? 0xFFFF8CC0 : 0xFFF06292) : 0xFFA8A8A8;
-            int edge = this.pink ? 0xFF8E1F4E : 0xFF7A7A7A;
+            pic(g, WATER, x, y, 200, hot ? 40 : 20, 18, 18);
+            int fill = this.pink ? (hot ? 0xFFFF8CC0 : 0xFFF06292) : 0xFF6B5138;
+            int edge = this.pink ? 0xFF8E1F4E : 0xFF3D2614;
             int hx = x + 5, hy = y + 5;
             for (int r = 0; r < HEART.length; r++) {
                 for (int c = 0; c < HEART[r].length(); c++) {
@@ -135,41 +138,52 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         updateBreedButton();
     }
 
-    /** Window height and scroll bar top for this aquarium's size. */
-    private int wh() { return WH + this.menu.extra; }
+    /** Height of the fish rows on show, and of the scroll bar beside them (only with four rows). */
+    private int waterH() { return this.menu.visRows * 18; }
 
-    /** Scroll bar: top (the fish rows' frame) and height. */
-    private int sy() { return this.menu.fishY - 1; }
-
-    private int sh() { return this.menu.visRows * 18; }
+    private int sh() { return waterH() - (SCROLL_Y - WATER_Y); }
 
     private boolean power() {
         return this.menu.controller.role() == TankRole.POWER;
     }
 
+    private final FishSouls souls = new FishSouls();
+
+    @Override
+    protected void slotClicked(net.minecraft.world.inventory.Slot slot, int id, int button, net.minecraft.world.inventory.ClickType type) {
+        if (slot instanceof AquariumMenu.FishSlot) this.souls.click(slot, this.menu.getCarried().copy(), type, this.leftPos + slot.x, this.topPos + slot.y, () -> super.slotClicked(slot, id, button, type));
+        else super.slotClicked(slot, id, button, type);
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        this.souls.close();
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         super.render(g, mx, my, partial);
+        this.souls.render(g);
         renderTooltip(g, mx, my);
         int x = mx - this.leftPos, y = my - this.topPos;
         List<Component> tips = new ArrayList<>();
-        if (in(x, y, MX, MY, 14, 14)) tips.add(Component.translatable("gui.orefishfarm.food_left", this.menu.get(TankBlockEntity.D_FOOD) / 10));
-        if (power() && in(x, y, EX, EY, 8, EH)) {
+        if (in(x, y, MX, MY, 16, 16)) tips.add(Component.translatable("gui.orefishfarm.food_left", this.menu.get(TankBlockEntity.D_FOOD) / 10));
+        if (power() && in(x, y, EX, this.menu.lineY - 1, 8, 18)) {
             tips.add(Component.translatable("gui.orefishfarm.energy", this.menu.get(TankBlockEntity.D_ENERGY) / 10));
             tips.add(Component.translatable("gui.orefishfarm.power_rate", this.menu.get(TankBlockEntity.D_RATE)).withStyle(ChatFormatting.GOLD));
         }
-        if (in(x, y, WX, WY, WW, wh())) {
+        else if (tips.isEmpty() && in(x, y, 0, 0, this.imageWidth, this.menu.lineY - 8)) {
             tips.add(Component.translatable("gui.orefishfarm.aquarium_info", this.menu.get(TankBlockEntity.D_FISH), this.menu.get(TankBlockEntity.D_BLOCKS)));
             tips.add(Component.translatable("gui.orefishfarm.habitat", FishData.habitatName(this.menu.controller.habitat())).withStyle(ChatFormatting.AQUA));
             if (this.menu.get(TankBlockEntity.D_PROTECTED) == 1) tips.add(Component.translatable("gui.orefishfarm.protected").withStyle(ChatFormatting.GREEN));
         }
-        ItemStack carried = this.menu.getCarried();
         // Hovering a newborn marks it seen (tells the server once).
         if (this.hoveredSlot instanceof AquariumMenu.FishSlot seen && seen.hasItem() && IGoByJake.orefishfarm.data.FishGenes.isUnseen(seen.getItem())
                 && this.seenSent.add(seen.index()) && this.minecraft != null && this.minecraft.gameMode != null) {
             this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, AquariumMenu.SEEN_BUTTON + seen.index());
         }
-        if (!tips.isEmpty() && this.menu.getCarried().isEmpty() && this.hoveredSlot == null) g.renderComponentTooltip(this.font, tips, mx, my);
+        if (!tips.isEmpty() && this.menu.getCarried().isEmpty() && (this.hoveredSlot == null || this.hoveredSlot instanceof AquariumMenu.FishSlot && !this.hoveredSlot.hasItem())) g.renderComponentTooltip(this.font, tips, mx, my);
     }
 
     /**
@@ -203,78 +217,58 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
-        int l = this.leftPos, t = this.topPos;
-        // Background: the top down to the window's last row, that row repeated for a taller window, the window's
-        // bottom edge, then a plain panel down to the inventory, which comes from the texture's bottom part.
-        int e = this.menu.extra, cut = WY + WH - 1, edgeEnd = WY + WH + 3;
-        pic(g, TEX, l, t, 0, 0, this.imageWidth, cut);
-        for (int k = 0; k < e; k++) pic(g, TEX, l, t + cut + k, 0, cut - 1, this.imageWidth, 1);
-        pic(g, TEX, l, t + cut + e, 0, cut, this.imageWidth, edgeEnd - cut);
-        for (int y = edgeEnd + e; y < this.menu.invY; y++) pic(g, TEX, l, t + y, 0, PLAIN_ROW, this.imageWidth, 1);
-        pic(g, TEX, l, t + this.menu.invY, 0, TEX_INV_Y, this.imageWidth, TEX_H - TEX_INV_Y);
-        // Slot frames for the slots on show (fish, food, output).
-        for (Slot sl : this.menu.slots) {
-            if (sl.index >= this.menu.playerStart || !sl.isActive()) continue;
-            slotFrame(g, l + sl.x - 1, t + sl.y - 1, 18, 18);
-        }
-        // Scroll bar, only when there are more fish rows than fit.
-        if (this.menu.maxRow() > 0) slotFrame(g, l + SX, t + sy(), 14, sh());
-        float time = (Util.getMillis() % 1_000_000L) / 1000F;
-        int wh = wh();
-
-        // Window: the habitat's colour, darker toward the bottom, a sand strip and a few bubbles.
+        int l = this.leftPos, t = this.topPos, wh = waterH();
         FishData.Habitat h = FishData.habitat(this.menu.controller.habitat());
-        int c = h.color();
-        int top = 0xFF000000 | shade(c, 1.15F), bottom = 0xFF000000 | shade(c, 0.55F);
-        g.fillGradient(l + WX, t + WY, l + WX + WW, t + WY + wh, top, bottom);
-        int sand = h.look().equals("lava") ? 0xFF5A2A1A : h.look().equals("void") ? 0xFFD8D6A0 : 0xFFD9C78F;
-        g.fill(l + WX, t + WY + wh - 3, l + WX + WW, t + WY + wh, sand);
-        g.enableScissor(l + WX, t + WY, l + WX + WW, t + WY + wh);
-        for (int k = 0; k < 4; k++) {
-            int bx = l + WX + 10 + (int) (Mth.sin(time * 1.7F + k * 1.9F) * 1.5F);
-            int by = t + WY + wh - 6 - (int) ((time * 11 + k * 9) % (wh - 6));
+        boolean lava = h.look().equals("lava"), voids = h.look().equals("void");
+        ResourceLocation tex = lava ? LAVA : voids ? VOID : WATER;
+        // The liquid, darker toward the bottom in steps.
+        float[][] shade = lava ? SHADE_LAVA : voids ? SHADE_VOID : SHADE_WATER;
+        int c = power() && !lava && !voids ? POWER_WATER : h.color();
+        int top = t + WATER_Y - 2, deep = wh + 6; // to a little below the sand's edge
+        for (int k = 0; k < BANDS; k++)
+            g.fill(l + 1, top + deep * k / BANDS, l + this.imageWidth - 1, top + deep * (k + 1) / BANDS, shade(c, shade, k / (BANDS - 1F)));
+        float time = (Util.getMillis() % 1_000_000L) / 1000F;
+        g.enableScissor(l + 3, t + WATER_Y - 2, l + this.imageWidth - 3, t + WATER_Y + wh);
+        for (int k = 0; k < 5; k++) {
+            int bx = l + 20 + k * 37 + (int) (Mth.sin(time * 1.7F + k * 1.9F) * 1.5F);
+            int by = t + WATER_Y + wh - (int) ((time * 9 + k * 23) % (wh + 8));
             pic(g, ICONS, bx, by, k % 2 == 0 ? 204 : 210, 18, k % 2 == 0 ? 4 : 6, k % 2 == 0 ? 4 : 6);
         }
         g.disableScissor();
-        // Fish bob in place, six to a row; a bigger aquarium shows more rows.
-        int rows = 1 + e / 20, shown = 0;
-        for (int i = 0; i < this.menu.fishSlotCount() && shown < rows * 6; i++) {
-            AquariumMenu.FishRef r = this.menu.refByIndex(i);
-            if (r == null) continue;
-            ItemStack bucket = r.be().fishStack(r.slot());
-            if (bucket.isEmpty()) continue;
-            int row = shown / 6, col = shown % 6;
-            float phase = i * 1.3F;
-            int fx = l + WX + 16 + col * 26 + (row % 2) * 10;
-            int fy = t + WY + 13 + row * 20 + Math.round(Mth.sin(time * 1.6F + phase) * 1.5F);
-            drawFish(g, bucket, fx, fy);
-            shown++;
+        // The tank: lid to the last row of water on show, then the sand, the wood and the inventory.
+        pic(g, tex, l, t, 0, 0, this.imageWidth, WATER_Y + wh);
+        pic(g, tex, l, t + WATER_Y + wh, 0, FLOOR, this.imageWidth, END - FLOOR);
+        for (Slot sl : this.menu.slots) {
+            if (sl.index >= this.menu.sharedStart && sl.index < this.menu.playerStart) pic(g, tex, l + sl.x - 1, t + sl.y - 1, 200, 0, 18, 18);
         }
 
-        // Food meter.
-        pic(g, ICONS, l + MX, t + MY, 176, 18, 14, 14);
-        int left = Mth.ceil(this.menu.get(TankBlockEntity.D_FOOD) / 1000F * 14);
-        if (left > 0) pic(g, ICONS, l + MX, t + MY + 14 - left, 190, 18 + 14 - left, 14, left);
+        // Food meter: the jar of fish food, full from the bottom up.
+        pic(g, tex, l + MX, t + MY, 200, 80, 16, 16);
+        int left = Mth.ceil(this.menu.get(TankBlockEntity.D_FOOD) / 1000F * 16);
+        if (left > 0) pic(g, tex, l + MX, t + MY + 16 - left, 200, 60 + 16 - left, 16, left);
 
-        // Energy bar (power tanks).
+        // Energy bar (power tanks), in the wood.
         if (power()) {
-            pic(g, TEX, l + EX, t + EY, 224, 0, 8, EH);
-            int en = Mth.ceil(this.menu.get(TankBlockEntity.D_ENERGY) / 1000F * EH);
-            if (en > 0) pic(g, TEX, l + EX, t + EY + EH - en, 232, EH - en, 8, en);
+            int ey = t + this.menu.lineY - 1;
+            pic(g, tex, l + EX, ey, 220, 20, 8, 18);
+            int en = Mth.ceil(this.menu.get(TankBlockEntity.D_ENERGY) / 1000F * 16);
+            if (en > 0) pic(g, tex, l + EX, ey + 17 - en, 220, 40 + 17 - en, 8, en);
         }
 
-        // Scroll knob.
+        // Scroll bar, only when there are more fish rows than fit.
         int max = this.menu.maxRow();
         if (max > 0) {
-            int knobY = (int) ((sh() - 17) * (this.menu.row() / (float) max));
-            pic(g, TEX, l + SX + 1, t + sy() + 1 + knobY, 200, 0, 12, 15);
+            int sy = t + SCROLL_Y;
+            pic(g, tex, l + SX, sy, 232, 0, 14, sh() - 1);
+            pic(g, tex, l + SX, sy + sh() - 1, 232, 71, 14, 1);
+            pic(g, tex, l + SX + 2, sy + 2 + (int) ((sh() - 19) * (this.menu.row() / (float) max)), 220, 0, 10, 15);
         }
 
         // Carrying a live fish: the free slots it could go in light up.
         if (FishData.isFish(this.menu.getCarried())) {
             for (Slot s : this.menu.slots) {
                 if (s instanceof AquariumMenu.FishSlot fs && fs.isActive() && !fs.hasItem()) {
-                    g.fill(l + s.x, t + s.y, l + s.x + 16, t + s.y + 16, 0x4060E060);
+                    g.fill(l + s.x, t + s.y, l + s.x + 16, t + s.y + 16, 0x5080FF80);
                 }
             }
         }
@@ -284,49 +278,13 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             int sx = l + s.x, sy = t + s.y;
             if (s instanceof AquariumMenu.FishSlot fs) {
                 if (!fs.isActive()) continue;
-                if (!fs.hasItem()) {
-                    ghost(g, COD_BUCKET, sx, sy); // an empty fish slot: a faded bucket of cod
-                } else if (this.menu.controller.isForeign(fs.getItem())) {
+                if (fs.hasItem() && this.menu.controller.isForeign(fs.getItem())) {
                     boolean flash = !safe && (Util.getMillis() / 300) % 2 == 0;
                     g.fill(sx, sy, sx + 16, sy + 16, safe ? 0x5040A0FF : flash ? 0x90FF2020 : 0x60FF2020);
                 }
             } else if (s.index >= this.menu.sharedStart && s.index < this.menu.foodEnd() && !s.hasItem()) {
-                pic(g, TEX, sx, sy, 200, 32, 16, 16);
+                pic(g, tex, sx, sy, 200, 80, 16, 16); // an empty food slot: a faded jar
             }
-        }
-    }
-
-    private static final ItemStack COD_BUCKET = new ItemStack(net.minecraft.world.item.Items.COD_BUCKET);
-
-    /** An item drawn faded into a slot, as a hint of what goes there. */
-    private static void ghost(GuiGraphics g, ItemStack stack, int x, int y) {
-        g.renderFakeItem(stack, x, y);
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 200);
-        g.fill(x, y, x + 16, y + 16, 0xB08B8B8B);
-        g.pose().popPose();
-    }
-
-    /** A vanilla-style slot frame: dark top-left, white bottom-right, grey inside. */
-    private static void slotFrame(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x, y, x + w, y + h, 0xFF8B8B8B);
-        g.fill(x, y, x + w - 1, y + 1, 0xFF373737);
-        g.fill(x, y, x + 1, y + h - 1, 0xFF373737);
-        g.fill(x + 1, y + h - 1, x + w, y + h, 0xFFFFFFFF);
-        g.fill(x + w - 1, y + 1, x + w, y + h, 0xFFFFFFFF);
-    }
-
-    /** The mob from the bucket, side-on, its model about 20 pixels long (via modelSizeFixes; a newborn 10), centred on (x, y); the bucket if it has no mob. */
-    private static void drawFish(GuiGraphics g, ItemStack bucket, int x, int y) {
-        net.minecraft.world.entity.Entity mob = FishLook.mob(bucket);
-        if (mob instanceof net.minecraft.world.entity.LivingEntity living) {
-            float big = Math.max(0.2F, Math.max(mob.getBbWidth(), mob.getBbHeight()));
-            // modelSizeFixes: a vanilla fish's model is longer than its hitbox, so it would overflow the slot.
-            int scale = Math.max(4, Math.round(20 * FishLook.ageSize(bucket) * FishLook.modelFix(mob) / big));
-            org.joml.Quaternionf q = new org.joml.Quaternionf().rotateZ((float) Math.PI).mul(new org.joml.Quaternionf().rotateY((float) Math.PI / 2));
-            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y + Math.round(mob.getBbHeight() * scale / 2), scale, new org.joml.Vector3f(), q, null, living);
-        } else {
-            g.renderItem(bucket, x - 8, y - 8);
         }
     }
 
@@ -335,11 +293,11 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
         g.blit(net.minecraft.client.renderer.RenderType::guiTextured, tex, x, y, (float) u, (float) v, w, h, 256, 256);
     }
 
-    private static int shade(int rgb, float f) {
-        int r = Mth.clamp((int) (((rgb >> 16) & 255) * f), 0, 255);
-        int gr = Mth.clamp((int) (((rgb >> 8) & 255) * f), 0, 255);
-        int b = Mth.clamp((int) ((rgb & 255) * f), 0, 255);
-        return (r << 16) | (gr << 8) | b;
+    /** A step between the liquid's top (0) and bottom (1) shade. */
+    private static int shade(int rgb, float[][] parts, float down) {
+        int out = 0xFF;
+        for (int k = 0; k < 3; k++) out = out << 8 | Mth.clamp((int) ((rgb >> (16 - 8 * k) & 255) * Mth.lerp(down, parts[0][k], parts[1][k])), 0, 255);
+        return out;
     }
 
     @Override
@@ -353,14 +311,16 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
             }
         }
         g.pose().popPose();
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x1D3540, false);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
         Component s = statusText();
         if (s != null) {
             int w = this.font.width(s);
             g.pose().pushPose();
             g.pose().translate(0, 0, 300);
-            g.drawString(this.font, s, WX + (WW - w) / 2, WY + wh() - 12, 0xFFFFFF, true);
+            int x = (this.imageWidth - w) / 2, y = WATER_Y + waterH();
+            g.fill(x - 4, y, x + w + 4, y + 11, 0xB0101820);
+            g.drawString(this.font, s, x, y + 2, 0xFFFFFF, false);
             g.pose().popPose();
         }
     }
@@ -399,7 +359,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        if (button == 0 && in((int) mx - this.leftPos, (int) my - this.topPos, SX, sy(), 14, sh()) && this.menu.maxRow() > 0) {
+        if (button == 0 && in((int) mx - this.leftPos, (int) my - this.topPos, SX, SCROLL_Y, 14, sh()) && this.menu.maxRow() > 0) {
             this.dragging = true;
             dragTo(my);
             return true;
@@ -423,7 +383,7 @@ public class AquariumScreen extends AbstractContainerScreen<AquariumMenu> {
     }
 
     private void dragTo(double my) {
-        float f = (float) ((my - this.topPos - sy() - 8.5) / (sh() - 17));
+        float f = (float) ((my - this.topPos - SCROLL_Y - 9.5) / (sh() - 19));
         scrollTo(Math.round(Mth.clamp(f, 0F, 1F) * this.menu.maxRow()));
     }
 }

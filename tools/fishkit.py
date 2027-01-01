@@ -51,6 +51,7 @@ class Fish:
         self.share = {}
 
     def _add(self, name, a, b, group, faces, rot=None, like=None, glow=None, mirror=False):
+        assert not rot or abs(rot['angle']) in (0, 22.5, 45), f"{name}: Minecraft only takes 22.5 or 45 degrees, not {rot['angle']} (the whole model would go missing)"
         self.els.append(dict(name=name, a=np.array(a, float), b=np.array(b, float), group=group, faces=faces, rot=rot, like=like, glow=glow, mirror=mirror))
         return len(self.els) - 1
 
