@@ -38,6 +38,7 @@ public final class Config {
     public static final ConfigSpec.DoubleValue TANK_MIN;
     public static final ConfigSpec.ConfigValue<java.util.List<? extends String>> TANK_SIZE_OVERRIDES;
     public static final ConfigSpec.ConfigValue<Boolean> CATCH_ALIVE, PLANET_LIQUIDS;
+    public static final ConfigSpec.IntValue STRANDED_SECONDS;
     public static final ConfigSpec.DoubleValue HAUL_BASE, PIPE_SWIM_SPEED, CARGO_NUDGE;
     public static final ConfigSpec.IntValue PIPE_START_DELAY, PIPE_SCAN_TICKS, PIPE_MAX_SCAN_TICKS, PIPES_PER_FISH_SLOT, INVENTORIES_PER_FISH_SLOT, PIPE_MAX_FISH, PIPE_MAX_NETWORK, PIPE_MAX_COMMANDS;
 
@@ -111,6 +112,8 @@ public final class Config {
         CATCH_ALIVE = b.comment("Ore fish are caught alive. With a matching bucket in your inventory one comes up straight in a Fish Bucket;",
                 "without one it is a live fish item with its stats, that a matching bucket picks up later (click the bucket onto it).",
                 "false = fish without a bucket come up as plain fish items with no stats.").define("catchAlive", true);
+        STRANDED_SECONDS = b.comment("Seconds of air a fish has when its tank or pipe is broken and it flops out. Scoop it up with its habitat's bucket in time.")
+                .defineInRange("strandedSeconds", 120, 15, 1600);
         PLANET_LIQUIDS = b.comment("Ad Astra: true = the Desh Snapper, Oarstrum and Calorcanth also bite in water and lava on the Moon, Mars and Venus.",
                 "false = only in the space around them (void fishing). Needs a restart or /reload.").define("planetLiquids", true);
         b.pop().push("pipes");
