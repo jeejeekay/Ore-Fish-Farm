@@ -128,7 +128,10 @@ public final class PipeNet {
 
     /** A fish in the network and what it's doing. */
     public static final class HaulFish {
+        /** The fish itself: the plain fish item with its stats (until 1.11.0 its bucket, hence the name). */
         ItemStack bucket;
+        /** The empty bucket of a fish from before 1.11.0, for whoever opens the network next. */
+        ItemStack owed = ItemStack.EMPTY;
         long uid;
         byte state = IDLE;
         /** Pipe it swims from and to this leg (when idle, {@code at} is where it rests), and the leg's times. */
@@ -181,6 +184,17 @@ public final class PipeNet {
         return f == null ? ItemStack.EMPTY : f.bucket;
     }
 
+    /** The buckets of fish put in before 1.11.0: see {@link HaulFish#owed}. */
+    void giveOldBuckets(net.minecraft.server.level.ServerPlayer player) {
+        for (HaulFish f : this.fish) {
+            if (f == null || f.owed.isEmpty()) continue;
+            ItemStack b = f.owed;
+            f.owed = ItemStack.EMPTY;
+            if (!player.getInventory().add(b)) player.drop(b, false);
+            PipeNetworks.get(player.level()).setDirty();
+        }
+    }
+
     /** Puts a hauling fish in the first free slot. */
     public boolean addFish(ServerLevel level, ItemStack bucket) {
         for (int i = 0; i < capacity(); i++) {
@@ -193,7 +207,7 @@ public final class PipeNet {
     }
 
     void setFish(ServerLevel level, int slot, ItemStack bucket) {
-        ItemStack b = bucket.copyWithCount(1);
+        ItemStack b = FishData.loose(bucket);
         FishGenes.ensure(b, level.random);
         HaulFish f = new HaulFish();
         f.bucket = b;
@@ -212,7 +226,7 @@ public final class PipeNet {
             int left = f.amount;
             Endpoint s = byId(f.ret);
             IItemHandler h = s == null ? null : handler(level, s);
-            if (h != null) left = insert(h, f.cargo, left);
+            if (h != null) left = putIn(level, s, h, f.cargo, left, false);
             drop(level, BlockPos.of(f.at), f.cargo, left);
         }
         PipePackets.sendLegEnd(level, this, f);
@@ -290,8 +304,12 @@ public final class PipeNet {
                 }
                 ItemStack item = pick(c, hs, ht, s.id);
                 if (item.isEmpty()) continue;
-                int avail = count(hs, item) - outbound(s.id, item);
-                int room = room(ht, item) - inbound(t.id, item);
+                // Fish swimming in a tank go alive into another tank, and as plain fish items anywhere else.
+                var tankS = FishData.loaded() && FishData.fish(item) != null ? tankAt(level, s) : null;
+                boolean swims = tankS != null && tankS.fishOfKind(item) > 0;
+                var tankT = swims ? tankAt(level, t) : null;
+                int avail = (swims ? tankS.fishOfKind(item) : count(hs, item)) - outbound(s.id, item);
+                int room = (!swims ? room(ht, item) : tankT != null ? tankT.roomForFish(tankS.pipeTakeFish(item, true)) : room(ht, FishData.deadItem(item))) - inbound(t.id, item);
                 if (Math.min(avail, room) <= 0) continue;
                 // the nearest idle fish to the source takes it
                 long srcPipe = s.accessPipe(this.pipes);
@@ -364,7 +382,7 @@ public final class PipeNet {
             case TO_TARGET, RETURNING -> {
                 Endpoint t = byId(f.dst);
                 IItemHandler h = t == null || t.missing ? null : handler(level, t);
-                int left = h == null ? f.amount : insert(h, f.cargo, f.amount);
+                int left = h == null ? f.amount : putIn(level, t, h, f.cargo, f.amount, false);
                 if (left <= 0) {
                     clear(f);
                     this.idleScans = 0;
@@ -405,7 +423,7 @@ public final class PipeNet {
             Endpoint e = byId(id);
             if (e == null || e.missing) continue;
             IItemHandler h = handler(level, e);
-            if (h == null || ItemHandlerHelper.insertItemStacked(h, f.cargo.copyWithCount(1), true).getCount() > 0) continue;
+            if (h == null || putIn(level, e, h, f.cargo, 1, true) > 0) continue;
             f.dst = id;
             startLeg(level, f, e.accessPipe(this.pipes), RETURNING, now, e);
             return true;
@@ -512,8 +530,7 @@ public final class PipeNet {
 
     /**
      * One fish of the filter's kind out of the source, as it is (its stats kept): out of a Fish Tank's fish slots
-     * (only a command that names the fish takes them; a newborn comes out a plain fish item), or a bucketed fish or
-     * newborn from any other inventory. Empty when there is none (ordinary items go the usual way).
+     * (only a command that names the fish takes them), or a bucketed fish from any other inventory. Empty when there is none (ordinary items go the usual way).
      */
     private static ItemStack takeFish(ServerLevel level, Endpoint src, @Nullable IItemHandler h, ItemStack filter) {
         if (!FishData.loaded() || filter.isEmpty() || FishData.fish(filter) == null) return ItemStack.EMPTY;
@@ -561,6 +578,20 @@ public final class PipeNet {
         return got;
     }
 
+    /** Puts cargo in where it is going: a live fish swims into a tank, and is a plain fish item anywhere else. */
+    private static int putIn(ServerLevel level, Endpoint e, IItemHandler h, ItemStack cargo, int amount, boolean simulate) {
+        if (FishData.isLive(cargo)) {
+            var tank = tankAt(level, e);
+            if (tank != null) {
+                if (tank.roomForFish(cargo) <= 0) return amount;
+                return simulate || tank.controllerOrSelf().insertFishAnywhere(cargo.copyWithCount(1)) ? amount - 1 : amount;
+            }
+            cargo = FishData.deadItem(cargo);
+        }
+        if (simulate) return ItemHandlerHelper.insertItemStacked(h, cargo.copyWithCount(amount), true).getCount();
+        return insert(h, cargo, amount);
+    }
+
     /** Puts in up to {@code amount}; returns what didn't fit. */
     static int insert(IItemHandler h, ItemStack item, int amount) {
         int left = amount, max = Math.max(1, item.getMaxStackSize());
@@ -576,6 +607,10 @@ public final class PipeNet {
 
     static void drop(ServerLevel level, BlockPos pos, ItemStack item, int amount) {
         if (item.isEmpty() || amount <= 0 || !level.isLoaded(pos)) return;
+        if (FishData.isLive(item)) { // a fish on its way between tanks flops out like the one that carried it
+            while (amount-- > 0) IGoByJake.orefishfarm.entity.Stranded.letOut(level, pos, item);
+            return;
+        }
         while (amount > 0) {
             int n = Math.min(amount, item.getMaxStackSize());
             Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, item.copyWithCount(n));
@@ -825,7 +860,7 @@ public final class PipeNet {
             if (f == null) continue;
             if (i >= cap) {
                 this.fish[i] = null;
-                dropFish(level, f, BlockPos.of(this.pipes.contains(f.at) ? f.at : anyPipe()));
+                dropFish(level, f, BlockPos.of(brokenHint));
                 continue;
             }
             boolean lost = !this.pipes.contains(f.at) || (f.moving() && !this.pipes.contains(f.from));
@@ -838,10 +873,10 @@ public final class PipeNet {
         }
     }
 
-    /** A fish with nowhere to be: it and its load drop as items. */
+    /** A fish with nowhere to be: it flops out alive, its load drops. */
     static void dropFish(ServerLevel level, HaulFish f, BlockPos pos) {
         drop(level, pos, f.cargo, f.amount);
-        if (level.isLoaded(pos)) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, f.bucket.copy());
+        IGoByJake.orefishfarm.entity.Stranded.letOut(level, pos, f.bucket);
         PipePackets.sendLegEnd(level, null, f);
     }
 
@@ -963,6 +998,7 @@ public final class PipeNet {
             CompoundTag x = new CompoundTag();
             x.putInt("Slot", i);
             x.put("Bucket", IGoByJake.orefishfarm.data.StackData.save(f.bucket, regs));
+            if (!f.owed.isEmpty()) x.put("Owed", IGoByJake.orefishfarm.data.StackData.save(f.owed, regs));
             x.putLong("Uid", f.uid);
             x.putByte("State", f.state);
             x.putLong("From", f.from);
@@ -1013,6 +1049,11 @@ public final class PipeNet {
             HaulFish f = new HaulFish();
             f.bucket = IGoByJake.orefishfarm.data.StackData.load(x.getCompoundOrEmpty("Bucket"), regs);
             if (f.bucket.isEmpty()) continue;
+            if (FishData.leavesBucket(f.bucket)) { // before 1.11.0 they stayed in their buckets
+                f.owed = new ItemStack(FishData.habitat(FishData.bucketHabitat(f.bucket)).empty());
+                f.bucket = FishData.loose(f.bucket);
+                FishGenes.ensure(f.bucket, RandomSource.create());
+            } else if (x.contains("Owed")) f.owed = IGoByJake.orefishfarm.data.StackData.load(x.getCompoundOrEmpty("Owed"), regs);
             f.uid = x.getLongOr("Uid", 0L);
             f.state = x.getByteOr("State", (byte) 0);
             f.from = x.getLongOr("From", 0L);
