@@ -21,6 +21,11 @@
     8.5,
     7.78
    ],
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false,
    "faces": {
     "north": {
      "uv": [
@@ -90,6 +95,11 @@
     8.5,
     9.5
    ],
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false,
    "faces": {
     "north": {
      "uv": [

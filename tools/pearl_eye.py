@@ -24,7 +24,7 @@ HW, TOP, BOT, FLOOR = 1.9, 9.3, 4.5, 6.5         # half width, back, belly, bott
 
 def pearl_eye():
     f = Fish('pearl_eye', 9.6, 1.6)
-    f.pair('lens', 10.65, 12.15, 7.15, 8.5, .22, 1.5, 'front')            # before the dome, which is laid over them
+    f.pair('lens', 10.65, 12.15, 7.15, 8.5, .22, 1.5, 'front', glow=True)     # full bright; before the dome, which is laid over them
     f.box('body', 6.2, 9.6, BOT, TOP, HW, 'body')
     f.box('back', 6.6, 9.6, TOP, TOP + .5, HW - .7, 'body', skip=('down',))
     f.box('belly', 6.4, 11.0, BOT - .5, BOT, HW - .7, 'body', skip=('up',))
@@ -53,7 +53,7 @@ def pearl_eye():
             return Sharp(PEARL[6] if s < .4 and t < .34 else PEARL[4] if t < .34 else PEARL[3] if t < .67 else PEARL[2])
         if part.startswith('dome'):
             edge = p[1] > TOP + .05 or part == 'dome' and p[1] > TOP - .5 and p[0] > 12 or p[0] > 13.9
-            return Sharp(DOME[2 if n[1] > 0 or edge else 1 if p[1] > 8 else 0] + (88 if n[1] > 0 or edge else 44,))
+            return Sharp(DOME[2 if n[1] > 0 or edge else 1 if p[1] > 8 else 0] + (64 if n[1] > 0 or edge else 24,))
         if part == 'tail':
             d = abs(p[1] - 6.95)
             return None if d < (-.3 - p[0]) * 1.2 or d > 2.9 else ray(p[1], d > 2.3 or p[0] < -1.3, 225)
