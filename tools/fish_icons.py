@@ -1,4 +1,5 @@
-"""Icons of the Anglowfish, Obsidmarlin, Stonefish, Lazulionfish, Desh Snapper, Oarstrum, Calorcanth, Shardine, Sturganium and Pearl-eye (1.11.0), drawn by hand at the
+"""Icons of the Anglowfish, Obsidmarlin, Stonefish, Lazulionfish, Desh Snapper, Oarstrum, Calorcanth, Shardine, Sturganium, Pearl-eye,
+Fur-Bearing Trout, Barkacuda, Cuprum Eel, Glass Eel, Dorado, Sea Brass and Sandshark (1.11.0), drawn by hand at the
 footprint of vanilla's cod (Calorcanth bigger), and the little fish in their bucket icons. Run from the repository root:
    python tools/fish_icons.py <folder with vanilla's bucket sprites>     (only the icons without the folder)
 """
@@ -192,6 +193,132 @@ aeeefeaa.aa.....
 .agga...........
 ..aa............
 '''),
+    'fur_bearing_trout': ({'a': '2f4026', 'b': '8b857a', 'c': '8a9a5c', 'd': 'f4f0e8', 'e': '667b45', 'f': 'd3cec4', 'g': 'aaa499', 'h': 'b05565', 'i': '10140c', 'j': 'b5b98c'}, '''
+................
+............aa..
+........bb..aca.
+.......bddbaeeaa
+.....bbddfbeceea
+....bddfddgbeea.
+...bdfddgfddba..
+...bdddfddgfdb..
+..abddgddfddgb..
+..aebddfdgdb.b..
+.aeehbdddfgb....
+.aiehhfdgb.b....
+aeeehjbdb.......
+aecjja.b........
+.aaaa...........
+................
+'''),
+    'barkacuda': ({'a': '5f8434', 'b': '21170f', 'c': '4b3524', 'd': '7a5a3f', 'e': '35591f', 'f': 'b0905f', 'g': '0b0805'}, '''
+.............aa.
+............bcaa
+........a..bcdba
+.......ae..bcccb
+.......bcbbecdba
+........beecdfbb
+.......beacdfb..
+......beecdfcba.
+..aebbeacdfbcea.
+...bcbecddfb.ba.
+....beecdfb.....
+...begcdfb......
+..bccddfb.......
+.bcddfbb........
+.bdfbb..........
+.bbb............
+'''),
+    'cuprum_eel': ({'a': '3a170e', 'b': '914a2b', 'c': '6d2f1b', 'd': 'b76a43', 'e': 'e3a781', 'f': '0e0705'}, '''
+.............aa.
+...........aabba
+..........accdba
+.........acbcdca
+........acbcdda.
+........acbdeba.
+.......acbbdba..
+......accbdeba..
+......acbcdba...
+.....acbcdda....
+....acbcdea.....
+...acbbdda......
+..acbbdda.......
+.abbfdda........
+.abddaa.........
+..aaa...........
+'''),
+    'glass_eel': ({'a': '5f9aa4b0', 'b': 'f6fffff5', 'c': 'a9dde260', 'd': 'd8f2f290', 'e': 'b02f3c', 'f': '7fc0c9c8', 'g': '10282e'}, '''
+..............a.
+............aaba
+...........acbda
+..........acbca.
+.........acbbca.
+.........acbca..
+........acbbca..
+.......acbca....
+......acbbca....
+.....acbbca.....
+....acbbca......
+...aceeca.......
+..afgeda........
+.affbda.........
+.afdda..........
+..aaa...........
+'''),
+    'dorado': ({'a': '7d4a08', 'b': 'f2bf35', 'c': '1f6f5f', 'd': '2f9c83', 'e': '5fcbb0', 'f': 'd99a1c', 'g': 'f8e39a', 'h': '15100a', 'i': 'b87714'}, '''
+............aa..
+............aba.
+......cccc..aba.
+....ccdeedc.afa.
+...cdeeddedcbfaa
+...cedddbfdedbba
+..afdedbfdbdcaaa
+..afbdbfbbdba...
+..afbbbdbbbga...
+..abhbbbdbbga...
+..abbbibbbga....
+.abbbiibbga.....
+.abbbibgga......
+..abbggga.......
+..aaaaa.........
+................
+'''),
+    'sea_brass': ({'a': '5e3c0e', 'b': 'a57a22', 'e': 'c8982c', 'f': 'e0b848', 'g': 'c9d5cf', 'z': '9fb0a8', 'Z': 'd3ded8', 'y': '55655f', 'i': '140d06'}, '''
+.............aa.
+.....a......aba.
+....aba.aa.abba.
+...abbbaabaaba..
+...abagbbaeabaaa
+....abbbaeefabba
+..a.abaeeefya.a.
+..abaaeefeZya...
+...aaeefezZyba..
+..aeefefezZyaba.
+.aeeefbbzZya.a..
+.aeieebbZya.....
+aeefefgzZya.....
+affezgZZyaba....
+.yzZZzyy.aba....
+..yyyy....a.....
+'''),
+    'sandshark': ({'a': '6b5634', 'b': 'a3864f', 'c': 'd0b57c', 'd': 'e6d3a2', 'e': '17110b'}, '''
+............a...
+............aa..
+............aba.
+...........acaaa
+...a...aa.aba...
+...aa..acaba....
+...aba.adda.....
+..adccabbdca....
+..abddccbaaa....
+..abbbdca.......
+..accbbdca......
+.adeccbdcba.....
+abbbecbbdaaa....
+accbdaaaa.......
+.acba...........
+..aa............
+'''),
 }
 
 # The fish lying in its bucket: 10x5, head to the left.
@@ -266,6 +393,55 @@ obbdbbdbbo
 mkbbmbbmoe
 .ccccccm.o
 '''),
+    'fur_bearing_trout': ({'g': '2f4026', 'G': '667b45', 'L': '8a9a5c', 'l': 'b5b98c', 'p': 'b05565', 'k': '10140c', 'o': '8b857a', 'w': 'f4f0e8', 'm': 'd3cec4', 's': 'aaa499'}, '''
+..ooooo...
+.owwmwwogg
+gGwmwwswGL
+kGpwwmwoGg
+.llowsow.g
+'''),
+    'barkacuda': ({'c': '21170f', 'd': '4b3524', 'b': '7a5a3f', 't': 'b0905f', 'M': '35591f', 'm': '5f8434', 'k': '0b0805'}, '''
+....m..m.m
+..cMdMMdcm
+ckMMmMMdd.
+bdbbdbbdcm
+.ttttcc..m
+'''),
+    'cuprum_eel': ({'o': '3a170e', 'd': '6d2f1b', 'c': '914a2b', 'C': 'b76a43', 'l': 'e3a781', 'k': '0e0705'}, '''
+...ooooo..
+.oodddddoo
+okcdccdcdo
+cCCClCCCco
+.ooCCCooo.
+'''),
+    'glass_eel': ({'a': '5f9aa4b0', 'c': 'd8f2f290', 'w': 'f6fffff5', 'r': 'b02f3cff', 'k': '10282eff', 'e': '7fc0c9c8'}, '''
+..aaaaaa..
+.ecccccca.
+ekrwwwwwwa
+eercccccca
+.aaaaaaa..
+'''),
+    'dorado': ({'o': '7d4a08', 'y': 'd99a1c', 'Y': 'f2bf35', 'l': 'f8e39a', 't': '2f9c83', 'T': '5fcbb0', 'd': '1f6f5f', 'k': '15100a', 's': 'b87714'}, '''
+..ddddd..o
+.otTtTtdoY
+oYYtYtytY.
+okYsYYYYoY
+.oYllllo.o
+'''),
+    'sea_brass': ({'o': '5e3c0e', 'f': 'a57a22', 'y': 'c8982c', 'Y': 'e0b848', 'z': '9fb0a8', 'Z': 'd3ded8', 'k': '140d06', 'w': '55655f'}, '''
+...f.fof.o
+..ofofofof
+.oyYyyYyf.
+oykYyffyof
+.wZZZzzw.o
+'''),
+    'sandshark': ({'o': '6b5532', 's': 'a68a52', 'S': 'cfb47c', 'l': 'e8d8a6', 'k': '15110a'}, '''
+...oo.o..o
+.ooSSosooS
+oSkSlSsSS.
+oSkSlSsSSo
+.ooSSoooo.
+'''),
 }
 
 
@@ -276,7 +452,8 @@ def draw(pal, art):
         assert len(row) == im.width, row
         for x, c in enumerate(row):
             if c != '.':
-                im.putpixel((x, y), tuple(int(pal[c][i:i + 2], 16) for i in (0, 2, 4)) + (255,))
+                h = pal[c]      # rrggbb, or rrggbbaa for clear glass
+                im.putpixel((x, y), tuple(int(h[i:i + 2], 16) for i in range(0, len(h), 2)) + ((255,) if len(h) == 6 else ()))
     return im
 
 
@@ -293,4 +470,5 @@ if __name__ == '__main__':
             im.save(f'{A}/fish_bucket/{name}.png')
             only = Image.new('RGBA', (16, 16))
             only.alpha_composite(fish, (3, 1))
-            only.save(f'{A}/fish_bucket_fish/{name}.png')
+            if os.path.exists(f'{A}/fish_bucket_fish/{name}.png'):     # only fish that go in more than one kind of bucket
+                only.save(f'{A}/fish_bucket_fish/{name}.png')
