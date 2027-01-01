@@ -93,6 +93,7 @@ public final class Demo {
             case 245 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, java.util.Set.of(), 0F, 25F, true));
             case 280 -> shot(mc, "04_pipes");
             case 283 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 6.5, java.util.Set.of(), 0F, 10F, true));
+            case 284 -> models();
             case 285 -> run.accept((l, p) -> {
                 if (l.getBlockEntity(TANK) instanceof TankBlockEntity b) {
                     TankBlockEntity c = b.controllerOrSelf();
@@ -100,6 +101,14 @@ public final class Demo {
                 }
             });
             case 310 -> shot(mc, "05_tank_screen");
+            case 311 -> { // a fish picked up by hand dies, and its soul floats off
+                var g = (net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) mc.gui.screen();
+                var slot = g.getMenu().slots.get(0);
+                var cp = IGoByJake.orefishfarm.platform.ClientPlatform.get();
+                click(mc, cp.guiLeft(g) + slot.x + 8, cp.guiTop(g) + slot.y + 8);
+                LINES.add((!slot.hasItem() && g.getMenu().getCarried().is(Registry.IRONPAIMA.get()) ? "PASS" : "FAIL") + " a fish taken out by hand is a dead one: " + g.getMenu().getCarried());
+            }
+            case 314 -> shot(mc, "05b_soul_screen");
             case 315 -> run.accept((l, p) -> {
                 PipeNet n = PipeNetworks.get(l).netAt(new BlockPos(3, Y, 5));
                 LINES.add((n != null ? "PASS" : "FAIL") + " pipe network");
@@ -215,6 +224,24 @@ public final class Demo {
             case 949 -> finish(mc);
             default -> {}
         }
+    }
+
+    private static void click(Minecraft mc, double x, double y) {
+        var at = new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
+        mc.gui.screen().mouseClicked(at, false);
+        mc.gui.screen().mouseReleased(at);
+    }
+
+    /** Fish models the game refused (a fin at an angle it doesn't take, say) show as a pink cube and no error. */
+    private static void models() {
+        List<String> none = new ArrayList<>();
+        int n = 0;
+        for (var f : IGoByJake.orefishfarm.data.FishData.allFish()) {
+            if (!OreFishFarm.MODID.equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(f.item()).getNamespace())) continue;
+            n++;
+            if (!IGoByJake.orefishfarm.client.FishRender.hasModel(new ItemStack(f.item()))) none.add(f.item().toString());
+        }
+        LINES.add((none.isEmpty() && n >= 15 ? "PASS " : "FAIL ") + n + " fish have their models, without: " + none);
     }
 
     private static void mouseOn(Minecraft mc, net.minecraft.world.inventory.Slot slot) {

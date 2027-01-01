@@ -25,6 +25,11 @@
       "fish": "orefishfarm:lazulionfish",
       "chance": 0.06,
       "liquid": "water"
+    },
+    {
+      "fish": "orefishfarm:rubber_snail",
+      "chance": 0.06,
+      "liquid": "water"
     }
   ]
 }
