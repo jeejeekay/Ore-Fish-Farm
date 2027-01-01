@@ -58,6 +58,8 @@ jobs:
           java-version: ${{ matrix.java }}
 
       - uses: gradle/actions/setup-gradle@v4   # caches Minecraft + dependencies between runs
+        with:
+          cache-read-only: false   # by default only the main branch saves; without this Forge decompiles Minecraft (11 min) every time
 
       - name: Build (compile + jar)
         run: |
