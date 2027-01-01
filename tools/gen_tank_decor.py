@@ -9,8 +9,8 @@ LOOKS = {
                   pebble='minecraft:block/gravel', short='minecraft:block/seagrass', tall='minecraft:block/kelp_plant'),
     'lava': dict(floor='minecraft:block/soul_soil', rock=['minecraft:block/blackstone', 'minecraft:block/basalt_side', 'minecraft:block/polished_blackstone'],
                  pebble='minecraft:block/magma', short='minecraft:block/crimson_roots', tall='minecraft:block/weeping_vines_plant'),
-    'void': dict(floor='minecraft:block/end_stone', rock=['minecraft:block/end_stone_bricks', 'minecraft:block/purpur_block', 'minecraft:block/obsidian'],
-                 pebble='minecraft:block/purpur_pillar', short='minecraft:block/chorus_flower', tall='minecraft:block/twisting_vines_plant'),
+    'void': dict(floor='minecraft:block/end_stone', rock=['minecraft:block/end_stone', 'minecraft:block/chorus_plant', 'minecraft:block/chorus_flower'],
+                 pebble='minecraft:block/end_stone', short='minecraft:block/chorus_flower', tall='minecraft:block/chorus_plant'),  # only VOID below uses these
 }
 
 def box(x, z, w, d, h, tex, y=FLOOR_Y - 0.01):
@@ -52,6 +52,78 @@ TIERS = {
     ],
 }
 
+# ---- The void's decor is its own: a chorus garden, little chorus plants built like the real ones, and end stone rocks.
+# Vanilla textures (a resource pack's chorus shows here too). Everything stays 1.5 px off the glass, and plants stand
+# in the corners with their arms no further in than 6.6, over the lanes.
+def part(x, y, z, w, h, d, tex, uv=None, down=True):
+    faces = {}
+    for f in ('north', 'south', 'east', 'west', 'up', 'down'):
+        if f == 'down' and not down: continue
+        faces[f] = {'texture': tex}
+        if uv: faces[f]['uv'] = [round(min(16, v), 2) for v in uv]
+    r = lambda v: round(v, 3)
+    return {'from': [r(x), r(y), r(z)], 'to': [r(x + w), r(y + h), r(z + d)], 'faces': faces}
+
+def bloom(x, y, z, s):
+    return [part(x - s / 2 + .4, y, z - s / 2 + .4, s - .8, .8, s - .8, '#stem', (2, 2, 2 + 2 * (s - .8), 4)),
+            part(x - s / 2, y + .7, z - s / 2, s, s - .4, s, '#flower', (4.5, 3, 11.5, 10))]
+
+def chorus(x, z, h, w, s, arms=()):
+    """A chorus plant h high with a bloom of size s; arms: (height, side, reach, rise, bloom size)."""
+    top = FLOOR_Y + h
+    out = [part(x - w / 2, FLOOR_Y - .01, z - w / 2, w, h + .01, w, '#stem', (1, 0, 1 + w * 2, h * 2), down=False)] + bloom(x, top, z, s)
+    for ah, side, reach, rise, size in arms:
+        dx, dz = {'n': (0, -1), 's': (0, 1), 'e': (1, 0), 'w': (-1, 0)}[side]
+        y, a, cx, cz = FLOOR_Y + ah, 1.0, x + dx * reach, z + dz * reach
+        near, far = .4, reach - a / 2  # from inside the stem to the upright's side: no two faces share a plane
+        x0, x1 = (sorted((x + dx * near, x + dx * far)) if dx else (x - a / 2, x + a / 2))
+        z0, z1 = (sorted((z + dz * near, z + dz * far)) if dz else (z - a / 2, z + a / 2))
+        out += [part(x0, y, z0, x1 - x0, a, z1 - z0, '#stem', (3, 8, 3 + reach * 2, 10)),
+                part(cx - a / 2, y, cz - a / 2, a, a + rise, a, '#stem', (8, 1, 10, 1 + (a + rise) * 2))] + bloom(cx, y + a + rise, cz, size)
+    return out
+
+def stones(x, z, s=1.0, flip=False):
+    x, z = (min(v, 14.4 - r * s) for v, r in ((x, 3.4), (z, 3.2)))  # off the glass
+    a, b = ((x, z, 2.6, 2.3), (x + 1.5 * s, z + 1.4 * s, 1.9, 1.8)) if not flip else ((x + .8 * s, z, 2.6, 2.3), (x, z + 1.3 * s, 1.9, 1.9))
+    return [part(px, FLOOR_Y - .01, pz, pw * s, ph * s, pd * s, '#stone', down=False) for (px, pz, pw, pd), ph in ((a, 1.8), (b, 1.0))]
+
+VOID = {
+    'small': [
+        stones(2, 10.8) + chorus(12, 4, 4.2, 1.2, 2.4, [(1.4, 'w', 2.4, 1, 2), (2.6, 's', 2, .6, 1.8)]),
+        chorus(4, 12, 3.2, 1.2, 2.3, [(1.2, 'e', 2.1, .6, 1.8)]) + chorus(12.2, 3.8, 1.6, 1.1, 2),
+        stones(10.9, 2, flip=True) + chorus(12, 12, 5, 1.2, 2.4, [(2, 'n', 2.4, 1.2, 2)]),
+        chorus(4, 4, 4.6, 1.2, 2.4, [(1.6, 's', 2.4, 1, 2), (3, 'w', 1.5, .5, 1.7)]) + stones(11, 11.2, .85),
+        stones(2, 2, 1.1) + stones(11.2, 11.4, .8, True) + chorus(4, 12.2, 1.8, 1.1, 2),
+    ],
+    'medium': [
+        stones(10.8, 2) + chorus(4, 12, 7, 1.3, 2.5, [(1.8, 'e', 2.5, 1.4, 2.1), (3.6, 'n', 2.5, 1.6, 2.1), (5.2, 'w', 1.5, .5, 1.8)])
+            + chorus(12.2, 12.2, 1.6, 1.1, 2, [(.5, 'n', 1.9, .1, 1.7)]),
+        chorus(4, 4, 6, 1.3, 2.4, [(1.5, 's', 2.4, 1.2, 2), (3.2, 'e', 2.5, 1.2, 2)]) + chorus(12, 12, 3.6, 1.2, 2.2, [(1.3, 'w', 2.2, .6, 1.8)]),
+        stones(2, 2, 1.15, True) + chorus(12, 4, 7.4, 1.3, 2.5, [(2.4, 'w', 2.5, 1.8, 2.1), (4.4, 's', 2.4, 1.2, 2), (5.6, 'e', 1.5, .5, 1.7)]),
+        chorus(4, 12, 5, 1.2, 2.3, [(2, 'n', 2.3, 1, 2)]) + chorus(12, 4, 4, 1.2, 2.3, [(1.2, 's', 2.4, 1.2, 2), (2.6, 'w', 2, .4, 1.8)]) + stones(11, 11, .9),
+        stones(10.7, 10.8, 1.2) + stones(2.2, 2.2, .8, True) + chorus(4, 12.2, 4.6, 1.2, 2.3, [(1.6, 'e', 2.3, 1, 2)]),
+    ],
+    'large': [
+        stones(10.6, 10.8, 1.15) + chorus(4, 4, 8.6, 1.4, 2.6, [(1.6, 's', 2.5, 1.6, 2.1), (3.6, 'e', 2.5, 1.8, 2.1), (5.6, 'w', 1.5, .8, 1.8), (6.4, 'n', 1.5, .6, 1.8)])
+            + chorus(12, 4, 4, 1.2, 2.3, [(1.4, 's', 2.4, 1.2, 2), (2.6, 'w', 2.2, .4, 1.8)]) + chorus(3.8, 12.4, 1.4, 1.1, 2),
+        chorus(12, 12, 9, 1.4, 2.6, [(2, 'n', 2.5, 1.8, 2.1), (4.2, 'w', 2.5, 1.8, 2.1), (6.4, 'e', 1.5, .6, 1.8)])
+            + chorus(4, 4, 5.4, 1.3, 2.4, [(1.8, 'e', 2.4, 1.2, 2), (3.4, 's', 2.3, .8, 1.9)]) + stones(2, 10.9, 1.1, True),
+        stones(2, 2, 1.25) + stones(11, 2.2, .9, True) + chorus(4, 12, 7.6, 1.3, 2.5, [(2.2, 'n', 2.5, 1.6, 2.1), (4.4, 'e', 2.5, 1.4, 2)]),
+        chorus(12, 4, 8, 1.4, 2.6, [(1.8, 'w', 2.5, 1.6, 2.1), (3.8, 's', 2.5, 1.8, 2.1), (5.8, 'n', 1.5, .6, 1.8)])
+            + chorus(12.2, 12.2, 2, 1.1, 2.1) + chorus(4, 12, 4.4, 1.2, 2.3, [(1.4, 'e', 2.4, 1.2, 2)]) + stones(2.1, 2.1),
+        stones(10.8, 11, 1.1, True) + chorus(4, 4, 6.6, 1.3, 2.5, [(2, 'e', 2.5, 1.4, 2.1), (3.8, 's', 2.4, 1.2, 2), (4.8, 'w', 1.5, .5, 1.7)])
+            + chorus(12, 4, 2.4, 1.1, 2.1, [(.8, 's', 2, .4, 1.8)]),
+    ],
+}
+
+def build_void(els):
+    for e in els:
+        for i in (0, 2): assert e['from'][i] >= 1.5 and e['to'][i] <= 14.5, e
+        assert not (e['from'][0] < 9.4 and e['to'][0] > 6.6 and e['from'][2] < 9.4 and e['to'][2] > 6.6), e  # the middle stays free
+        assert e['to'][1] <= 15
+    return {'render_type': 'minecraft:cutout', 'ambientocclusion': False,
+            'textures': {'particle': 'minecraft:block/end_stone', 'stone': 'minecraft:block/end_stone', 'stem': 'minecraft:block/chorus_plant', 'flower': 'minecraft:block/chorus_flower'}, 'elements': els}
+
 def build(look, parts):
     t = LOOKS[look]
     textures = {'particle': t['floor'], 'pebble': t['pebble'], 'short': t['short'], 'tall': t['tall']}
@@ -74,7 +146,7 @@ for look in LOOKS:
     for tier, sets in TIERS.items():
         for i, parts in enumerate(sets):
             name = f'{look}_{tier}_{i}'
-            json.dump(build(look, parts), open(os.path.join(ddir, name + '.json'), 'w'), indent=2)
+            json.dump(build_void(VOID[tier][i]) if look == 'void' else build(look, parts), open(os.path.join(ddir, name + '.json'), 'w'), indent=2)
             written.append(name)
 json.dump({'textures': {'particle': 'minecraft:block/sand'}, 'elements': []}, open(os.path.join(ddir, 'none.json'), 'w'), indent=2)
 
