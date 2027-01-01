@@ -115,6 +115,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     };
 
     final int[] stress = new int[FISH];
+    private List<ItemStack> oldBuckets = new ArrayList<>();
     private Identifier habitat = FishData.WATER;
     /** The block running this aquarium; null until it has been grouped. */
     @Nullable BlockPos controller;
@@ -229,9 +230,8 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Whether a fish may go in this block's slot (power tanks take only power fish). */
     boolean canHoldFish(int slot, ItemStack stack) {
-        // A newborn is the plain fish item (with its stats) until it is scooped into a bucket; only breeding makes one.
-        boolean newborn = FishGenes.isNewborn(stack) && !FishData.isBucketed(stack) && FishData.fish(stack) != null;
-        if (!FishData.isFish(stack) && !newborn) return false;
+        // A live fish: in a bucket (it leaves it on the way in), or already swimming (moved from another tank, or born).
+        if (!FishData.isFish(stack) && !FishData.isLive(stack)) return false;
         if (role() == TankRole.POWER && FishData.loaded()) {
             FishData.Fish f = FishData.fish(stack);
             if (f == null || !f.makesPower()) return false;
@@ -279,7 +279,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /**
      * Pipes, for a command that names the fish: takes one fish of this kind ({@link FishData#sameKind}) out of the
-     * aquarium. A bucketed fish comes out as it is; a newborn dies on the way out and is a plain fish item.
+     * aquarium, alive. PipeNet carries it as it is: into another tank it goes alive, anywhere else as a plain fish item.
      */
     public ItemStack pipeTakeFish(ItemStack filter, boolean simulate) {
         List<TankBlockEntity> mem = controllerOrSelf().memberBEs();
@@ -288,7 +288,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             for (int s = 0; s < FISH; s++) {
                 ItemStack st = t.fish.getStackInSlot(s);
                 if (st.isEmpty() || !FishData.sameKind(st, filter)) continue;
-                ItemStack out = FishData.isBucketed(st) && !FishGenes.isNewborn(st) ? st.copy() : FishData.deadItem(st);
+                ItemStack out = st.copy();
                 if (!simulate) t.fish.setStackInSlot(s, ItemStack.EMPTY);
                 return out;
             }
@@ -296,8 +296,76 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         return ItemStack.EMPTY;
     }
 
-    /** Controller: puts a fish in the first open slot anywhere in the aquarium. */
+    /** Pipes: how many of this fish the aquarium holds. */
+    public int fishOfKind(ItemStack filter) {
+        List<TankBlockEntity> mem = controllerOrSelf().memberBEs();
+        int n = 0;
+        for (TankBlockEntity t : mem == null ? List.of(this) : mem)
+            for (int s = 0; s < FISH; s++) if (!t.fish.getStackInSlot(s).isEmpty() && FishData.sameKind(t.fish.getStackInSlot(s), filter)) n++;
+        return n;
+    }
+
+    /** Pipes: how many more of this live fish would go in (none if it can't live here and there is no food for that). */
+    public int roomForFish(ItemStack live) {
+        TankBlockEntity c = controllerOrSelf();
+        if (c.isForeign(live) && !c.hasHabitatFood()) return 0;
+        List<TankBlockEntity> mem = c.memberBEs();
+        int n = 0;
+        for (TankBlockEntity t : mem == null ? List.of(this) : mem)
+            for (int s = 0; s < FISH; s++) if (t.fish.getStackInSlot(s).isEmpty() && t.canHoldFish(s, live)) n++;
+        return n;
+    }
+
+    /**
+     * Fish that came in with their bucket (hoppers, pipes and other mods put the bucket in the slot): the fish swims,
+     * its bucket goes to the output. Done here and not on the way in, so that a move another mod undoes leaves nothing.
+     */
+    private void unpack(List<TankBlockEntity> mem) {
+        for (TankBlockEntity t : mem) {
+            for (int s = 0; s < FISH; s++) {
+                ItemStack b = t.fish.getStackInSlot(s);
+                if (b.isEmpty() || !FishData.leavesBucket(b)) continue;
+                ItemStack left = FishData.bucketLeft(b);
+                if (!hasEmptyOutput()) return;
+                t.fish.setStackInSlot(s, FishData.loose(b));
+                addOutput(left);
+            }
+        }
+    }
+
+    private boolean hasEmptyOutput() {
+        for (int i = OUTPUT_START, end = outputEnd(); i < end; i++) if (this.shared.getStackInSlot(i).isEmpty()) return true;
+        return false;
+    }
+
+    /** Whether a fish can come in with its bucket now: one at a time, with an output slot free for the bucket. */
+    boolean takesBucket(ItemStack bucket) {
+        if (!FishData.leavesBucket(bucket)) return true;
+        List<TankBlockEntity> mem = memberBEs();
+        for (TankBlockEntity t : mem == null ? List.of(this) : mem)
+            for (int s = 0; s < FISH; s++) if (FishData.leavesBucket(t.fish.getStackInSlot(s))) return false;
+        return hasEmptyOutput();
+    }
+
+    /** The buckets of fish put in before 1.11.0 (they stayed in them): whoever opens the aquarium next gets them. */
+    void giveOldBuckets(net.minecraft.world.entity.player.Player player) {
+        List<TankBlockEntity> mem = controllerOrSelf().memberBEs();
+        for (TankBlockEntity t : mem == null ? List.of(this) : mem) {
+            if (t.oldBuckets.isEmpty()) continue;
+            for (ItemStack b : t.takeOldBuckets()) if (!player.getInventory().add(b)) player.drop(b, false);
+        }
+    }
+
+    List<ItemStack> takeOldBuckets() {
+        List<ItemStack> out = this.oldBuckets;
+        this.oldBuckets = new ArrayList<>();
+        setChanged();
+        return out;
+    }
+
+    /** Controller: puts a fish in the first open slot anywhere in the aquarium, out of its bucket if it is in one. */
     public boolean insertFishAnywhere(ItemStack one) {
+        one = FishData.loose(one);
         List<TankBlockEntity> mem = memberBEs();
         if (mem == null) mem = List.of(this);
         for (int s = 0; s < FISH; s++) {
@@ -386,6 +454,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     private void tickController() {
         List<TankBlockEntity> mem = memberBEs();
         if (mem == null || this.level == null) return; // part of the aquarium isn't loaded: wait
+        unpack(mem);
         // Food in slots the aquarium no longer uses (it got smaller): into the used ones, or dropped.
         int foodEnd = foodEnd();
         for (int i = foodEnd; i < OUTPUT_START; i++) {
@@ -443,7 +512,6 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
             f.be.fish.setStackInSlot(f.slot, ItemStack.EMPTY);
             this.level.playSound(null, f.be.worldPosition, SoundEvents.TROPICAL_FISH_DEATH, SoundSource.BLOCKS, 1F, 1F);
             f.be.drop(addOutput(new ItemStack(Registry.FISH_BONE.get())));
-            f.be.drop(addOutput(new ItemStack(net.minecraft.world.item.Items.BUCKET))); // the bucket it lived in
             fishes.remove(f);
         }
 
@@ -647,7 +715,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
      * partner among the fish that haven't bred this bite and are a valid pair with it (FishData.canPair: same species,
      * a shared breeding group tag, or a breeding recipe), and tries for a baby (breedPair); its timer then starts
      * again. With no partner it keeps waiting and tries again next bite. Each fish breeds at most once a bite.
-     * Newborns (not yet scooped out with a bucket) never breed, so a fresh baby can't pair up with its parents before
+     * Newborns (not yet scooped out with a bucket once) never breed, so a fresh baby can't pair up with its parents before
      * the player picks the pairs.
      */
     private void breed(List<FishRef> eaters, int bite) {
@@ -805,7 +873,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /** This block's shape ({@link TankGeometry#shape}): which neighbours share its aquarium; 0 until worked out. */
     int extras;
-    /** This block shows its power aquarium's Charge Harvester (one block per power aquarium; see Aquarium.apply). */
+    /** This block holds its power aquarium's Charge Harvester (one block per power aquarium; see Aquarium.powerLost). */
     boolean coil;
 
     /** The shape the tank's model draws (its glass edges and frame extras). */
@@ -851,7 +919,12 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private void save(CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
-        tag.putInt("Version", 3);
+        tag.putInt("Version", 4);
+        if (!this.oldBuckets.isEmpty()) {
+            net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+            for (ItemStack b : this.oldBuckets) l.add(IGoByJake.orefishfarm.data.StackData.save(b, regs));
+            tag.put("OldBuckets", l);
+        }
         if (this.extras != 0) tag.putInt("Shape", this.extras);
         if (this.coil) tag.putBoolean("Coil", true);
         tag.putBoolean("Breeding", this.breeding);
@@ -907,6 +980,19 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         if (version < 2) {
             // 2.0 tanks: fish were plain items.
             for (int i = 0; i < FISH; i++) this.fish.setStackInSlot(i, FishData.wrapLegacy(this.fish.getStackInSlot(i)));
+        }
+        this.oldBuckets = new ArrayList<>();
+        for (net.minecraft.nbt.Tag b : tag.getListOrEmpty("OldBuckets")) this.oldBuckets.add(IGoByJake.orefishfarm.data.StackData.load((CompoundTag) b, regs));
+        if (version < 4) {
+            // Before 1.11.0 fish stayed in their buckets in the tank: let them out and keep the empty buckets.
+            for (int i = 0; i < FISH; i++) {
+                ItemStack b = this.fish.getStackInSlot(i);
+                if (!FishData.leavesBucket(b)) continue;
+                this.oldBuckets.add(new ItemStack(FishData.habitat(FishData.bucketHabitat(b)).empty()));
+                ItemStack f = FishData.loose(b);
+                FishGenes.ensure(f, net.minecraft.util.RandomSource.create());
+                this.fish.setStackInSlot(i, f);
+            }
         }
         this.breeding = !tag.contains("Breeding") || tag.getBooleanOr("Breeding", false);
         int[] s = tag.getIntArray("Stress").orElse(new int[0]);
@@ -1026,10 +1112,10 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
             int f = fishSlots();
             if (slot < f) {
-                // A bucket of fish goes in as it is.
+                // A bucket of fish goes in as it is; the next tick lets the fish out and puts the bucket in the output.
                 TankBlockEntity c = c();
                 if (stack.isEmpty() || !FishData.isFish(stack)) return stack;
-                if (c.isForeign(stack) && !c.hasHabitatFood()) return stack;
+                if (c.isForeign(stack) && !c.hasHabitatFood() || !c.takesBucket(stack)) return stack;
                 return mem().get(slot / FISH).fish.insertItem(slot % FISH, stack, simulate);
             }
             int i = slot - f;

@@ -62,6 +62,14 @@ public class FishBucketItem extends MobBucketItem {
         return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
     }
 
+    /** Drops what only a Fish Bucket needs to know (its species, its habitat) from a fish that left it. */
+    public static void forget(ItemStack stack) {
+        IGoByJake.orefishfarm.data.StackData.edit(stack, tag -> {
+            tag.remove(KEY);
+            tag.remove(HABITAT);
+        });
+    }
+
     /** The habitat saved on this Fish Bucket, or null (the species' own). */
     @Nullable
     public static Identifier habitat(ItemStack stack) {

@@ -86,6 +86,13 @@ public class OreFishFarmNeo {
                 e.setCancellationResult(r);
             }
         });
+        bus.addListener((PlayerInteractEvent.EntityInteract e) -> {
+            InteractionResult r = IGoByJake.orefishfarm.entity.Stranded.interact(e.getEntity(), e.getTarget(), e.getHand());
+            if (r != null) {
+                e.setCanceled(true);
+                e.setCancellationResult(r);
+            }
+        });
         bus.addListener((ItemFishedEvent e) -> TackleEvents.fished(e.getHookEntity()));
         bus.addListener((EntityLeaveLevelEvent e) -> TackleEvents.entityLeft(e.getEntity()));
         bus.addListener((LevelTickEvent.Pre e) -> {
