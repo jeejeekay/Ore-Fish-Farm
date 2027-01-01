@@ -85,7 +85,7 @@ def skin():
         return gold(tone,r)
     return paint
 
-FACE = 'none'      # A, B and C are faces waiting for Jake's pick
+FACE = 'C'      # the small snout Jake picked
 
 
 def dorado(kind=None):
