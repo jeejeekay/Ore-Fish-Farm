@@ -18,17 +18,19 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The soul of a fish taken out of its slot without its bucket: its item picture in grey, floating up out of the slot
- * and fading away. One per open tank or pipe screen. Works for any mod's fish, from its item's own texture.
+ * The soul of a fish taken out of its slot without its bucket: its item picture in grey, rising out of the slot,
+ * rippling from side to side like smoke and breaking up pixel by pixel from the top down. One per open tank or pipe screen. Works for any mod's fish, from its item's own texture.
  */
 final class FishSouls {
     private static final long LIFE = 1800;
-    private static final int RISE = 44;
+    private static final int RISE = 46;
+    /** The order the pixels go in (an even 4x4 pattern). */
+    private static final int[] DITHER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
 
     private record Soul(Picture pic, int x, int y, long born) {}
 
     private final List<Soul> souls = new ArrayList<>();
-    /** A picture's own pixels, drawn one by one: 26.4 has no simple texture made in code any more, and this is a handful of squares. */
+    /** An item's picture in light greys, {@code size} pixels square. Drawn pixel by pixel: it is only a handful of squares. */
     private record Picture(int size, int[] pixels) {}
 
     private final Map<Identifier, Picture> grey = new HashMap<>();
@@ -39,7 +41,7 @@ final class FishSouls {
         boolean bucket = type == ContainerInput.PICKUP && !carried.isEmpty(); // the only way out alive
         click.run();
         if (bucket || !FishData.isLive(fish) || slot.hasItem()) return;
-        Picture pic = texture(fish);
+        Picture pic = picture(fish);
         if (pic != null) this.souls.add(new Soul(pic, x, y, Util.getMillis()));
     }
 
@@ -48,27 +50,36 @@ final class FishSouls {
         long now = Util.getMillis();
         this.souls.removeIf(s -> now - s.born >= LIFE);
         g.nextStratum(); // over the items and the one in the hand
-        for (Soul s : this.souls) {
-            float t = (now - s.born) / (float) LIFE;
-            float up = 1 - (1 - t) * (1 - t); // quick out of the slot, then drifting
-            g.pose().pushMatrix();
-            g.pose().translate(s.x + 8 + Mth.sin(t * 7) * 3 * t, s.y + 8 - RISE * up);
-            g.pose().scale(1 + 0.25F * t, 1 + 0.25F * t);
-            int alpha = (int) (230 * (1 - t * t)), n = s.pic.size;
-            g.pose().scale(16F / n, 16F / n);
-            for (int i = 0; i < n * n; i++) {
-                int c = s.pic.pixels[i], a = (c >>> 24) * alpha / 255, px = i % n - n / 2, py = i / n - n / 2;
-                if (a > 0) g.fill(px, py, px + 1, py + 1, a << 24 | c & 0xFFFFFF);
+        for (Soul s : this.souls) draw(g, s, (now - s.born) / (float) LIFE);
+    }
+
+    /** One soul at {@code t} of its life (0 to 1). */
+    private static void draw(GuiGraphicsExtractor g, Soul s, float t) {
+        int n = s.pic.size;
+        float swing = Math.min(1, t * 4);
+        g.pose().pushMatrix();
+        g.pose().translate(s.x + 3 * swing * Mth.sin(t * Mth.PI * 4), s.y - RISE * (0.35F * (1 - (1 - t) * (1 - t)) + 0.65F * t));
+        g.pose().scale(16F / n, 16F / n);
+        for (int y = 0; y < n; y++) {
+            float down = y / (n - 1F);
+            // how much of this row is gone: the top rows go first
+            float gone = ((t - 0.08F) / 0.827F * 1.55F - down * 0.55F) / 0.9F;
+            // whole pixels, so the pattern stays even while the rows slide
+            int ripple = Math.round(2.2F * n / 16 * swing * (1 - down * 0.375F) * Mth.sin(t * Mth.PI * 5 + down * 8.25F));
+            for (int x = 0; x < n; x++) {
+                int c = s.pic.pixels[y * n + x], a = (c >>> 24) * 215 / 255;
+                if (a < 50 || (DITHER[(y & 3) * 4 + (x + ripple & 3)] + 0.5F) / 16 < gone) continue;
+                g.fill(x + ripple, y, x + ripple + 1, y + 1, a << 24 | c & 0xFFFFFF);
             }
-            g.pose().popMatrix();
         }
+        g.pose().popMatrix();
     }
 
     /** The fish's item texture in light greys (made once per screen). */
     @Nullable
-    private Picture texture(ItemStack fish) {
+    private Picture picture(ItemStack fish) {
         Minecraft mc = Minecraft.getInstance();
-        Identifier name = picture(mc, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(fish.getItem()));
+        Identifier name = flat(mc, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(fish.getItem()));
         if (this.grey.containsKey(name)) return this.grey.get(name);
         Picture pic = null;
         var file = mc.getResourceManager().getResource(Identifier.fromNamespaceAndPath(name.getNamespace(), "textures/" + name.getPath() + ".png"));
@@ -91,7 +102,7 @@ final class FishSouls {
     }
 
     /** The item's flat picture: the first layer of its model, or the texture of the same name. */
-    private static Identifier picture(Minecraft mc, Identifier item) {
+    private static Identifier flat(Minecraft mc, Identifier item) {
         var file = mc.getResourceManager().getResource(Identifier.fromNamespaceAndPath(item.getNamespace(), "models/item/" + item.getPath() + ".json"));
         if (file.isPresent()) {
             try (var in = file.get().openAsReader()) {
