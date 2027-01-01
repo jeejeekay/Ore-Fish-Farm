@@ -18,6 +18,7 @@ FIN = hexes('#15303a', '#1f4a50', '#2f6e6c', '#63ccb5')
 PEARL = hexes('#0c4a46', '#1d8577', '#3cc4a8', '#6fe8cc', '#a6fbe6', '#d2fff4', '#ffffff')
 DOME = hexes('#b2aad6', '#d4cef0', '#f3f0fc')
 LIGHT, LIGHT2 = hexes('#a4ecd6', '#2b8577')
+SHINE, SHINE2 = hexes('#c4ffec', '#46c4a8')     # the same lights, lit
 INSIDE, INSIDE2 = hexes('#16323a', '#235552')    # under and behind the floating eyes
 MOUTH = hexes('#07050e')[0]
 HW, TOP, BOT, FLOOR = 1.9, 9.3, 4.5, 6.5         # half width, back, belly, bottom of the dome
@@ -43,11 +44,20 @@ def pearl_eye():
     f.fin('anal', 2.6, 4.6, BOT - .6, BOT + 1.3, 'body')
     f.fin('tail', -1.8, 1.1, 4.1, 9.8, 'tail')
 
+    for part, x0, x1, y0, y1, hw, group in (('body', 6.2, 9.6, BOT, TOP, HW, 'body'), ('rear', 3.9, 6.2, BOT + .5, TOP - .45, HW - .4, 'body'),
+                                            ('rear2', 2.1, 3.9, BOT + 1.2, TOP - 1.1, HW - .85, 'body'), ('jaw', 9.6, 13.5, BOT + .2, FLOOR, HW - .12, 'front'),
+                                            ('snout', 13.5, 14.8, BOT + .7, FLOOR - .1, 1.05, 'front')):
+        f.sides('lit_' + part, x0, x1, y0, y1, hw + .02, group, glow=True)      # its lights, full bright, a hair outside the skin
+    f._add('lit_nose', (14.82, BOT + .7, 8 - 1.05), (14.82, FLOOR - .1, 8 + 1.05), 'front', ['east'], glow=True)
+
     def ray(v, tip, alpha):
         return Sharp((FIN[3] if tip else FIN[1] if int(v * 2) % 2 else FIN[2]) + (alpha,))
 
     def paint(p, n, part, s, t):
         side = n[2] != 0
+        if part.startswith('lit_'):
+            if part in ('lit_snout', 'lit_nose'): return Sharp(SHINE) if (side and p[0] > 14.3 or n[0] > 0 and abs(p[2] - 8) > .55) and p[1] > FLOOR - .6 else None
+            return Sharp(SHINE if int(p[0] * 2) % 3 == 0 else SHINE2) if abs(p[1] - (BOT + 1.25)) < .25 and int(p[0] * 2) % 3 < 2 else None
         if part == 'lens':
             if n[1] > 0: return Sharp(PEARL[6] if s < .4 and t < .4 else PEARL[5] if .3 < s < .7 and .3 < t < .7 or s < .7 and t < .7 else PEARL[4])
             if n[1] < 0: return Sharp(PEARL[1])

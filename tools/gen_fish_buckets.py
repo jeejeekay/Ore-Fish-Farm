@@ -104,7 +104,14 @@ def retint(p, pal):
     i = 0 if lum < 90 else 1 if lum < 140 else 2
     return pal[i] + (p[3],)
 
+REAL = {'heated': '{ref}/lava_bucket.png', 'lava': '{ref}/lava_bucket.png', 'void': 'common/src/main/resources/assets/orefishfarm/textures/item/void_bucket.png'}
+
 def bucket(ref, fish_img, habitat):
+    if habitat in REAL:     # the liquid's own bucket, a pixel lower like vanilla's fish buckets, with the fish on top
+        out = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        out.paste(Image.open(REAL[habitat].format(ref=ref)).convert('RGBA'), (0, 1))
+        out.alpha_composite(fish_img, (3, 1))
+        return out
     ims = [Image.open(f'{ref}/{n}.png').convert('RGBA') for n in ('cod_bucket', 'salmon_bucket', 'tropical_fish_bucket')]
     water = Image.open(f'{ref}/water_bucket.png').convert('RGBA')
     out = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
