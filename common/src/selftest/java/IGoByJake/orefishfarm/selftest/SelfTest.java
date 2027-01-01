@@ -335,6 +335,7 @@ public final class SelfTest {
         check("hopper tries a bucket of fish: nothing changes", h.insertItem(0, adult.copy(), true).isEmpty() && t.fishOfKind(adult) == 0, "");
         check("hopper puts a bucket of fish in", h.insertItem(0, adult.copy(), false).isEmpty(), "");
         check("one bucket at a time", !h.insertItem(1, adult.copy(), true).isEmpty(), "");
+        IGoByJake.orefishfarm.block.Aquarium.rebuild(level, java.util.List.of(pos)); // no tick has set this tank up yet
         TankBlockEntity.serverTick(level, pos, level.getBlockState(pos), t);
         int waters = 0;
         for (int i = 0; i < h.getSlots(); i++) if (h.extractItem(i, 1, true).is(Items.WATER_BUCKET)) waters++;
