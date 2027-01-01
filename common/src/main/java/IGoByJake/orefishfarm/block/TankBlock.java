@@ -37,7 +37,8 @@ import java.util.List;
 /**
  * The one Fish Tank block. Kits change it in place: a habitat kit (water bucket, Heating Coil, Void Lens, or any
  * item a habitat file names) changes what it is filled with; a Charge Harvester makes it a power tank
- * (sneak-use with an empty hand takes it back out). Tanks of the same habitat and role that touch join into one aquarium,
+ * (sneak-use with an empty hand takes it back out). A new tank placed against a tank takes on that one's habitat and
+ * role, so it grows that aquarium. Tanks of the same habitat and role that touch join into one aquarium,
  * up to 8x8x8; the six connection properties hide the glass and frame between joined blocks. Inside corners and
  * steps (where an aquarium turns inward, sideways or upward) get extra pieces from the block entity's model data
  * ({@link TankBlockEntity#extras}), so they don't multiply the block states.
@@ -112,6 +113,34 @@ public class TankBlock extends BaseEntityBlock {
         return level.isClientSide ? null : createTickerHelper(t, Registry.FISH_TANK_BE.get(), TankBlockEntity::serverTick);
     }
 
+    // ---- growing a converted aquarium: a new tank placed against one is filled and fitted like it
+
+    /** Where a tank is being placed and the tank it was placed against (server thread; placing is one go). */
+    @Nullable private static BlockPos placing, against;
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+        BlockState state = super.getStateForPlacement(ctx);
+        BlockPos on = ctx.replacingClickedOnBlock() ? null : ctx.getClickedPos().relative(ctx.getClickedFace().getOpposite());
+        BlockState there = on == null ? null : ctx.getLevel().getBlockState(on);
+        boolean tank = state != null && there != null && there.is(this);
+        if (!ctx.getLevel().isClientSide) {
+            placing = tank ? ctx.getClickedPos().immutable() : null;
+            against = tank ? on : null;
+        }
+        return tank ? state.setValue(ROLE, there.getValue(ROLE)).setValue(LOOK, there.getValue(LOOK)) : state;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide || !pos.equals(placing)) return;
+        // (The two are joined a tick later, by the tick onPlace asked for.)
+        if (level.getBlockEntity(pos) instanceof TankBlockEntity now && level.getBlockEntity(against) instanceof TankBlockEntity old) now.setHabitat(old.habitat());
+        placing = against = null;
+    }
+
     // ---- joining: re-worked a tick after a tank appears or disappears, so the block entities all exist
 
     @Override
@@ -128,17 +157,19 @@ public class TankBlock extends BaseEntityBlock {
     /** The tank at {@code pos} is going away (called from its block entity, just before that is removed). */
     static void removed(Level level, BlockPos pos, TankBlockEntity be) {
         if (!level.isClientSide) {
-            // Its own fish drop (in their buckets). If it was running the aquarium, the shared food, upgrades and output
+            // Its fish swim to the nearest free fish slots in the rest of the aquarium; those without one flop
+            // out alive (Stranded). If it was running the aquarium, the shared food, upgrades and output
             // pass to a neighbour that was part of it (the rebuild then hands them to the new controller); else they drop.
-            // A newborn hasn't been scooped into a bucket yet: it swims to the nearest free fish slot in the rest of the
-            // aquarium, and only if there is none does it come out as a plain (dead) fish.
             for (int i = 0; i < TankBlockEntity.FISH; i++) {
                 ItemStack f = be.fish.getStackInSlot(i);
                 if (f.isEmpty()) continue;
-                if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(f)) {
-                    if (!rehome(level, pos, be, f)) drop(level, pos, FishData.display(f));
+                if (FishData.isLive(f)) {
+                    if (!rehome(level, pos, be, f) && level instanceof net.minecraft.server.level.ServerLevel sl)
+                        IGoByJake.orefishfarm.entity.Stranded.letOut(sl, pos, f);
                 } else drop(level, pos, f);
             }
+            for (ItemStack b : be.takeOldBuckets()) drop(level, pos, b);
+            if (be.coil && be.role() == TankRole.POWER) Aquarium.dropHarvester(level, pos); // the rest loses its power
             TankBlockEntity heir = null;
             for (Direction d : Direction.values()) {
                 if (be.isMemberOfSameGroup(pos.relative(d)) && level.getBlockEntity(pos.relative(d)) instanceof TankBlockEntity n) {
@@ -213,7 +244,12 @@ public class TankBlock extends BaseEntityBlock {
                 player.displayClientMessage(Component.translatable("message.orefishfarm.tank_full"), true);
                 return InteractionResult.CONSUME;
             }
-            if (!player.getAbilities().instabuild) held.shrink(1);
+            if (!player.getAbilities().instabuild) {
+                ItemStack left = FishData.bucketLeft(held);
+                held.shrink(1);
+                if (held.isEmpty()) player.setItemInHand(hand, left);
+                else if (!left.isEmpty()) give(player, left);
+            }
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;
         }
@@ -239,8 +275,9 @@ public class TankBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         if (held.isEmpty() && sneak && state.getValue(ROLE) == TankRole.POWER) {
+            boolean had = Aquarium.hasHarvester(level, c);
             Aquarium.convert(level, c, null, TankRole.FISH);
-            give(player, new ItemStack(Registry.CHARGE_HARVESTER.get()));
+            if (had) give(player, new ItemStack(Registry.CHARGE_HARVESTER.get()));
             level.playSound(null, pos, SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;
         }
@@ -260,6 +297,7 @@ public class TankBlock extends BaseEntityBlock {
                 }
             }
         }
+        c.giveOldBuckets(player);
         if (player instanceof ServerPlayer sp) IGoByJake.orefishfarm.platform.Platform.get().openMenu(sp, c, c::writeMenu);
         return InteractionResult.CONSUME;
     }
