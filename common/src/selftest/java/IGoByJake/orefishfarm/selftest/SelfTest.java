@@ -177,7 +177,7 @@ public final class SelfTest {
             FakeHands.newbornByHand(level, angler, tbe, baby);
             tbe.controllerOrSelf().insertFishAnywhere(baby.copy());
             ItemStack outBaby = tbe.pipeTakeFish(new ItemStack(Items.COD), false);
-            check("pipe takes a newborn out as a plain fish item", outBaby.is(Items.COD) && outBaby.getComponentsPatch().isEmpty(), String.valueOf(outBaby.getComponentsPatch()));
+            check("pipe takes a newborn out alive", FishData.isLive(outBaby), String.valueOf(outBaby.getComponentsPatch()));
             ItemStack adult = new ItemStack(Items.COD_BUCKET);
             IGoByJake.orefishfarm.data.FishGenes.ensure(adult, level.random);
             {
@@ -205,10 +205,17 @@ public final class SelfTest {
             TankBlockEntity again = Platform.get().newTank(tank, level.getBlockState(tank));
             again.loadWithComponents(tbe.saveWithoutMetadata(regs), regs);
             boolean kept = false;
-            for (int i = 0; i < TankBlockEntity.FISH; i++) kept |= ItemStack.matches(again.fishStack(i), adult);
+            for (int i = 0; i < TankBlockEntity.FISH; i++) kept |= ItemStack.matches(again.fishStack(i), FishData.loose(adult));
             check("tank keeps its fish and their stats through a save", kept, "");
             ItemStack outAdult = tbe.pipeTakeFish(new ItemStack(Items.COD_BUCKET), false);
-            check("pipe takes a bucketed fish out with its stats", put && outAdult.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(outAdult), String.valueOf(outAdult));
+            check("a fish swims in the tank without its bucket, stats kept", put && outAdult.is(Items.COD) && sameGenes(adult, outAdult), String.valueOf(outAdult.getComponentsPatch()));
+            FakeHands.newbornByHand(level, angler, tbe, FishData.loose(adult));
+            FakeHands.bucketIn(level, angler, tbe, adult);
+            oldTank(level, tank, adult);
+            pipes(level, adult);
+            flopOut(level, angler, adult);
+            growTank(level, angler);
+            harvester(level, angler);
         }
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
@@ -289,6 +296,8 @@ public final class SelfTest {
                     && Math.abs(snail.breedTime() - 10 * slime.breedTime()) < 0.01, FishData.growthTicks(snail) + " ticks, breed " + snail.breedTime() + " / " + slime.breedTime());
             check("snails crawl and feed on the bottom", FishData.crawls(new ItemStack(snail.item())) && new ItemStack(slime.item()).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, OreFishFarm.id("bottom_feeders"))), "");
         }
+        check("rubber snail only with rubber", BuiltInRegistries.ITEM.containsKey(OreFishFarm.id("rubber_snail")) == IGoByJake.orefishfarm.Metals.RUBBER, "");
+        check("acid flakes need its mod too", BuiltInRegistries.ITEM.containsKey(OreFishFarm.id("acid_flakes")) == Platform.get().isModLoaded("alexscaves"), "");
         check("the acid tank needs its mod", FishData.habitatIds().contains(FishData.ACID) == Platform.get().isModLoaded("alexscaves"), "");
         check("quicreate's acid is this acid", FishData.habitatId(ResourceLocation.fromNamespaceAndPath("quicreate", "acid")).equals(FishData.ACID), "");
 
@@ -377,8 +386,292 @@ public final class SelfTest {
         mob.discard();
     }
 
-    /** Takes a newborn out through the tank's screen in every way a player can. */
+    private static boolean sameGenes(ItemStack a, ItemStack b) {
+        for (String stat : IGoByJake.orefishfarm.data.FishGenes.STATS)
+            if (IGoByJake.orefishfarm.data.FishGenes.level(a, stat) != IGoByJake.orefishfarm.data.FishGenes.level(b, stat)
+                    || IGoByJake.orefishfarm.data.FishGenes.potential(a, stat) != IGoByJake.orefishfarm.data.FishGenes.potential(b, stat)) return false;
+        return IGoByJake.orefishfarm.data.FishGenes.has(b) && IGoByJake.orefishfarm.data.FishGenes.genes(a).equals(IGoByJake.orefishfarm.data.FishGenes.genes(b));
+    }
+
+    /** A bucket put in by a hopper, a tank saved by 1.10 with buckets in it, and a tank broken with a fish inside. */
+    private static void oldTank(net.minecraft.server.level.ServerLevel level, BlockPos pos, ItemStack adult) {
+        TankBlockEntity t = (TankBlockEntity) level.getBlockEntity(pos);
+        IItemHandler h = Platform.get().itemHandler(level, pos, Direction.UP);
+        check("hopper tries a bucket of fish: nothing changes", h.insertItem(0, adult.copy(), true).isEmpty() && t.fishOfKind(adult) == 0, "");
+        check("hopper puts a bucket of fish in", h.insertItem(0, adult.copy(), false).isEmpty(), "");
+        check("one bucket at a time", !h.insertItem(1, adult.copy(), true).isEmpty(), "");
+        IGoByJake.orefishfarm.block.Aquarium.rebuild(level, java.util.List.of(pos)); // no tick has set this tank up yet
+        TankBlockEntity.serverTick(level, pos, level.getBlockState(pos), t);
+        int waters = 0;
+        for (int i = 0; i < h.getSlots(); i++) if (h.extractItem(i, 1, true).is(Items.WATER_BUCKET)) waters++;
+        ItemStack swims = t.pipeTakeFish(new ItemStack(Items.COD), false);
+        check("the fish swims, its water bucket is in the output", waters == 1 && swims.is(Items.COD) && sameGenes(adult, swims), waters + " " + swims);
+
+        t.insertFishAnywhere(adult.copy());
+        var regs = level.registryAccess();
+        net.minecraft.nbt.CompoundTag old = t.saveWithoutMetadata(regs);
+        old.putInt("Version", 3);
+        net.minecraft.nbt.ListTag slots = old.getCompound("Fish").getList("Items", 10);
+        net.minecraft.nbt.CompoundTag slot = (net.minecraft.nbt.CompoundTag) adult.copy().save(regs);
+        slot.putInt("Slot", slots.getCompound(0).getInt("Slot"));
+        slots.set(0, slot);
+        t.loadWithComponents(old, regs);
+        ItemStack f = t.pipeTakeFish(new ItemStack(Items.COD_BUCKET), true);
+        net.minecraft.nbt.ListTag owed = t.saveWithoutMetadata(regs).getList("OldBuckets", 10);
+        check("a 1.10 tank's fish come out of their buckets, stats kept", f.is(Items.COD) && sameGenes(adult, f), String.valueOf(f));
+        check("and their empty buckets are kept for the player", owed.size() == 1 && ItemStack.parseOptional(regs, owed.getCompound(0)).is(Items.BUCKET), owed.toString());
+    }
+
+    /** One hauling fish on a command, step by step: from tank to tank alive, from tank to chest as a plain fish. */
+    private static void pipes(net.minecraft.server.level.ServerLevel level, ItemStack adult) {
+        BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 100, 2);
+        try {
+            level.setBlock(a, Registry.FISH_TANK.get().defaultBlockState(), 3);
+            for (int i = 1; i <= 3; i++) level.setBlock(a.east(i), Registry.PIPE_TANK.get().defaultBlockState(), 3);
+            level.setBlock(a.east(4), Registry.FISH_TANK.get().defaultBlockState(), 3);
+            level.setBlock(a.east(2).above(), Blocks.CHEST.defaultBlockState(), 3);
+            var nets = IGoByJake.orefishfarm.pipe.PipeNetworks.get(level);
+            var flush = nets.getClass().getDeclaredMethod("flush");
+            flush.setAccessible(true);
+            flush.invoke(nets);
+            var netAt = nets.getClass().getDeclaredMethod("netAt", BlockPos.class);
+            netAt.setAccessible(true);
+            Object net = netAt.invoke(nets, a.east(1));
+            TankBlockEntity ta = (TankBlockEntity) level.getBlockEntity(a), tb = (TankBlockEntity) level.getBlockEntity(a.east(4));
+            check("pipe network between two tanks and a chest", net != null && ((java.util.List<?>) get(net, "endpoints")).size() == 3, "");
+            if (net == null) return;
+            check("a hauling fish goes in", ((IGoByJake.orefishfarm.pipe.PipeNet) net).addFish(level, adult.copy()), "");
+            ItemStack hauler = ((IGoByJake.orefishfarm.pipe.PipeNet) net).fishStack(0);
+            check("it swims without its bucket too", hauler.is(Items.COD) && sameGenes(adult, hauler), String.valueOf(hauler));
+            java.util.Map<Object, Integer> ids = new java.util.HashMap<>();
+            for (Object e : (java.util.List<?>) get(net, "endpoints")) {
+                long key = ((long[]) ((java.util.List<?>) get(e, "access")).get(0))[0];
+                BlockPos p = BlockPos.of(key);
+                int face = (int) ((long[]) ((java.util.List<?>) get(e, "access")).get(0))[1];
+                ids.put(p.relative(Direction.from3DDataValue(face)), (Integer) get(e, "id"));
+            }
+            for (boolean toTank : new boolean[]{true, false}) {
+                ta.insertFishAnywhere(adult.copy());
+                ((java.util.List<?>) get(net, "commands")).clear();
+                call(net, "addCommand");
+                Object c = ((java.util.List<?>) get(net, "commands")).get(0), f = java.lang.reflect.Array.get(get(net, "fish"), 0);
+                set(c, "filter", new ItemStack(Items.COD));
+                set(c, "from", ids.get(a));
+                set(c, "to", ids.get(toTank ? a.east(4) : a.east(2).above()));
+                set(c, "on", true);
+                long now = level.getGameTime();
+                boolean sent = false;
+                for (int i = 0; i < 40 && !sent; i++) { // a haul can roll 0 and try again
+                    call(net, "scan", level, now);
+                    sent = (int) get(f, "amount") > 0;
+                }
+                check("sent to fetch a fish" + (toTank ? " for a tank" : " for a chest"), sent, "");
+                call(net, "arrive", level, f, now);
+                check("it carries the fish alive", FishData.isLive((ItemStack) get(f, "cargo")) && ta.fishOfKind(adult) == 0, String.valueOf(get(f, "cargo")));
+                call(net, "arrive", level, f, now);
+                if (toTank) {
+                    ItemStack got = tb.pipeTakeFish(new ItemStack(Items.COD), true);
+                    check("into another tank alive, stats kept", tb.fishOfKind(adult) == 1 && sameGenes(adult, got), String.valueOf(got));
+                } else {
+                    var chest = (net.minecraft.world.Container) level.getBlockEntity(a.east(2).above());
+                    int plain = 0, other = 0;
+                    for (int i = 0; i < chest.getContainerSize(); i++) {
+                        ItemStack s = chest.getItem(i);
+                        if (ItemStack.matches(s, new ItemStack(Items.COD))) plain++;
+                        else if (!s.isEmpty()) other++;
+                    }
+                    check("into a chest as a plain fish, no bucket", plain == 1 && other == 0, plain + " plain, " + other + " other");
+                }
+                check("nothing left on the hauler", (int) get(f, "amount") == 0, "");
+            }
+        } catch (ReflectiveOperationException e) {
+            check("pipe steps", false, e + " " + e.getCause());
+        } finally {
+            for (int i = 0; i <= 4; i++) level.setBlock(a.east(i), Blocks.AIR.defaultBlockState(), 3);
+            level.setBlock(a.east(2).above(), Blocks.AIR.defaultBlockState(), 3);
+        }
+    }
+
+    /** Tanks and pipes broken with fish in them: the fish lie there alive, for a while, and go back into a bucket. */
+    /** A tank placed against a void power tank grows it; a water tank already beside it, or placed off the ground, doesn't join. */
+    private static void growTank(net.minecraft.server.level.ServerLevel level, ServerPlayer player) {
+        BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 120, 2), water = a.west();
+        var item = new ItemStack(Registry.FISH_TANK.get());
+        var voids = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("orefishfarm", "void");
+        for (BlockPos p : new BlockPos[]{a, water}) level.setBlock(p, Registry.FISH_TANK.get().defaultBlockState(), 3);
+        IGoByJake.orefishfarm.block.Aquarium.convert(level, (TankBlockEntity) level.getBlockEntity(a), voids, IGoByJake.orefishfarm.block.TankRole.POWER);
+        level.setBlock(a.north(2).below(), Blocks.STONE.defaultBlockState(), 3);
+        BlockPos[] on = {a, water, a.north(2).below()};
+        Direction[] face = {Direction.EAST, Direction.WEST, Direction.UP};
+        for (int i = 0; i < on.length; i++) {
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, item.copy());
+            var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(on[i]), face[i], on[i], false);
+            ((net.minecraft.world.item.BlockItem) item.getItem()).place(new net.minecraft.world.item.context.BlockPlaceContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, item.copy(), hit));
+            BlockPos at = on[i].relative(face[i]);
+            if (level.getBlockEntity(at) instanceof TankBlockEntity) IGoByJake.orefishfarm.block.Aquarium.rebuild(level, java.util.List.of(at));
+        }
+        var grown = IGoByJake.orefishfarm.block.TankBlock.group(level, a);
+        check("a tank placed on a void power tank grows it", grown.size() == 2 && grown.contains(a.east()), grown.toString());
+        check("the grown block is a void power tank too", level.getBlockEntity(a.east()) instanceof TankBlockEntity t && t.habitat().equals(voids) && t.role() == IGoByJake.orefishfarm.block.TankRole.POWER, level.getBlockState(a.east()).toString());
+        var plain = IGoByJake.orefishfarm.block.TankBlock.group(level, water);
+        check("the water tank beside it stays water, and grows as water", plain.size() == 2 && plain.contains(water.west()), plain.toString());
+        check("a tank placed on the ground is a plain one", level.getBlockEntity(a.north(2)) instanceof TankBlockEntity t && !t.habitat().equals(voids) && t.role() == IGoByJake.orefishfarm.block.TankRole.FISH, level.getBlockState(a.north(2)).toString());
+        for (BlockPos p : new BlockPos[]{a, a.east(), water, water.west(), a.north(2), a.north(2).below()}) level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+        player.getInventory().clearContent();
+    }
+
+    /** One Charge Harvester powers what is joined to it, and is never lost or doubled by splitting and joining. */
+    private static void harvester(net.minecraft.server.level.ServerLevel level, ServerPlayer player) {
+        BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 130, 2);
+        var box = new net.minecraft.world.phys.AABB(a).inflate(6);
+        var tank = Registry.FISH_TANK.get().defaultBlockState();
+        var power = IGoByJake.orefishfarm.block.TankRole.POWER;
+        var voids = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("orefishfarm", "void");
+        java.util.function.Function<Integer, TankBlockEntity> at = i -> (TankBlockEntity) level.getBlockEntity(a.east(i));
+        java.util.function.Supplier<Integer> dropped = () -> level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).stream()
+                .filter(e -> e.getItem().is(Registry.CHARGE_HARVESTER.get())).mapToInt(e -> e.getItem().getCount()).sum();
+        Runnable join = () -> IGoByJake.orefishfarm.block.Aquarium.rebuild(level, java.util.stream.IntStream.range(0, 5).mapToObj(a::east).toList());
+        for (int i = 0; i < 5; i++) level.setBlock(a.east(i), tank, 3);
+        join.run();
+        IGoByJake.orefishfarm.block.Aquarium.convert(level, at.apply(0).controllerOrSelf(), voids, power);
+        IGoByJake.orefishfarm.block.Aquarium.placeCoil(level, a.east(3));
+        ItemStack eye = FishBucketItem.of(Registry.PEARL_EYE.get());
+        IGoByJake.orefishfarm.data.FishGenes.ensure(eye, level.random);
+        at.apply(0).fishHandler().setStackInSlot(0, FishData.loose(eye));
+        level.removeBlock(a.east(2), false);
+        join.run();
+        check("the part with the harvester keeps its power", at.apply(3).role() == power && at.apply(4).role() == power, "");
+        check("the part cut off from it is a normal tank", at.apply(0).role() != power && at.apply(1).role() != power, "");
+        check("with its liquid and fish as they were", at.apply(0).habitat().equals(voids) && at.apply(1).habitat().equals(voids) && !at.apply(0).fishStack(0).isEmpty(), at.apply(0).fishStack(0).toString());
+        check("splitting drops no harvester", dropped.get() == 0, dropped.get() + "");
+        // the other part gets a harvester of its own, then a tank between them joins the two
+        IGoByJake.orefishfarm.block.Aquarium.convert(level, at.apply(0).controllerOrSelf(), null, power);
+        level.setBlock(a.east(2), level.getBlockState(a), 3);
+        IGoByJake.orefishfarm.block.Aquarium.convert(level, at.apply(2), voids, null);
+        join.run();
+        check("two power aquariums joined give one harvester back", at.apply(0).controllerOrSelf().members().size() == 5 && dropped.get() == 1, at.apply(0).controllerOrSelf().members().size() + " blocks, " + dropped.get() + " dropped");
+        int holder = -1, holders = 0;
+        for (int i = 0; i < 5; i++) if (at.apply(i).modelCoil()) { holder = i; holders++; }
+        check("one tank holds the harvester", holders == 1, holders + "");
+        if (holder >= 0) level.removeBlock(a.east(holder), false);
+        join.run();
+        boolean any = false;
+        for (int i = 0; i < 5; i++) any |= i != holder && at.apply(i).role() == power;
+        check("breaking that tank drops it and ends the power", dropped.get() == 2 && !any, dropped.get() + " dropped");
+        for (int i = 0; i < 5; i++) level.removeBlock(a.east(i), false);
+        level.getEntitiesOfClass(Entity.class, box).stream().filter(e -> e != player).forEach(Entity::discard);
+    }
+
+    private static void flopOut(net.minecraft.server.level.ServerLevel level, ServerPlayer player, ItemStack adult) {
+        BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 110, 2);
+        for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++)
+            if (x != 0 || y != 0 || z != 0) level.setBlock(a.offset(x, y, z), Blocks.STONE.defaultBlockState(), 3);
+        var box = new net.minecraft.world.phys.AABB(a).inflate(2);
+        ItemStack ours = FishBucketItem.of(Registry.IRONPAIMA.get()), voids = FishBucketItem.of(Registry.PEARL_EYE.get());
+        IGoByJake.orefishfarm.data.FishGenes.ensure(ours, level.random);
+        IGoByJake.orefishfarm.data.FishGenes.ensure(voids, level.random);
+        ItemStack[] fish = {adult, ours, voids, adult};
+        ItemStack[] scoop = {new ItemStack(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET), new ItemStack(Registry.VOID_BUCKET.get()), new ItemStack(Items.WATER_BUCKET)};
+        String[] name = {"cod", "ironpaima", "pearl-eye", "hauling cod"};
+        for (int i = 0; i < fish.length; i++) {
+            boolean pipe = i == 3;
+            level.setBlock(a, (pipe ? Registry.PIPE_TANK : Registry.FISH_TANK).get().defaultBlockState(), 3);
+            if (pipe) {
+                var nets = IGoByJake.orefishfarm.pipe.PipeNetworks.get(level);
+                nets.flush();
+                nets.netAt(a).addFish(level, fish[i].copy());
+                level.removeBlock(a, false);
+                nets.flush();
+            } else {
+                ((TankBlockEntity) level.getBlockEntity(a)).insertFishAnywhere(fish[i].copy());
+                level.removeBlock(a, false);
+            }
+            var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box);
+            var items = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box);
+            check(name[i] + " flops out alive when its block is broken", mobs.size() == 1 && items.isEmpty(), mobs.size() + " mobs, " + items.size() + " items");
+            items.forEach(Entity::discard);
+            if (mobs.isEmpty()) continue;
+            var mob = mobs.get(0);
+            for (int t = 0; t < 2300; t++) mob.tick();
+            check(name[i] + " is unhurt after 115 seconds", mob.isAlive() && mob.getHealth() == mob.getMaxHealth(), mob.getHealth() + " health, air " + mob.getAirSupply());
+            // scooped the way a player does it, through the loader's event
+            player.getInventory().clearContent();
+            player.setPos(mob.getX(), mob.getY(), mob.getZ());
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, scoop[i]);
+            net.minecraft.world.InteractionResult r = IGoByJake.orefishfarm.entity.Stranded.interact(player, mob, net.minecraft.world.InteractionHand.MAIN_HAND);
+            if (r == null) mob.interact(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            ItemStack got = player.getMainHandItem();
+            check(name[i] + " goes back into its bucket with its stats", FishData.isBucketed(got) && sameGenes(fish[i], got) && mob.isRemoved(), String.valueOf(got));
+            player.getInventory().clearContent();
+            mob.discard();
+            if (i != 0) continue;
+            // left too long
+            level.setBlock(a, Registry.FISH_TANK.get().defaultBlockState(), 3);
+            ((TankBlockEntity) level.getBlockEntity(a)).insertFishAnywhere(adult.copy());
+            level.removeBlock(a, false);
+            for (var m : level.getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, box)) {
+                for (int t = 0; t < 2600 && m.isAlive(); t++) m.tick();
+                check("left too long it suffocates", !m.isAlive(), m.getHealth() + "");
+                m.discard();
+            }
+            level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).forEach(Entity::discard);
+        }
+        for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) level.setBlock(a.offset(x, y, z), Blocks.AIR.defaultBlockState(), 3);
+    }
+
+    private static Object get(Object o, String field) throws ReflectiveOperationException {
+        var f = o.getClass().getDeclaredField(field);
+        f.setAccessible(true);
+        return f.get(o);
+    }
+
+    private static void set(Object o, String field, Object value) throws ReflectiveOperationException {
+        var f = o.getClass().getDeclaredField(field);
+        f.setAccessible(true);
+        f.set(o, value);
+    }
+
+    private static void call(Object o, String name, Object... args) throws ReflectiveOperationException {
+        for (var m : o.getClass().getDeclaredMethods()) {
+            if (!m.getName().equals(name) || m.getParameterCount() != args.length) continue;
+            m.setAccessible(true);
+            m.invoke(o, args);
+            return;
+        }
+        throw new NoSuchMethodException(name);
+    }
+
+    /** Takes a newborn (or any fish) out through the tank's screen in every way a player can. */
     private static final class FakeHands {
+        /** A bucket of fish put in through the screen: the fish swims, the water bucket stays. */
+        static void bucketIn(net.minecraft.server.level.ServerLevel level, ServerPlayer player, TankBlockEntity tank, ItemStack adult) {
+            TankBlockEntity c = tank.controllerOrSelf();
+            for (String how : new String[]{"click", "shift-click", "number key", "click on a fish"}) {
+                player.getInventory().clearContent();
+                while (!c.pipeTakeFish(new ItemStack(Items.COD), false).isEmpty());
+                boolean full = how.equals("click on a fish");
+                if (full) c.insertFishAnywhere(adult.copy());
+                var menu = (IGoByJake.orefishfarm.menu.AquariumMenu) c.createMenu(1, player.getInventory(), player);
+                int slot = 0;
+                if (how.startsWith("click")) menu.setCarried(adult.copy());
+                else player.getInventory().setItem(3, adult.copy());
+                int hotbar = menu.slots.size() - 9 + 3;
+                switch (how) {
+                    case "shift-click" -> menu.clicked(hotbar, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, player);
+                    case "number key" -> menu.clicked(slot, 3, net.minecraft.world.inventory.ClickType.SWAP, player);
+                    default -> menu.clicked(slot, 0, net.minecraft.world.inventory.ClickType.PICKUP, player);
+                }
+                ItemStack left = how.startsWith("click") ? menu.getCarried() : player.getInventory().getItem(3);
+                ItemStack in = c.pipeTakeFish(new ItemStack(Items.COD), true);
+                boolean ok = full ? ItemStack.matches(left, adult) && c.fishOfKind(adult) == 1
+                        : left.is(Items.WATER_BUCKET) && in.is(Items.COD) && sameGenes(adult, in) && c.fishOfKind(adult) == 1;
+                check("bucket of fish into the tank by " + how, ok, left + " in hand, " + c.fishOfKind(adult) + " in the tank");
+                menu.setCarried(ItemStack.EMPTY);
+            }
+            while (!c.pipeTakeFish(new ItemStack(Items.COD), false).isEmpty());
+            player.getInventory().clearContent();
+        }
+
         static void newbornByHand(net.minecraft.server.level.ServerLevel level, ServerPlayer player, TankBlockEntity tank, ItemStack baby) {
             TankBlockEntity c = tank.controllerOrSelf();
             tank.pipeTakeFish(new ItemStack(Items.COD), false);
@@ -388,7 +681,7 @@ public final class SelfTest {
                 var menu = (IGoByJake.orefishfarm.menu.AquariumMenu) c.createMenu(1, player.getInventory(), player);
                 int slot = -1;
                 for (int i = 0; i < menu.slots.size() && slot < 0; i++)
-                    if (IGoByJake.orefishfarm.data.FishGenes.isNewborn(menu.slots.get(i).getItem())) slot = i;
+                    if (FishData.isLive(menu.slots.get(i).getItem())) slot = i;
                 if (slot < 0) {
                     check("newborn shows in the tank screen", false, how);
                     return;
@@ -413,7 +706,7 @@ public final class SelfTest {
                 boolean ok = how.equals("bucket")
                         ? got.is(Items.COD_BUCKET) && IGoByJake.orefishfarm.data.FishGenes.has(got) && !IGoByJake.orefishfarm.data.FishGenes.isNewborn(got)
                         : ItemStack.matches(got, new ItemStack(Items.COD));
-                check("newborn out of the tank by " + how, gone && ok, got + (gone ? "" : ", still in the tank"));
+                check((IGoByJake.orefishfarm.data.FishGenes.isNewborn(baby) ? "newborn" : "fish") + " out of the tank by " + how, gone && ok, got + (gone ? "" : ", still in the tank"));
             }
             player.getInventory().clearContent();
         }

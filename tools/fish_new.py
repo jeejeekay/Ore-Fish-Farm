@@ -133,13 +133,13 @@ def oarstrum():
     f.box('body_3', 4.6, 7.6, 6.5, 8.3, .45, 'body')
     f.box('body_4', 1.8, 4.6, 6.7, 8.1, .35, 'body')
     f.box('tail', -.8, 1.8, 6.95, 7.75, .22, 'tail')
-    f.fin('crest', 10.6, 14.4, 8.6, 12.8, 'front')                               # the oarfish's red plume
+    f.fin('crest', 10.6, 14.4, 8.6, 12.8, 'front')                               # the oarfish's bright red plume
     f.fin('mane_f', 7.6, 12.6, 8.4, 9.6, 'front')
     f.fin('mane_b', 1.8, 7.6, 8.0, 9.2, 'body')
     f.fin('mane_t', -.8, 1.8, 7.7, 8.5, 'tail')
     f.sides('oar', 8.0, 12.6, 2.6, 6.5, .5, 'front', 0, tilt=-22.5)              # two long rays with a paddle at the end
-    silver = hexes('#553e4b', '#775360', '#925e64', '#ab7f8b', '#c3a0ab', '#d9c0c8', '#ece0e4')
-    red = hexes('#6b1f33', '#8f2a40', '#b23a50', '#cf5262', '#e47a80')
+    silver = hexes('#42313d', '#553e4b', '#775360', '#925e64', '#a86c73', '#bf7a82', '#d0919a')     # Ad Astra's ostrum
+    red = hexes('#7e1422', '#b31c2c', '#d92a34', '#f0453f', '#ff7d6a')
     def paint(p, n, part, s, t):
         h = height(f, part, p, n); z = soft(p, .14)
         if part == 'crest':

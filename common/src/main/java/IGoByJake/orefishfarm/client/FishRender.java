@@ -259,24 +259,37 @@ public final class FishRender {
         float tailOwn = tailDeg;
         if (fish.front != null) {
             // Salmon-style: the front holds still, the body swings from the front's back edge, the tail follows.
-            items.renderModelLists(fish.front, stack, light, OverlayTexture.NO_OVERLAY, pose, vc);
+            quads(fish.front, light, pose, vc);
             pose.pushPose();
             pose.translate(fish.bodyJoint, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(tailDeg * BODY_SWING));
             pose.translate(-fish.bodyJoint, -0.5F, -0.5F);
             tailOwn = tailDeg * TAIL_SWING;
         }
-        items.renderModelLists(fish.body, stack, light, OverlayTexture.NO_OVERLAY, pose, vc);
+        quads(fish.body, light, pose, vc);
         if (fish.tail != null) {
             pose.pushPose();
             pose.translate(fish.jointX, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(tailOwn));
             pose.translate(-fish.jointX, -0.5F, -0.5F);
-            items.renderModelLists(fish.tail, stack, light, OverlayTexture.NO_OVERLAY, pose, vc);
+            quads(fish.tail, light, pose, vc);
             pose.popPose();
         }
         if (fish.front != null) pose.popPose();
         pose.popPose();
+    }
+
+    /**
+     * One part's faces. Parts marked "shade": false in the fish models are its lights (the Pearl-eye's, the Red
+     * Lampfish's, the Anglowfish's lure) and are drawn full bright here, as only Forge reads the light in forge_data.
+     */
+    private static void quads(BakedModel part, int light, PoseStack pose, VertexConsumer vc) {
+        net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create();
+        for (int i = 0; i <= 6; i++) {
+            random.setSeed(42L);
+            for (var q : part.getQuads(null, i == 6 ? null : net.minecraft.core.Direction.values()[i], random))
+                vc.putBulkData(pose.last(), q, 1F, 1F, 1F, 1F, q.isShade() ? light : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        }
     }
 
     /** Back-and-forth swimming: position from -1 to 1 for time t (seconds). */
