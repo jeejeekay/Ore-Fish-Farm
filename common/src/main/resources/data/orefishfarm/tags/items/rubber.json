@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#forge:rubber",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/rubber",
+      "required": false
+    },
+    {
+      "id": "#c:rubber",
+      "required": false
+    },
+    {
+      "id": "#c:rubbers",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/rubber",
+      "required": false
+    },
+    {
+      "id": "#c:rubber_ingots",
+      "required": false
+    }
+  ]
+}
