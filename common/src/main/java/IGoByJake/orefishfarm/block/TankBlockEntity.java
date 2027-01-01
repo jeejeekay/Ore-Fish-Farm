@@ -873,7 +873,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /** This block's shape ({@link TankGeometry#shape}): which neighbours share its aquarium; 0 until worked out. */
     int extras;
-    /** This block shows its power aquarium's Charge Harvester (one block per power aquarium; see Aquarium.apply). */
+    /** This block holds its power aquarium's Charge Harvester (one block per power aquarium; see Aquarium.powerLost). */
     boolean coil;
 
     /** The shape the tank's model draws (its glass edges and frame extras). */

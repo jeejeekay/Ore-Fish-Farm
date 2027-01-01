@@ -162,6 +162,7 @@ public class TankBlock extends BaseEntityBlock {
                 } else drop(level, pos, f);
             }
             for (ItemStack b : be.takeOldBuckets()) drop(level, pos, b);
+            if (be.coil && be.role() == TankRole.POWER) Aquarium.dropHarvester(level, pos); // the rest loses its power
             TankBlockEntity heir = null;
             for (Direction d : Direction.values()) {
                 if (be.isMemberOfSameGroup(pos.relative(d)) && level.getBlockEntity(pos.relative(d)) instanceof TankBlockEntity n) {
@@ -263,8 +264,9 @@ public class TankBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         if (held.isEmpty() && sneak && state.getValue(ROLE) == TankRole.POWER) {
+            boolean had = Aquarium.hasHarvester(level, c);
             Aquarium.convert(level, c, null, TankRole.FISH);
-            give(player, new ItemStack(Registry.CHARGE_HARVESTER.get()));
+            if (had) give(player, new ItemStack(Registry.CHARGE_HARVESTER.get()));
             level.playSound(null, pos, SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 1F, 1F);
             return InteractionResult.CONSUME;
         }

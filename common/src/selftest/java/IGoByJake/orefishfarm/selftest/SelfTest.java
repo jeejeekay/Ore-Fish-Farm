@@ -211,6 +211,7 @@ public final class SelfTest {
             pipes(level, adult);
             flopOut(level, angler, adult);
             growTank(level, angler);
+            harvester(level, angler);
         }
         level.setBlock(tank, Blocks.AIR.defaultBlockState(), 3);
         hook.discard();
@@ -456,6 +457,48 @@ public final class SelfTest {
         check("a tank placed on the ground is a plain one", level.getBlockEntity(a.north(2)) instanceof TankBlockEntity t && !t.habitat().equals(voids) && t.role() == IGoByJake.orefishfarm.block.TankRole.FISH, level.getBlockState(a.north(2)).toString());
         for (BlockPos p : new BlockPos[]{a, a.east(), water, water.west(), a.north(2), a.north(2).below()}) level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
         player.getInventory().clearContent();
+    }
+
+    /** One Charge Harvester powers what is joined to it, and is never lost or doubled by splitting and joining. */
+    private static void harvester(net.minecraft.server.level.ServerLevel level, ServerPlayer player) {
+        BlockPos a = new BlockPos(2, level.getMinBuildHeight() + 130, 2);
+        var box = new net.minecraft.world.phys.AABB(a).inflate(6);
+        var tank = Registry.FISH_TANK.get().defaultBlockState();
+        var power = IGoByJake.orefishfarm.block.TankRole.POWER;
+        var voids = new net.minecraft.resources.ResourceLocation("orefishfarm", "void");
+        java.util.function.Function<Integer, TankBlockEntity> at = i -> (TankBlockEntity) level.getBlockEntity(a.east(i));
+        java.util.function.Supplier<Integer> dropped = () -> level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).stream()
+                .filter(e -> e.getItem().is(Registry.CHARGE_HARVESTER.get())).mapToInt(e -> e.getItem().getCount()).sum();
+        Runnable join = () -> IGoByJake.orefishfarm.block.Aquarium.rebuild(level, java.util.stream.IntStream.range(0, 5).mapToObj(a::east).toList());
+        for (int i = 0; i < 5; i++) level.setBlock(a.east(i), tank, 3);
+        join.run();
+        IGoByJake.orefishfarm.block.Aquarium.convert(level, at.apply(0).controllerOrSelf(), voids, power);
+        IGoByJake.orefishfarm.block.Aquarium.placeCoil(level, a.east(3));
+        ItemStack eye = FishBucketItem.of(Registry.PEARL_EYE.get());
+        IGoByJake.orefishfarm.data.FishGenes.ensure(eye, level.random);
+        at.apply(0).fishHandler().setStackInSlot(0, FishData.loose(eye));
+        level.removeBlock(a.east(2), false);
+        join.run();
+        check("the part with the harvester keeps its power", at.apply(3).role() == power && at.apply(4).role() == power, "");
+        check("the part cut off from it is a normal tank", at.apply(0).role() != power && at.apply(1).role() != power, "");
+        check("with its liquid and fish as they were", at.apply(0).habitat().equals(voids) && at.apply(1).habitat().equals(voids) && !at.apply(0).fishStack(0).isEmpty(), at.apply(0).fishStack(0).toString());
+        check("splitting drops no harvester", dropped.get() == 0, dropped.get() + "");
+        // the other part gets a harvester of its own, then a tank between them joins the two
+        IGoByJake.orefishfarm.block.Aquarium.convert(level, at.apply(0).controllerOrSelf(), null, power);
+        level.setBlock(a.east(2), level.getBlockState(a), 3);
+        IGoByJake.orefishfarm.block.Aquarium.convert(level, at.apply(2), voids, null);
+        join.run();
+        check("two power aquariums joined give one harvester back", at.apply(0).controllerOrSelf().members().size() == 5 && dropped.get() == 1, at.apply(0).controllerOrSelf().members().size() + " blocks, " + dropped.get() + " dropped");
+        int holder = -1, holders = 0;
+        for (int i = 0; i < 5; i++) if (at.apply(i).modelCoil()) { holder = i; holders++; }
+        check("one tank holds the harvester", holders == 1, holders + "");
+        if (holder >= 0) level.removeBlock(a.east(holder), false);
+        join.run();
+        boolean any = false;
+        for (int i = 0; i < 5; i++) any |= i != holder && at.apply(i).role() == power;
+        check("breaking that tank drops it and ends the power", dropped.get() == 2 && !any, dropped.get() + " dropped");
+        for (int i = 0; i < 5; i++) level.removeBlock(a.east(i), false);
+        level.getEntitiesOfClass(Entity.class, box).stream().filter(e -> e != player).forEach(Entity::discard);
     }
 
     private static void flopOut(net.minecraft.server.level.ServerLevel level, ServerPlayer player, ItemStack adult) {
