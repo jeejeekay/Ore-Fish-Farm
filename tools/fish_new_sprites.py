@@ -1,4 +1,4 @@
-"""Hand-drawn 16x16 item sprites for the 1.10.0 fish (run after fish_new.py --sprites; it draws over some of those)."""
+"""Hand-drawn 16x16 item sprites for the 1.10.0 fish (run after fish_new.py --sprites; it draws over some of those). Run fish_icons.py last: it has the newer icons of six of them."""
 from PIL import Image
 A = 'common/src/main/resources/assets/orefishfarm/textures/item'
 rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)

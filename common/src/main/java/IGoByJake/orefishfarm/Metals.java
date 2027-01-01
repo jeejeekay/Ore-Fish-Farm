@@ -17,6 +17,8 @@ import java.util.stream.Stream;
  * <ul>
  *   <li>{@link #ZINC}: the Sturgzinc and its zinc scale (and spawn egg);</li>
  *   <li>{@link #BRASS}: the Sea Brass and its brass scale (and spawn egg).</li>
+ *   <li>{@link #RUBBER}: the Rubber Snail. Rubber counts as there when another mod's files tag an item as rubber
+ *       ({@link #RUBBER_TAGS}); what the snail sheds is {@code #orefishfarm:rubber}, which gathers those tags.</li>
  * </ul>
  * A metal counts as there when some other mod's files have an ingot for it, in tag form (an entry naming an installed
  * mod in {@code c:ingots/<metal>}) or in item form (a
@@ -28,6 +30,9 @@ public final class Metals {
 
     public static final boolean ZINC = hasIngot("zinc");
     public static final boolean BRASS = hasIngot("brass");
+    /** Keep in step with data/orefishfarm/tags/item/rubber.json. */
+    private static final String[] RUBBER_TAGS = {"orefishfarm/tags/item/rubber", "c/tags/item/rubber", "c/tags/item/rubbers", "c/tags/item/ingots/rubber", "c/tags/item/rubber_ingots"};
+    public static final boolean RUBBER = hasRubber();
     /** Ad Astra's fish (Calorcanth, Desh Snapper, Oarstrum, Shardine) and the Sturganium only exist with the mod whose metal they shed. */
     public static final boolean AD_ASTRA = loaded("ad_astra");
     public static final boolean ALEXS_CAVES = loaded("alexscaves");
@@ -64,6 +69,23 @@ public final class Metals {
             }
         }
         LOG.info("Ore Fish Farm: no mod adds a {} ingot, so its fish are left out", metal);
+        return false;
+    }
+
+    private static boolean hasRubber() {
+        for (var mod : IGoByJake.orefishfarm.platform.Platform.get().modRoots().entrySet()) {
+            if (mod.getKey().equals(OreFishFarm.MODID)) continue;
+            for (Path root : mod.getValue()) for (String tag : RUBBER_TAGS) {
+                try {
+                    if (!tagHasIngot(root.resolve("data/" + tag + ".json"))) continue;
+                    LOG.info("Ore Fish Farm: rubber found in {} ({}): the Rubber Snail is in", mod.getKey(), tag);
+                    return true;
+                } catch (Exception e) {
+                    LOG.debug("Ore Fish Farm: couldn't look for rubber in {}: {}", mod.getKey(), e.toString());
+                }
+            }
+        }
+        LOG.info("Ore Fish Farm: no mod tags an item as rubber, so the Rubber Snail is left out");
         return false;
     }
 
