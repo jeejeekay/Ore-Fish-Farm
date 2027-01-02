@@ -1,0 +1,25 @@
+25:[20:44:30] [ForkJoinPool.commonPool-worker-2/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest:oref
+32:		Just Enough Items 26.3.0.31 (jei)
+35:		Ore Fish Farming and Pipes 1.13.0 (orefishfarm)
+40: - jei (jar(/home/runner/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-1.21.10-neoforge/26.3.0.31/4b57153a1a48c7f002a0842a92956784106179cd/jei-1.21.10-neoforge-26.3.0.31.jar))
+45: - orefishfarm (composite(folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest)))
+69:[20:44:38] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+70:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+81:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+84:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.10.64.jar:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/arti
+120:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.10.64.jar:/home/runner/work/Ore-Fish-Farm/Ore-F
+135:[20:44:38] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/orefishfarm, mod/neoforge, mod/jei
+155:[20:44:41] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+156:java.lang.IllegalStateException: Failed to open OpenAL device
+192:[20:44:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 jei:textures/atlas/gui.png-atlas
+196:[20:44:43] [Render thread/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+215:[20:44:46] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+221:[20:44:46] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 136.7 milliseconds
+232:[20:44:46] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft took 18.22 milliseconds
+243:[20:44:46] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 280.2 milliseconds
+244:[20:44:46] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:internal took 20.15 milliseconds
+252:[20:44:46] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+259:[20:44:47] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 368.0 milliseconds
+264:[20:44:47] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 991.2 milliseconds
+271:[20:45:29] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+273:[20:45:29] [Render thread/INFO] [me.je.ne.pl.ne.NeoForgeGuiPlugin/]: Stopping JEI GUI
