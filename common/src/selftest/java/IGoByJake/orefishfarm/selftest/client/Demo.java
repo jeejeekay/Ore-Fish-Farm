@@ -50,6 +50,8 @@ public final class Demo {
 
     /** Every client tick (each loader calls this). */
     public static void tick() {
+        GlassDemo.tick();
+        if (ON) return;
         Minecraft mc = Minecraft.getInstance();
         if (!ON || mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) return;
         int t = ticks++;

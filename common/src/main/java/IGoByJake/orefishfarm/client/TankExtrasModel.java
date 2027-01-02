@@ -168,9 +168,11 @@ public final class TankExtrasModel {
                         shade ? null : Direction.UP /* lit like a top face: not darkened */, 0));
     }
 
+    public static int LAVA = 0xB4FFFFFF;
+
     /** The colour each loader draws a tank's quad with: lava is see-through like the tanks always had it, the rest as it is. */
     public static int color(BakedQuad q) {
-        return q.materialInfo().sprite().contents().name().getPath().equals("block/lava_still") ? 0xB4FFFFFF : 0xFFFFFFFF;
+        return q.materialInfo().sprite().contents().name().getPath().equals("block/lava_still") ? LAVA : 0xFFFFFFFF;
     }
 
     /** Minecraft's own uv for a face of a box (what a JSON model gets when it gives none). */
