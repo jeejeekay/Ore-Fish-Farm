@@ -1,0 +1,54 @@
+Compiled from "QuadParticleFeatureRenderer.java"
+public final class net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer$Submit extends java.lang.Record implements net.minecraft.client.renderer.feature.submit.SubmitNode {
+  private final net.minecraft.client.renderer.state.level.QuadParticleRenderState particles;
+
+  private final boolean translucent;
+
+  public net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer$Submit(net.minecraft.client.renderer.state.level.QuadParticleRenderState, boolean);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field particles:Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState;
+         9: aload_0
+        10: iload_2
+        11: putfield      #13                 // Field translucent:Z
+        14: return
+
+  public net.minecraft.client.renderer.feature.FeatureRendererType<net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer$Submit> featureType();
+    Code:
+         0: getstatic     #17                 // Field net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+         3: areturn
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #23,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/feature/QuadParticleFeatureRenderer$Submit;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #27,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/feature/QuadParticleFeatureRenderer$Submit;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #31,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/feature/QuadParticleFeatureRenderer$Submit;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public net.minecraft.client.renderer.state.level.QuadParticleRenderState particles();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field particles:Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState;
+         4: areturn
+
+  public boolean translucent();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field translucent:Z
+         4: ireturn
+}

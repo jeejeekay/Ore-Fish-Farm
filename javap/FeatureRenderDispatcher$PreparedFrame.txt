@@ -1,0 +1,618 @@
+Compiled from "FeatureRenderDispatcher.java"
+public class net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame implements java.lang.AutoCloseable {
+  private net.minecraft.client.renderer.feature.FeatureFrameContext context;
+
+  private net.minecraft.client.renderer.SubmitNodeStorage submitNodeStorage;
+
+  private final java.util.List<net.minecraft.client.renderer.feature.submit.SubmitNode> allSubmits;
+
+  private final java.util.Map<net.minecraft.client.renderer.feature.phase.FeatureRenderPhase<?>, java.util.List<net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedGroup<?>>> groupsByPhase;
+
+  private final java.util.Map<net.minecraft.client.renderer.feature.FeatureRendererType<?>, java.util.List<net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedGroup<?>>> groupsByFeature;
+
+  final net.minecraft.client.renderer.feature.FeatureRenderDispatcher this$0;
+
+  public net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame(net.minecraft.client.renderer.feature.FeatureRenderDispatcher);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: dup
+         3: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         6: pop
+         7: putfield      #7                  // Field this$0:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+        10: aload_0
+        11: invokespecial #13                 // Method java/lang/Object."<init>":()V
+        14: aload_0
+        15: new           #19                 // class java/util/ArrayList
+        18: dup
+        19: invokespecial #21                 // Method java/util/ArrayList."<init>":()V
+        22: putfield      #22                 // Field allSubmits:Ljava/util/List;
+        25: aload_0
+        26: new           #26                 // class java/util/IdentityHashMap
+        29: dup
+        30: invokespecial #28                 // Method java/util/IdentityHashMap."<init>":()V
+        33: putfield      #29                 // Field groupsByPhase:Ljava/util/Map;
+        36: aload_0
+        37: new           #26                 // class java/util/IdentityHashMap
+        40: dup
+        41: invokespecial #28                 // Method java/util/IdentityHashMap."<init>":()V
+        44: putfield      #33                 // Field groupsByFeature:Ljava/util/Map;
+        47: return
+
+  private net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame begin(net.minecraft.client.renderer.feature.FeatureFrameContext, net.minecraft.client.renderer.SubmitNodeStorage);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: ifnull        17
+         7: new           #40                 // class java/lang/IllegalStateException
+        10: dup
+        11: ldc           #42                 // String PreparedFrame already in use
+        13: invokespecial #44                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        16: athrow
+        17: aload_0
+        18: aload_1
+        19: putfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+        22: aload_0
+        23: aload_2
+        24: putfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        27: aload_0
+        28: areturn
+
+  public void executeSolid(com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        10: astore_2
+        11: aload_0
+        12: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        15: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        21: astore_3
+        22: aload_3
+        23: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        26: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        29: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        34: astore        4
+        36: aload         4
+        38: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        43: ifeq          72
+        46: aload         4
+        48: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        53: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        56: astore        5
+        58: aload_0
+        59: aload         5
+        61: getfield      #83                 // Field net/minecraft/client/renderer/SubmitNodeCollection.solid:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        64: aload_2
+        65: aload_1
+        66: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        69: goto          36
+        72: return
+
+  public void executeTranslucent(com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        10: astore_2
+        11: aload_0
+        12: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        15: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        21: astore_3
+        22: aload_3
+        23: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        26: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        29: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        34: astore        4
+        36: aload         4
+        38: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        43: ifeq          116
+        46: aload         4
+        48: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        53: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        56: astore        5
+        58: aload_0
+        59: aload         5
+        61: getfield      #91                 // Field net/minecraft/client/renderer/SubmitNodeCollection.shadows:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        64: aload_2
+        65: aload_1
+        66: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        69: aload_0
+        70: aload         5
+        72: getfield      #94                 // Field net/minecraft/client/renderer/SubmitNodeCollection.translucentModels:Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;
+        75: aload_2
+        76: aload_1
+        77: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        80: aload_0
+        81: aload         5
+        83: getfield      #98                 // Field net/minecraft/client/renderer/SubmitNodeCollection.nameTags:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        86: aload_2
+        87: aload_1
+        88: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        91: aload_0
+        92: aload         5
+        94: getfield      #101                // Field net/minecraft/client/renderer/SubmitNodeCollection.texts:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        97: aload_2
+        98: aload_1
+        99: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       102: aload_0
+       103: aload         5
+       105: getfield      #104                // Field net/minecraft/client/renderer/SubmitNodeCollection.translucentCustomGeometry:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+       108: aload_2
+       109: aload_1
+       110: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       113: goto          36
+       116: aload_3
+       117: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+       120: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+       123: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+       128: astore        4
+       130: aload         4
+       132: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       137: ifeq          177
+       140: aload         4
+       142: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       147: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+       150: astore        5
+       152: aload_0
+       153: aload         5
+       155: getfield      #107                // Field net/minecraft/client/renderer/SubmitNodeCollection.shapeOutlines:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+       158: aload_2
+       159: aload_1
+       160: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       163: aload_0
+       164: aload         5
+       166: getfield      #110                // Field net/minecraft/client/renderer/SubmitNodeCollection.translucentGizmos:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+       169: aload_2
+       170: aload_1
+       171: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       174: goto          130
+       177: aload_3
+       178: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+       181: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+       184: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+       189: astore        4
+       191: aload         4
+       193: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       198: ifeq          249
+       201: aload         4
+       203: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       208: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+       211: astore        5
+       213: aload_0
+       214: aload         5
+       216: getfield      #113                // Field net/minecraft/client/renderer/SubmitNodeCollection.translucentBlocksAndItems:Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;
+       219: aload_2
+       220: aload_1
+       221: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       224: aload_0
+       225: aload         5
+       227: getfield      #116                // Field net/minecraft/client/renderer/SubmitNodeCollection.breakingOverlay:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+       230: aload_2
+       231: aload_1
+       232: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       235: aload_0
+       236: aload         5
+       238: getfield      #119                // Field net/minecraft/client/renderer/SubmitNodeCollection.waterMask:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+       241: aload_2
+       242: aload_1
+       243: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       246: goto          191
+       249: return
+
+  public void executeWaterMask(com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        10: astore_2
+        11: aload_0
+        12: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        15: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        21: astore_3
+        22: aload_3
+        23: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        26: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        29: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        34: astore        4
+        36: aload         4
+        38: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        43: ifeq          72
+        46: aload         4
+        48: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        53: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        56: astore        5
+        58: aload_0
+        59: aload         5
+        61: getfield      #119                // Field net/minecraft/client/renderer/SubmitNodeCollection.waterMask:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        64: aload_2
+        65: aload_1
+        66: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        69: goto          36
+        72: return
+
+  public void executeOit(net.minecraft.client.renderer.oit.OitStage, com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        10: astore_3
+        11: aload_0
+        12: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        15: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        21: astore        4
+        23: aload         4
+        25: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        28: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        31: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        36: astore        5
+        38: aload         5
+        40: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        45: ifeq          75
+        48: aload         5
+        50: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        55: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        58: astore        6
+        60: aload_0
+        61: aload         6
+        63: getfield      #122                // Field net/minecraft/client/renderer/SubmitNodeCollection.oitTranslucent:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        66: aload_3
+        67: aload_1
+        68: aload_2
+        69: invokevirtual #125                // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        72: goto          38
+        75: return
+
+  public void executeOutline(com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        10: astore_2
+        11: aload_0
+        12: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        15: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        21: astore_3
+        22: aload_3
+        23: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        26: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        29: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        34: astore        4
+        36: aload         4
+        38: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        43: ifeq          72
+        46: aload         4
+        48: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        53: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        56: astore        5
+        58: aload_0
+        59: aload         5
+        61: getfield      #128                // Field net/minecraft/client/renderer/SubmitNodeCollection.outline:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        64: aload_2
+        65: aload_1
+        66: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        69: goto          36
+        72: return
+
+  public void executeTranslucentAfterTerrain(com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        10: astore_2
+        11: aload_0
+        12: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        15: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        21: astore_3
+        22: aload_3
+        23: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        26: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        29: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        34: astore        4
+        36: aload         4
+        38: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        43: ifeq          72
+        46: aload         4
+        48: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        53: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        56: astore        5
+        58: aload_0
+        59: aload         5
+        61: getfield      #131                // Field net/minecraft/client/renderer/SubmitNodeCollection.afterTerrain:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        64: aload_2
+        65: aload_1
+        66: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        69: goto          36
+        72: return
+
+  public void executeSeeThrough(com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        10: astore_2
+        11: aload_0
+        12: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        15: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        21: astore_3
+        22: aload_0
+        23: aload_3
+        24: invokevirtual #134                // Method net/minecraft/client/renderer/SubmitNodeStorage.seeThrough:()Lnet/minecraft/client/renderer/feature/phase/TranslucentFeatureRenderPhase;
+        27: aload_2
+        28: aload_1
+        29: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        32: return
+
+  public void executeAlwaysOnTop(com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        10: astore_2
+        11: aload_0
+        12: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        15: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        21: astore_3
+        22: aload_3
+        23: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        26: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        29: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        34: astore        4
+        36: aload         4
+        38: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        43: ifeq          72
+        46: aload         4
+        48: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        53: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        56: astore        5
+        58: aload_0
+        59: aload         5
+        61: getfield      #138                // Field net/minecraft/client/renderer/SubmitNodeCollection.alwaysOnTopGizmos:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        64: aload_2
+        65: aload_1
+        66: invokevirtual #87                 // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        69: goto          36
+        72: return
+
+  private void executePhase(net.minecraft.client.renderer.feature.phase.FeatureRenderPhase<?>, net.minecraft.client.renderer.feature.FeatureFrameContext, com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aconst_null
+         4: aload_3
+         5: invokevirtual #125                // Method executePhase:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+         8: return
+
+  private void executePhase(net.minecraft.client.renderer.feature.phase.FeatureRenderPhase<?>, net.minecraft.client.renderer.feature.FeatureFrameContext, net.minecraft.client.renderer.oit.OitStage, com.mojang.renderpearl.api.commands.RenderPass);
+    Code:
+         0: invokestatic  #141                // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+         3: astore        5
+         5: aload_0
+         6: getfield      #29                 // Field groupsByPhase:Ljava/util/Map;
+         9: aload_1
+        10: invokestatic  #147                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+        13: invokeinterface #153,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #148                // class java/util/List
+        21: invokeinterface #159,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        26: astore        6
+        28: aload         6
+        30: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        35: ifeq          120
+        38: aload         6
+        40: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        45: checkcast     #162                // class net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup
+        48: astore        7
+        50: aload         7
+        52: getfield      #164                // Field net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup.featureType:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+        55: invokevirtual #168                // Method net/minecraft/client/renderer/feature/FeatureRendererType.toString:()Ljava/lang/String;
+        58: astore        8
+        60: aload         5
+        62: aload         8
+        64: invokeinterface #174,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+        69: aload         4
+        71: aload         8
+        73: invokedynamic #179,  0            // InvokeDynamic #0:get:(Ljava/lang/String;)Ljava/util/function/Supplier;
+        78: invokeinterface #182,  2          // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.pushDebugGroup:(Ljava/util/function/Supplier;)V
+        83: aload         7
+        85: aload_2
+        86: aload_3
+        87: aload         4
+        89: aload_0
+        90: getfield      #7                  // Field this$0:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+        93: getfield      #188                // Field net/minecraft/client/renderer/feature/FeatureRenderDispatcher.featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+        96: aload_0
+        97: getfield      #22                 // Field allSubmits:Ljava/util/List;
+       100: invokevirtual #194                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup.execute:(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/client/renderer/feature/FeatureRendererMap;Ljava/util/List;)V
+       103: aload         4
+       105: invokeinterface #198,  1          // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.popDebugGroup:()V
+       110: aload         5
+       112: invokeinterface #201,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+       117: goto          28
+       120: return
+
+  public boolean hasAnyOutline();
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        10: astore_1
+        11: aload_1
+        12: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        15: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        18: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        23: astore_2
+        24: aload_2
+        25: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        30: ifeq          75
+        33: aload_2
+        34: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        39: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        42: astore_3
+        43: aload_0
+        44: getfield      #29                 // Field groupsByPhase:Ljava/util/Map;
+        47: aload_3
+        48: getfield      #128                // Field net/minecraft/client/renderer/SubmitNodeCollection.outline:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        51: invokestatic  #147                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+        54: invokeinterface #153,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        59: checkcast     #148                // class java/util/List
+        62: invokeinterface #204,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        67: ifne          72
+        70: iconst_1
+        71: ireturn
+        72: goto          24
+        75: iconst_0
+        76: ireturn
+
+  public boolean hasAnyWaterMask();
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        10: astore_1
+        11: aload_1
+        12: invokevirtual #55                 // Method net/minecraft/client/renderer/SubmitNodeStorage.getSubmitsPerOrder:()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        15: invokevirtual #59                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        18: invokeinterface #65,  1           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        23: astore_2
+        24: aload_2
+        25: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        30: ifeq          75
+        33: aload_2
+        34: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        39: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        42: astore_3
+        43: aload_0
+        44: getfield      #29                 // Field groupsByPhase:Ljava/util/Map;
+        47: aload_3
+        48: getfield      #119                // Field net/minecraft/client/renderer/SubmitNodeCollection.waterMask:Lnet/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase;
+        51: invokestatic  #147                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+        54: invokeinterface #153,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        59: checkcast     #148                // class java/util/List
+        62: invokeinterface #204,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        67: ifne          72
+        70: iconst_1
+        71: ireturn
+        72: goto          24
+        75: iconst_0
+        76: ireturn
+
+  public boolean hasAnySeeThrough();
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+         4: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #53                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        10: astore_1
+        11: aload_0
+        12: getfield      #29                 // Field groupsByPhase:Ljava/util/Map;
+        15: aload_1
+        16: invokevirtual #134                // Method net/minecraft/client/renderer/SubmitNodeStorage.seeThrough:()Lnet/minecraft/client/renderer/feature/phase/TranslucentFeatureRenderPhase;
+        19: invokestatic  #147                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+        22: invokeinterface #153,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        27: checkcast     #148                // class java/util/List
+        30: invokeinterface #204,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        35: ifne          42
+        38: iconst_1
+        39: goto          43
+        42: iconst_0
+        43: ireturn
+
+  public boolean isEmpty();
+    Code:
+         0: aload_0
+         1: getfield      #22                 // Field allSubmits:Ljava/util/List;
+         4: invokeinterface #204,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+         9: ireturn
+
+  public void close();
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+         4: ldc           #207                // String Frame not in use
+         6: invokestatic  #209                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+         9: checkcast     #51                 // class net/minecraft/client/renderer/feature/FeatureFrameContext
+        12: astore_1
+        13: aload_0
+        14: aconst_null
+        15: putfield      #36                 // Field context:Lnet/minecraft/client/renderer/feature/FeatureFrameContext;
+        18: aload_0
+        19: aconst_null
+        20: putfield      #47                 // Field submitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        23: aload_0
+        24: getfield      #7                  // Field this$0:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+        27: getfield      #188                // Field net/minecraft/client/renderer/feature/FeatureRenderDispatcher.featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+        30: invokevirtual #212                // Method net/minecraft/client/renderer/feature/FeatureRendererMap.values:()Ljava/lang/Iterable;
+        33: invokeinterface #217,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+        38: astore_2
+        39: aload_2
+        40: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        45: ifeq          68
+        48: aload_2
+        49: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        54: checkcast     #220                // class net/minecraft/client/renderer/feature/FeatureRenderer
+        57: astore_3
+        58: aload_3
+        59: aload_1
+        60: invokeinterface #222,  2          // InterfaceMethod net/minecraft/client/renderer/feature/FeatureRenderer.finishExecute:(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;)V
+        65: goto          39
+        68: aload_0
+        69: getfield      #7                  // Field this$0:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+        72: getfield      #226                // Field net/minecraft/client/renderer/feature/FeatureRenderDispatcher.stagedVertexBuffer:Lnet/minecraft/client/renderer/StagedVertexBuffer;
+        75: invokevirtual #230                // Method net/minecraft/client/renderer/StagedVertexBuffer.endDraw:()V
+        78: aload_0
+        79: getfield      #22                 // Field allSubmits:Ljava/util/List;
+        82: invokeinterface #235,  1          // InterfaceMethod java/util/List.clear:()V
+        87: aload_0
+        88: getfield      #29                 // Field groupsByPhase:Ljava/util/Map;
+        91: invokeinterface #238,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        96: invokestatic  #241                // Method clearGroups:(Ljava/util/Collection;)V
+        99: aload_0
+       100: getfield      #33                 // Field groupsByFeature:Ljava/util/Map;
+       103: invokeinterface #238,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       108: invokestatic  #241                // Method clearGroups:(Ljava/util/Collection;)V
+       111: return
+
+  private static void clearGroups(java.util.Collection<java.util.List<net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedGroup<?>>>);
+    Code:
+         0: aload_0
+         1: invokedynamic #245,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+         6: invokeinterface #249,  2          // InterfaceMethod java/util/Collection.removeIf:(Ljava/util/function/Predicate;)Z
+        11: pop
+        12: return
+
+  private static boolean lambda$clearGroups$0(java.util.List);
+    Code:
+         0: aload_0
+         1: invokeinterface #204,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifeq          11
+         9: iconst_1
+        10: ireturn
+        11: aload_0
+        12: invokeinterface #235,  1          // InterfaceMethod java/util/List.clear:()V
+        17: iconst_0
+        18: ireturn
+
+  private static java.lang.String lambda$executePhase$0(java.lang.String);
+    Code:
+         0: aload_0
+         1: areturn
+}

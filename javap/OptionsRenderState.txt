@@ -1,0 +1,70 @@
+Compiled from "OptionsRenderState.java"
+public class net.minecraft.client.renderer.state.OptionsRenderState {
+  public int cloudRange;
+
+  public boolean cutoutLeaves;
+
+  public boolean improvedTransparency;
+
+  public boolean ambientOcclusion;
+
+  public int menuBackgroundBlurriness;
+
+  public double panoramaSpeed;
+
+  public int maxAnisotropyValue;
+
+  public net.minecraft.client.TextureFilteringMethod textureFiltering;
+
+  public boolean bobView;
+
+  public float screenEffectScale;
+
+  public double glintSpeed;
+
+  public double glintStrength;
+
+  public double damageTiltStrength;
+
+  public boolean backgroundForChatOnly;
+
+  public float textBackgroundOpacity;
+
+  public net.minecraft.client.CloudStatus cloudStatus;
+
+  public net.minecraft.client.CameraType cameraType;
+
+  public int renderDistance;
+
+  public double chunkSectionFadeInTime;
+
+  public net.minecraft.client.PrioritizeChunkUpdates prioritizeChunkUpdates;
+
+  public int fov;
+
+  public net.minecraft.client.renderer.state.OptionsRenderState();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: getstatic     #7                  // Field net/minecraft/client/TextureFilteringMethod.NONE:Lnet/minecraft/client/TextureFilteringMethod;
+         8: putfield      #13                 // Field textureFiltering:Lnet/minecraft/client/TextureFilteringMethod;
+        11: aload_0
+        12: getstatic     #18                 // Field net/minecraft/client/CloudStatus.OFF:Lnet/minecraft/client/CloudStatus;
+        15: putfield      #24                 // Field cloudStatus:Lnet/minecraft/client/CloudStatus;
+        18: aload_0
+        19: getstatic     #27                 // Field net/minecraft/client/CameraType.FIRST_PERSON:Lnet/minecraft/client/CameraType;
+        22: putfield      #33                 // Field cameraType:Lnet/minecraft/client/CameraType;
+        25: return
+
+  public float getBackgroundOpacity(float);
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field backgroundForChatOnly:Z
+         4: ifeq          11
+         7: fload_1
+         8: goto          15
+        11: aload_0
+        12: getfield      #40                 // Field textBackgroundOpacity:F
+        15: freturn
+}

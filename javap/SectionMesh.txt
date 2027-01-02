@@ -1,0 +1,43 @@
+Compiled from "SectionMesh.java"
+public interface net.minecraft.client.renderer.chunk.SectionMesh extends java.lang.AutoCloseable {
+  public default boolean isDifferentPointOfView(net.minecraft.client.renderer.chunk.TranslucencyPointOfView);
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public default boolean hasRenderableLayers();
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public default boolean hasTranslucentGeometry();
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public default boolean isEmpty(net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public default java.util.List<net.minecraft.world.level.block.entity.BlockEntity> getRenderableBlockEntities();
+    Code:
+         0: invokestatic  #1                  // Method java/util/Collections.emptyList:()Ljava/util/List;
+         3: areturn
+
+  public abstract boolean facesCanSeeEachother(net.minecraft.core.Direction, net.minecraft.core.Direction);
+
+  public default net.minecraft.client.renderer.chunk.SectionMesh$SectionDraw getSectionDraw(net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public default long getCompileTaskStartTime();
+    Code:
+         0: lconst_0
+         1: lreturn
+
+  public default void close();
+    Code:
+         0: return
+}

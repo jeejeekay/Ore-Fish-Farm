@@ -1,0 +1,311 @@
+Compiled from "FeatureRenderDispatcher.java"
+public class net.minecraft.client.renderer.feature.FeatureRenderDispatcher implements java.lang.AutoCloseable {
+  private final net.minecraft.client.resources.model.ModelManager modelManager;
+
+  private final net.minecraft.client.resources.model.sprite.AtlasManager atlasManager;
+
+  private final net.minecraft.client.gui.Font font;
+
+  private final net.minecraft.client.renderer.state.GameRenderState gameRenderState;
+
+  private final net.minecraft.client.renderer.StagedVertexBuffer stagedVertexBuffer;
+
+  private final net.minecraft.client.renderer.feature.FeatureRendererMap featureRenderers;
+
+  private final net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame preparedFrame;
+
+  public net.minecraft.client.renderer.feature.FeatureRenderDispatcher(net.minecraft.client.renderer.RenderBuffers, net.minecraft.client.resources.model.ModelManager, net.minecraft.client.resources.model.sprite.AtlasManager, net.minecraft.client.gui.Font, net.minecraft.client.renderer.state.GameRenderState);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class net/minecraft/client/renderer/feature/FeatureRendererMap
+         8: dup
+         9: invokespecial #9                  // Method net/minecraft/client/renderer/feature/FeatureRendererMap."<init>":()V
+        12: putfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+        15: aload_0
+        16: new           #16                 // class net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame
+        19: dup
+        20: aload_0
+        21: invokespecial #18                 // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame."<init>":(Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;)V
+        24: putfield      #21                 // Field preparedFrame:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;
+        27: aload_0
+        28: aload_2
+        29: putfield      #25                 // Field modelManager:Lnet/minecraft/client/resources/model/ModelManager;
+        32: aload_0
+        33: aload_3
+        34: putfield      #29                 // Field atlasManager:Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+        37: aload_0
+        38: aload         4
+        40: putfield      #33                 // Field font:Lnet/minecraft/client/gui/Font;
+        43: aload_0
+        44: aload         5
+        46: putfield      #37                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        49: aload_0
+        50: aload_1
+        51: invokevirtual #41                 // Method net/minecraft/client/renderer/RenderBuffers.stagedVertexBuffer:()Lnet/minecraft/client/renderer/StagedVertexBuffer;
+        54: putfield      #47                 // Field stagedVertexBuffer:Lnet/minecraft/client/renderer/StagedVertexBuffer;
+        57: aload_0
+        58: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+        61: getstatic     #50                 // Field net/minecraft/client/renderer/feature/ShadowFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+        64: new           #51                 // class net/minecraft/client/renderer/feature/ShadowFeatureRenderer
+        67: dup
+        68: invokespecial #56                 // Method net/minecraft/client/renderer/feature/ShadowFeatureRenderer."<init>":()V
+        71: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+        74: aload_0
+        75: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+        78: getstatic     #61                 // Field net/minecraft/client/renderer/feature/FlameFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+        81: new           #62                 // class net/minecraft/client/renderer/feature/FlameFeatureRenderer
+        84: dup
+        85: invokespecial #64                 // Method net/minecraft/client/renderer/feature/FlameFeatureRenderer."<init>":()V
+        88: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+        91: aload_0
+        92: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+        95: getstatic     #65                 // Field net/minecraft/client/renderer/feature/ModelFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+        98: new           #66                 // class net/minecraft/client/renderer/feature/ModelFeatureRenderer
+       101: dup
+       102: invokespecial #68                 // Method net/minecraft/client/renderer/feature/ModelFeatureRenderer."<init>":()V
+       105: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       108: aload_0
+       109: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       112: getstatic     #69                 // Field net/minecraft/client/renderer/feature/TextFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       115: new           #70                 // class net/minecraft/client/renderer/feature/TextFeatureRenderer
+       118: dup
+       119: invokespecial #72                 // Method net/minecraft/client/renderer/feature/TextFeatureRenderer."<init>":()V
+       122: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       125: aload_0
+       126: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       129: getstatic     #73                 // Field net/minecraft/client/renderer/feature/LeashFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       132: new           #74                 // class net/minecraft/client/renderer/feature/LeashFeatureRenderer
+       135: dup
+       136: invokespecial #76                 // Method net/minecraft/client/renderer/feature/LeashFeatureRenderer."<init>":()V
+       139: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       142: aload_0
+       143: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       146: getstatic     #77                 // Field net/minecraft/client/renderer/feature/ItemFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       149: new           #78                 // class net/minecraft/client/renderer/feature/ItemFeatureRenderer
+       152: dup
+       153: invokespecial #80                 // Method net/minecraft/client/renderer/feature/ItemFeatureRenderer."<init>":()V
+       156: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       159: aload_0
+       160: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       163: getstatic     #81                 // Field net/minecraft/client/renderer/feature/CustomFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       166: new           #82                 // class net/minecraft/client/renderer/feature/CustomFeatureRenderer
+       169: dup
+       170: invokespecial #84                 // Method net/minecraft/client/renderer/feature/CustomFeatureRenderer."<init>":()V
+       173: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       176: aload_0
+       177: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       180: getstatic     #85                 // Field net/minecraft/client/renderer/feature/BlockModelFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       183: new           #86                 // class net/minecraft/client/renderer/feature/BlockModelFeatureRenderer
+       186: dup
+       187: invokespecial #88                 // Method net/minecraft/client/renderer/feature/BlockModelFeatureRenderer."<init>":()V
+       190: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       193: aload_0
+       194: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       197: getstatic     #89                 // Field net/minecraft/client/renderer/feature/MovingBlockFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       200: new           #90                 // class net/minecraft/client/renderer/feature/MovingBlockFeatureRenderer
+       203: dup
+       204: invokespecial #92                 // Method net/minecraft/client/renderer/feature/MovingBlockFeatureRenderer."<init>":()V
+       207: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       210: aload_0
+       211: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       214: getstatic     #93                 // Field net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       217: new           #94                 // class net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer
+       220: dup
+       221: invokespecial #96                 // Method net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer."<init>":()V
+       224: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       227: aload_0
+       228: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       231: getstatic     #97                 // Field net/minecraft/client/renderer/feature/ShapeOutlineFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       234: new           #98                 // class net/minecraft/client/renderer/feature/ShapeOutlineFeatureRenderer
+       237: dup
+       238: invokespecial #100                // Method net/minecraft/client/renderer/feature/ShapeOutlineFeatureRenderer."<init>":()V
+       241: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       244: aload_0
+       245: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       248: getstatic     #101                // Field net/minecraft/client/renderer/feature/GizmoFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+       251: new           #102                // class net/minecraft/client/renderer/feature/GizmoFeatureRenderer
+       254: dup
+       255: invokespecial #104                // Method net/minecraft/client/renderer/feature/GizmoFeatureRenderer."<init>":()V
+       258: invokevirtual #57                 // Method net/minecraft/client/renderer/feature/FeatureRendererMap.put:(Lnet/minecraft/client/renderer/feature/FeatureRendererType;Lnet/minecraft/client/renderer/feature/FeatureRenderer;)V
+       261: return
+
+  public net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame prepareFrame(net.minecraft.client.renderer.SubmitNodeStorage);
+    Code:
+         0: invokestatic  #105                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: astore_2
+         4: aload_0
+         5: new           #111                // class net/minecraft/client/renderer/feature/FeatureFrameContext
+         8: dup
+         9: aload_0
+        10: getfield      #37                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        13: getfield      #113                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+        16: aload_0
+        17: getfield      #33                 // Field font:Lnet/minecraft/client/gui/Font;
+        20: aload_0
+        21: getfield      #25                 // Field modelManager:Lnet/minecraft/client/resources/model/ModelManager;
+        24: invokevirtual #119                // Method net/minecraft/client/resources/model/ModelManager.getBlockStateModelSet:()Lnet/minecraft/client/renderer/block/BlockStateModelSet;
+        27: aload_2
+        28: invokevirtual #125                // Method net/minecraft/client/Minecraft.getBlockColors:()Lnet/minecraft/client/color/block/BlockColors;
+        31: aload_2
+        32: invokevirtual #129                // Method net/minecraft/client/Minecraft.getTextureManager:()Lnet/minecraft/client/renderer/texture/TextureManager;
+        35: aload_0
+        36: getfield      #29                 // Field atlasManager:Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+        39: aload_2
+        40: getfield      #133                // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+        43: invokevirtual #137                // Method net/minecraft/client/renderer/GameRenderer.lightmap:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+        46: aload_0
+        47: getfield      #47                 // Field stagedVertexBuffer:Lnet/minecraft/client/renderer/StagedVertexBuffer;
+        50: invokespecial #143                // Method net/minecraft/client/renderer/feature/FeatureFrameContext."<init>":(Lnet/minecraft/client/renderer/state/OptionsRenderState;Lnet/minecraft/client/gui/Font;Lnet/minecraft/client/renderer/block/BlockStateModelSet;Lnet/minecraft/client/color/block/BlockColors;Lnet/minecraft/client/renderer/texture/TextureManager;Lnet/minecraft/client/resources/model/sprite/AtlasManager;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lnet/minecraft/client/renderer/StagedVertexBuffer;)V
+        53: aload_1
+        54: invokevirtual #146                // Method prepareFrameWithContext:(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lnet/minecraft/client/renderer/SubmitNodeStorage;)Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;
+        57: areturn
+
+  private net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame prepareFrameWithContext(net.minecraft.client.renderer.feature.FeatureFrameContext, net.minecraft.client.renderer.SubmitNodeStorage);
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field preparedFrame:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #150                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.begin:(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lnet/minecraft/client/renderer/SubmitNodeStorage;)Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;
+         9: astore_3
+        10: invokestatic  #153                // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+        13: astore        4
+        15: aload         4
+        17: ldc           #159                // String sort
+        19: invokeinterface #161,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+        24: aload_2
+        25: aload_3
+        26: invokedynamic #167,  0            // InvokeDynamic #0:accept:(Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;)Ljava/util/function/Consumer;
+        31: invokevirtual #171                // Method net/minecraft/client/renderer/SubmitNodeStorage.drainPhases:(Ljava/util/function/Consumer;)V
+        34: aload         4
+        36: ldc           #177                // String beginPrepare
+        38: invokeinterface #179,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.popPush:(Ljava/lang/String;)V
+        43: aload_0
+        44: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+        47: invokevirtual #182                // Method net/minecraft/client/renderer/feature/FeatureRendererMap.values:()Ljava/lang/Iterable;
+        50: invokeinterface #186,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+        55: astore        5
+        57: aload         5
+        59: invokeinterface #192,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        64: ifeq          90
+        67: aload         5
+        69: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        74: checkcast     #202                // class net/minecraft/client/renderer/feature/FeatureRenderer
+        77: astore        6
+        79: aload         6
+        81: aload_1
+        82: invokeinterface #204,  2          // InterfaceMethod net/minecraft/client/renderer/feature/FeatureRenderer.beginPrepare:(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;)V
+        87: goto          57
+        90: aload         4
+        92: ldc           #207                // String prepare
+        94: invokeinterface #179,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.popPush:(Ljava/lang/String;)V
+        99: aload_3
+       100: getfield      #209                // Field net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.groupsByFeature:Ljava/util/Map;
+       103: invokeinterface #213,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       108: invokeinterface #219,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       113: astore        5
+       115: aload         5
+       117: invokeinterface #192,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       122: ifeq          223
+       125: aload         5
+       127: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       132: checkcast     #222                // class java/util/Map$Entry
+       135: astore        6
+       137: aload         4
+       139: aload         6
+       141: invokeinterface #224,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       146: checkcast     #227                // class net/minecraft/client/renderer/feature/FeatureRendererType
+       149: invokevirtual #229                // Method net/minecraft/client/renderer/feature/FeatureRendererType.toString:()Ljava/lang/String;
+       152: invokeinterface #161,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+       157: aload         6
+       159: invokeinterface #233,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       164: checkcast     #236                // class java/util/List
+       167: invokeinterface #238,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       172: astore        7
+       174: aload         7
+       176: invokeinterface #192,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       181: ifeq          213
+       184: aload         7
+       186: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       191: checkcast     #239                // class net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup
+       194: astore        8
+       196: aload         8
+       198: aload_1
+       199: aload_0
+       200: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       203: aload_3
+       204: getfield      #241                // Field net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.allSubmits:Ljava/util/List;
+       207: invokevirtual #245                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup.prepare:(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lnet/minecraft/client/renderer/feature/FeatureRendererMap;Ljava/util/List;)V
+       210: goto          174
+       213: aload         4
+       215: invokeinterface #248,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+       220: goto          115
+       223: aload         4
+       225: ldc           #251                // String finishPrepare
+       227: invokeinterface #179,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.popPush:(Ljava/lang/String;)V
+       232: aload_0
+       233: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+       236: invokevirtual #182                // Method net/minecraft/client/renderer/feature/FeatureRendererMap.values:()Ljava/lang/Iterable;
+       239: invokeinterface #186,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+       244: astore        5
+       246: aload         5
+       248: invokeinterface #192,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       253: ifeq          279
+       256: aload         5
+       258: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       263: checkcast     #202                // class net/minecraft/client/renderer/feature/FeatureRenderer
+       266: astore        6
+       268: aload         6
+       270: aload_1
+       271: invokeinterface #253,  2          // InterfaceMethod net/minecraft/client/renderer/feature/FeatureRenderer.finishPrepare:(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;)V
+       276: goto          246
+       279: aload         4
+       281: ldc           #255                // String uploadSharedVertexBuffer
+       283: invokeinterface #179,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.popPush:(Ljava/lang/String;)V
+       288: aload_0
+       289: getfield      #47                 // Field stagedVertexBuffer:Lnet/minecraft/client/renderer/StagedVertexBuffer;
+       292: invokevirtual #257                // Method net/minecraft/client/renderer/StagedVertexBuffer.upload:()V
+       295: aload         4
+       297: invokeinterface #248,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+       302: aload_3
+       303: areturn
+
+  public static void renderAllFeatures(com.mojang.renderpearl.api.commands.RenderPass, net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokevirtual #262                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeSolid:(Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+         5: aload_1
+         6: aload_0
+         7: invokevirtual #266                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeTranslucent:(Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        10: aload_1
+        11: aload_0
+        12: invokevirtual #269                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeTranslucentAfterTerrain:(Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        15: aload_1
+        16: aload_0
+        17: invokevirtual #272                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeSeeThrough:(Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        20: aload_1
+        21: aload_0
+        22: invokevirtual #275                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeAlwaysOnTop:(Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+        25: return
+
+  public void close();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field featureRenderers:Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+         4: invokevirtual #278                // Method net/minecraft/client/renderer/feature/FeatureRendererMap.close:()V
+         7: return
+
+  private static void lambda$prepareFrameWithContext$0(net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame, net.minecraft.client.renderer.feature.phase.FeatureRenderPhase);
+    Code:
+         0: aload_1
+         1: new           #281                // class net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PhaseSubmitGrouper
+         4: dup
+         5: aload_0
+         6: aload_1
+         7: invokespecial #283                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PhaseSubmitGrouper."<init>":(Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;)V
+        10: invokeinterface #286,  2          // InterfaceMethod net/minecraft/client/renderer/feature/phase/FeatureRenderPhase.sortInto:(Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase$Output;)V
+        15: return
+}

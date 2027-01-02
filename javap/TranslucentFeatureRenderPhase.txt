@@ -1,0 +1,140 @@
+Compiled from "TranslucentFeatureRenderPhase.java"
+public class net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase implements net.minecraft.client.renderer.feature.phase.FeatureRenderPhase<net.minecraft.client.renderer.feature.submit.TranslucentSubmit> {
+  private final java.util.List<net.minecraft.client.renderer.feature.submit.TranslucentSubmit> submits;
+
+  private final it.unimi.dsi.fastutil.floats.FloatList distances;
+
+  public net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #10                 // Field submits:Ljava/util/List;
+        15: aload_0
+        16: new           #16                 // class it/unimi/dsi/fastutil/floats/FloatArrayList
+        19: dup
+        20: invokespecial #18                 // Method it/unimi/dsi/fastutil/floats/FloatArrayList."<init>":()V
+        23: putfield      #19                 // Field distances:Lit/unimi/dsi/fastutil/floats/FloatList;
+        26: return
+
+  public void submit(net.minecraft.client.renderer.feature.submit.TranslucentSubmit);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field submits:Ljava/util/List;
+         4: aload_1
+         5: invokeinterface #23,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        10: pop
+        11: aload_0
+        12: getfield      #19                 // Field distances:Lit/unimi/dsi/fastutil/floats/FloatList;
+        15: aload_1
+        16: invokeinterface #29,  1           // InterfaceMethod net/minecraft/client/renderer/feature/submit/TranslucentSubmit.distanceToCameraSq:()F
+        21: invokeinterface #35,  2           // InterfaceMethod it/unimi/dsi/fastutil/floats/FloatList.add:(F)Z
+        26: pop
+        27: return
+
+  public void sortInto(net.minecraft.client.renderer.feature.phase.FeatureRenderPhase$Output);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field submits:Ljava/util/List;
+         4: invokeinterface #40,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         9: ifeq          13
+        12: return
+        13: aload_0
+        14: invokevirtual #44                 // Method sortIndices:()[I
+        17: astore_2
+        18: aload_2
+        19: arraylength
+        20: istore_3
+        21: iconst_0
+        22: istore        4
+        24: iload         4
+        26: iload_3
+        27: if_icmpge     63
+        30: aload_2
+        31: iload         4
+        33: iaload
+        34: istore        5
+        36: aload_1
+        37: aload_0
+        38: getfield      #10                 // Field submits:Ljava/util/List;
+        41: iload         5
+        43: invokeinterface #48,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        48: checkcast     #52                 // class net/minecraft/client/renderer/feature/submit/SubmitNode
+        51: iconst_1
+        52: invokeinterface #54,  3           // InterfaceMethod net/minecraft/client/renderer/feature/phase/FeatureRenderPhase$Output.accept:(Lnet/minecraft/client/renderer/feature/submit/SubmitNode;Z)V
+        57: iinc          4, 1
+        60: goto          24
+        63: aload_0
+        64: getfield      #10                 // Field submits:Ljava/util/List;
+        67: invokeinterface #60,  1           // InterfaceMethod java/util/List.clear:()V
+        72: aload_0
+        73: getfield      #19                 // Field distances:Lit/unimi/dsi/fastutil/floats/FloatList;
+        76: invokeinterface #63,  1           // InterfaceMethod it/unimi/dsi/fastutil/floats/FloatList.clear:()V
+        81: return
+
+  private int[] sortIndices();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field submits:Ljava/util/List;
+         4: invokeinterface #64,  1           // InterfaceMethod java/util/List.size:()I
+         9: newarray       int
+        11: astore_1
+        12: iconst_0
+        13: istore_2
+        14: iload_2
+        15: aload_0
+        16: getfield      #10                 // Field submits:Ljava/util/List;
+        19: invokeinterface #64,  1           // InterfaceMethod java/util/List.size:()I
+        24: if_icmpge     37
+        27: aload_1
+        28: iload_2
+        29: iload_2
+        30: iastore
+        31: iinc          2, 1
+        34: goto          14
+        37: aload_1
+        38: aload_0
+        39: invokedynamic #68,  0             // InvokeDynamic #0:compare:(Lnet/minecraft/client/renderer/feature/phase/TranslucentFeatureRenderPhase;)Lit/unimi/dsi/fastutil/ints/IntComparator;
+        44: invokestatic  #72                 // Method it/unimi/dsi/fastutil/ints/IntArrays.unstableSort:([ILit/unimi/dsi/fastutil/ints/IntComparator;)V
+        47: aload_1
+        48: areturn
+
+  public boolean isEmpty();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field submits:Ljava/util/List;
+         4: invokeinterface #40,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         9: ireturn
+
+  public void submit(net.minecraft.client.renderer.feature.submit.SubmitNode);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #30                 // class net/minecraft/client/renderer/feature/submit/TranslucentSubmit
+         5: invokevirtual #78                 // Method submit:(Lnet/minecraft/client/renderer/feature/submit/TranslucentSubmit;)V
+         8: return
+
+  private int lambda$sortIndices$0(int, int);
+    Code:
+         0: aload_0
+         1: getfield      #19                 // Field distances:Lit/unimi/dsi/fastutil/floats/FloatList;
+         4: iload_2
+         5: invokeinterface #82,  2           // InterfaceMethod it/unimi/dsi/fastutil/floats/FloatList.getFloat:(I)F
+        10: aload_0
+        11: getfield      #19                 // Field distances:Lit/unimi/dsi/fastutil/floats/FloatList;
+        14: iload_1
+        15: invokeinterface #82,  2           // InterfaceMethod it/unimi/dsi/fastutil/floats/FloatList.getFloat:(I)F
+        20: invokestatic  #86                 // Method com/google/common/primitives/Floats.compare:(FF)I
+        23: istore_3
+        24: iload_3
+        25: ifeq          32
+        28: iload_3
+        29: goto          37
+        32: iload_1
+        33: iload_2
+        34: invokestatic  #91                 // Method java/lang/Integer.compare:(II)I
+        37: ireturn
+}

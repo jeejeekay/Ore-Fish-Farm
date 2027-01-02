@@ -1,0 +1,86 @@
+Compiled from "MovingBlockFeatureRenderer.java"
+public final class net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer$Submit extends java.lang.Record implements net.minecraft.client.renderer.feature.submit.TranslucentSubmit {
+  private final org.joml.Matrix4fc pose;
+
+  private final net.minecraft.client.renderer.block.MovingBlockRenderState movingBlockRenderState;
+
+  private final int outlineColor;
+
+  private final boolean forceTranslucent;
+
+  public net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer$Submit(org.joml.Matrix4fc, net.minecraft.client.renderer.block.MovingBlockRenderState, int, boolean);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field pose:Lorg/joml/Matrix4fc;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field movingBlockRenderState:Lnet/minecraft/client/renderer/block/MovingBlockRenderState;
+        14: aload_0
+        15: iload_3
+        16: putfield      #17                 // Field outlineColor:I
+        19: aload_0
+        20: iload         4
+        22: putfield      #21                 // Field forceTranslucent:Z
+        25: return
+
+  public float distanceToCameraSq();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field pose:Lorg/joml/Matrix4fc;
+         4: ldc           #25                 // float 0.5f
+         6: ldc           #25                 // float 0.5f
+         8: ldc           #25                 // float 0.5f
+        10: invokestatic  #26                 // InterfaceMethod net/minecraft/client/renderer/feature/submit/TranslucentSubmit.computeDistanceToCameraSq:(Lorg/joml/Matrix4fc;FFF)F
+        13: freturn
+
+  public net.minecraft.client.renderer.feature.FeatureRendererType<net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer$Submit> featureType();
+    Code:
+         0: getstatic     #32                 // Field net/minecraft/client/renderer/feature/MovingBlockFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+         3: areturn
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #38,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/feature/MovingBlockFeatureRenderer$Submit;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #42,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/feature/MovingBlockFeatureRenderer$Submit;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #46,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/feature/MovingBlockFeatureRenderer$Submit;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public org.joml.Matrix4fc pose();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field pose:Lorg/joml/Matrix4fc;
+         4: areturn
+
+  public net.minecraft.client.renderer.block.MovingBlockRenderState movingBlockRenderState();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field movingBlockRenderState:Lnet/minecraft/client/renderer/block/MovingBlockRenderState;
+         4: areturn
+
+  public int outlineColor();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field outlineColor:I
+         4: ireturn
+
+  public boolean forceTranslucent();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field forceTranslucent:Z
+         4: ireturn
+}

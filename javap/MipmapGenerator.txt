@@ -1,0 +1,670 @@
+Compiled from "MipmapGenerator.java"
+public class net.minecraft.client.renderer.texture.MipmapGenerator {
+  private static final java.lang.String ITEM_PREFIX = "item/";
+
+  private static final float ALPHA_CUTOFF = 0.5f;
+
+  private static final float STRICT_ALPHA_CUTOFF = 0.3f;
+
+  private net.minecraft.client.renderer.texture.MipmapGenerator();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  private static float alphaTestCoverage(com.mojang.blaze3d.platform.NativeImage, float, float);
+    Code:
+         0: aload_0
+         1: invokevirtual #7                  // Method com/mojang/blaze3d/platform/NativeImage.getWidth:()I
+         4: istore_3
+         5: aload_0
+         6: invokevirtual #13                 // Method com/mojang/blaze3d/platform/NativeImage.getHeight:()I
+         9: istore        4
+        11: fconst_0
+        12: fstore        5
+        14: iconst_4
+        15: istore        6
+        17: iconst_0
+        18: istore        7
+        20: iload         7
+        22: iload         4
+        24: iconst_1
+        25: isub
+        26: if_icmpge     263
+        29: iconst_0
+        30: istore        8
+        32: iload         8
+        34: iload_3
+        35: iconst_1
+        36: isub
+        37: if_icmpge     257
+        40: aload_0
+        41: iload         8
+        43: iload         7
+        45: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+        48: invokestatic  #20                 // Method net/minecraft/util/ARGB.alphaFloat:(I)F
+        51: fload_2
+        52: fmul
+        53: fconst_0
+        54: fconst_1
+        55: invokestatic  #26                 // Method java/lang/Math.clamp:(FFF)F
+        58: fstore        9
+        60: aload_0
+        61: iload         8
+        63: iconst_1
+        64: iadd
+        65: iload         7
+        67: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+        70: invokestatic  #20                 // Method net/minecraft/util/ARGB.alphaFloat:(I)F
+        73: fload_2
+        74: fmul
+        75: fconst_0
+        76: fconst_1
+        77: invokestatic  #26                 // Method java/lang/Math.clamp:(FFF)F
+        80: fstore        10
+        82: aload_0
+        83: iload         8
+        85: iload         7
+        87: iconst_1
+        88: iadd
+        89: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+        92: invokestatic  #20                 // Method net/minecraft/util/ARGB.alphaFloat:(I)F
+        95: fload_2
+        96: fmul
+        97: fconst_0
+        98: fconst_1
+        99: invokestatic  #26                 // Method java/lang/Math.clamp:(FFF)F
+       102: fstore        11
+       104: aload_0
+       105: iload         8
+       107: iconst_1
+       108: iadd
+       109: iload         7
+       111: iconst_1
+       112: iadd
+       113: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+       116: invokestatic  #20                 // Method net/minecraft/util/ARGB.alphaFloat:(I)F
+       119: fload_2
+       120: fmul
+       121: fconst_0
+       122: fconst_1
+       123: invokestatic  #26                 // Method java/lang/Math.clamp:(FFF)F
+       126: fstore        12
+       128: fconst_0
+       129: fstore        13
+       131: iconst_0
+       132: istore        14
+       134: iload         14
+       136: iconst_4
+       137: if_icmpge     241
+       140: iload         14
+       142: i2f
+       143: ldc           #32                 // float 0.5f
+       145: fadd
+       146: ldc           #33                 // float 4.0f
+       148: fdiv
+       149: fstore        15
+       151: iconst_0
+       152: istore        16
+       154: iload         16
+       156: iconst_4
+       157: if_icmpge     235
+       160: iload         16
+       162: i2f
+       163: ldc           #32                 // float 0.5f
+       165: fadd
+       166: ldc           #33                 // float 4.0f
+       168: fdiv
+       169: fstore        17
+       171: fload         9
+       173: fconst_1
+       174: fload         17
+       176: fsub
+       177: fmul
+       178: fconst_1
+       179: fload         15
+       181: fsub
+       182: fmul
+       183: fload         10
+       185: fload         17
+       187: fmul
+       188: fconst_1
+       189: fload         15
+       191: fsub
+       192: fmul
+       193: fadd
+       194: fload         11
+       196: fconst_1
+       197: fload         17
+       199: fsub
+       200: fmul
+       201: fload         15
+       203: fmul
+       204: fadd
+       205: fload         12
+       207: fload         17
+       209: fmul
+       210: fload         15
+       212: fmul
+       213: fadd
+       214: fstore        18
+       216: fload         18
+       218: fload_1
+       219: fcmpl
+       220: ifle          229
+       223: fload         13
+       225: fconst_1
+       226: fadd
+       227: fstore        13
+       229: iinc          16, 1
+       232: goto          154
+       235: iinc          14, 1
+       238: goto          134
+       241: fload         5
+       243: fload         13
+       245: ldc           #34                 // float 16.0f
+       247: fdiv
+       248: fadd
+       249: fstore        5
+       251: iinc          8, 1
+       254: goto          32
+       257: iinc          7, 1
+       260: goto          20
+       263: fload         5
+       265: iload_3
+       266: iconst_1
+       267: isub
+       268: iload         4
+       270: iconst_1
+       271: isub
+       272: imul
+       273: i2f
+       274: fdiv
+       275: freturn
+
+  private static void scaleAlphaToCoverage(com.mojang.blaze3d.platform.NativeImage, float, float, float);
+    Code:
+         0: fconst_0
+         1: fstore        4
+         3: ldc           #33                 // float 4.0f
+         5: fstore        5
+         7: fconst_1
+         8: fstore        6
+        10: fconst_1
+        11: fstore        7
+        13: ldc           #37                 // float 3.4028235E38f
+        15: fstore        8
+        17: aload_0
+        18: invokevirtual #7                  // Method com/mojang/blaze3d/platform/NativeImage.getWidth:()I
+        21: istore        9
+        23: aload_0
+        24: invokevirtual #13                 // Method com/mojang/blaze3d/platform/NativeImage.getHeight:()I
+        27: istore        10
+        29: iconst_0
+        30: istore        11
+        32: iload         11
+        34: iconst_5
+        35: if_icmpge     113
+        38: aload_0
+        39: fload_2
+        40: fload         6
+        42: invokestatic  #38                 // Method alphaTestCoverage:(Lcom/mojang/blaze3d/platform/NativeImage;FF)F
+        45: fstore        12
+        47: fload         12
+        49: fload_1
+        50: fsub
+        51: invokestatic  #44                 // Method java/lang/Math.abs:(F)F
+        54: fstore        13
+        56: fload         13
+        58: fload         8
+        60: fcmpg
+        61: ifge          72
+        64: fload         13
+        66: fstore        8
+        68: fload         6
+        70: fstore        7
+        72: fload         12
+        74: fload_1
+        75: fcmpg
+        76: ifge          86
+        79: fload         6
+        81: fstore        4
+        83: goto          97
+        86: fload         12
+        88: fload_1
+        89: fcmpl
+        90: ifle          113
+        93: fload         6
+        95: fstore        5
+        97: fload         4
+        99: fload         5
+       101: fadd
+       102: ldc           #32                 // float 0.5f
+       104: fmul
+       105: fstore        6
+       107: iinc          11, 1
+       110: goto          32
+       113: iconst_0
+       114: istore        11
+       116: iload         11
+       118: iload         10
+       120: if_icmpge     198
+       123: iconst_0
+       124: istore        12
+       126: iload         12
+       128: iload         9
+       130: if_icmpge     192
+       133: aload_0
+       134: iload         12
+       136: iload         11
+       138: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+       141: istore        13
+       143: iload         13
+       145: invokestatic  #20                 // Method net/minecraft/util/ARGB.alphaFloat:(I)F
+       148: fstore        14
+       150: fload         14
+       152: fload         7
+       154: fmul
+       155: fload_3
+       156: fadd
+       157: ldc           #48                 // float 0.025f
+       159: fadd
+       160: fstore        14
+       162: fload         14
+       164: fconst_0
+       165: fconst_1
+       166: invokestatic  #26                 // Method java/lang/Math.clamp:(FFF)F
+       169: fstore        14
+       171: aload_0
+       172: iload         12
+       174: iload         11
+       176: fload         14
+       178: iload         13
+       180: invokestatic  #49                 // Method net/minecraft/util/ARGB.color:(FI)I
+       183: invokevirtual #53                 // Method com/mojang/blaze3d/platform/NativeImage.setPixel:(III)V
+       186: iinc          12, 1
+       189: goto          126
+       192: iinc          11, 1
+       195: goto          116
+       198: return
+
+  public static com.mojang.blaze3d.platform.NativeImage[] generateMipLevels(net.minecraft.resources.Identifier, com.mojang.blaze3d.platform.NativeImage[], int, net.minecraft.client.renderer.texture.MipmapStrategy, float, com.mojang.blaze3d.platform.Transparency);
+    Code:
+         0: aload_3
+         1: getstatic     #57                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.AUTO:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+         4: if_acmpne     25
+         7: aload         5
+         9: invokevirtual #63                 // Method com/mojang/blaze3d/platform/Transparency.hasTransparent:()Z
+        12: ifeq          21
+        15: getstatic     #69                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+        18: goto          24
+        21: getstatic     #72                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.MEAN:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+        24: astore_3
+        25: aload_1
+        26: arraylength
+        27: iconst_1
+        28: if_icmpne     79
+        31: aload_0
+        32: invokevirtual #75                 // Method net/minecraft/resources/Identifier.getPath:()Ljava/lang/String;
+        35: ldc           #81                 // String item/
+        37: invokevirtual #83                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        40: ifne          79
+        43: aload_3
+        44: getstatic     #69                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+        47: if_acmpeq     57
+        50: aload_3
+        51: getstatic     #89                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.STRICT_CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+        54: if_acmpne     66
+        57: aload_1
+        58: iconst_0
+        59: aaload
+        60: invokestatic  #92                 // Method com/mojang/blaze3d/platform/TextureUtil.solidify:(Lcom/mojang/blaze3d/platform/NativeImage;)V
+        63: goto          79
+        66: aload_3
+        67: getstatic     #98                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.DARK_CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+        70: if_acmpne     79
+        73: aload_1
+        74: iconst_0
+        75: aaload
+        76: invokestatic  #101                // Method com/mojang/blaze3d/platform/TextureUtil.fillEmptyAreasWithDarkColor:(Lcom/mojang/blaze3d/platform/NativeImage;)V
+        79: iload_2
+        80: iconst_1
+        81: iadd
+        82: aload_1
+        83: arraylength
+        84: if_icmpgt     89
+        87: aload_1
+        88: areturn
+        89: iload_2
+        90: iconst_1
+        91: iadd
+        92: anewarray     #8                  // class com/mojang/blaze3d/platform/NativeImage
+        95: astore        6
+        97: aload         6
+        99: iconst_0
+       100: aload_1
+       101: iconst_0
+       102: aaload
+       103: aastore
+       104: aload_3
+       105: getstatic     #69                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+       108: if_acmpeq     125
+       111: aload_3
+       112: getstatic     #89                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.STRICT_CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+       115: if_acmpeq     125
+       118: aload_3
+       119: getstatic     #98                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.DARK_CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+       122: if_acmpne     129
+       125: iconst_1
+       126: goto          130
+       129: iconst_0
+       130: istore        7
+       132: aload_3
+       133: getstatic     #89                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.STRICT_CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+       136: if_acmpne     144
+       139: ldc           #104                // float 0.3f
+       141: goto          146
+       144: ldc           #32                 // float 0.5f
+       146: fstore        8
+       148: iload         7
+       150: ifeq          165
+       153: aload_1
+       154: iconst_0
+       155: aaload
+       156: fload         8
+       158: fconst_1
+       159: invokestatic  #38                 // Method alphaTestCoverage:(Lcom/mojang/blaze3d/platform/NativeImage;FF)F
+       162: goto          166
+       165: fconst_0
+       166: fstore        9
+       168: iconst_1
+       169: istore        10
+       171: iload         10
+       173: iload_2
+       174: if_icmpgt     430
+       177: iload         10
+       179: aload_1
+       180: arraylength
+       181: if_icmpge     196
+       184: aload         6
+       186: iload         10
+       188: aload_1
+       189: iload         10
+       191: aaload
+       192: aastore
+       193: goto          405
+       196: aload         6
+       198: iload         10
+       200: iconst_1
+       201: isub
+       202: aaload
+       203: astore        11
+       205: new           #8                  // class com/mojang/blaze3d/platform/NativeImage
+       208: dup
+       209: aload         11
+       211: invokevirtual #7                  // Method com/mojang/blaze3d/platform/NativeImage.getWidth:()I
+       214: iconst_1
+       215: ishr
+       216: aload         11
+       218: invokevirtual #13                 // Method com/mojang/blaze3d/platform/NativeImage.getHeight:()I
+       221: iconst_1
+       222: ishr
+       223: iconst_0
+       224: invokespecial #105                // Method com/mojang/blaze3d/platform/NativeImage."<init>":(IIZ)V
+       227: astore        12
+       229: aload         12
+       231: invokevirtual #7                  // Method com/mojang/blaze3d/platform/NativeImage.getWidth:()I
+       234: istore        13
+       236: aload         12
+       238: invokevirtual #13                 // Method com/mojang/blaze3d/platform/NativeImage.getHeight:()I
+       241: istore        14
+       243: iconst_0
+       244: istore        15
+       246: iload         15
+       248: iload         13
+       250: if_icmpge     398
+       253: iconst_0
+       254: istore        16
+       256: iload         16
+       258: iload         14
+       260: if_icmpge     392
+       263: aload         11
+       265: iload         15
+       267: iconst_2
+       268: imul
+       269: iconst_0
+       270: iadd
+       271: iload         16
+       273: iconst_2
+       274: imul
+       275: iconst_0
+       276: iadd
+       277: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+       280: istore        17
+       282: aload         11
+       284: iload         15
+       286: iconst_2
+       287: imul
+       288: iconst_1
+       289: iadd
+       290: iload         16
+       292: iconst_2
+       293: imul
+       294: iconst_0
+       295: iadd
+       296: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+       299: istore        18
+       301: aload         11
+       303: iload         15
+       305: iconst_2
+       306: imul
+       307: iconst_0
+       308: iadd
+       309: iload         16
+       311: iconst_2
+       312: imul
+       313: iconst_1
+       314: iadd
+       315: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+       318: istore        19
+       320: aload         11
+       322: iload         15
+       324: iconst_2
+       325: imul
+       326: iconst_1
+       327: iadd
+       328: iload         16
+       330: iconst_2
+       331: imul
+       332: iconst_1
+       333: iadd
+       334: invokevirtual #16                 // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+       337: istore        20
+       339: aload_3
+       340: getstatic     #98                 // Field net/minecraft/client/renderer/texture/MipmapStrategy.DARK_CUTOUT:Lnet/minecraft/client/renderer/texture/MipmapStrategy;
+       343: if_acmpne     362
+       346: iload         17
+       348: iload         18
+       350: iload         19
+       352: iload         20
+       354: invokestatic  #108                // Method darkenedAlphaBlend:(IIII)I
+       357: istore        21
+       359: goto          375
+       362: iload         17
+       364: iload         18
+       366: iload         19
+       368: iload         20
+       370: invokestatic  #112                // Method net/minecraft/util/ARGB.meanLinear:(IIII)I
+       373: istore        21
+       375: aload         12
+       377: iload         15
+       379: iload         16
+       381: iload         21
+       383: invokevirtual #53                 // Method com/mojang/blaze3d/platform/NativeImage.setPixel:(III)V
+       386: iinc          16, 1
+       389: goto          256
+       392: iinc          15, 1
+       395: goto          246
+       398: aload         6
+       400: iload         10
+       402: aload         12
+       404: aastore
+       405: iload         7
+       407: ifeq          424
+       410: aload         6
+       412: iload         10
+       414: aaload
+       415: fload         9
+       417: fload         8
+       419: fload         4
+       421: invokestatic  #115                // Method scaleAlphaToCoverage:(Lcom/mojang/blaze3d/platform/NativeImage;FFF)V
+       424: iinc          10, 1
+       427: goto          171
+       430: aload         6
+       432: areturn
+
+  private static int darkenedAlphaBlend(int, int, int, int);
+    Code:
+         0: fconst_0
+         1: fstore        4
+         3: fconst_0
+         4: fstore        5
+         6: fconst_0
+         7: fstore        6
+         9: fconst_0
+        10: fstore        7
+        12: iload_0
+        13: invokestatic  #119                // Method net/minecraft/util/ARGB.alpha:(I)I
+        16: ifeq          67
+        19: fload         4
+        21: iload_0
+        22: invokestatic  #119                // Method net/minecraft/util/ARGB.alpha:(I)I
+        25: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+        28: fadd
+        29: fstore        4
+        31: fload         5
+        33: iload_0
+        34: invokestatic  #126                // Method net/minecraft/util/ARGB.red:(I)I
+        37: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+        40: fadd
+        41: fstore        5
+        43: fload         6
+        45: iload_0
+        46: invokestatic  #129                // Method net/minecraft/util/ARGB.green:(I)I
+        49: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+        52: fadd
+        53: fstore        6
+        55: fload         7
+        57: iload_0
+        58: invokestatic  #132                // Method net/minecraft/util/ARGB.blue:(I)I
+        61: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+        64: fadd
+        65: fstore        7
+        67: iload_1
+        68: invokestatic  #119                // Method net/minecraft/util/ARGB.alpha:(I)I
+        71: ifeq          122
+        74: fload         4
+        76: iload_1
+        77: invokestatic  #119                // Method net/minecraft/util/ARGB.alpha:(I)I
+        80: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+        83: fadd
+        84: fstore        4
+        86: fload         5
+        88: iload_1
+        89: invokestatic  #126                // Method net/minecraft/util/ARGB.red:(I)I
+        92: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+        95: fadd
+        96: fstore        5
+        98: fload         6
+       100: iload_1
+       101: invokestatic  #129                // Method net/minecraft/util/ARGB.green:(I)I
+       104: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       107: fadd
+       108: fstore        6
+       110: fload         7
+       112: iload_1
+       113: invokestatic  #132                // Method net/minecraft/util/ARGB.blue:(I)I
+       116: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       119: fadd
+       120: fstore        7
+       122: iload_2
+       123: invokestatic  #119                // Method net/minecraft/util/ARGB.alpha:(I)I
+       126: ifeq          177
+       129: fload         4
+       131: iload_2
+       132: invokestatic  #119                // Method net/minecraft/util/ARGB.alpha:(I)I
+       135: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       138: fadd
+       139: fstore        4
+       141: fload         5
+       143: iload_2
+       144: invokestatic  #126                // Method net/minecraft/util/ARGB.red:(I)I
+       147: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       150: fadd
+       151: fstore        5
+       153: fload         6
+       155: iload_2
+       156: invokestatic  #129                // Method net/minecraft/util/ARGB.green:(I)I
+       159: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       162: fadd
+       163: fstore        6
+       165: fload         7
+       167: iload_2
+       168: invokestatic  #132                // Method net/minecraft/util/ARGB.blue:(I)I
+       171: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       174: fadd
+       175: fstore        7
+       177: iload_3
+       178: invokestatic  #119                // Method net/minecraft/util/ARGB.alpha:(I)I
+       181: ifeq          232
+       184: fload         4
+       186: iload_3
+       187: invokestatic  #119                // Method net/minecraft/util/ARGB.alpha:(I)I
+       190: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       193: fadd
+       194: fstore        4
+       196: fload         5
+       198: iload_3
+       199: invokestatic  #126                // Method net/minecraft/util/ARGB.red:(I)I
+       202: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       205: fadd
+       206: fstore        5
+       208: fload         6
+       210: iload_3
+       211: invokestatic  #129                // Method net/minecraft/util/ARGB.green:(I)I
+       214: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       217: fadd
+       218: fstore        6
+       220: fload         7
+       222: iload_3
+       223: invokestatic  #132                // Method net/minecraft/util/ARGB.blue:(I)I
+       226: invokestatic  #123                // Method net/minecraft/util/ARGB.srgbToLinearChannel:(I)F
+       229: fadd
+       230: fstore        7
+       232: fload         4
+       234: ldc           #33                 // float 4.0f
+       236: fdiv
+       237: fstore        4
+       239: fload         5
+       241: ldc           #33                 // float 4.0f
+       243: fdiv
+       244: fstore        5
+       246: fload         6
+       248: ldc           #33                 // float 4.0f
+       250: fdiv
+       251: fstore        6
+       253: fload         7
+       255: ldc           #33                 // float 4.0f
+       257: fdiv
+       258: fstore        7
+       260: fload         4
+       262: invokestatic  #135                // Method net/minecraft/util/ARGB.linearToSrgbChannel:(F)I
+       265: fload         5
+       267: invokestatic  #135                // Method net/minecraft/util/ARGB.linearToSrgbChannel:(F)I
+       270: fload         6
+       272: invokestatic  #135                // Method net/minecraft/util/ARGB.linearToSrgbChannel:(F)I
+       275: fload         7
+       277: invokestatic  #135                // Method net/minecraft/util/ARGB.linearToSrgbChannel:(F)I
+       280: invokestatic  #139                // Method net/minecraft/util/ARGB.color:(IIII)I
+       283: ireturn
+}

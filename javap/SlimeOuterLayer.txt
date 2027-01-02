@@ -1,0 +1,87 @@
+Compiled from "SlimeOuterLayer.java"
+public class net.minecraft.client.renderer.entity.layers.SlimeOuterLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.client.renderer.entity.state.SlimeRenderState, net.minecraft.client.model.monster.slime.SlimeModel> {
+  private final net.minecraft.client.model.monster.slime.SlimeModel model;
+
+  public net.minecraft.client.renderer.entity.layers.SlimeOuterLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.SlimeRenderState, net.minecraft.client.model.monster.slime.SlimeModel>, net.minecraft.client.model.geom.EntityModelSet);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+         5: aload_0
+         6: new           #7                  // class net/minecraft/client/model/monster/slime/SlimeModel
+         9: dup
+        10: aload_2
+        11: getstatic     #9                  // Field net/minecraft/client/model/geom/ModelLayers.SLIME_OUTER:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        14: invokevirtual #15                 // Method net/minecraft/client/model/geom/EntityModelSet.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        17: invokespecial #21                 // Method net/minecraft/client/model/monster/slime/SlimeModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        20: putfield      #24                 // Field model:Lnet/minecraft/client/model/monster/slime/SlimeModel;
+        23: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.SlimeRenderState, float, float);
+    Code:
+         0: aload         4
+         2: invokevirtual #30                 // Method net/minecraft/client/renderer/entity/state/SlimeRenderState.appearsGlowing:()Z
+         5: ifeq          20
+         8: aload         4
+        10: getfield      #36                 // Field net/minecraft/client/renderer/entity/state/SlimeRenderState.isInvisible:Z
+        13: ifeq          20
+        16: iconst_1
+        17: goto          21
+        20: iconst_0
+        21: istore        7
+        23: aload         4
+        25: getfield      #36                 // Field net/minecraft/client/renderer/entity/state/SlimeRenderState.isInvisible:Z
+        28: ifeq          37
+        31: iload         7
+        33: ifne          37
+        36: return
+        37: aload         4
+        39: fconst_0
+        40: invokestatic  #40                 // Method net/minecraft/client/renderer/entity/LivingEntityRenderer.getOverlayCoords:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)I
+        43: istore        8
+        45: iload         7
+        47: ifeq          86
+        50: aload_2
+        51: iconst_1
+        52: invokeinterface #46,  2           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+        57: aload_0
+        58: getfield      #24                 // Field model:Lnet/minecraft/client/model/monster/slime/SlimeModel;
+        61: aload         4
+        63: aload_1
+        64: getstatic     #52                 // Field net/minecraft/client/renderer/entity/SlimeRenderer.SLIME_LOCATION:Lnet/minecraft/resources/Identifier;
+        67: invokestatic  #58                 // Method net/minecraft/client/renderer/rendertype/RenderTypes.outline:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        70: iload_3
+        71: iload         8
+        73: aload         4
+        75: getfield      #64                 // Field net/minecraft/client/renderer/entity/state/SlimeRenderState.outlineColor:I
+        78: invokeinterface #68,  8           // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;III)V
+        83: goto          119
+        86: aload_2
+        87: iconst_1
+        88: invokeinterface #46,  2           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+        93: aload_0
+        94: getfield      #24                 // Field model:Lnet/minecraft/client/model/monster/slime/SlimeModel;
+        97: aload         4
+        99: aload_1
+       100: getstatic     #52                 // Field net/minecraft/client/renderer/entity/SlimeRenderer.SLIME_LOCATION:Lnet/minecraft/resources/Identifier;
+       103: invokestatic  #74                 // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityTranslucent:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       106: iload_3
+       107: iload         8
+       109: aload         4
+       111: getfield      #64                 // Field net/minecraft/client/renderer/entity/state/SlimeRenderState.outlineColor:I
+       114: invokeinterface #68,  8           // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;III)V
+       119: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: aload         4
+         6: checkcast     #31                 // class net/minecraft/client/renderer/entity/state/SlimeRenderState
+         9: fload         5
+        11: fload         6
+        13: invokevirtual #77                 // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/SlimeRenderState;FF)V
+        16: return
+}
