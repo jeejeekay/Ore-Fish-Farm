@@ -384,7 +384,7 @@ public final class TackleBubble {
         if (!clip && (!carried.isEmpty() || Tackle.get(target.getItem()).isEmpty())) return true;
         Minecraft mc = Minecraft.getInstance();
         if (s instanceof CreativeModeInventoryScreen && mc.player != null && mc.gameMode != null && target.container instanceof Inventory inv) {
-            creative(s, inv, target.getContainerSlot(), clip);
+            creative(s, inv, place(inv, target.getItem()), clip);
         } else {
             IGoByJake.orefishfarm.platform.Platform.get().sendToServer(new TackleEvents.Action(target.index, clip));
         }
@@ -397,9 +397,19 @@ public final class TackleBubble {
         return target != null && fadeStart < 0 && scr == screen && over(mx, my, bx, by, bw, bh);
     }
 
+    /**
+     * Where in the player's inventory this very stack is, or -1. (The creative screen's Inventory tab wraps the slots and
+     * numbers them as the survival screen does, so a wrapped hotbar slot says 36 to 44, which are armor and nothing here.)
+     */
+    private static int place(Inventory inv, ItemStack rod) {
+        for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i) == rod) return i;
+        return -1;
+    }
+
     /** The creative inventory keeps its cursor here: swap locally and send the rod as a creative slot change. */
     private static void creative(AbstractContainerScreen<?> s, Inventory inv, int idx, boolean clip) {
         Minecraft mc = Minecraft.getInstance();
+        if (idx < 0) return;
         ItemStack rod = inv.getItem(idx), carried = s.getMenu().getCarried();
         if (!Tackle.isRod(rod) || rod.getCount() != 1) return;
         ItemStack newRod = rod.copy(), old = Tackle.get(newRod);
