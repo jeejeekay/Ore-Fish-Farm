@@ -42,6 +42,9 @@ public final class TankExtrasModel {
 
     private TankExtrasModel() {}
 
+    /** How solid a tank's lava is, 0 to 255: half, so its fish can be seen (0xB4 up to 1.12.0). */
+    private static final int LAVA = 0x80;
+
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
     public static final ResourceLocation COIL = new ResourceLocation("orefishfarm", "block/tank/power_coil");
 
@@ -138,13 +141,13 @@ public final class TankExtrasModel {
                 List<BakedQuad> to = out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()];
                 int first = to.size();
                 cut(f, faces, uv, sp, dir, cull, tint, shade, to);
-                if (!f.glass && look == TankLook.LAVA) for (int n = first; n < to.size(); n++) to.set(n, withAlpha(to.get(n), 0xB4));
+                if (!f.glass && look == TankLook.LAVA) for (int n = first; n < to.size(); n++) to.set(n, withAlpha(to.get(n), LAVA));
                 continue;
             }
             BakedQuad q = quad(f.from, f.to, uv, sp, dir, cull, tint, shade);
             if (f.glass && (f.cull || dir == Direction.UP)) q = GlassMode.glass(q); // the walls' outside and the outline on top
             if (f.glass && !f.cull && dir == Direction.UP && GlassMode.NOW == GlassMode.ON_WATER) q = GlassMode.lean(q);
-            if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, 0xB4);
+            if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, LAVA);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
             if (!f.glass) liquids.add(q);
         }
@@ -217,7 +220,7 @@ public final class TankExtrasModel {
         return BAKERY.bakeQuad(new Vector3f(from[0], from[1], from[2]), new Vector3f(to[0], to[1], to[2]), face, sp, dir, BlockModelRotation.X0_Y0, null, shade, MODEL);
     }
 
-    /** Lava, see-through like the tanks always had it (the old models' forge_data colour 0xB4FFFFFF). */
+    /** A quad made see-through. */
     private static BakedQuad withAlpha(BakedQuad q, int alpha) {
         int[] v = q.getVertices().clone();
         int stride = v.length / 4;
