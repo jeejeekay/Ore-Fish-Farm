@@ -1,0 +1,25 @@
+95:[02:36:18] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+97:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+108:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+117:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+121:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+125:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/O
+129:[02:36:18] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+135:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+136:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+137:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+138:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+139:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+140:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+141:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+142:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+143:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+144:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+145:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+146:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+147:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+148:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+149:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+150:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+151:[02:36:22] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+153:java.lang.IllegalStateException: Failed to open OpenAL device
