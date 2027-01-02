@@ -1,0 +1,135 @@
+PASS loader fabric
+PASS item orefishfarm:ironpaima
+PASS item orefishfarm:glass_eel
+PASS item orefishfarm:fish_bucket
+PASS item orefishfarm:fish_tank
+PASS item orefishfarm:pipe_tank
+PASS item orefishfarm:void_bucket
+PASS no void liquid
+PASS void bucket holds no liquid
+PASS creative tab
+PASS fish files loaded (16 fish)
+PASS config file
+PASS recipe orefishfarm:raw/ironpaima
+PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+PASS recipe orefishfarm:squid_spinner
+PASS recipe orefishfarm:iron_ingot_from_nuggets
+PASS recipe orefishfarm:pipe_tank
+PASS fish bucket ingredient matches its fish
+PASS fish bucket ingredient refuses other fish
+PASS fish mob
+PASS data fish mob (DataFish)
+PASS fish tank block entity (FabricTankBlockEntity)
+PASS fish tank block entity is the loader's
+PASS fish bucket item is the loader's (FabricFishBucketItem)
+PASS fish tank inventory (17 slots)
+PASS fish tank takes a live fish (orefishfarm:dorado)
+PASS tank item storage
+PASS void habitat's bucket
+PASS our fish in ordinary fishing (332 in 3000 catches)
+PASS fish caught alive without a bucket (to fly out as mobs) (2608 marked)
+PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+PASS ore fish keeps the stats it was caught with when scooped
+PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+PASS ore fish takes no fall damage (3.0/3.0, fall 0.76)
+PASS caught alive in a water bucket
+PASS cod caught alive flies out as the mob (minecraft:cod)
+PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+PASS cod takes no fall damage (3.0/3.0, fall 0.76)
+PASS salmon caught alive flies out as the mob (minecraft:salmon)
+PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+PASS salmon takes no fall damage (3.0/3.0, fall 0.76)
+PASS slime snail caught alive flies out as the mob (orefishfarm:data_fish)
+PASS slime snail lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+PASS slime snail takes no fall damage (3.0/3.0, fall 0.76)
+PASS tank placed again for the baby checks
+PASS changing a fish leaves its copies alone
+PASS tank refuses a plain fish item from outside
+PASS newborn fish item sits in the tank
+PASS newborn out of the tank by click (1 cod)
+PASS newborn out of the tank by shift-click (1 cod)
+PASS newborn out of the tank by number key (1 cod)
+PASS newborn out of the tank by drop (1 cod)
+PASS newborn out of the tank by bucket (1 cod_bucket)
+PASS pipe takes a newborn out alive ({minecraft:custom_data=>{OreFishGenes:{Genes:[],Levels:{charge:3,haul:4,heat:3,satiety:3,yield:3},Newborn:1b,Potential:{charge:8,haul:8,heat:7,satiety:8,yield:8}}}})
+PASS fish grow 1 level per half hour up to their potential (2 2 3 7/7)
+PASS bucket of cod filter matches any bucket of cod
+PASS raw cod filter doesn't match a bucket of cod
+PASS tank keeps its fish and their stats through a save
+PASS a fish swims in the tank without its bucket, stats kept ({minecraft:custom_data=>{OreFishGenes:{Genes:[],Levels:{charge:2,haul:3,heat:3,satiety:4,yield:2},Potential:{charge:9,haul:8,heat:8,satiety:8,yield:7}}}})
+PASS fish out of the tank by click (1 cod)
+PASS fish out of the tank by shift-click (1 cod)
+PASS fish out of the tank by number key (1 cod)
+PASS fish out of the tank by drop (1 cod)
+PASS fish out of the tank by bucket (1 cod_bucket)
+PASS bucket of fish into the tank by click (1 water_bucket in hand, 1 in the tank)
+PASS bucket of fish into the tank by shift-click (1 water_bucket in hand, 1 in the tank)
+PASS bucket of fish into the tank by number key (1 water_bucket in hand, 1 in the tank)
+PASS bucket of fish into the tank by click on a fish (1 cod_bucket in hand, 1 in the tank)
+PASS hopper tries a bucket of fish: nothing changes
+PASS hopper puts a bucket of fish in
+PASS one bucket at a time
+PASS the fish swims, its water bucket is in the output (1 1 cod)
+PASS a 1.10 tank's fish come out of their buckets, stats kept (1 cod)
+PASS and their empty buckets are kept for the player ([{count:1,id:"minecraft:bucket"}])
+PASS pipe network between two tanks and a chest
+PASS a hauling fish goes in
+PASS it swims without its bucket too (1 cod)
+PASS sent to fetch a fish for a tank
+PASS it carries the fish alive (1 cod)
+PASS into another tank alive, stats kept (1 cod)
+PASS nothing left on the hauler
+PASS sent to fetch a fish for a chest
+PASS it carries the fish alive (1 cod)
+PASS into a chest as a plain fish, no bucket (1 plain, 0 other)
+PASS nothing left on the hauler
+PASS cod flops out alive when its block is broken (1 mobs, 0 items)
+PASS cod is unhurt after 115 seconds (3.0 health, air 100)
+PASS cod goes back into its bucket with its stats (1 cod_bucket)
+PASS left too long it suffocates (0.0)
+PASS ironpaima flops out alive when its block is broken (1 mobs, 0 items)
+PASS ironpaima is unhurt after 115 seconds (3.0 health, air 100)
+PASS ironpaima goes back into its bucket with its stats (1 fish_bucket)
+PASS pearl-eye flops out alive when its block is broken (1 mobs, 0 items)
+PASS pearl-eye is unhurt after 115 seconds (3.0 health, air 100)
+PASS pearl-eye goes back into its bucket with its stats (1 fish_bucket)
+PASS hauling cod flops out alive when its block is broken (1 mobs, 0 items)
+PASS hauling cod is unhurt after 115 seconds (3.0 health, air 100)
+PASS hauling cod goes back into its bucket with its stats (1 cod_bucket)
+PASS a tank placed on a void power tank grows it ([BlockPos{x=2, y=56, z=2}, BlockPos{x=3, y=56, z=2}])
+PASS the grown block is a void power tank too (Block{orefishfarm:fish_tank}[down=false,east=false,look=void,north=false,role=power,south=false,up=false,west=true])
+PASS the water tank beside it stays water, and grows as water ([BlockPos{x=0, y=56, z=2}, BlockPos{x=1, y=56, z=2}])
+PASS a tank placed on the ground is a plain one (Block{orefishfarm:fish_tank}[down=false,east=false,look=water,north=false,role=fish,south=false,up=false,west=false])
+PASS the part with the harvester keeps its power
+PASS the part cut off from it is a normal tank
+PASS with its liquid and fish as they were (1 pearl_eye)
+PASS splitting drops no harvester (0)
+PASS two power aquariums joined give one harvester back (5 blocks, 1 dropped)
+PASS one tank holds the harvester (1)
+PASS breaking that tank drops it and ends the power (2 dropped)
+PASS slime_snail is a fish with a file
+PASS debris_snail is a fish with a file
+PASS anglowfish is a fish with a file
+PASS lazulionfish is a fish with a file
+PASS desh_snapper only with ad_astra
+PASS oarstrum only with ad_astra
+PASS calorcanth only with ad_astra
+PASS shardine only with ad_astra
+PASS sturganium only with alexscaves
+PASS debris snail takes 10x as long to drop and breed (4000 ticks, breed 1800.0 / 180.0)
+PASS snails crawl and feed on the bottom
+PASS rubber snail only with rubber
+PASS acid flakes need its mod too
+PASS the acid tank needs its mod
+PASS quicreate's acid is this acid
+PASS snail crawls up a wall (rose 3.012000000000114)
+PASS snail is at home on land (3.0/3.0)
+PASS a mutagenic parent's babies vary more (1.5010716172121819 plain, 1.813222269883093 mutagenic)
+PASS lava tackle casts our bobber (OreFishingHook['Bobber'/33, l='ServerLevel[world]', x=2.50, y=-2.50, z=2.50])
+PASS something bites in lava (269 ticks)
+PASS lava catch reaches the angler (in the inventory: true, flying: 0)
+PASS tackle stays on the rod through a save (1 squid_spinner)
+PASS tackle comes off the rod clean ({})
+PASS config read (400)
+PASS tank_fish tag
+RESULT PASS
