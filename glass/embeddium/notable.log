@@ -1,0 +1,120 @@
+122:[21:10:45] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar
+123:[21:10:45] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar with {embeddium,rubidium} mods - versions {0.3.31+mc1.20.1,0.7.1}
+126:[21:10:45] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar
+127:[21:10:45] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar with {embeddium,rubidium} mods - versions {0.3.31+mc1.20.1,0.7.1}
+130:[21:10:45] [main/DEBUG] [ne.mi.fm.lo.UniqueModListBuilder/]: Found 2 mods for first modid embeddium, selecting most recent based on version data
+131:[21:10:45] [main/DEBUG] [ne.mi.fm.lo.UniqueModListBuilder/]: Selected file embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar for modid embeddium with version 0.3.31+mc1.20.1
+164:[21:10:46] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar
+165:[21:10:46] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar with {embeddium,rubidium} mods - versions {0.3.31+mc1.20.1,0.7.1}
+166:[21:10:46] [main/DEBUG] [ne.mi.fm.lo.mo.ModFile/LOADING]: Loading mod file /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.jar with languages [LanguageSpec[languageName=ja
+260:[21:10:47] [main/DEBUG] [mixin/]: Adding mixin platform agents for container SecureJarResource(embeddium)
+261:[21:10:47] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentMinecraftForge for SecureJarResource(embeddium)
+262:[21:10:47] [main/DEBUG] [mixin/]: MixinPlatformAgentMinecraftForge rejected container SecureJarResource(embeddium)
+263:[21:10:47] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for SecureJarResource(embeddium)
+264:[21:10:47] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container SecureJarResource(embeddium)
+265:[21:10:47] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(embeddium)]
+266:[21:10:47] [main/DEBUG] [mixin/]: Registering mixin config: embeddium.mixins.json
+267:[21:10:47] [main/DEBUG] [mixin/]: Compatibility level JAVA_17 specified by embeddium.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+292:[21:10:47] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:SecureJarResource(embeddium)]
+297:[21:10:47] [main/DEBUG] [mixin/]: Error cleaning class output directory: .mixin.out
+307:[21:10:47] [main/DEBUG] [mixin/]: Selecting config embeddium.mixins.json
+308:[21:10:47] [main/INFO] [Embeddium/]: Loaded configuration file for Embeddium: 51 options available, 0 override(s) found
+309:[21:10:47] [main/INFO] [Embeddium-GraphicsAdapterProbe/]: Searching for graphics cards...
+310:[21:10:47] [main/INFO] [Embeddium-GraphicsAdapterProbe/]: Found graphics card: GraphicsAdapterInfo[vendor=UNKNOWN, name=Device 1111, version=unknown]
+311:[21:10:47] [main/WARN] [Embeddium-Workarounds/]: Unable to determine desktop session type because the environment variable XDG_SESSION_TYPE is not set! Your user session may not be configured correctly.
+312:[21:10:47] [main/INFO] [mixin/]: Remapping refMap embeddium-refmap.json using /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/createSrgToMcp/output.srg
+314:[21:10:47] [main/DEBUG] [mixin/]: Preparing embeddium.mixins.json (0)
+320:[21:10:47] [main/DEBUG] [mixin/]: Mixing features.render.immediate.matrix_stack.VertexConsumerMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.VertexConsumer
+321:[21:10:48] [main/DEBUG] [mixin/]: Mixing features.textures.animations.tracking.DrawContextMixin from embeddium.mixins.json into net.minecraft.client.gui.GuiGraphics
+322:[21:10:48] [main/DEBUG] [mixin/]: Mixing core.render.MinecraftAccessor from embeddium.mixins.json into net.minecraft.client.Minecraft
+323:[21:10:48] [main/DEBUG] [mixin/]: Mixing core.MinecraftClientMixin from embeddium.mixins.json into net.minecraft.client.Minecraft
+324:[21:10:48] [main/DEBUG] [mixin/]: Renaming synthetic method lambda$postInit$0(Lnet/minecraft/client/gui/screens/Screen;)Lnet/minecraft/client/gui/screens/Screen; to mdffeca1$lambda$postInit$0$0 in embeddium.mixins.json:core.MinecraftClientMixin
+361:[21:10:48] [main/DEBUG] [mixin/]: Mixing core.CrashReportExtenderMixin from embeddium.mixins.json into net.minecraftforge.logging.CrashReportExtender
+363:[21:10:49] [pool-4-thread-1/DEBUG] [mixin/]: Mixing features.render.immediate.DirectionMixin from embeddium.mixins.json into net.minecraft.core.Direction
+365:[21:10:49] [pool-4-thread-1/DEBUG] [mixin/]: Mixing features.options.render_layers.LeavesBlockMixin from embeddium.mixins.json into net.minecraft.world.level.block.LeavesBlock
+386:[21:10:51] [pool-4-thread-1/DEBUG] [mixin/]: Mixing features.world.biome.BiomeMixin from embeddium.mixins.json into net.minecraft.world.level.biome.Biome
+426:java.lang.UnsupportedOperationException: Reflective setAccessible(true) disabled
+447:java.lang.IllegalAccessException: class io.netty.util.internal.PlatformDependent0$7 (in module io.netty.common) cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to module io.netty.common
+448:	at jdk.internal.reflect.Reflection.newIllegalAccessException(Reflection.java:392) ~[?:?] {}
+478:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing workarounds.event_loop.RenderSystemMixin from embeddium.mixins.json into com.mojang.blaze3d.systems.RenderSystem
+479:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.render.immediate.buffer_builder.BufferBuilderMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.BufferBuilder
+480:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing core.render.immediate.consumer.BufferBuilderMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.BufferBuilder
+481:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.render.immediate.buffer_builder.sorting.BufferBuilderMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.BufferBuilder
+482:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.render.immediate.buffer_builder.intrinsics.BufferBuilderMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.BufferBuilder
+483:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.render.immediate.buffer_builder.sorting.VertexSorterMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.VertexSorting
+484:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing core.render.MatrixStackMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.PoseStack
+485:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.options.overlays.InGameHudMixin from embeddium.mixins.json into net.minecraft.client.gui.Gui
+486:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.render.gui.debug.ForgeGuiMixin from embeddium.mixins.json into net.minecraftforge.client.gui.overlay.ForgeGui
+487:[21:10:52] [Render thread/DEBUG] [mixin/]: Renaming synthetic method lambda$renderLinesVanilla$0(Lme/jellysquid/mods/sodium/mixin/features/render/gui/debug/DebugScreenOverlayAccessor;Lnet/minecraft/client/gui/GuiGraphics;Ljava/util/ArrayList;Ljava/util/ArrayList;)V to mdffeca1$lambda$renderLines
+488:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.render.world.ClientLevelMixin from embeddium.mixins.json into net.minecraft.client.multiplayer.ClientLevel
+489:[21:10:52] [Render thread/DEBUG] [mixin/]: Renaming synthetic method lambda$new$0(Lnet/minecraft/world/level/biome/AmbientParticleSettings;)V to mdffeca1$lambda$new$0$0 in embeddium.mixins.json:features.render.world.ClientLevelMixin
+490:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing core.world.biome.ClientWorldMixin from embeddium.mixins.json into net.minecraft.client.multiplayer.ClientLevel
+491:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing core.world.map.ClientWorldMixin from embeddium.mixins.json into net.minecraft.client.multiplayer.ClientLevel
+492:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.render.world.sky.ClientWorldMixin from embeddium.mixins.json into net.minecraft.client.multiplayer.ClientLevel
+493:[21:10:52] [Render thread/DEBUG] [mixin/]: Renaming synthetic method lambda$redirectSampleColor$0(Lnet/minecraft/world/level/Level;III)I to mdffeca1$lambda$redirectSampleColor$0$1 in embeddium.mixins.json:features.render.world.sky.ClientWorldMixin
+494:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.gui.screen.LevelLoadingScreenMixin from embeddium.mixins.json into net.minecraft.client.gui.screens.LevelLoadingScreen
+495:[21:10:52] [Render thread/DEBUG] [mixin/]: Renaming synthetic method lambda$renderChunks$0(Lit/unimi/dsi/fastutil/objects/Object2IntMap$Entry;)V to mdffeca1$lambda$renderChunks$0$0 in embeddium.mixins.json:features.gui.screen.LevelLoadingScreenMixin
+501:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing workarounds.context_creation.WindowMixin from embeddium.mixins.json into com.mojang.blaze3d.platform.Window
+502:[21:10:52] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Vendor: Mesa
+503:[21:10:52] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+504:[21:10:52] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Version: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+505:[21:10:52] [Render thread/DEBUG] [mixin/]: Mixing features.textures.NativeImageAccessor from embeddium.mixins.json into com.mojang.blaze3d.platform.NativeImage
+539:[21:10:52] [Render thread/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for me.jellysquid.mods.sodium.client.SodiumClientMod
+541:[21:10:52] [Render thread/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for me.jellysquid.mods.sodium.client.RubidiumStub
+548:[21:10:52] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for embeddium
+549:[21:10:52] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing org.embeddedt.embeddium.render.frapi.SpriteFinderCache to MOD
+550:[21:10:52] [modloading-worker-0/DEBUG] [mixin/]: Mixing features.textures.animations.tracking.SpriteMixin from embeddium.mixins.json into net.minecraft.client.renderer.texture.TextureAtlasSprite
+551:[21:10:52] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing org.embeddedt.embeddium.impl.ConfigScreenHandlerHook to MOD
+553:[21:10:52] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing org.embeddedt.embeddium.compat.immersive.ImmersiveCompat to MOD
+563:[21:10:52] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing org.embeddedt.embeddium.compat.ccl.CCLCompatBootstrap to MOD
+571:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing core.model.BakedModelMixin from embeddium.mixins.json into net.minecraft.client.resources.model.BakedModel
+574:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing features.model.ModelBakeryMixin from embeddium.mixins.json into net.minecraft.client.resources.model.ModelBakery
+576:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing core.model.colors.ItemColorsMixin from embeddium.mixins.json into net.minecraft.client.color.item.ItemColors
+579:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing core.model.colors.BlockColorsMixin from embeddium.mixins.json into net.minecraft.client.color.block.BlockColors
+583:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing features.model.ModelDataMixin from embeddium.mixins.json into net.minecraftforge.client.model.data.ModelData
+585:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing features.shader.uniform.ShaderProgramMixin from embeddium.mixins.json into net.minecraft.client.renderer.ShaderInstance
+586:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing features.render.world.clouds.WorldRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.LevelRenderer
+587:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing features.options.weather.WorldRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.LevelRenderer
+588:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing features.render.gui.outlines.WorldRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.LevelRenderer
+589:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing features.render.world.sky.WorldRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.LevelRenderer
+590:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing core.render.world.WorldRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.LevelRenderer
+592:[21:10:53] [modloading-worker-0/DEBUG] [mixin/]: Mixing core.render.frustum.FrustumMixin from embeddium.mixins.json into net.minecraft.client.renderer.culling.Frustum
+765:[21:10:53] [Render thread/DEBUG] [ne.mi.cl.lo.ClientModLoader/CORE]: Generating PackInfo named mod:embeddium for mod file /home/runner/.gradle/caches/forge_gradle/deobf_dependencies/maven/modrinth/embeddium/0.3.31+mc1.20.1_mapped_official_1.20.1/embeddium-0.3.31+mc1.20.1_mapped_official_1.20.1.j
+769:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.gui.font.FontSetMixin from embeddium.mixins.json into net.minecraft.client.gui.font.FontSet
+770:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.gui.font.GlyphRendererMixin from embeddium.mixins.json into net.minecraft.client.gui.font.glyphs.BakedGlyph
+771:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.gui.hooks.console.GameRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.GameRenderer
+772:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.textures.animations.tracking.SpriteAtlasTextureMixin from embeddium.mixins.json into net.minecraft.client.renderer.texture.TextureAtlas
+773:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.immediate.buffer_builder.VertexFormatMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.VertexFormat
+774:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing core.render.VertexFormatAccessor from embeddium.mixins.json into com.mojang.blaze3d.vertex.VertexFormat
+775:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.model.item.ItemRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.entity.ItemRenderer
+776:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.entity.shadows.EntityRenderDispatcherMixin from embeddium.mixins.json into net.minecraft.client.renderer.entity.EntityRenderDispatcher
+777:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing core.model.quad.BakedQuadFactoryMixin from embeddium.mixins.json into net.minecraft.client.renderer.block.model.FaceBakery
+778:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.model.BlockElementMixin from embeddium.mixins.json into net.minecraft.client.renderer.block.model.BlockElement
+779:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.immediate.buffer_builder.fast_delegate.BufferSourceMixin from embeddium.mixins.json into net.minecraft.client.renderer.MultiBufferSource$BufferSource
+780:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.model.block.BlockModelRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.block.ModelBlockRenderer
+781:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.textures.animations.tracking.BlockModelRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.block.ModelBlockRenderer
+782:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.immediate.buffer_builder.VertexBufferMixin from embeddium.mixins.json into com.mojang.blaze3d.vertex.VertexBuffer
+783:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.textures.animations.tracking.SpriteBillboardParticleMixin from embeddium.mixins.json into net.minecraft.client.particle.TextureSheetParticle
+784:[21:10:53] [Render thread/DEBUG] [mixin/]: Mixing features.render.particle.BillboardParticleMixin from embeddium.mixins.json into net.minecraft.client.particle.SingleQuadParticle
+785:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.gui.hooks.debug.DebugHudMixin from embeddium.mixins.json into net.minecraft.client.gui.components.DebugScreenOverlay
+786:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.render.gui.debug.DebugScreenOverlayAccessor from embeddium.mixins.json into net.minecraft.client.gui.components.DebugScreenOverlay
+788:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.render.entity.cull.EntityRendererMixin from embeddium.mixins.json into net.minecraft.client.renderer.entity.EntityRenderer
+789:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.render.entity.remove_streams.HierarchicalModelMixin from embeddium.mixins.json into net.minecraft.client.model.HierarchicalModel
+790:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.options.overlays.VanillaGuiOverlayMixin from embeddium.mixins.json into net.minecraftforge.client.gui.overlay.VanillaGuiOverlay
+791:[21:10:54] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+792:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+797:	at net.minecraft.client.Minecraft.<init>(Minecraft.java:553) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.render.MinecraftAccessor,pl:mixin:APP:embeddiu
+815:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+818:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftfor
+824:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+833:		at net.minecraft.client.Minecraft.<init>(Minecraft.java:553) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.render.MinecraftAccessor,pl:mixin:APP:embeddi
+851:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+860:		at net.minecraft.client.Minecraft.<init>(Minecraft.java:553) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.render.MinecraftAccessor,pl:mixin:APP:embeddi
+878:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/forge/build/resources/main:/home/runner/.gradle/caches/forge_gradle/mi
+887:		at net.minecraft.client.Minecraft.<init>(Minecraft.java:553) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1.jar:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:embeddium.mixins.json:core.render.MinecraftAccessor,pl:mixin:APP:embeddi
+906:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.gui.hooks.settings.OptionsScreenMixin from embeddium.mixins.json into net.minecraft.client.gui.screens.OptionsScreen
+934:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.model.SimpleBakedModelAccessor from embeddium.mixins.json into net.minecraft.client.resources.model.SimpleBakedModel
+935:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.render.model.ChunkRenderTypeSetMixin from embeddium.mixins.json into net.minecraftforge.client.ChunkRenderTypeSet
+936:[21:10:54] [Render thread/DEBUG] [mixin/]: Renaming @Invoker method embeddium$construct(Ljava/util/BitSet;)Lnet/minecraftforge/client/ChunkRenderTypeSet; to embeddium$construct_$md$ffeca1$0 in embeddium.mixins.json:features.render.model.ChunkRenderTypeSetMixin
+937:[21:10:54] [Render thread/DEBUG] [mixin/]: Renaming synthetic method lambda$static$0([Lnet/minecraftforge/client/ChunkRenderTypeSet;)V to mdffeca1$lambda$static$0$1 in embeddium.mixins.json:features.render.model.ChunkRenderTypeSetMixin
+938:[21:10:54] [Render thread/DEBUG] [mixin/]: Mixing features.textures.animations.upload.SpriteContentsAccessor from embeddium.mixins.json into net.minecraft.client.renderer.texture.SpriteContents
