@@ -92,7 +92,7 @@ public final class TackleBubble {
     }
 
     /** How long the mouse has to stay on a rod before its bubble opens, so passing over one doesn't. */
-    private static final int HOVER_MS = 330;
+    private static final int HOVER_MS = 230;
     @Nullable private static Slot waitingOn;
     private static long waitingSince;
 
