@@ -1,0 +1,75 @@
+PASS orefishfarm:ironpaima into the tank
+PASS orefishfarm:dorado into the tank
+PASS orefishfarm:cuprum_eel into the tank
+PASS orefishfarm:fur_bearing_trout into the tank
+PASS orefishfarm:dorado newborn into the tank
+PASS minecraft:cod newborn into the tank
+PASS cod into the pipes
+shot 01_scene screen none
+shot 02_tank_close screen none
+shot 03_lava_void_power_tanks screen none
+shot 04_pipes screen none
+PASS 16 fish have their models, without: []
+PASS 6 of 6 tropical fish are drawn as themselves
+PASS 05_tank_screen is open
+shot 05_tank_screen screen AquariumScreen
+PASS a fish taken out by hand is a dead one: 1 orefishfarm:ironpaima
+PASS 05b_soul_screen is open
+shot 05b_soul_screen screen AquariumScreen
+PASS pipe network
+PASS 06_pipe_screen is open
+shot 06_pipe_screen screen PipeScreen
+shot 07a_pipes_hauling screen none
+shot 07b_pipes_hauling screen none
+shot 07c_pipes_hauling screen none
+shot 07_pipes_hauling screen none
+shot 08_inventory_fish_tooltip screen InventoryScreen
+shot 09_inventory_rod_tooltip screen InventoryScreen
+PASS slime snail into the tank
+PASS slime snail into the tank
+PASS debris snail into the lava tank
+PASS tropical fish into the tank
+PASS tropical fish into the tank
+PASS tropical fish into the tank
+PASS tropical fish into the tank
+shot 10_new_fish screen none
+shot 11_slime_snails screen none
+shot 12_debris_snail screen none
+shot 13_new_fish_tank screen none
+PASS tackle and fish data are there in singleplayer (3 Shell Sinker fish, 16 fish)
+shot 14_tackle_popup screen InventoryScreen
+PASS mouse wheel over the popup turns the page
+shot 15_tackle_popup_page_2 screen InventoryScreen
+PASS cod hauled iron to the other chest (16)
+shot 16_tank_from_below screen none
+shot 17_tank_along_the_glass screen none
+shot 18_pipe_along_the_glass screen none
+shot 19_pipe_from_below screen none
+shot 20_tank_from_above screen none
+PASS a void fish in the water tank
+PASS 21_wrong_tank_tooltip_screen is open
+shot 21_wrong_tank_tooltip_screen screen AquariumScreen
+PASS the pipe screen's lists are there soon after it opens
+PASS 22_pipe_fish_tooltip_screen is open
+shot 22_pipe_fish_tooltip_screen screen PipeScreen
+shot 23_stepped_tank_0 screen none
+shot 23_stepped_tank_1 screen none
+shot 23_stepped_tank_2 screen none
+note: after fill 0 at x 14 the client has VOID VOID VOID 
+shot 24_refill_0 screen none
+note: after fill 1 at x 16 the client has WATER WATER WATER 
+shot 24_refill_1 screen none
+note: after fill 2 at x 15 the client has VOID VOID VOID 
+shot 24_refill_2 screen none
+note: after fill 3 at x 14 the client has WATER WATER WATER 
+shot 24_refill_3 screen none
+note: after fill 4 at x 16 the client has VOID VOID VOID 
+shot 24_refill_4 screen none
+note: after fill 5 at x 15 the client has WATER WATER WATER 
+shot 24_refill_5 screen none
+note: after fill 6 at x 14 the client has VOID VOID VOID 
+shot 24_refill_6 screen none
+note: after fill 7 at x 16 the client has WATER WATER WATER 
+shot 24_refill_7 screen none
+PASS the tackle popup waits a third of a second
+RESULT PASS

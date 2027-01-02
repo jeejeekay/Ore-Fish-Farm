@@ -1,0 +1,29 @@
+36:[04:05:59] [ForkJoinPool.commonPool-worker-3/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest:oref
+42:		Just Enough Items 31.25.0.136 (jei)
+46:		Ore Fish Farming and Pipes 1.12.0 (orefishfarm)
+51: - jei (jar(/home/runner/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-26.3-neoforge/31.25.0.136/550363026ee8cd5610da4b974155b6bf03590988/jei-26.3-neoforge-31.25.0.136.jar))
+57: - orefishfarm (composite(folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest)))
+90:[04:06:10] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+91:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+102:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+105:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/minecraft-patched-26.3.0.100.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforge
+141:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/minecraft-patched-26.3.0.100.jar:/home/runner/.gradle/cache
+157:[04:06:10] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/orefishfarm, mod/mezz_config, mod/neoforge, mod/jei
+177:[04:06:14] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+178:java.lang.IllegalStateException: Failed to open OpenAL device
+216:[04:06:16] [Render thread/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+234:[04:06:19] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+235:[04:06:19] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI...
+236:[04:06:19] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI took 3.505 milliseconds
+243:[04:06:19] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 198.5 milliseconds
+256:[04:06:19] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft took 22.64 milliseconds
+265:[04:06:19] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+266:[04:06:19] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:minecraft took 18.46 milliseconds
+269:[04:06:20] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 644.7 milliseconds
+270:[04:06:20] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:internal took 53.10 milliseconds
+278:[04:06:20] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+283:Jan 02, 2027 4:06:20 AM mezz.jei.modshade.org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+287:[04:06:21] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 764.5 milliseconds
+292:[04:06:21] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 1.932 seconds
+308:[04:07:24] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+310:[04:07:24] [Render thread/INFO] [me.je.ne.pl.ne.NeoForgeGuiPlugin/]: Stopping JEI GUI
