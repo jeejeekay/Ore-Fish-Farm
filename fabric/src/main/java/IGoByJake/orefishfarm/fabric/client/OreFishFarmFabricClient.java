@@ -4,6 +4,7 @@ import IGoByJake.orefishfarm.OreFishFarm;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.TooltipEvents;
 import IGoByJake.orefishfarm.client.ClientSetup;
+import IGoByJake.orefishfarm.client.GlassOrder;
 import IGoByJake.orefishfarm.client.PipeClient;
 import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
@@ -82,6 +83,7 @@ public class OreFishFarmFabricClient implements ClientModInitializer {
 
         // Pipes' fish, the tank outline.
         LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> PipeClient.render(ctx.poseStack(), ctx.submitNodeCollector(), ctx.levelState().cameraRenderState, net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
+        LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> GlassOrder.frame(ctx.levelState().cameraRenderState.pos));
         ClientPlayConnectionEvents.DISCONNECT.register((listener, mc) -> PipeClient.logout());
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((ctx, outline) -> !TankOutline.skipVanilla(outline.pos()));
         LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> TankOutline.render(ctx.poseStack(), ctx.submitNodeCollector(), ctx.levelState().cameraRenderState.pos));
