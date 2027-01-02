@@ -1,0 +1,200 @@
+ - orefishfarm (composite(folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest)))
+[21:44:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 23ms
+[21:44:56] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, set, time] and [time, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, set, timemarker] and [time, set, time] with inputs: [012]
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, of, clock, set, time] and [time, of, clock, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[21:45:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, of, clock, set, timemarker] and [time, of, clock, set, time] with inputs: [012]
+[21:45:00] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.3.0.100, for MC 26.3
+[21:45:00] [modloading-worker-0/INFO] [IG.or.Metals/]: Ore Fish Farm: no mod adds a zinc ingot, so its fish are left out
+[21:45:00] [modloading-worker-0/INFO] [IG.or.Metals/]: Ore Fish Farm: no mod adds a brass ingot, so its fish are left out
+[21:45:00] [modloading-worker-0/INFO] [IG.or.Metals/]: Ore Fish Farm: no mod tags an item as rubber, so the Rubber Snail is left out
+[21:45:01] [modloading-worker-0/INFO] [ne.ne.ne.co.VersionChecker/]: No mods enabled for version check
+[21:45:01] [main/INFO] [mojang/MinecraftServicesDiscoveryService]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[21:45:02] [Worker-Main-3/INFO] [minecraft/Main]: No existing world data, creating new world
+[21:45:02] [Worker-Main-3/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[21:45:02] [Worker-Main-2/INFO] [minecraft/AdvancementTree]: Loaded 1866 advancements
+[21:45:03] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[21:45:03] [main/INFO] [IG.or.da.FishData/]: Ore Fish Farm: 16 fish
+[21:45:03] [main/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[21:45:03] [main/INFO] [IG.or.da.FishData/]: Ore Fish Farm: 2 breeding recipes
+[21:45:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 26.3
+[21:45:03] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[21:45:03] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[21:45:03] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[21:45:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[21:45:03] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:45:03] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[21:45:03] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:45:03] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:45:03] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[21:45:03] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[21:45:03] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[21:45:03] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[21:45:03] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 327 ms
+[21:45:03] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.548s)! For help, type "help"
+[21:45:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[21:45:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[21:45:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[21:45:04] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[21:45:04] [Server thread/INFO] [orefishfarm/]: Read this world's pipe networks from ./world/./DIM1/data/orefishfarm_pipes.dat
+[selftest] PASS loader neoforge
+[selftest] PASS item orefishfarm:ironpaima
+[selftest] PASS item orefishfarm:glass_eel
+[selftest] PASS item orefishfarm:fish_bucket
+[selftest] PASS item orefishfarm:fish_tank
+[selftest] PASS item orefishfarm:pipe_tank
+[selftest] PASS item orefishfarm:void_bucket
+[selftest] PASS no void liquid
+[selftest] PASS void bucket holds no liquid
+[selftest] PASS creative tab
+[selftest] PASS fish files loaded (16 fish)
+[selftest] PASS config file
+[selftest] PASS pipes of a world from an older Minecraft are read
+[selftest] PASS breaking fish_tank drops it ([1 orefishfarm:fish_tank])
+[selftest] PASS breaking pipe_tank drops it ([1 orefishfarm:pipe_tank])
+[selftest] PASS void fishing in the End gives up to several of an item (most 2)
+[selftest] PASS recipe orefishfarm:raw/ironpaima
+[selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+[selftest] PASS recipe orefishfarm:squid_spinner
+[selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+[selftest] PASS recipe orefishfarm:pipe_tank
+[selftest] PASS fish bucket ingredient matches its fish
+[selftest] PASS fish bucket ingredient refuses other fish
+[selftest] PASS fish mob
+[selftest] PASS data fish mob (NeoDataFish)
+[selftest] PASS fish tank block entity (NeoTankBlockEntity)
+[selftest] PASS fish tank block entity is the loader's
+[selftest] PASS fish bucket item is the loader's (NeoFishBucketItem)
+[selftest] PASS fish tank inventory (17 slots)
+[selftest] PASS fish tank takes a live fish (orefishfarm:glass_eel)
+[selftest] PASS tank item capability
+[selftest] PASS void habitat's bucket
+[selftest] PASS our fish in ordinary fishing (362 in 3000 catches)
+[selftest] PASS fish caught alive without a bucket (to fly out as mobs) (2595 marked)
+[selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+[selftest] PASS ore fish keeps the stats it was caught with when scooped
+[selftest] PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+[selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.7599999904632568)
+[selftest] PASS caught alive in a water bucket
+[selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+[selftest] PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+[selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.7599999904632568)
+[selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+[selftest] PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+[selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.7599999904632568)
+[selftest] PASS slime snail caught alive flies out as the mob (orefishfarm:data_fish)
+[selftest] PASS slime snail lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+[selftest] PASS slime snail takes no fall damage (3.0/3.0, fall 0.7599999904632568)
+[selftest] PASS tank placed again for the baby checks
+[selftest] PASS changing a fish leaves its copies alone
+[selftest] PASS tank refuses a plain fish item from outside
+[selftest] PASS newborn fish item sits in the tank
+[selftest] PASS newborn out of the tank by click (1 minecraft:cod)
+[selftest] PASS newborn out of the tank by shift-click (1 minecraft:cod)
+[selftest] PASS newborn out of the tank by number key (1 minecraft:cod)
+[selftest] PASS newborn out of the tank by drop (1 minecraft:cod)
+[selftest] PASS newborn out of the tank by bucket (1 minecraft:cod_bucket)
+[selftest] PASS pipe takes a newborn out alive ({minecraft:custom_data=>{OreFishGenes:{Genes:[],Levels:{charge:3,haul:2,heat:3,satiety:3,yield:2},Newborn:1b,Potential:{charge:9,haul:8,heat:9,satiety:8,yield:9}}}})
+[selftest] PASS fish grow 1 level per half hour up to their potential (3 3 4 9/9)
+[selftest] PASS bucket of cod filter matches any bucket of cod
+[selftest] PASS raw cod filter doesn't match a bucket of cod
+[selftest] PASS tank keeps its fish and their stats through a save
+[selftest] PASS a fish swims in the tank without its bucket, stats kept ({minecraft:custom_data=>{OreFishGenes:{Genes:[],Levels:{charge:5,haul:3,heat:2,satiety:3,yield:4},Potential:{charge:6,haul:7,heat:8,satiety:7,yield:6}}}})
+[selftest] PASS fish out of the tank by click (1 minecraft:cod)
+[selftest] PASS fish out of the tank by shift-click (1 minecraft:cod)
+[selftest] PASS fish out of the tank by number key (1 minecraft:cod)
+[selftest] PASS fish out of the tank by drop (1 minecraft:cod)
+[selftest] PASS fish out of the tank by bucket (1 minecraft:cod_bucket)
+[selftest] PASS bucket of fish into the tank by click (1 minecraft:water_bucket in hand, 1 in the tank)
+[selftest] PASS bucket of fish into the tank by shift-click (1 minecraft:water_bucket in hand, 1 in the tank)
+[selftest] PASS bucket of fish into the tank by number key (1 minecraft:water_bucket in hand, 1 in the tank)
+[selftest] PASS bucket of fish into the tank by click on a fish (1 minecraft:cod_bucket in hand, 1 in the tank)
+[selftest] PASS hopper tries a bucket of fish: nothing changes
+[selftest] PASS hopper puts a bucket of fish in
+[selftest] PASS one bucket at a time
+[selftest] PASS the fish swims, its water bucket is in the output (1 1 minecraft:cod)
+[selftest] PASS a 1.10 tank's fish come out of their buckets, stats kept (1 minecraft:cod)
+[selftest] PASS and their empty buckets are kept for the player ([{count:1,id:"minecraft:bucket"}])
+[selftest] PASS pipe network between two tanks and a chest
+[selftest] PASS a hauling fish goes in
+[selftest] PASS it swims without its bucket too (1 minecraft:cod)
+[selftest] PASS sent to fetch a fish for a tank
+[selftest] PASS it carries the fish alive (1 minecraft:cod)
+[selftest] PASS into another tank alive, stats kept (1 minecraft:cod)
+[selftest] PASS nothing left on the hauler
+[selftest] PASS sent to fetch a fish for a chest
+[selftest] PASS it carries the fish alive (1 minecraft:cod)
+[selftest] PASS into a chest as a plain fish, no bucket (1 plain, 0 other)
+[selftest] PASS nothing left on the hauler
+[selftest] PASS three fish leave half a second apart ([0, 10, 20])
+[selftest] PASS it swims on with its load at once (24 at 9)
+[selftest] PASS and straight to its next job (true, 49 at 9)
+[selftest] PASS cod flops out alive when its block is broken (1 mobs, 0 items)
+[selftest] PASS cod is unhurt after 115 seconds (3.0 health, air 100)
+[selftest] PASS cod goes back into its bucket with its stats (1 minecraft:cod_bucket)
+[selftest] PASS left too long it suffocates (0.0)
+[selftest] PASS ironpaima flops out alive when its block is broken (1 mobs, 0 items)
+[selftest] PASS ironpaima is unhurt after 115 seconds (3.0 health, air 100)
+[selftest] PASS ironpaima goes back into its bucket with its stats (1 orefishfarm:fish_bucket)
+[selftest] PASS pearl-eye flops out alive when its block is broken (1 mobs, 0 items)
+[selftest] PASS pearl-eye is unhurt after 115 seconds (3.0 health, air 100)
+[selftest] PASS pearl-eye goes back into its bucket with its stats (1 orefishfarm:fish_bucket)
+[selftest] PASS hauling cod flops out alive when its block is broken (1 mobs, 0 items)
+[selftest] PASS hauling cod is unhurt after 115 seconds (3.0 health, air 100)
+[selftest] PASS hauling cod goes back into its bucket with its stats (1 minecraft:cod_bucket)
+[selftest] PASS a tank placed on a void power tank grows it ([BlockPos{x=2, y=56, z=2}, BlockPos{x=3, y=56, z=2}])
+[selftest] PASS the grown block is a void power tank too (Block{orefishfarm:fish_tank}[down=false,east=false,look=void,north=false,role=power,south=false,up=false,west=true])
+[selftest] PASS the water tank beside it stays water, and grows as water ([BlockPos{x=0, y=56, z=2}, BlockPos{x=1, y=56, z=2}])
+[selftest] PASS a tank placed on the ground is a plain one (Block{orefishfarm:fish_tank}[down=false,east=false,look=water,north=false,role=fish,south=false,up=false,west=false])
+[selftest] PASS the part with the harvester keeps its power
+[selftest] PASS the part cut off from it is a normal tank
+[selftest] PASS with its liquid and fish as they were (1 orefishfarm:pearl_eye)
+[selftest] PASS splitting drops no harvester (0)
+[selftest] PASS two power aquariums joined give one harvester back (5 blocks, 1 dropped)
+[selftest] PASS one tank holds the harvester (1)
+[selftest] PASS breaking that tank drops it and ends the power (2 dropped)
+[selftest] PASS slime_snail is a fish with a file
+[selftest] PASS debris_snail is a fish with a file
+[selftest] PASS anglowfish is a fish with a file
+[selftest] PASS lazulionfish is a fish with a file
+[selftest] PASS desh_snapper only with ad_astra
+[selftest] PASS oarstrum only with ad_astra
+[selftest] PASS calorcanth only with ad_astra
+[selftest] PASS shardine only with ad_astra
+[selftest] PASS sturganium only with alexscaves
+[selftest] PASS debris snail takes 10x as long to drop and breed (4000 ticks, breed 1800.0 / 180.0)
+[selftest] PASS snails crawl and feed on the bottom
+[selftest] PASS rubber snail only with rubber
+[selftest] PASS acid flakes need its mod too
+[selftest] PASS the acid tank needs its mod
+[selftest] PASS quicreate's acid is this acid
+[selftest] PASS snail crawls up a wall (rose 2.37600000000009)
+[selftest] PASS snail is at home on land (3.0/3.0)
+[selftest] PASS a mutagenic parent's babies vary more (1.5010716172121819 plain, 1.813222269883093 mutagenic)
+[selftest] PASS lava tackle casts our bobber (OreFishingHook['Bobber'/44, l='ServerLevel[world]', x=2.50, y=-2.50, z=2.50])
+[selftest] PASS something bites in lava (273 ticks)
+[selftest] PASS lava catch reaches the angler (in the inventory: true, flying: 0)
+[selftest] PASS tackle stays on the rod through a save (1 orefishfarm:squid_spinner)
+[selftest] PASS tackle comes off the rod clean ({})
+[selftest] PASS config read (400)
+[selftest] PASS tank_fish tag
+[selftest] RESULT PASS
+[21:45:05] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:45:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:45:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:45:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[21:45:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[21:45:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[21:45:06] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 5de5f87a
+[21:45:06] [main/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798926281546.json
+
+BUILD SUCCESSFUL in 27s
+8 actionable tasks: 3 executed, 5 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
