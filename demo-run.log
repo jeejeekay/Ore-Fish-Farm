@@ -1,0 +1,150 @@
+[02:18:19] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[minecraft-patched-26.3.0.118.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[minecraft-patched-26.3.0.118.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) [minecraft-patched-26.3.0.118.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) [minecraft-patched-26.3.0.118.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) [minecraft-patched-26.3.0.118.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) [minecraft-patched-26.3.0.118.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) [minecraft-patched-26.3.0.118.jar:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) [?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) [?:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) [minecraft-patched-26.3.0.118.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:165) [minecraft-patched-26.3.0.118.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [minecraft-patched-26.3.0.118.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:140) [minecraft-patched-26.3.0.118.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) [minecraft-patched-26.3.0.118.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1203) [minecraft-patched-26.3.0.118.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:941) [minecraft-patched-26.3.0.118.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:296) [minecraft-patched-26.3.0.118.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-12.0.17.jar:12.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[02:18:19] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[02:18:20] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[02:18:21] [Worker-Main-2/INFO] [minecraft/AdvancementTree]: Loaded 1866 advancements
+[02:18:21] [Render thread/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[02:18:21] [Render thread/INFO] [IG.or.da.FishData/]: Ore Fish Farm: 16 fish
+[02:18:21] [Render thread/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[02:18:21] [Render thread/INFO] [IG.or.da.FishData/]: Ore Fish Farm: 2 breeding recipes
+[02:18:21] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 26.3
+[02:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[02:18:21] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 81 persistent chunks...
+[02:18:21] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 7%
+[02:18:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:18:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:18:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:18:22] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[02:18:22] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 7 chunks for player spawn...
+[02:18:22] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 65%
+[02:18:22] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 65%
+[02:18:23] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 65%
+[02:18:23] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 1556 ms
+[02:18:23] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:08e746cb] logged in with entity id 6 at (0.5, -60.0, -1.5)
+[02:18:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev joined the game
+[02:18:23] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 4, from 10
+[02:18:23] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[02:18:23] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+[02:18:23] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI...
+[02:18:23] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI took 2.236 milliseconds
+[02:18:23] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering item subtypes...
+[02:18:23] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering item subtypes took 1.941 milliseconds
+[02:18:23] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering fluid subtypes...
+[02:18:23] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering fluid subtypes took 137.8 microseconds
+[02:18:23] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering ingredients...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 193.9 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering ingredients took 194.5 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering extra ingredients...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering extra ingredients: jei:minecraft took 14.57 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering extra ingredients took 25.75 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering search ingredient aliases...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering search ingredient aliases took 661.5 microseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering slot display interpreters...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering slot display interpreters took 6.450 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Mod Info...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Mod Info took 2.713 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced search...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced search took 3.777 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering categories...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft took 53.38 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering categories took 64.75 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering vanilla category extensions...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering vanilla category extensions took 1.977 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipe catalysts...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipe catalysts took 3.842 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building recipe registry...
+[02:18:24] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building recipe registry took 21.57 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced plugins...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:minecraft took 16.95 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced plugins took 17.47 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 342.2 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:internal took 45.75 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes took 397.7 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers took 1.907 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers...
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers took 3.762 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime...
+[02:18:24] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+[02:18:24] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list...
+[02:18:24] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list took 21.01 milliseconds
+[02:18:24] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter...
+[02:18:24] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Adding 2080 ingredients
+Jan 02, 2027 2:18:24 AM mezz.jei.modshade.org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+WARNING: Java vector incubator module is not readable. For optimal vector performance, pass '--add-modules jdk.incubator.vector' to enable Vector API.
+[02:18:25] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Added 2080 ingredients
+[02:18:25] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter took 365.9 milliseconds
+[02:18:25] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 484.0 milliseconds
+[02:18:25] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime took 484.7 milliseconds
+[02:18:25] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime took 492.9 milliseconds
+[02:18:25] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime...
+[02:18:25] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime took 370.9 microseconds
+[02:18:25] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 1.326 seconds
+[02:18:25] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from Dev due to missing Services public key
+[02:18:25] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[02:18:25] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to 6000 tick(s)
+[02:18:25] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set the weather to clear
+[02:18:25] [Render thread/WARN] [minecraft/ShaderManager]: Requested post effect does not exist: minecraft:end_of_frame
+[02:18:25] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[02:18:25] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[02:18:27] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[02:18:27] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[02:18:27] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[02:18:28] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 3 advancements
+[02:18:32] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 4 advancements
+[02:19:13] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+[02:19:13] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime Unavailable...
+[02:19:13] [Render thread/INFO] [me.je.ne.pl.ne.NeoForgeGuiPlugin/]: Stopping JEI GUI
+[02:19:13] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime Unavailable took 3.974 milliseconds
+[02:19:13] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[02:19:13] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[02:19:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[02:19:14] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[02:19:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev left the game
+[02:19:14] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[02:19:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[02:19:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:19:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:19:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:19:14] [Render thread/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader dbadfdb
+[02:19:14] [Render thread/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798856282741.json
+
+BUILD SUCCESSFUL in 1m 14s
+8 actionable tasks: 2 executed, 6 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
