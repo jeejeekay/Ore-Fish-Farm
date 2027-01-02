@@ -93,7 +93,10 @@ public final class Demo {
             case 245 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 2.2, java.util.Set.of(), 0F, 25F, true));
             case 280 -> shot(mc, "04_pipes");
             case 283 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 0.4, 6.5, java.util.Set.of(), 0F, 10F, true));
-            case 284 -> models();
+            case 284 -> {
+                models();
+                varieties();
+            }
             case 285 -> run.accept((l, p) -> {
                 if (l.getBlockEntity(TANK) instanceof TankBlockEntity b) {
                     TankBlockEntity c = b.controllerOrSelf();
@@ -243,6 +246,21 @@ public final class Demo {
     private static boolean bubble;
     private static double rodX, rodY;
 
+    /** Tropical fish are drawn in their own pattern and colours, and one without any gets some. */
+    private static void varieties() {
+        int right = 0;
+        for (int i = 0; i < 6; i++) {
+            var v = net.minecraft.world.entity.animal.TropicalFish.COMMON_VARIANTS.get(i * 3);
+            ItemStack b = new ItemStack(Items.TROPICAL_FISH_BUCKET);
+            IGoByJake.orefishfarm.data.Variety.set(b, v);
+            FishGenes.ensure(b, net.minecraft.util.RandomSource.create());
+            if (IGoByJake.orefishfarm.client.FishLook.mob(IGoByJake.orefishfarm.data.FishData.loose(b)) instanceof net.minecraft.world.entity.animal.TropicalFish f && f.getBaseColor() == v.baseColor() && f.getPatternColor() == v.patternColor() && f.getPattern() == v.pattern()) right++;
+        }
+        ItemStack plain = new ItemStack(Items.TROPICAL_FISH_BUCKET);
+        FishGenes.ensure(plain, net.minecraft.util.RandomSource.create());
+        LINES.add((right == 6 && IGoByJake.orefishfarm.data.Variety.has(plain) ? "PASS " : "FAIL ") + right + " of 6 tropical fish are drawn as themselves");
+    }
+
     private static void newFish(ServerLevel l) {
         for (int x = -4; x <= 14; x++) for (int z = 2; z <= 16; z++) l.setBlockAndUpdate(new BlockPos(x, HIGH - 1, z), Blocks.SMOOTH_STONE.defaultBlockState());
         Block tank = Registry.FISH_TANK.get();
@@ -253,7 +271,11 @@ public final class Demo {
         Aquarium.convert(l, tank(l, lava), OreFishFarm.id("heated"), null);
         LINES.add((tank(l, lava).insertFishAnywhere(bucket(l, Registry.DEBRIS_SNAIL.get())) ? "PASS" : "FAIL") + " debris snail into the lava tank");
         tank(l, lava).insertFishAnywhere(bucket(l, Registry.ANGLOWFISH.get()));
-        for (Item i : new Item[]{Registry.LAZULIONFISH.get(), Registry.DORADO.get(), Registry.RED_LAMPFISH.get(), Registry.STONEFISH.get()}) tank(l, water).insertFishAnywhere(bucket(l, i));
+        for (int i = 0; i < 4; i++) { // three known kinds, and a bucket that says nothing
+            ItemStack b = new ItemStack(Items.TROPICAL_FISH_BUCKET);
+            if (i < 3) IGoByJake.orefishfarm.data.Variety.set(b, net.minecraft.world.entity.animal.TropicalFish.COMMON_VARIANTS.get(new int[]{1, 8, 20}[i]));
+            tank(l, water).insertFishAnywhere(b);
+        }
         int n = 0;
         for (Item f : new Item[]{Registry.DEBRIS_SNAIL.get(), Registry.SLIME_SNAIL.get(), Registry.ANGLOWFISH.get(), Registry.LAZULIONFISH.get(), Registry.STONEFISH.get(), Registry.RED_LAMPFISH.get(), Registry.DORADO.get()}) {
             Entity e = FishBucketItem.release(l, bucket(l, f), new BlockPos(8 - n, HIGH, 7));
