@@ -32,8 +32,8 @@ public class FabricPipeModel extends WrapperBlockStateModel {
     @Override
     public void emitQuads(QuadEmitter out, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<@org.jetbrains.annotations.Nullable Direction> culled) {
         for (var part : this.wrapped.collectParts(random)) {
-            for (Direction d : Direction.values()) for (BakedQuad q : part.getQuads(d)) out.fromBakedQuad(q).cullFace(d).renderLayer(layer(q)).emit();
-            for (BakedQuad q : part.getQuads(null)) out.fromBakedQuad(q).cullFace(null).renderLayer(layer(q)).emit();
+            for (Direction d : Direction.values()) for (BakedQuad q : part.getQuads(d)) out.fromBakedQuad(IGoByJake.orefishfarm.client.TankExtrasModel.pipeWater(q)).cullFace(d).renderLayer(layer(q)).emit();
+            for (BakedQuad q : part.getQuads(null)) out.fromBakedQuad(IGoByJake.orefishfarm.client.TankExtrasModel.pipeWater(q)).cullFace(null).renderLayer(layer(q)).emit();
         }
     }
 }
