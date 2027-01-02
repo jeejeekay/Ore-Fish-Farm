@@ -425,6 +425,19 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     // ------------------------------------------------------------------ ticking
 
+    /** Tropical fish put in before they were given a pattern and colours get them now. */
+    private void dress() {
+        List<TankBlockEntity> all = memberBEs();
+        if (all == null) return;
+        for (TankBlockEntity t : all) {
+            boolean changed = false;
+            for (int i = 0; i < FISH; i++) changed |= IGoByJake.orefishfarm.data.Variety.ensure(t.fish.getStackInSlot(i), this.level.getRandom());
+            if (!changed) continue;
+            t.setChanged();
+            this.level.sendBlockUpdated(t.worldPosition, t.getBlockState(), t.getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, TankBlockEntity be) {
         if (!be.isController()) return;
         if (be.needsCheck) {
@@ -433,6 +446,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
                 Aquarium.rebuild(level, List.of(pos));
                 return;
             }
+            be.dress();
         }
         be.tickController();
     }
