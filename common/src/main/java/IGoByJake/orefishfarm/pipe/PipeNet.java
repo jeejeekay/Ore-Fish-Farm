@@ -326,9 +326,7 @@ public final class PipeNet {
                 f.dst = t.id;
                 f.ret = s.id;
                 f.command = ci;
-                // Sets off after a short random wait, so fish given jobs in the same look spread out (startDelay).
-                int delay = Config.PIPE_START_DELAY.get();
-                startLeg(level, f, srcPipe, TO_SOURCE, now + (delay > 0 ? level.random.nextInt(delay + 1) : 0), s);
+                startLeg(level, f, srcPipe, TO_SOURCE, now, s);
                 this.nextCommand = ci + 1;
                 did = progress = true;
             }
@@ -336,7 +334,7 @@ public final class PipeNet {
         if (did) this.idleScans = 0;
         else this.idleScans++;
         int base = Config.PIPE_SCAN_TICKS.get();
-        int wait = Math.min(Config.PIPE_MAX_SCAN_TICKS.get(), base << Math.min(4, this.idleScans / 3));
+        int wait = Math.min(Config.PIPE_IDLE_SCAN_TICKS.get(), base << Math.min(4, this.idleScans / 3));
         this.nextScan = now + Math.max(1, wait);
         if (did) PipeNetworks.get(level).setDirty();
     }
@@ -449,6 +447,9 @@ public final class PipeNet {
         if (stay) shown = new long[] {block};
         else if (block != NONE && path.length > 0) shown = append(shown, block);
         f.inside = block;
+        // Another fish has just left from here, or is about to: a little after it, so they don't swim on top of each other.
+        if (!stay) for (HaulFish x : this.fish)
+            if (x != null && x != f && x.moving() && x.from == f.at && x.legEnd - x.legStart > 1) start = Math.max(start, x.legStart + Config.PIPE_LEAVE_GAP.get());
         double speed = Config.PIPE_SWIM_SPEED.get();
         FishData.Fish d = FishData.fish(f.bucket);
         if (d != null && new ItemStack(d.item()).is(FAST_SWIMMERS)) speed *= 1.5;
