@@ -1,0 +1,150 @@
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #c:zinc_nuggets (c:zinc_nuggets)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #forge:nuggets/brass (forge:nuggets/brass)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:genes/mangrove (orefishfarm:genes/mangrove)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:rubber (orefishfarm:rubber)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:genes/hot_blooded (orefishfarm:genes/hot_blooded)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:drops/acid_fish (orefishfarm:drops/acid_fish)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:genes/mutagenic (orefishfarm:genes/mutagenic)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:drops/acid_junk (orefishfarm:drops/acid_junk)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:drops/sturgzinc (orefishfarm:drops/sturgzinc)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:genes/birch (orefishfarm:genes/birch)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:item tag: #orefishfarm:genes/dark_oak (orefishfarm:genes/dark_oak)
+[04:58:29] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: RecipeType[uid=minecraft:tag_recipes/item, recipeClass=interface mezz.jei.library.plugins.jei.tags.ITagInfoRecipe]
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:block tag: #minecraft:invalid_spawn_inside (minecraft:invalid_spawn_inside)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:block tag: #minecraft:portals (minecraft:portals)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:block tag: #minecraft:candle_cakes (minecraft:candle_cakes)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:block tag: #minecraft:strider_warm_blocks (minecraft:strider_warm_blocks)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:block tag: #forge:enderman_place_on_blacklist (forge:enderman_place_on_blacklist)
+[04:58:29] [Render thread/DEBUG] [me.je.li.pl.je.ta.TagInfoRecipeMaker/]: No valid ingredients found for minecraft:block tag: #minecraft:fire (minecraft:fire)
+[04:58:29] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: RecipeType[uid=minecraft:tag_recipes/block, recipeClass=interface mezz.jei.library.plugins.jei.tags.ITagInfoRecipe]
+[04:58:29] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:internal took 75.07 milliseconds
+[04:58:29] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes took 324.1 ms
+[04:58:29] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:minecraft...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: orefishfarm:tanks...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:debug...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:gui...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:forge_gui...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:internal...
+[04:58:29] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers took 2.613 ms
+[04:58:29] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime...
+[04:58:29] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:minecraft...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: orefishfarm:tanks...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:debug...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:gui...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:forge_gui...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:internal...
+[04:58:29] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers took 6.166 ms
+[04:58:29] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:minecraft...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: orefishfarm:tanks...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:debug...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:gui...
+[04:58:29] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:forge_gui...
+[04:58:29] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+[04:58:29] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list...
+[04:58:29] [Render thread/DEBUG] [me.je.gu.in.IngredientListElementFactory/]: Registering ingredients: ItemStack
+[04:58:29] [Render thread/DEBUG] [me.je.gu.in.IngredientListElementFactory/]: Registering ingredients: FluidStack
+[04:58:29] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list took 24.20 ms
+[04:58:29] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter...
+[04:58:29] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Adding 1625 ingredients
+[04:58:29] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Added 1625 ingredients
+[04:58:29] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter took 141.1 ms
+[04:58:30] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:forge_gui took 286.1 milliseconds
+[04:58:30] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:internal...
+[04:58:30] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime took 287.1 ms
+[04:58:30] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime took 298.5 ms
+[04:58:30] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime...
+[04:58:30] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:minecraft...
+[04:58:30] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: orefishfarm:tanks...
+[04:58:30] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:debug...
+[04:58:30] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:gui...
+[04:58:30] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:forge_gui...
+[04:58:30] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:internal...
+[04:58:30] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime took 415.2 μs
+[04:58:30] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 783.9 ms
+[04:58:30] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
+[04:59:29] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 3 advancements
+[05:02:35] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[05:02:35] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[05:02:35] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[05:02:35] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+[05:02:35] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime Unavailable...
+[05:02:35] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:minecraft...
+[05:02:35] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: orefishfarm:tanks...
+[05:02:35] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:debug...
+[05:02:35] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:gui...
+[05:02:35] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:forge_gui...
+[05:02:35] [Render thread/INFO] [me.je.fo.pl.fo.ForgeGuiPlugin/]: Stopping JEI GUI
+[05:02:35] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:internal...
+[05:02:35] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime Unavailable took 2.962 ms
+[05:02:36] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[05:02:36] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[05:02:36] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[05:02:36] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (demo): All chunks are saved
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[05:02:36] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[05:02:36] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+
+> Task :runDemoClient
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798865880720.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 39s
+12 actionable tasks: 3 executed, 9 up-to-date
