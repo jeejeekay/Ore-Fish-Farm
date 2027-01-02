@@ -1,0 +1,5 @@
+PASS orefishfarm:debris_snail into a tank
+PASS orefishfarm:anglowfish into a tank
+PASS orefishfarm:obsidmarlin into a tank
+PASS orefishfarm:stonefish into a tank
+RESULT PASS
