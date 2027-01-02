@@ -83,6 +83,6 @@ public final class ClientSetup {
 
     /** The pipe tank's water. */
     public static net.minecraft.client.color.block.BlockTintSource waterTint() {
-        return state -> 0xFF000000 | WATER;
+        return state -> TankExtrasModel.WATER << 24 | WATER;
     }
 }
