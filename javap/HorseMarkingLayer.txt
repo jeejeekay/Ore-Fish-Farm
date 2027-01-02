@@ -1,0 +1,117 @@
+Compiled from "HorseMarkingLayer.java"
+public class net.minecraft.client.renderer.entity.layers.HorseMarkingLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.client.renderer.entity.state.HorseRenderState, net.minecraft.client.model.animal.equine.HorseModel> {
+  private static final net.minecraft.resources.Identifier INVISIBLE_TEXTURE;
+
+  private static final java.util.Map<net.minecraft.world.entity.animal.equine.Markings, net.minecraft.client.renderer.entity.layers.HorseMarkingLayer$HorseMarkingTextures> LOCATION_BY_MARKINGS;
+
+  public net.minecraft.client.renderer.entity.layers.HorseMarkingLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.HorseRenderState, net.minecraft.client.model.animal.equine.HorseModel>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+         5: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.HorseRenderState, float, float);
+    Code:
+         0: getstatic     #7                  // Field LOCATION_BY_MARKINGS:Ljava/util/Map;
+         3: aload         4
+         5: getfield      #13                 // Field net/minecraft/client/renderer/entity/state/HorseRenderState.markings:Lnet/minecraft/world/entity/animal/equine/Markings;
+         8: invokeinterface #19,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        13: checkcast     #25                 // class net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures
+        16: astore        7
+        18: aload         4
+        20: getfield      #27                 // Field net/minecraft/client/renderer/entity/state/HorseRenderState.isBaby:Z
+        23: ifeq          34
+        26: aload         7
+        28: getfield      #31                 // Field net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures.baby:Lnet/minecraft/resources/Identifier;
+        31: goto          39
+        34: aload         7
+        36: getfield      #35                 // Field net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures.adult:Lnet/minecraft/resources/Identifier;
+        39: astore        8
+        41: aload         8
+        43: getstatic     #38                 // Field INVISIBLE_TEXTURE:Lnet/minecraft/resources/Identifier;
+        46: if_acmpeq     57
+        49: aload         4
+        51: getfield      #41                 // Field net/minecraft/client/renderer/entity/state/HorseRenderState.isInvisible:Z
+        54: ifeq          58
+        57: return
+        58: aload_2
+        59: iconst_1
+        60: invokeinterface #44,  2           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+        65: aload_0
+        66: invokevirtual #50                 // Method getParentModel:()Lnet/minecraft/client/model/EntityModel;
+        69: aload         4
+        71: aload_1
+        72: aload         8
+        74: invokestatic  #54                 // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityTranslucent:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        77: iload_3
+        78: aload         4
+        80: fconst_0
+        81: invokestatic  #60                 // Method net/minecraft/client/renderer/entity/LivingEntityRenderer.getOverlayCoords:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)I
+        84: aload         4
+        86: getfield      #66                 // Field net/minecraft/client/renderer/entity/state/HorseRenderState.outlineColor:I
+        89: aconst_null
+        90: invokeinterface #70,  9           // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V
+        95: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: aload         4
+         6: checkcast     #14                 // class net/minecraft/client/renderer/entity/state/HorseRenderState
+         9: fload         5
+        11: fload         6
+        13: invokevirtual #76                 // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/HorseRenderState;FF)V
+        16: return
+
+  static {};
+    Code:
+         0: ldc           #80                 // String invisible
+         2: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #38                 // Field INVISIBLE_TEXTURE:Lnet/minecraft/resources/Identifier;
+         8: getstatic     #88                 // Field net/minecraft/world/entity/animal/equine/Markings.NONE:Lnet/minecraft/world/entity/animal/equine/Markings;
+        11: new           #25                 // class net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures
+        14: dup
+        15: getstatic     #38                 // Field INVISIBLE_TEXTURE:Lnet/minecraft/resources/Identifier;
+        18: getstatic     #38                 // Field INVISIBLE_TEXTURE:Lnet/minecraft/resources/Identifier;
+        21: invokespecial #93                 // Method net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+        24: getstatic     #96                 // Field net/minecraft/world/entity/animal/equine/Markings.WHITE:Lnet/minecraft/world/entity/animal/equine/Markings;
+        27: new           #25                 // class net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures
+        30: dup
+        31: ldc           #99                 // String textures/entity/horse/horse_markings_white.png
+        33: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        36: ldc           #101                // String textures/entity/horse/horse_markings_white_baby.png
+        38: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        41: invokespecial #93                 // Method net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+        44: getstatic     #103                // Field net/minecraft/world/entity/animal/equine/Markings.WHITE_FIELD:Lnet/minecraft/world/entity/animal/equine/Markings;
+        47: new           #25                 // class net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures
+        50: dup
+        51: ldc           #106                // String textures/entity/horse/horse_markings_whitefield.png
+        53: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        56: ldc           #108                // String textures/entity/horse/horse_markings_whitefield_baby.png
+        58: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        61: invokespecial #93                 // Method net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+        64: getstatic     #110                // Field net/minecraft/world/entity/animal/equine/Markings.WHITE_DOTS:Lnet/minecraft/world/entity/animal/equine/Markings;
+        67: new           #25                 // class net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures
+        70: dup
+        71: ldc           #113                // String textures/entity/horse/horse_markings_whitedots.png
+        73: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        76: ldc           #115                // String textures/entity/horse/horse_markings_whitedots_baby.png
+        78: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        81: invokespecial #93                 // Method net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+        84: getstatic     #117                // Field net/minecraft/world/entity/animal/equine/Markings.BLACK_DOTS:Lnet/minecraft/world/entity/animal/equine/Markings;
+        87: new           #25                 // class net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures
+        90: dup
+        91: ldc           #120                // String textures/entity/horse/horse_markings_blackdots.png
+        93: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        96: ldc           #122                // String textures/entity/horse/horse_markings_blackdots_baby.png
+        98: invokestatic  #82                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       101: invokespecial #93                 // Method net/minecraft/client/renderer/entity/layers/HorseMarkingLayer$HorseMarkingTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+       104: invokestatic  #124                // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+       107: invokestatic  #128                // Method com/google/common/collect/Maps.newEnumMap:(Ljava/util/Map;)Ljava/util/EnumMap;
+       110: putstatic     #7                  // Field LOCATION_BY_MARKINGS:Ljava/util/Map;
+       113: return
+}

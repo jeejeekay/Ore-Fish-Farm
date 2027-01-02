@@ -1,0 +1,98 @@
+Compiled from "CustomFeatureRenderer.java"
+public class net.minecraft.client.renderer.feature.CustomFeatureRenderer {
+  public net.minecraft.client.renderer.feature.CustomFeatureRenderer();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void renderSolid(net.minecraft.client.renderer.SubmitNodeCollection, net.minecraft.client.renderer.MultiBufferSource$BufferSource);
+    Code:
+         0: aload_1
+         1: invokevirtual #7                  // Method net/minecraft/client/renderer/SubmitNodeCollection.getCustomGeometrySubmits:()Lnet/minecraft/client/renderer/feature/CustomFeatureRenderer$Storage;
+         4: astore_3
+         5: aload_3
+         6: getfield      #13                 // Field net/minecraft/client/renderer/feature/CustomFeatureRenderer$Storage.solidCustomGeometrySubmits:Ljava/util/Map;
+         9: invokeinterface #19,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        14: invokeinterface #25,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        19: astore        4
+        21: aload         4
+        23: invokeinterface #31,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        28: ifeq          121
+        31: aload         4
+        33: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        38: checkcast     #41                 // class java/util/Map$Entry
+        41: astore        5
+        43: aload_2
+        44: aload         5
+        46: invokeinterface #43,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        51: checkcast     #46                 // class net/minecraft/client/renderer/rendertype/RenderType
+        54: invokevirtual #48                 // Method net/minecraft/client/renderer/MultiBufferSource$BufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        57: astore        6
+        59: aload         5
+        61: invokeinterface #54,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        66: checkcast     #57                 // class java/util/List
+        69: invokeinterface #59,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        74: astore        7
+        76: aload         7
+        78: invokeinterface #31,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        83: ifeq          118
+        86: aload         7
+        88: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        93: checkcast     #60                 // class net/minecraft/client/renderer/SubmitNodeStorage$CustomGeometrySubmit
+        96: astore        8
+        98: aload         8
+       100: invokevirtual #62                 // Method net/minecraft/client/renderer/SubmitNodeStorage$CustomGeometrySubmit.customGeometryRenderer:()Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;
+       103: aload         8
+       105: invokevirtual #66                 // Method net/minecraft/client/renderer/SubmitNodeStorage$CustomGeometrySubmit.pose:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       108: aload         6
+       110: invokeinterface #70,  3           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer.render:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;)V
+       115: goto          76
+       118: goto          21
+       121: return
+
+  public void renderTranslucent(net.minecraft.client.renderer.SubmitNodeCollection, net.minecraft.client.renderer.MultiBufferSource$BufferSource);
+    Code:
+         0: aload_1
+         1: invokevirtual #7                  // Method net/minecraft/client/renderer/SubmitNodeCollection.getCustomGeometrySubmits:()Lnet/minecraft/client/renderer/feature/CustomFeatureRenderer$Storage;
+         4: astore_3
+         5: aload_3
+         6: getfield      #76                 // Field net/minecraft/client/renderer/feature/CustomFeatureRenderer$Storage.translucentCustomGeometrySubmits:Ljava/util/Map;
+         9: invokeinterface #19,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        14: invokeinterface #25,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        19: astore        4
+        21: aload         4
+        23: invokeinterface #31,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        28: ifeq          121
+        31: aload         4
+        33: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        38: checkcast     #41                 // class java/util/Map$Entry
+        41: astore        5
+        43: aload_2
+        44: aload         5
+        46: invokeinterface #43,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        51: checkcast     #46                 // class net/minecraft/client/renderer/rendertype/RenderType
+        54: invokevirtual #48                 // Method net/minecraft/client/renderer/MultiBufferSource$BufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        57: astore        6
+        59: aload         5
+        61: invokeinterface #54,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        66: checkcast     #57                 // class java/util/List
+        69: invokeinterface #59,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        74: astore        7
+        76: aload         7
+        78: invokeinterface #31,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        83: ifeq          118
+        86: aload         7
+        88: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        93: checkcast     #60                 // class net/minecraft/client/renderer/SubmitNodeStorage$CustomGeometrySubmit
+        96: astore        8
+        98: aload         8
+       100: invokevirtual #62                 // Method net/minecraft/client/renderer/SubmitNodeStorage$CustomGeometrySubmit.customGeometryRenderer:()Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;
+       103: aload         8
+       105: invokevirtual #66                 // Method net/minecraft/client/renderer/SubmitNodeStorage$CustomGeometrySubmit.pose:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       108: aload         6
+       110: invokeinterface #70,  3           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer.render:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;)V
+       115: goto          76
+       118: goto          21
+       121: return
+}

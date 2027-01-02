@@ -1,0 +1,131 @@
+Compiled from "WolfArmorLayer.java"
+public class net.minecraft.client.renderer.entity.layers.WolfArmorLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.client.renderer.entity.state.WolfRenderState, net.minecraft.client.model.animal.wolf.WolfModel> {
+  private final net.minecraft.client.model.animal.wolf.WolfModel adultModel;
+
+  private final net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer equipmentRenderer;
+
+  private static final java.util.Map<net.minecraft.world.entity.Crackiness$Level, net.minecraft.resources.Identifier> ARMOR_CRACK_LOCATIONS;
+
+  public net.minecraft.client.renderer.entity.layers.WolfArmorLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.WolfRenderState, net.minecraft.client.model.animal.wolf.WolfModel>, net.minecraft.client.model.geom.EntityModelSet, net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+         5: aload_0
+         6: new           #7                  // class net/minecraft/client/model/animal/wolf/AdultWolfModel
+         9: dup
+        10: aload_2
+        11: getstatic     #9                  // Field net/minecraft/client/model/geom/ModelLayers.WOLF_ARMOR:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        14: invokevirtual #15                 // Method net/minecraft/client/model/geom/EntityModelSet.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        17: invokespecial #21                 // Method net/minecraft/client/model/animal/wolf/AdultWolfModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        20: putfield      #24                 // Field adultModel:Lnet/minecraft/client/model/animal/wolf/WolfModel;
+        23: aload_0
+        24: aload_3
+        25: putfield      #30                 // Field equipmentRenderer:Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        28: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.WolfRenderState, float, float);
+    Code:
+         0: aload         4
+         2: getfield      #34                 // Field net/minecraft/client/renderer/entity/state/WolfRenderState.bodyArmorItem:Lnet/minecraft/world/item/ItemStack;
+         5: astore        7
+         7: aload         7
+         9: getstatic     #40                 // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+        12: invokevirtual #46                 // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+        15: checkcast     #52                 // class net/minecraft/world/item/equipment/Equippable
+        18: astore        8
+        20: aload         8
+        22: ifnull        44
+        25: aload         8
+        27: invokevirtual #54                 // Method net/minecraft/world/item/equipment/Equippable.assetId:()Ljava/util/Optional;
+        30: invokevirtual #58                 // Method java/util/Optional.isEmpty:()Z
+        33: ifne          44
+        36: aload         4
+        38: getfield      #64                 // Field net/minecraft/client/renderer/entity/state/WolfRenderState.isBaby:Z
+        41: ifeq          45
+        44: return
+        45: aload_0
+        46: getfield      #30                 // Field equipmentRenderer:Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        49: getstatic     #68                 // Field net/minecraft/client/resources/model/EquipmentClientInfo$LayerType.WOLF_BODY:Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+        52: aload         8
+        54: invokevirtual #54                 // Method net/minecraft/world/item/equipment/Equippable.assetId:()Ljava/util/Optional;
+        57: invokevirtual #74                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        60: checkcast     #77                 // class net/minecraft/resources/ResourceKey
+        63: aload_0
+        64: getfield      #24                 // Field adultModel:Lnet/minecraft/client/model/animal/wolf/WolfModel;
+        67: aload         4
+        69: aload         7
+        71: aload_1
+        72: aload_2
+        73: iload_3
+        74: aload         4
+        76: getfield      #79                 // Field net/minecraft/client/renderer/entity/state/WolfRenderState.outlineColor:I
+        79: invokevirtual #83                 // Method net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer.renderLayers:(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;II)V
+        82: aload_0
+        83: aload_1
+        84: aload_2
+        85: iload_3
+        86: aload         7
+        88: aload_0
+        89: getfield      #24                 // Field adultModel:Lnet/minecraft/client/model/animal/wolf/WolfModel;
+        92: aload         4
+        94: invokevirtual #89                 // Method maybeRenderCracks:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/model/Model;Lnet/minecraft/client/renderer/entity/state/WolfRenderState;)V
+        97: return
+
+  private void maybeRenderCracks(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.world.item.ItemStack, net.minecraft.client.model.Model<net.minecraft.client.renderer.entity.state.WolfRenderState>, net.minecraft.client.renderer.entity.state.WolfRenderState);
+    Code:
+         0: getstatic     #93                 // Field net/minecraft/world/entity/Crackiness.WOLF_ARMOR:Lnet/minecraft/world/entity/Crackiness;
+         3: aload         4
+         5: invokevirtual #98                 // Method net/minecraft/world/entity/Crackiness.byDamage:(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/Crackiness$Level;
+         8: astore        7
+        10: aload         7
+        12: getstatic     #102                // Field net/minecraft/world/entity/Crackiness$Level.NONE:Lnet/minecraft/world/entity/Crackiness$Level;
+        15: if_acmpne     19
+        18: return
+        19: getstatic     #108                // Field ARMOR_CRACK_LOCATIONS:Ljava/util/Map;
+        22: aload         7
+        24: invokeinterface #112,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        29: checkcast     #117                // class net/minecraft/resources/Identifier
+        32: astore        8
+        34: aload_2
+        35: aload         5
+        37: aload         6
+        39: aload_1
+        40: aload         8
+        42: invokestatic  #119                // Method net/minecraft/client/renderer/rendertype/RenderTypes.armorTranslucent:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        45: iload_3
+        46: getstatic     #125                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+        49: aload         6
+        51: getfield      #79                 // Field net/minecraft/client/renderer/entity/state/WolfRenderState.outlineColor:I
+        54: aconst_null
+        55: invokeinterface #130,  9          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V
+        60: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: aload         4
+         6: checkcast     #35                 // class net/minecraft/client/renderer/entity/state/WolfRenderState
+         9: fload         5
+        11: fload         6
+        13: invokevirtual #136                // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/WolfRenderState;FF)V
+        16: return
+
+  static {};
+    Code:
+         0: getstatic     #140                // Field net/minecraft/world/entity/Crackiness$Level.LOW:Lnet/minecraft/world/entity/Crackiness$Level;
+         3: ldc           #143                // String textures/entity/wolf/wolf_armor_crackiness_low.png
+         5: invokestatic  #145                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         8: getstatic     #149                // Field net/minecraft/world/entity/Crackiness$Level.MEDIUM:Lnet/minecraft/world/entity/Crackiness$Level;
+        11: ldc           #152                // String textures/entity/wolf/wolf_armor_crackiness_medium.png
+        13: invokestatic  #145                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        16: getstatic     #154                // Field net/minecraft/world/entity/Crackiness$Level.HIGH:Lnet/minecraft/world/entity/Crackiness$Level;
+        19: ldc           #157                // String textures/entity/wolf/wolf_armor_crackiness_high.png
+        21: invokestatic  #145                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        24: invokestatic  #159                // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+        27: putstatic     #108                // Field ARMOR_CRACK_LOCATIONS:Ljava/util/Map;
+        30: return
+}

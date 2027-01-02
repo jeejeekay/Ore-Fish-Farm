@@ -1,0 +1,230 @@
+Compiled from "LevelTargetBundle.java"
+public class net.minecraft.client.renderer.LevelTargetBundle implements net.minecraft.client.renderer.PostChain$TargetBundle {
+  public static final net.minecraft.resources.Identifier MAIN_TARGET_ID;
+
+  public static final net.minecraft.resources.Identifier TRANSLUCENT_TARGET_ID;
+
+  public static final net.minecraft.resources.Identifier ITEM_ENTITY_TARGET_ID;
+
+  public static final net.minecraft.resources.Identifier PARTICLES_TARGET_ID;
+
+  public static final net.minecraft.resources.Identifier WEATHER_TARGET_ID;
+
+  public static final net.minecraft.resources.Identifier CLOUDS_TARGET_ID;
+
+  public static final net.minecraft.resources.Identifier ENTITY_OUTLINE_TARGET_ID;
+
+  public static final java.util.Set<net.minecraft.resources.Identifier> MAIN_TARGETS;
+
+  public static final java.util.Set<net.minecraft.resources.Identifier> OUTLINE_TARGETS;
+
+  public static final java.util.Set<net.minecraft.resources.Identifier> SORTING_TARGETS;
+
+  public com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> main;
+
+  public com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> translucent;
+
+  public com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> itemEntity;
+
+  public com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> particles;
+
+  public com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> weather;
+
+  public com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> clouds;
+
+  public com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> entityOutline;
+
+  public net.minecraft.client.renderer.LevelTargetBundle();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #7                  // InterfaceMethod com/mojang/blaze3d/resource/ResourceHandle.invalid:()Lcom/mojang/blaze3d/resource/ResourceHandle;
+         8: putfield      #13                 // Field main:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        11: return
+
+  public void replace(net.minecraft.resources.Identifier, com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget>);
+    Code:
+         0: aload_1
+         1: getstatic     #19                 // Field MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+         4: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+         7: ifeq          18
+        10: aload_0
+        11: aload_2
+        12: putfield      #13                 // Field main:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        15: goto          143
+        18: aload_1
+        19: getstatic     #29                 // Field TRANSLUCENT_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        22: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        25: ifeq          36
+        28: aload_0
+        29: aload_2
+        30: putfield      #32                 // Field translucent:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        33: goto          143
+        36: aload_1
+        37: getstatic     #35                 // Field ITEM_ENTITY_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        40: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        43: ifeq          54
+        46: aload_0
+        47: aload_2
+        48: putfield      #38                 // Field itemEntity:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        51: goto          143
+        54: aload_1
+        55: getstatic     #41                 // Field PARTICLES_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        58: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        61: ifeq          72
+        64: aload_0
+        65: aload_2
+        66: putfield      #44                 // Field particles:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        69: goto          143
+        72: aload_1
+        73: getstatic     #47                 // Field WEATHER_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        76: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        79: ifeq          90
+        82: aload_0
+        83: aload_2
+        84: putfield      #50                 // Field weather:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        87: goto          143
+        90: aload_1
+        91: getstatic     #53                 // Field CLOUDS_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        94: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        97: ifeq          108
+       100: aload_0
+       101: aload_2
+       102: putfield      #56                 // Field clouds:Lcom/mojang/blaze3d/resource/ResourceHandle;
+       105: goto          143
+       108: aload_1
+       109: getstatic     #59                 // Field ENTITY_OUTLINE_TARGET_ID:Lnet/minecraft/resources/Identifier;
+       112: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+       115: ifeq          126
+       118: aload_0
+       119: aload_2
+       120: putfield      #62                 // Field entityOutline:Lcom/mojang/blaze3d/resource/ResourceHandle;
+       123: goto          143
+       126: new           #65                 // class java/lang/IllegalArgumentException
+       129: dup
+       130: aload_1
+       131: invokestatic  #67                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       134: invokedynamic #73,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       139: invokespecial #77                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+       142: athrow
+       143: return
+
+  public com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> get(net.minecraft.resources.Identifier);
+    Code:
+         0: aload_1
+         1: getstatic     #19                 // Field MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+         4: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+         7: ifeq          15
+        10: aload_0
+        11: getfield      #13                 // Field main:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        14: areturn
+        15: aload_1
+        16: getstatic     #29                 // Field TRANSLUCENT_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        19: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        22: ifeq          30
+        25: aload_0
+        26: getfield      #32                 // Field translucent:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        29: areturn
+        30: aload_1
+        31: getstatic     #35                 // Field ITEM_ENTITY_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        34: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        37: ifeq          45
+        40: aload_0
+        41: getfield      #38                 // Field itemEntity:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        44: areturn
+        45: aload_1
+        46: getstatic     #41                 // Field PARTICLES_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        49: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        52: ifeq          60
+        55: aload_0
+        56: getfield      #44                 // Field particles:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        59: areturn
+        60: aload_1
+        61: getstatic     #47                 // Field WEATHER_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        64: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        67: ifeq          75
+        70: aload_0
+        71: getfield      #50                 // Field weather:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        74: areturn
+        75: aload_1
+        76: getstatic     #53                 // Field CLOUDS_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        79: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        82: ifeq          90
+        85: aload_0
+        86: getfield      #56                 // Field clouds:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        89: areturn
+        90: aload_1
+        91: getstatic     #59                 // Field ENTITY_OUTLINE_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        94: invokevirtual #23                 // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        97: ifeq          105
+       100: aload_0
+       101: getfield      #62                 // Field entityOutline:Lcom/mojang/blaze3d/resource/ResourceHandle;
+       104: areturn
+       105: aconst_null
+       106: areturn
+
+  public void clear();
+    Code:
+         0: aload_0
+         1: invokestatic  #7                  // InterfaceMethod com/mojang/blaze3d/resource/ResourceHandle.invalid:()Lcom/mojang/blaze3d/resource/ResourceHandle;
+         4: putfield      #13                 // Field main:Lcom/mojang/blaze3d/resource/ResourceHandle;
+         7: aload_0
+         8: aconst_null
+         9: putfield      #32                 // Field translucent:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        12: aload_0
+        13: aconst_null
+        14: putfield      #38                 // Field itemEntity:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        17: aload_0
+        18: aconst_null
+        19: putfield      #44                 // Field particles:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        22: aload_0
+        23: aconst_null
+        24: putfield      #50                 // Field weather:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        27: aload_0
+        28: aconst_null
+        29: putfield      #56                 // Field clouds:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        32: aload_0
+        33: aconst_null
+        34: putfield      #62                 // Field entityOutline:Lcom/mojang/blaze3d/resource/ResourceHandle;
+        37: return
+
+  static {};
+    Code:
+         0: getstatic     #80                 // Field net/minecraft/client/renderer/PostChain.MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+         3: putstatic     #19                 // Field MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+         6: ldc           #83                 // String translucent
+         8: invokestatic  #84                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        11: putstatic     #29                 // Field TRANSLUCENT_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        14: ldc           #88                 // String item_entity
+        16: invokestatic  #84                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        19: putstatic     #35                 // Field ITEM_ENTITY_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        22: ldc           #90                 // String particles
+        24: invokestatic  #84                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        27: putstatic     #41                 // Field PARTICLES_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        30: ldc           #91                 // String weather
+        32: invokestatic  #84                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        35: putstatic     #47                 // Field WEATHER_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        38: ldc           #92                 // String clouds
+        40: invokestatic  #84                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        43: putstatic     #53                 // Field CLOUDS_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        46: ldc           #93                 // String entity_outline
+        48: invokestatic  #84                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        51: putstatic     #59                 // Field ENTITY_OUTLINE_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        54: getstatic     #19                 // Field MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        57: invokestatic  #95                 // InterfaceMethod java/util/Set.of:(Ljava/lang/Object;)Ljava/util/Set;
+        60: putstatic     #101                // Field MAIN_TARGETS:Ljava/util/Set;
+        63: getstatic     #19                 // Field MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        66: getstatic     #59                 // Field ENTITY_OUTLINE_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        69: invokestatic  #105                // InterfaceMethod java/util/Set.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Set;
+        72: putstatic     #108                // Field OUTLINE_TARGETS:Ljava/util/Set;
+        75: getstatic     #19                 // Field MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        78: getstatic     #29                 // Field TRANSLUCENT_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        81: getstatic     #35                 // Field ITEM_ENTITY_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        84: getstatic     #41                 // Field PARTICLES_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        87: getstatic     #47                 // Field WEATHER_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        90: getstatic     #53                 // Field CLOUDS_TARGET_ID:Lnet/minecraft/resources/Identifier;
+        93: invokestatic  #111                // InterfaceMethod java/util/Set.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Set;
+        96: putstatic     #114                // Field SORTING_TARGETS:Ljava/util/Set;
+        99: return
+}

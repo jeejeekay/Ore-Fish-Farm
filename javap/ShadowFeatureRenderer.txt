@@ -1,0 +1,201 @@
+Compiled from "ShadowFeatureRenderer.java"
+public class net.minecraft.client.renderer.feature.ShadowFeatureRenderer {
+  private static final net.minecraft.client.renderer.rendertype.RenderType SHADOW_RENDER_TYPE;
+
+  public net.minecraft.client.renderer.feature.ShadowFeatureRenderer();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void renderTranslucent(net.minecraft.client.renderer.SubmitNodeCollection, net.minecraft.client.renderer.MultiBufferSource$BufferSource);
+    Code:
+         0: aload_2
+         1: getstatic     #7                  // Field SHADOW_RENDER_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         4: invokevirtual #13                 // Method net/minecraft/client/renderer/MultiBufferSource$BufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+         7: astore_3
+         8: aload_1
+         9: invokevirtual #19                 // Method net/minecraft/client/renderer/SubmitNodeCollection.getShadowSubmits:()Ljava/util/List;
+        12: invokeinterface #25,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        17: astore        4
+        19: aload         4
+        21: invokeinterface #31,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        26: ifeq          314
+        29: aload         4
+        31: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        36: checkcast     #41                 // class net/minecraft/client/renderer/SubmitNodeStorage$ShadowSubmit
+        39: astore        5
+        41: aload         5
+        43: invokevirtual #43                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ShadowSubmit.pieces:()Ljava/util/List;
+        46: invokeinterface #25,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        51: astore        6
+        53: aload         6
+        55: invokeinterface #31,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        60: ifeq          311
+        63: aload         6
+        65: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        70: checkcast     #46                 // class net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece
+        73: astore        7
+        75: aload         7
+        77: invokevirtual #48                 // Method net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece.shapeBelow:()Lnet/minecraft/world/phys/shapes/VoxelShape;
+        80: invokevirtual #52                 // Method net/minecraft/world/phys/shapes/VoxelShape.bounds:()Lnet/minecraft/world/phys/AABB;
+        83: astore        8
+        85: aload         7
+        87: invokevirtual #58                 // Method net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece.relativeX:()F
+        90: aload         8
+        92: getfield      #62                 // Field net/minecraft/world/phys/AABB.minX:D
+        95: d2f
+        96: fadd
+        97: fstore        9
+        99: aload         7
+       101: invokevirtual #58                 // Method net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece.relativeX:()F
+       104: aload         8
+       106: getfield      #68                 // Field net/minecraft/world/phys/AABB.maxX:D
+       109: d2f
+       110: fadd
+       111: fstore        10
+       113: aload         7
+       115: invokevirtual #71                 // Method net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece.relativeY:()F
+       118: aload         8
+       120: getfield      #74                 // Field net/minecraft/world/phys/AABB.minY:D
+       123: d2f
+       124: fadd
+       125: fstore        11
+       127: aload         7
+       129: invokevirtual #77                 // Method net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece.relativeZ:()F
+       132: aload         8
+       134: getfield      #80                 // Field net/minecraft/world/phys/AABB.minZ:D
+       137: d2f
+       138: fadd
+       139: fstore        12
+       141: aload         7
+       143: invokevirtual #77                 // Method net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece.relativeZ:()F
+       146: aload         8
+       148: getfield      #83                 // Field net/minecraft/world/phys/AABB.maxZ:D
+       151: d2f
+       152: fadd
+       153: fstore        13
+       155: aload         5
+       157: invokevirtual #86                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ShadowSubmit.radius:()F
+       160: fstore        14
+       162: fload         9
+       164: fneg
+       165: fconst_2
+       166: fdiv
+       167: fload         14
+       169: fdiv
+       170: ldc           #89                 // float 0.5f
+       172: fadd
+       173: fstore        15
+       175: fload         10
+       177: fneg
+       178: fconst_2
+       179: fdiv
+       180: fload         14
+       182: fdiv
+       183: ldc           #89                 // float 0.5f
+       185: fadd
+       186: fstore        16
+       188: fload         12
+       190: fneg
+       191: fconst_2
+       192: fdiv
+       193: fload         14
+       195: fdiv
+       196: ldc           #89                 // float 0.5f
+       198: fadd
+       199: fstore        17
+       201: fload         13
+       203: fneg
+       204: fconst_2
+       205: fdiv
+       206: fload         14
+       208: fdiv
+       209: ldc           #89                 // float 0.5f
+       211: fadd
+       212: fstore        18
+       214: aload         7
+       216: invokevirtual #90                 // Method net/minecraft/client/renderer/entity/state/EntityRenderState$ShadowPiece.alpha:()F
+       219: invokestatic  #93                 // Method net/minecraft/util/ARGB.white:(F)I
+       222: istore        19
+       224: aload         5
+       226: invokevirtual #99                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ShadowSubmit.pose:()Lorg/joml/Matrix4fc;
+       229: aload_3
+       230: iload         19
+       232: fload         9
+       234: fload         11
+       236: fload         12
+       238: fload         15
+       240: fload         17
+       242: invokestatic  #103                // Method shadowVertex:(Lorg/joml/Matrix4fc;Lcom/mojang/blaze3d/vertex/VertexConsumer;IFFFFF)V
+       245: aload         5
+       247: invokevirtual #99                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ShadowSubmit.pose:()Lorg/joml/Matrix4fc;
+       250: aload_3
+       251: iload         19
+       253: fload         9
+       255: fload         11
+       257: fload         13
+       259: fload         15
+       261: fload         18
+       263: invokestatic  #103                // Method shadowVertex:(Lorg/joml/Matrix4fc;Lcom/mojang/blaze3d/vertex/VertexConsumer;IFFFFF)V
+       266: aload         5
+       268: invokevirtual #99                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ShadowSubmit.pose:()Lorg/joml/Matrix4fc;
+       271: aload_3
+       272: iload         19
+       274: fload         10
+       276: fload         11
+       278: fload         13
+       280: fload         16
+       282: fload         18
+       284: invokestatic  #103                // Method shadowVertex:(Lorg/joml/Matrix4fc;Lcom/mojang/blaze3d/vertex/VertexConsumer;IFFFFF)V
+       287: aload         5
+       289: invokevirtual #99                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ShadowSubmit.pose:()Lorg/joml/Matrix4fc;
+       292: aload_3
+       293: iload         19
+       295: fload         10
+       297: fload         11
+       299: fload         12
+       301: fload         16
+       303: fload         17
+       305: invokestatic  #103                // Method shadowVertex:(Lorg/joml/Matrix4fc;Lcom/mojang/blaze3d/vertex/VertexConsumer;IFFFFF)V
+       308: goto          53
+       311: goto          19
+       314: return
+
+  private static void shadowVertex(org.joml.Matrix4fc, com.mojang.blaze3d.vertex.VertexConsumer, int, float, float, float, float, float);
+    Code:
+         0: aload_0
+         1: fload_3
+         2: fload         4
+         4: fload         5
+         6: new           #107                // class org/joml/Vector3f
+         9: dup
+        10: invokespecial #109                // Method org/joml/Vector3f."<init>":()V
+        13: invokeinterface #110,  5          // InterfaceMethod org/joml/Matrix4fc.transformPosition:(FFFLorg/joml/Vector3f;)Lorg/joml/Vector3f;
+        18: astore        8
+        20: aload_1
+        21: aload         8
+        23: invokevirtual #116                // Method org/joml/Vector3f.x:()F
+        26: aload         8
+        28: invokevirtual #119                // Method org/joml/Vector3f.y:()F
+        31: aload         8
+        33: invokevirtual #122                // Method org/joml/Vector3f.z:()F
+        36: iload_2
+        37: fload         6
+        39: fload         7
+        41: getstatic     #125                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+        44: ldc           #133                // int 15728880
+        46: fconst_0
+        47: fconst_1
+        48: fconst_0
+        49: invokeinterface #134,  12         // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(FFFIFFIIFFF)V
+        54: return
+
+  static {};
+    Code:
+         0: ldc           #140                // String textures/misc/shadow.png
+         2: invokestatic  #142                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: invokestatic  #148                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityShadow:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+         8: putstatic     #7                  // Field SHADOW_RENDER_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        11: return
+}

@@ -1,0 +1,205 @@
+Compiled from "ModelPartFeatureRenderer.java"
+public class net.minecraft.client.renderer.feature.ModelPartFeatureRenderer {
+  private final com.mojang.blaze3d.vertex.PoseStack poseStack;
+
+  public net.minecraft.client.renderer.feature.ModelPartFeatureRenderer();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class com/mojang/blaze3d/vertex/PoseStack
+         8: dup
+         9: invokespecial #9                  // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+        12: putfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+        15: return
+
+  public void renderSolid(net.minecraft.client.renderer.SubmitNodeCollection, net.minecraft.client.renderer.MultiBufferSource$BufferSource, net.minecraft.client.renderer.OutlineBufferSource, net.minecraft.client.renderer.MultiBufferSource$BufferSource);
+    Code:
+         0: aload_1
+         1: invokevirtual #16                 // Method net/minecraft/client/renderer/SubmitNodeCollection.getModelPartSubmits:()Lnet/minecraft/client/renderer/feature/ModelPartFeatureRenderer$Storage;
+         4: astore        5
+         6: aload_0
+         7: aload         5
+         9: getfield      #22                 // Field net/minecraft/client/renderer/feature/ModelPartFeatureRenderer$Storage.solidModelPartSubmits:Ljava/util/Map;
+        12: aload_2
+        13: aload_3
+        14: aload         4
+        16: invokevirtual #28                 // Method render:(Ljava/util/Map;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/OutlineBufferSource;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;)V
+        19: return
+
+  public void renderTranslucent(net.minecraft.client.renderer.SubmitNodeCollection, net.minecraft.client.renderer.MultiBufferSource$BufferSource, net.minecraft.client.renderer.OutlineBufferSource, net.minecraft.client.renderer.MultiBufferSource$BufferSource);
+    Code:
+         0: aload_1
+         1: invokevirtual #16                 // Method net/minecraft/client/renderer/SubmitNodeCollection.getModelPartSubmits:()Lnet/minecraft/client/renderer/feature/ModelPartFeatureRenderer$Storage;
+         4: astore        5
+         6: aload_0
+         7: aload         5
+         9: getfield      #32                 // Field net/minecraft/client/renderer/feature/ModelPartFeatureRenderer$Storage.translucentModelPartSubmits:Ljava/util/Map;
+        12: aload_2
+        13: aload_3
+        14: aload         4
+        16: invokevirtual #28                 // Method render:(Ljava/util/Map;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/OutlineBufferSource;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;)V
+        19: return
+
+  private void render(java.util.Map<net.minecraft.client.renderer.rendertype.RenderType, java.util.List<net.minecraft.client.renderer.SubmitNodeStorage$ModelPartSubmit>>, net.minecraft.client.renderer.MultiBufferSource$BufferSource, net.minecraft.client.renderer.OutlineBufferSource, net.minecraft.client.renderer.MultiBufferSource$BufferSource);
+    Code:
+         0: aload_1
+         1: invokeinterface #35,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+         6: invokeinterface #41,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        11: astore        5
+        13: aload         5
+        15: invokeinterface #47,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        20: ifeq          406
+        23: aload         5
+        25: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        30: checkcast     #57                 // class java/util/Map$Entry
+        33: astore        6
+        35: aload         6
+        37: invokeinterface #59,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        42: checkcast     #62                 // class net/minecraft/client/renderer/rendertype/RenderType
+        45: astore        7
+        47: aload         6
+        49: invokeinterface #64,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        54: checkcast     #67                 // class java/util/List
+        57: astore        8
+        59: aload_2
+        60: aload         7
+        62: invokevirtual #69                 // Method net/minecraft/client/renderer/MultiBufferSource$BufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        65: astore        9
+        67: aload         8
+        69: invokeinterface #75,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        74: astore        10
+        76: aload         10
+        78: invokeinterface #47,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        83: ifeq          403
+        86: aload         10
+        88: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        93: checkcast     #76                 // class net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit
+        96: astore        11
+        98: aload         11
+       100: invokevirtual #78                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       103: ifnull        154
+       106: aload         11
+       108: invokevirtual #82                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.hasFoil:()Z
+       111: ifeq          139
+       114: aload         11
+       116: invokevirtual #78                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       119: aload_2
+       120: aload         7
+       122: aload         11
+       124: invokevirtual #85                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.sheeted:()Z
+       127: iconst_1
+       128: invokestatic  #88                 // Method net/minecraft/client/renderer/feature/ItemFeatureRenderer.getFoilBuffer:(Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/renderer/rendertype/RenderType;ZZ)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       131: invokevirtual #94                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.wrap:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       134: astore        12
+       136: goto          183
+       139: aload         11
+       141: invokevirtual #78                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       144: aload         9
+       146: invokevirtual #94                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.wrap:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       149: astore        12
+       151: goto          183
+       154: aload         11
+       156: invokevirtual #82                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.hasFoil:()Z
+       159: ifeq          179
+       162: aload_2
+       163: aload         7
+       165: aload         11
+       167: invokevirtual #85                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.sheeted:()Z
+       170: iconst_1
+       171: invokestatic  #88                 // Method net/minecraft/client/renderer/feature/ItemFeatureRenderer.getFoilBuffer:(Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/renderer/rendertype/RenderType;ZZ)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       174: astore        12
+       176: goto          183
+       179: aload         9
+       181: astore        12
+       183: aload_0
+       184: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+       187: invokevirtual #100                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       190: aload         11
+       192: invokevirtual #104                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.pose:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       195: invokevirtual #107                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.set:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;)V
+       198: aload         11
+       200: invokevirtual #113                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.modelPart:()Lnet/minecraft/client/model/geom/ModelPart;
+       203: aload_0
+       204: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+       207: aload         12
+       209: aload         11
+       211: invokevirtual #117                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.lightCoords:()I
+       214: aload         11
+       216: invokevirtual #121                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.overlayCoords:()I
+       219: aload         11
+       221: invokevirtual #124                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.tintedColor:()I
+       224: invokevirtual #127                // Method net/minecraft/client/model/geom/ModelPart.render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+       227: aload         11
+       229: invokevirtual #132                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.outlineColor:()I
+       232: ifeq          321
+       235: aload         7
+       237: invokevirtual #135                // Method net/minecraft/client/renderer/rendertype/RenderType.outline:()Ljava/util/Optional;
+       240: invokevirtual #139                // Method java/util/Optional.isPresent:()Z
+       243: ifne          254
+       246: aload         7
+       248: invokevirtual #144                // Method net/minecraft/client/renderer/rendertype/RenderType.isOutline:()Z
+       251: ifeq          321
+       254: aload_3
+       255: aload         11
+       257: invokevirtual #132                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.outlineColor:()I
+       260: invokevirtual #147                // Method net/minecraft/client/renderer/OutlineBufferSource.setColor:(I)V
+       263: aload_3
+       264: aload         7
+       266: invokevirtual #153                // Method net/minecraft/client/renderer/OutlineBufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       269: astore        13
+       271: aload         11
+       273: invokevirtual #113                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.modelPart:()Lnet/minecraft/client/model/geom/ModelPart;
+       276: aload_0
+       277: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+       280: aload         11
+       282: invokevirtual #78                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       285: ifnonnull     293
+       288: aload         13
+       290: goto          303
+       293: aload         11
+       295: invokevirtual #78                 // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       298: aload         13
+       300: invokevirtual #94                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.wrap:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       303: aload         11
+       305: invokevirtual #117                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.lightCoords:()I
+       308: aload         11
+       310: invokevirtual #121                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.overlayCoords:()I
+       313: aload         11
+       315: invokevirtual #124                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.tintedColor:()I
+       318: invokevirtual #127                // Method net/minecraft/client/model/geom/ModelPart.render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+       321: aload         11
+       323: invokevirtual #154                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.crumblingOverlay:()Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;
+       326: ifnull        400
+       329: new           #158                // class com/mojang/blaze3d/vertex/SheetedDecalTextureGenerator
+       332: dup
+       333: aload         4
+       335: getstatic     #160                // Field net/minecraft/client/resources/model/ModelBakery.DESTROY_TYPES:Ljava/util/List;
+       338: aload         11
+       340: invokevirtual #154                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.crumblingOverlay:()Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;
+       343: invokevirtual #166                // Method net/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay.progress:()I
+       346: invokeinterface #171,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       351: checkcast     #62                 // class net/minecraft/client/renderer/rendertype/RenderType
+       354: invokevirtual #69                 // Method net/minecraft/client/renderer/MultiBufferSource$BufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       357: aload         11
+       359: invokevirtual #154                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.crumblingOverlay:()Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;
+       362: invokevirtual #175                // Method net/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay.cameraPose:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       365: fconst_1
+       366: invokespecial #178                // Method com/mojang/blaze3d/vertex/SheetedDecalTextureGenerator."<init>":(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;F)V
+       369: astore        13
+       371: aload         11
+       373: invokevirtual #113                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.modelPart:()Lnet/minecraft/client/model/geom/ModelPart;
+       376: aload_0
+       377: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+       380: aload         13
+       382: aload         11
+       384: invokevirtual #117                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.lightCoords:()I
+       387: aload         11
+       389: invokevirtual #121                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.overlayCoords:()I
+       392: aload         11
+       394: invokevirtual #124                // Method net/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit.tintedColor:()I
+       397: invokevirtual #127                // Method net/minecraft/client/model/geom/ModelPart.render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+       400: goto          76
+       403: goto          13
+       406: return
+}

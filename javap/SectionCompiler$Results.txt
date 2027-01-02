@@ -1,0 +1,41 @@
+Compiled from "SectionCompiler.java"
+public final class net.minecraft.client.renderer.chunk.SectionCompiler$Results {
+  public final java.util.List<net.minecraft.world.level.block.entity.BlockEntity> blockEntities;
+
+  public final java.util.Map<net.minecraft.client.renderer.chunk.ChunkSectionLayer, com.mojang.blaze3d.vertex.MeshData> renderedLayers;
+
+  public net.minecraft.client.renderer.chunk.VisibilitySet visibilitySet;
+
+  public com.mojang.blaze3d.vertex.MeshData$SortState transparencyState;
+
+  public net.minecraft.client.renderer.chunk.SectionCompiler$Results();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #10                 // Field blockEntities:Ljava/util/List;
+        15: aload_0
+        16: new           #16                 // class java/util/EnumMap
+        19: dup
+        20: ldc           #18                 // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+        22: invokespecial #20                 // Method java/util/EnumMap."<init>":(Ljava/lang/Class;)V
+        25: putfield      #23                 // Field renderedLayers:Ljava/util/Map;
+        28: aload_0
+        29: new           #27                 // class net/minecraft/client/renderer/chunk/VisibilitySet
+        32: dup
+        33: invokespecial #29                 // Method net/minecraft/client/renderer/chunk/VisibilitySet."<init>":()V
+        36: putfield      #30                 // Field visibilitySet:Lnet/minecraft/client/renderer/chunk/VisibilitySet;
+        39: return
+
+  public void release();
+    Code:
+         0: aload_0
+         1: getfield      #23                 // Field renderedLayers:Ljava/util/Map;
+         4: invokeinterface #34,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+         9: invokedynamic #40,  0             // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+        14: invokeinterface #44,  2           // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+        19: return
+}

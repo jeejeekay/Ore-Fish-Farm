@@ -1,0 +1,1542 @@
+Compiled from "BlockModelLighter.java"
+public class net.minecraft.client.renderer.block.BlockModelLighter {
+  private static final int CACHE_SIZE = 100;
+
+  private static final java.lang.ThreadLocal<net.minecraft.client.renderer.block.BlockModelLighter$Cache> CACHE;
+
+  public static final int CHECK_LIGHT = -1;
+
+  private final net.minecraft.client.renderer.block.BlockModelLighter$Cache cache;
+
+  private final net.minecraft.core.BlockPos$MutableBlockPos scratchPos;
+
+  private boolean faceCubic;
+
+  private boolean facePartial;
+
+  private final float[] faceShape;
+
+  public net.minecraft.client.renderer.block.BlockModelLighter();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class net/minecraft/core/BlockPos$MutableBlockPos
+         8: dup
+         9: invokespecial #9                  // Method net/minecraft/core/BlockPos$MutableBlockPos."<init>":()V
+        12: putfield      #10                 // Field scratchPos:Lnet/minecraft/core/BlockPos$MutableBlockPos;
+        15: aload_0
+        16: getstatic     #16                 // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.COUNT:I
+        19: newarray       float
+        21: putfield      #22                 // Field faceShape:[F
+        24: aload_0
+        25: getstatic     #26                 // Field CACHE:Ljava/lang/ThreadLocal;
+        28: invokevirtual #30                 // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+        31: checkcast     #36                 // class net/minecraft/client/renderer/block/BlockModelLighter$Cache
+        34: putfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+        37: return
+
+  public int getLightCoords(net.minecraft.world.level.block.state.BlockState, net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos);
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+         4: aload_1
+         5: aload_2
+         6: aload_3
+         7: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+        10: ireturn
+
+  public void prepareQuadAmbientOcclusion(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, net.minecraft.client.resources.model.geometry.BakedQuad, com.mojang.blaze3d.vertex.QuadInstance);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: iconst_1
+         7: invokevirtual #46                 // Method prepareQuadShape:(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/resources/model/geometry/BakedQuad;Z)V
+        10: aload         4
+        12: invokevirtual #50                 // Method net/minecraft/client/resources/model/geometry/BakedQuad.direction:()Lnet/minecraft/core/Direction;
+        15: astore        6
+        17: aload_0
+        18: getfield      #56                 // Field faceCubic:Z
+        21: ifeq          33
+        24: aload_3
+        25: aload         6
+        27: invokevirtual #60                 // Method net/minecraft/core/BlockPos.relative:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;
+        30: goto          34
+        33: aload_3
+        34: astore        7
+        36: aload         6
+        38: invokestatic  #66                 // Method net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.fromFacing:(Lnet/minecraft/core/Direction;)Lnet/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo;
+        41: astore        8
+        43: aload_0
+        44: getfield      #10                 // Field scratchPos:Lnet/minecraft/core/BlockPos$MutableBlockPos;
+        47: astore        9
+        49: aload         9
+        51: aload         7
+        53: aload         8
+        55: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+        58: iconst_0
+        59: aaload
+        60: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+        63: pop
+        64: aload_1
+        65: aload         9
+        67: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+        72: astore        10
+        74: aload_0
+        75: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+        78: aload         10
+        80: aload_1
+        81: aload         9
+        83: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+        86: istore        11
+        88: aload_0
+        89: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+        92: aload         10
+        94: aload_1
+        95: aload         9
+        97: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       100: fstore        12
+       102: aload         9
+       104: aload         7
+       106: aload         8
+       108: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       111: iconst_1
+       112: aaload
+       113: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       116: pop
+       117: aload_1
+       118: aload         9
+       120: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       125: astore        13
+       127: aload_0
+       128: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       131: aload         13
+       133: aload_1
+       134: aload         9
+       136: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       139: istore        14
+       141: aload_0
+       142: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       145: aload         13
+       147: aload_1
+       148: aload         9
+       150: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       153: fstore        15
+       155: aload         9
+       157: aload         7
+       159: aload         8
+       161: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       164: iconst_2
+       165: aaload
+       166: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       169: pop
+       170: aload_1
+       171: aload         9
+       173: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       178: astore        16
+       180: aload_0
+       181: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       184: aload         16
+       186: aload_1
+       187: aload         9
+       189: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       192: istore        17
+       194: aload_0
+       195: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       198: aload         16
+       200: aload_1
+       201: aload         9
+       203: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       206: fstore        18
+       208: aload         9
+       210: aload         7
+       212: aload         8
+       214: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       217: iconst_3
+       218: aaload
+       219: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       222: pop
+       223: aload_1
+       224: aload         9
+       226: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       231: astore        19
+       233: aload_0
+       234: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       237: aload         19
+       239: aload_1
+       240: aload         9
+       242: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       245: istore        20
+       247: aload_0
+       248: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       251: aload         19
+       253: aload_1
+       254: aload         9
+       256: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       259: fstore        21
+       261: aload_1
+       262: aload         9
+       264: aload         7
+       266: aload         8
+       268: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       271: iconst_0
+       272: aaload
+       273: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       276: aload         6
+       278: invokevirtual #90                 // Method net/minecraft/core/BlockPos$MutableBlockPos.move:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       281: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       286: astore        22
+       288: aload         22
+       290: aload_1
+       291: aload         9
+       293: invokevirtual #94                 // Method net/minecraft/world/level/block/state/BlockState.isViewBlocking:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       296: ifeq          307
+       299: aload         22
+       301: invokevirtual #100                // Method net/minecraft/world/level/block/state/BlockState.getLightDampening:()I
+       304: ifne          311
+       307: iconst_1
+       308: goto          312
+       311: iconst_0
+       312: istore        23
+       314: aload_1
+       315: aload         9
+       317: aload         7
+       319: aload         8
+       321: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       324: iconst_1
+       325: aaload
+       326: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       329: aload         6
+       331: invokevirtual #90                 // Method net/minecraft/core/BlockPos$MutableBlockPos.move:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       334: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       339: astore        24
+       341: aload         24
+       343: aload_1
+       344: aload         9
+       346: invokevirtual #94                 // Method net/minecraft/world/level/block/state/BlockState.isViewBlocking:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       349: ifeq          360
+       352: aload         24
+       354: invokevirtual #100                // Method net/minecraft/world/level/block/state/BlockState.getLightDampening:()I
+       357: ifne          364
+       360: iconst_1
+       361: goto          365
+       364: iconst_0
+       365: istore        25
+       367: aload_1
+       368: aload         9
+       370: aload         7
+       372: aload         8
+       374: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       377: iconst_2
+       378: aaload
+       379: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       382: aload         6
+       384: invokevirtual #90                 // Method net/minecraft/core/BlockPos$MutableBlockPos.move:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       387: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       392: astore        26
+       394: aload         26
+       396: aload_1
+       397: aload         9
+       399: invokevirtual #94                 // Method net/minecraft/world/level/block/state/BlockState.isViewBlocking:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       402: ifeq          413
+       405: aload         26
+       407: invokevirtual #100                // Method net/minecraft/world/level/block/state/BlockState.getLightDampening:()I
+       410: ifne          417
+       413: iconst_1
+       414: goto          418
+       417: iconst_0
+       418: istore        27
+       420: aload_1
+       421: aload         9
+       423: aload         7
+       425: aload         8
+       427: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       430: iconst_3
+       431: aaload
+       432: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       435: aload         6
+       437: invokevirtual #90                 // Method net/minecraft/core/BlockPos$MutableBlockPos.move:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       440: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       445: astore        28
+       447: aload         28
+       449: aload_1
+       450: aload         9
+       452: invokevirtual #94                 // Method net/minecraft/world/level/block/state/BlockState.isViewBlocking:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       455: ifeq          466
+       458: aload         28
+       460: invokevirtual #100                // Method net/minecraft/world/level/block/state/BlockState.getLightDampening:()I
+       463: ifne          470
+       466: iconst_1
+       467: goto          471
+       470: iconst_0
+       471: istore        29
+       473: iload         27
+       475: ifne          483
+       478: iload         23
+       480: ifeq          549
+       483: aload         9
+       485: aload         7
+       487: aload         8
+       489: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       492: iconst_0
+       493: aaload
+       494: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       497: aload         8
+       499: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       502: iconst_2
+       503: aaload
+       504: invokevirtual #90                 // Method net/minecraft/core/BlockPos$MutableBlockPos.move:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       507: pop
+       508: aload_1
+       509: aload         9
+       511: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       516: astore        38
+       518: aload_0
+       519: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       522: aload         38
+       524: aload_1
+       525: aload         9
+       527: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       530: fstore        30
+       532: aload_0
+       533: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       536: aload         38
+       538: aload_1
+       539: aload         9
+       541: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       544: istore        34
+       546: goto          557
+       549: fload         12
+       551: fstore        30
+       553: iload         11
+       555: istore        34
+       557: iload         29
+       559: ifne          567
+       562: iload         23
+       564: ifeq          633
+       567: aload         9
+       569: aload         7
+       571: aload         8
+       573: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       576: iconst_0
+       577: aaload
+       578: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       581: aload         8
+       583: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       586: iconst_3
+       587: aaload
+       588: invokevirtual #90                 // Method net/minecraft/core/BlockPos$MutableBlockPos.move:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       591: pop
+       592: aload_1
+       593: aload         9
+       595: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       600: astore        38
+       602: aload_0
+       603: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       606: aload         38
+       608: aload_1
+       609: aload         9
+       611: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       614: fstore        31
+       616: aload_0
+       617: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       620: aload         38
+       622: aload_1
+       623: aload         9
+       625: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       628: istore        35
+       630: goto          641
+       633: fload         12
+       635: fstore        31
+       637: iload         11
+       639: istore        35
+       641: iload         27
+       643: ifne          651
+       646: iload         25
+       648: ifeq          717
+       651: aload         9
+       653: aload         7
+       655: aload         8
+       657: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       660: iconst_1
+       661: aaload
+       662: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       665: aload         8
+       667: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       670: iconst_2
+       671: aaload
+       672: invokevirtual #90                 // Method net/minecraft/core/BlockPos$MutableBlockPos.move:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       675: pop
+       676: aload_1
+       677: aload         9
+       679: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       684: astore        38
+       686: aload_0
+       687: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       690: aload         38
+       692: aload_1
+       693: aload         9
+       695: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       698: fstore        32
+       700: aload_0
+       701: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       704: aload         38
+       706: aload_1
+       707: aload         9
+       709: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       712: istore        36
+       714: goto          725
+       717: fload         12
+       719: fstore        32
+       721: iload         11
+       723: istore        36
+       725: iload         29
+       727: ifne          735
+       730: iload         25
+       732: ifeq          801
+       735: aload         9
+       737: aload         7
+       739: aload         8
+       741: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       744: iconst_1
+       745: aaload
+       746: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       749: aload         8
+       751: getfield      #72                 // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.corners:[Lnet/minecraft/core/Direction;
+       754: iconst_3
+       755: aaload
+       756: invokevirtual #90                 // Method net/minecraft/core/BlockPos$MutableBlockPos.move:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       759: pop
+       760: aload_1
+       761: aload         9
+       763: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       768: astore        38
+       770: aload_0
+       771: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       774: aload         38
+       776: aload_1
+       777: aload         9
+       779: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       782: fstore        33
+       784: aload_0
+       785: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       788: aload         38
+       790: aload_1
+       791: aload         9
+       793: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       796: istore        37
+       798: goto          809
+       801: fload         12
+       803: fstore        33
+       805: iload         11
+       807: istore        37
+       809: aload_0
+       810: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       813: aload_2
+       814: aload_1
+       815: aload_3
+       816: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       819: istore        38
+       821: aload         9
+       823: aload_3
+       824: aload         6
+       826: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       829: pop
+       830: aload_1
+       831: aload         9
+       833: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       838: astore        39
+       840: aload_0
+       841: getfield      #56                 // Field faceCubic:Z
+       844: ifne          855
+       847: aload         39
+       849: invokevirtual #104                // Method net/minecraft/world/level/block/state/BlockState.isSolidRender:()Z
+       852: ifne          869
+       855: aload_0
+       856: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       859: aload         39
+       861: aload_1
+       862: aload         9
+       864: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+       867: istore        38
+       869: aload_0
+       870: getfield      #56                 // Field faceCubic:Z
+       873: ifeq          897
+       876: aload_0
+       877: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       880: aload_1
+       881: aload         7
+       883: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       888: aload_1
+       889: aload         7
+       891: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       894: goto          913
+       897: aload_0
+       898: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+       901: aload_1
+       902: aload_3
+       903: invokeinterface #80,  2           // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       908: aload_1
+       909: aload_3
+       910: invokevirtual #86                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getShadeBrightness:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)F
+       913: fstore        40
+       915: aload         6
+       917: invokestatic  #108                // Method net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.fromFacing:(Lnet/minecraft/core/Direction;)Lnet/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap;
+       920: astore        41
+       922: aload_0
+       923: getfield      #113                // Field facePartial:Z
+       926: ifeq          937
+       929: aload         8
+       931: getfield      #116                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.doNonCubicWeight:Z
+       934: ifne          1148
+       937: fload         21
+       939: fload         12
+       941: fadd
+       942: fload         31
+       944: fadd
+       945: fload         40
+       947: fadd
+       948: ldc           #119                // float 0.25f
+       950: fmul
+       951: fstore        42
+       953: fload         18
+       955: fload         12
+       957: fadd
+       958: fload         30
+       960: fadd
+       961: fload         40
+       963: fadd
+       964: ldc           #119                // float 0.25f
+       966: fmul
+       967: fstore        43
+       969: fload         18
+       971: fload         15
+       973: fadd
+       974: fload         32
+       976: fadd
+       977: fload         40
+       979: fadd
+       980: ldc           #119                // float 0.25f
+       982: fmul
+       983: fstore        44
+       985: fload         21
+       987: fload         15
+       989: fadd
+       990: fload         33
+       992: fadd
+       993: fload         40
+       995: fadd
+       996: ldc           #119                // float 0.25f
+       998: fmul
+       999: fstore        45
+      1001: aload         5
+      1003: aload         41
+      1005: getfield      #120                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert0:I
+      1008: iload         20
+      1010: iload         11
+      1012: iload         35
+      1014: iload         38
+      1016: invokestatic  #123                // Method net/minecraft/util/LightCoordsUtil.smoothBlend:(IIII)I
+      1019: invokevirtual #129                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(II)V
+      1022: aload         5
+      1024: aload         41
+      1026: getfield      #135                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert1:I
+      1029: iload         17
+      1031: iload         11
+      1033: iload         34
+      1035: iload         38
+      1037: invokestatic  #123                // Method net/minecraft/util/LightCoordsUtil.smoothBlend:(IIII)I
+      1040: invokevirtual #129                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(II)V
+      1043: aload         5
+      1045: aload         41
+      1047: getfield      #138                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert2:I
+      1050: iload         17
+      1052: iload         14
+      1054: iload         36
+      1056: iload         38
+      1058: invokestatic  #123                // Method net/minecraft/util/LightCoordsUtil.smoothBlend:(IIII)I
+      1061: invokevirtual #129                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(II)V
+      1064: aload         5
+      1066: aload         41
+      1068: getfield      #141                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert3:I
+      1071: iload         20
+      1073: iload         14
+      1075: iload         37
+      1077: iload         38
+      1079: invokestatic  #123                // Method net/minecraft/util/LightCoordsUtil.smoothBlend:(IIII)I
+      1082: invokevirtual #129                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(II)V
+      1085: aload         5
+      1087: aload         41
+      1089: getfield      #120                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert0:I
+      1092: fload         42
+      1094: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+      1097: invokevirtual #150                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(II)V
+      1100: aload         5
+      1102: aload         41
+      1104: getfield      #135                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert1:I
+      1107: fload         43
+      1109: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+      1112: invokevirtual #150                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(II)V
+      1115: aload         5
+      1117: aload         41
+      1119: getfield      #138                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert2:I
+      1122: fload         44
+      1124: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+      1127: invokevirtual #150                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(II)V
+      1130: aload         5
+      1132: aload         41
+      1134: getfield      #141                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert3:I
+      1137: fload         45
+      1139: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+      1142: invokevirtual #150                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(II)V
+      1145: goto          2080
+      1148: fload         21
+      1150: fload         12
+      1152: fadd
+      1153: fload         31
+      1155: fadd
+      1156: fload         40
+      1158: fadd
+      1159: ldc           #119                // float 0.25f
+      1161: fmul
+      1162: fstore        42
+      1164: fload         18
+      1166: fload         12
+      1168: fadd
+      1169: fload         30
+      1171: fadd
+      1172: fload         40
+      1174: fadd
+      1175: ldc           #119                // float 0.25f
+      1177: fmul
+      1178: fstore        43
+      1180: fload         18
+      1182: fload         15
+      1184: fadd
+      1185: fload         32
+      1187: fadd
+      1188: fload         40
+      1190: fadd
+      1191: ldc           #119                // float 0.25f
+      1193: fmul
+      1194: fstore        44
+      1196: fload         21
+      1198: fload         15
+      1200: fadd
+      1201: fload         33
+      1203: fadd
+      1204: fload         40
+      1206: fadd
+      1207: ldc           #119                // float 0.25f
+      1209: fmul
+      1210: fstore        45
+      1212: aload_0
+      1213: getfield      #22                 // Field faceShape:[F
+      1216: aload         8
+      1218: getfield      #153                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert0Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1221: iconst_0
+      1222: aaload
+      1223: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1226: faload
+      1227: aload_0
+      1228: getfield      #22                 // Field faceShape:[F
+      1231: aload         8
+      1233: getfield      #153                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert0Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1236: iconst_1
+      1237: aaload
+      1238: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1241: faload
+      1242: fmul
+      1243: fstore        46
+      1245: aload_0
+      1246: getfield      #22                 // Field faceShape:[F
+      1249: aload         8
+      1251: getfield      #153                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert0Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1254: iconst_2
+      1255: aaload
+      1256: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1259: faload
+      1260: aload_0
+      1261: getfield      #22                 // Field faceShape:[F
+      1264: aload         8
+      1266: getfield      #153                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert0Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1269: iconst_3
+      1270: aaload
+      1271: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1274: faload
+      1275: fmul
+      1276: fstore        47
+      1278: aload_0
+      1279: getfield      #22                 // Field faceShape:[F
+      1282: aload         8
+      1284: getfield      #153                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert0Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1287: iconst_4
+      1288: aaload
+      1289: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1292: faload
+      1293: aload_0
+      1294: getfield      #22                 // Field faceShape:[F
+      1297: aload         8
+      1299: getfield      #153                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert0Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1302: iconst_5
+      1303: aaload
+      1304: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1307: faload
+      1308: fmul
+      1309: fstore        48
+      1311: aload_0
+      1312: getfield      #22                 // Field faceShape:[F
+      1315: aload         8
+      1317: getfield      #153                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert0Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1320: bipush        6
+      1322: aaload
+      1323: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1326: faload
+      1327: aload_0
+      1328: getfield      #22                 // Field faceShape:[F
+      1331: aload         8
+      1333: getfield      #153                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert0Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1336: bipush        7
+      1338: aaload
+      1339: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1342: faload
+      1343: fmul
+      1344: fstore        49
+      1346: aload_0
+      1347: getfield      #22                 // Field faceShape:[F
+      1350: aload         8
+      1352: getfield      #160                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert1Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1355: iconst_0
+      1356: aaload
+      1357: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1360: faload
+      1361: aload_0
+      1362: getfield      #22                 // Field faceShape:[F
+      1365: aload         8
+      1367: getfield      #160                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert1Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1370: iconst_1
+      1371: aaload
+      1372: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1375: faload
+      1376: fmul
+      1377: fstore        50
+      1379: aload_0
+      1380: getfield      #22                 // Field faceShape:[F
+      1383: aload         8
+      1385: getfield      #160                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert1Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1388: iconst_2
+      1389: aaload
+      1390: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1393: faload
+      1394: aload_0
+      1395: getfield      #22                 // Field faceShape:[F
+      1398: aload         8
+      1400: getfield      #160                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert1Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1403: iconst_3
+      1404: aaload
+      1405: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1408: faload
+      1409: fmul
+      1410: fstore        51
+      1412: aload_0
+      1413: getfield      #22                 // Field faceShape:[F
+      1416: aload         8
+      1418: getfield      #160                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert1Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1421: iconst_4
+      1422: aaload
+      1423: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1426: faload
+      1427: aload_0
+      1428: getfield      #22                 // Field faceShape:[F
+      1431: aload         8
+      1433: getfield      #160                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert1Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1436: iconst_5
+      1437: aaload
+      1438: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1441: faload
+      1442: fmul
+      1443: fstore        52
+      1445: aload_0
+      1446: getfield      #22                 // Field faceShape:[F
+      1449: aload         8
+      1451: getfield      #160                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert1Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1454: bipush        6
+      1456: aaload
+      1457: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1460: faload
+      1461: aload_0
+      1462: getfield      #22                 // Field faceShape:[F
+      1465: aload         8
+      1467: getfield      #160                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert1Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1470: bipush        7
+      1472: aaload
+      1473: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1476: faload
+      1477: fmul
+      1478: fstore        53
+      1480: aload_0
+      1481: getfield      #22                 // Field faceShape:[F
+      1484: aload         8
+      1486: getfield      #163                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert2Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1489: iconst_0
+      1490: aaload
+      1491: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1494: faload
+      1495: aload_0
+      1496: getfield      #22                 // Field faceShape:[F
+      1499: aload         8
+      1501: getfield      #163                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert2Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1504: iconst_1
+      1505: aaload
+      1506: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1509: faload
+      1510: fmul
+      1511: fstore        54
+      1513: aload_0
+      1514: getfield      #22                 // Field faceShape:[F
+      1517: aload         8
+      1519: getfield      #163                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert2Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1522: iconst_2
+      1523: aaload
+      1524: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1527: faload
+      1528: aload_0
+      1529: getfield      #22                 // Field faceShape:[F
+      1532: aload         8
+      1534: getfield      #163                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert2Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1537: iconst_3
+      1538: aaload
+      1539: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1542: faload
+      1543: fmul
+      1544: fstore        55
+      1546: aload_0
+      1547: getfield      #22                 // Field faceShape:[F
+      1550: aload         8
+      1552: getfield      #163                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert2Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1555: iconst_4
+      1556: aaload
+      1557: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1560: faload
+      1561: aload_0
+      1562: getfield      #22                 // Field faceShape:[F
+      1565: aload         8
+      1567: getfield      #163                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert2Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1570: iconst_5
+      1571: aaload
+      1572: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1575: faload
+      1576: fmul
+      1577: fstore        56
+      1579: aload_0
+      1580: getfield      #22                 // Field faceShape:[F
+      1583: aload         8
+      1585: getfield      #163                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert2Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1588: bipush        6
+      1590: aaload
+      1591: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1594: faload
+      1595: aload_0
+      1596: getfield      #22                 // Field faceShape:[F
+      1599: aload         8
+      1601: getfield      #163                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert2Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1604: bipush        7
+      1606: aaload
+      1607: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1610: faload
+      1611: fmul
+      1612: fstore        57
+      1614: aload_0
+      1615: getfield      #22                 // Field faceShape:[F
+      1618: aload         8
+      1620: getfield      #166                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert3Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1623: iconst_0
+      1624: aaload
+      1625: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1628: faload
+      1629: aload_0
+      1630: getfield      #22                 // Field faceShape:[F
+      1633: aload         8
+      1635: getfield      #166                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert3Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1638: iconst_1
+      1639: aaload
+      1640: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1643: faload
+      1644: fmul
+      1645: fstore        58
+      1647: aload_0
+      1648: getfield      #22                 // Field faceShape:[F
+      1651: aload         8
+      1653: getfield      #166                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert3Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1656: iconst_2
+      1657: aaload
+      1658: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1661: faload
+      1662: aload_0
+      1663: getfield      #22                 // Field faceShape:[F
+      1666: aload         8
+      1668: getfield      #166                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert3Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1671: iconst_3
+      1672: aaload
+      1673: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1676: faload
+      1677: fmul
+      1678: fstore        59
+      1680: aload_0
+      1681: getfield      #22                 // Field faceShape:[F
+      1684: aload         8
+      1686: getfield      #166                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert3Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1689: iconst_4
+      1690: aaload
+      1691: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1694: faload
+      1695: aload_0
+      1696: getfield      #22                 // Field faceShape:[F
+      1699: aload         8
+      1701: getfield      #166                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert3Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1704: iconst_5
+      1705: aaload
+      1706: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1709: faload
+      1710: fmul
+      1711: fstore        60
+      1713: aload_0
+      1714: getfield      #22                 // Field faceShape:[F
+      1717: aload         8
+      1719: getfield      #166                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert3Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1722: bipush        6
+      1724: aaload
+      1725: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1728: faload
+      1729: aload_0
+      1730: getfield      #22                 // Field faceShape:[F
+      1733: aload         8
+      1735: getfield      #166                // Field net/minecraft/client/renderer/block/BlockModelLighter$AdjacencyInfo.vert3Weights:[Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+      1738: bipush        7
+      1740: aaload
+      1741: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+      1744: faload
+      1745: fmul
+      1746: fstore        61
+      1748: aload         5
+      1750: aload         41
+      1752: getfield      #120                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert0:I
+      1755: fload         42
+      1757: fload         46
+      1759: fmul
+      1760: fload         43
+      1762: fload         47
+      1764: fmul
+      1765: fadd
+      1766: fload         44
+      1768: fload         48
+      1770: fmul
+      1771: fadd
+      1772: fload         45
+      1774: fload         49
+      1776: fmul
+      1777: fadd
+      1778: fconst_0
+      1779: fconst_1
+      1780: invokestatic  #169                // Method java/lang/Math.clamp:(FFF)F
+      1783: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+      1786: invokevirtual #150                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(II)V
+      1789: aload         5
+      1791: aload         41
+      1793: getfield      #135                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert1:I
+      1796: fload         42
+      1798: fload         50
+      1800: fmul
+      1801: fload         43
+      1803: fload         51
+      1805: fmul
+      1806: fadd
+      1807: fload         44
+      1809: fload         52
+      1811: fmul
+      1812: fadd
+      1813: fload         45
+      1815: fload         53
+      1817: fmul
+      1818: fadd
+      1819: fconst_0
+      1820: fconst_1
+      1821: invokestatic  #169                // Method java/lang/Math.clamp:(FFF)F
+      1824: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+      1827: invokevirtual #150                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(II)V
+      1830: aload         5
+      1832: aload         41
+      1834: getfield      #138                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert2:I
+      1837: fload         42
+      1839: fload         54
+      1841: fmul
+      1842: fload         43
+      1844: fload         55
+      1846: fmul
+      1847: fadd
+      1848: fload         44
+      1850: fload         56
+      1852: fmul
+      1853: fadd
+      1854: fload         45
+      1856: fload         57
+      1858: fmul
+      1859: fadd
+      1860: fconst_0
+      1861: fconst_1
+      1862: invokestatic  #169                // Method java/lang/Math.clamp:(FFF)F
+      1865: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+      1868: invokevirtual #150                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(II)V
+      1871: aload         5
+      1873: aload         41
+      1875: getfield      #141                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert3:I
+      1878: fload         42
+      1880: fload         58
+      1882: fmul
+      1883: fload         43
+      1885: fload         59
+      1887: fmul
+      1888: fadd
+      1889: fload         44
+      1891: fload         60
+      1893: fmul
+      1894: fadd
+      1895: fload         45
+      1897: fload         61
+      1899: fmul
+      1900: fadd
+      1901: fconst_0
+      1902: fconst_1
+      1903: invokestatic  #169                // Method java/lang/Math.clamp:(FFF)F
+      1906: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+      1909: invokevirtual #150                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(II)V
+      1912: iload         20
+      1914: iload         11
+      1916: iload         35
+      1918: iload         38
+      1920: invokestatic  #123                // Method net/minecraft/util/LightCoordsUtil.smoothBlend:(IIII)I
+      1923: istore        62
+      1925: iload         17
+      1927: iload         11
+      1929: iload         34
+      1931: iload         38
+      1933: invokestatic  #123                // Method net/minecraft/util/LightCoordsUtil.smoothBlend:(IIII)I
+      1936: istore        63
+      1938: iload         17
+      1940: iload         14
+      1942: iload         36
+      1944: iload         38
+      1946: invokestatic  #123                // Method net/minecraft/util/LightCoordsUtil.smoothBlend:(IIII)I
+      1949: istore        64
+      1951: iload         20
+      1953: iload         14
+      1955: iload         37
+      1957: iload         38
+      1959: invokestatic  #123                // Method net/minecraft/util/LightCoordsUtil.smoothBlend:(IIII)I
+      1962: istore        65
+      1964: aload         5
+      1966: aload         41
+      1968: getfield      #120                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert0:I
+      1971: iload         62
+      1973: iload         63
+      1975: iload         64
+      1977: iload         65
+      1979: fload         46
+      1981: fload         47
+      1983: fload         48
+      1985: fload         49
+      1987: invokestatic  #175                // Method net/minecraft/util/LightCoordsUtil.smoothWeightedBlend:(IIIIFFFF)I
+      1990: invokevirtual #129                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(II)V
+      1993: aload         5
+      1995: aload         41
+      1997: getfield      #135                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert1:I
+      2000: iload         62
+      2002: iload         63
+      2004: iload         64
+      2006: iload         65
+      2008: fload         50
+      2010: fload         51
+      2012: fload         52
+      2014: fload         53
+      2016: invokestatic  #175                // Method net/minecraft/util/LightCoordsUtil.smoothWeightedBlend:(IIIIFFFF)I
+      2019: invokevirtual #129                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(II)V
+      2022: aload         5
+      2024: aload         41
+      2026: getfield      #138                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert2:I
+      2029: iload         62
+      2031: iload         63
+      2033: iload         64
+      2035: iload         65
+      2037: fload         54
+      2039: fload         55
+      2041: fload         56
+      2043: fload         57
+      2045: invokestatic  #175                // Method net/minecraft/util/LightCoordsUtil.smoothWeightedBlend:(IIIIFFFF)I
+      2048: invokevirtual #129                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(II)V
+      2051: aload         5
+      2053: aload         41
+      2055: getfield      #141                // Field net/minecraft/client/renderer/block/BlockModelLighter$AmbientVertexRemap.vert3:I
+      2058: iload         62
+      2060: iload         63
+      2062: iload         64
+      2064: iload         65
+      2066: fload         58
+      2068: fload         59
+      2070: fload         60
+      2072: fload         61
+      2074: invokestatic  #175                // Method net/minecraft/util/LightCoordsUtil.smoothWeightedBlend:(IIIIFFFF)I
+      2077: invokevirtual #129                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(II)V
+      2080: aload_1
+      2081: invokeinterface #179,  1          // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.cardinalLighting:()Lnet/minecraft/world/level/CardinalLighting;
+      2086: astore        42
+      2088: aload         5
+      2090: aload         4
+      2092: invokevirtual #183                // Method net/minecraft/client/resources/model/geometry/BakedQuad.materialInfo:()Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;
+      2095: invokevirtual #187                // Method net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo.shade:()Z
+      2098: ifeq          2111
+      2101: aload         42
+      2103: aload         6
+      2105: invokevirtual #192                // Method net/minecraft/world/level/CardinalLighting.byFace:(Lnet/minecraft/core/Direction;)F
+      2108: goto          2116
+      2111: aload         42
+      2113: invokevirtual #198                // Method net/minecraft/world/level/CardinalLighting.up:()F
+      2116: invokevirtual #202                // Method com/mojang/blaze3d/vertex/QuadInstance.scaleColor:(F)V
+      2119: return
+
+  public void prepareQuadFlat(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, int, net.minecraft.client.resources.model.geometry.BakedQuad, com.mojang.blaze3d.vertex.QuadInstance);
+    Code:
+         0: iload         4
+         2: iconst_m1
+         3: if_icmpne     61
+         6: aload_0
+         7: aload_1
+         8: aload_2
+         9: aload_3
+        10: aload         5
+        12: iconst_0
+        13: invokevirtual #46                 // Method prepareQuadShape:(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/resources/model/geometry/BakedQuad;Z)V
+        16: aload_0
+        17: getfield      #56                 // Field faceCubic:Z
+        20: ifeq          39
+        23: aload_0
+        24: getfield      #10                 // Field scratchPos:Lnet/minecraft/core/BlockPos$MutableBlockPos;
+        27: aload_3
+        28: aload         5
+        30: invokevirtual #50                 // Method net/minecraft/client/resources/model/geometry/BakedQuad.direction:()Lnet/minecraft/core/Direction;
+        33: invokevirtual #76                 // Method net/minecraft/core/BlockPos$MutableBlockPos.setWithOffset:(Lnet/minecraft/core/Vec3i;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+        36: goto          40
+        39: aload_3
+        40: astore        7
+        42: aload         6
+        44: aload_0
+        45: getfield      #38                 // Field cache:Lnet/minecraft/client/renderer/block/BlockModelLighter$Cache;
+        48: aload_2
+        49: aload_1
+        50: aload         7
+        52: invokevirtual #42                 // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.getLightCoords:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I
+        55: invokevirtual #206                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(I)V
+        58: goto          68
+        61: aload         6
+        63: iload         4
+        65: invokevirtual #206                // Method com/mojang/blaze3d/vertex/QuadInstance.setLightCoords:(I)V
+        68: aload_1
+        69: invokeinterface #179,  1          // InterfaceMethod net/minecraft/client/renderer/block/BlockAndTintGetter.cardinalLighting:()Lnet/minecraft/world/level/CardinalLighting;
+        74: astore        7
+        76: aload         5
+        78: invokevirtual #183                // Method net/minecraft/client/resources/model/geometry/BakedQuad.materialInfo:()Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;
+        81: invokevirtual #187                // Method net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo.shade:()Z
+        84: ifeq          100
+        87: aload         7
+        89: aload         5
+        91: invokevirtual #50                 // Method net/minecraft/client/resources/model/geometry/BakedQuad.direction:()Lnet/minecraft/core/Direction;
+        94: invokevirtual #192                // Method net/minecraft/world/level/CardinalLighting.byFace:(Lnet/minecraft/core/Direction;)F
+        97: goto          105
+       100: aload         7
+       102: invokevirtual #198                // Method net/minecraft/world/level/CardinalLighting.up:()F
+       105: fstore        8
+       107: aload         6
+       109: fload         8
+       111: invokestatic  #144                // Method net/minecraft/util/ARGB.gray:(F)I
+       114: invokevirtual #209                // Method com/mojang/blaze3d/vertex/QuadInstance.setColor:(I)V
+       117: return
+
+  private void prepareQuadShape(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, net.minecraft.client.resources.model.geometry.BakedQuad, boolean);
+    Code:
+         0: ldc           #211                // float 32.0f
+         2: fstore        6
+         4: ldc           #211                // float 32.0f
+         6: fstore        7
+         8: ldc           #211                // float 32.0f
+        10: fstore        8
+        12: ldc           #212                // float -32.0f
+        14: fstore        9
+        16: ldc           #212                // float -32.0f
+        18: fstore        10
+        20: ldc           #212                // float -32.0f
+        22: fstore        11
+        24: iconst_0
+        25: istore        12
+        27: iload         12
+        29: iconst_4
+        30: if_icmpge     129
+        33: aload         4
+        35: iload         12
+        37: invokevirtual #213                // Method net/minecraft/client/resources/model/geometry/BakedQuad.position:(I)Lorg/joml/Vector3fc;
+        40: astore        13
+        42: aload         13
+        44: invokeinterface #217,  1          // InterfaceMethod org/joml/Vector3fc.x:()F
+        49: fstore        14
+        51: aload         13
+        53: invokeinterface #222,  1          // InterfaceMethod org/joml/Vector3fc.y:()F
+        58: fstore        15
+        60: aload         13
+        62: invokeinterface #225,  1          // InterfaceMethod org/joml/Vector3fc.z:()F
+        67: fstore        16
+        69: fload         6
+        71: fload         14
+        73: invokestatic  #228                // Method java/lang/Math.min:(FF)F
+        76: fstore        6
+        78: fload         7
+        80: fload         15
+        82: invokestatic  #228                // Method java/lang/Math.min:(FF)F
+        85: fstore        7
+        87: fload         8
+        89: fload         16
+        91: invokestatic  #228                // Method java/lang/Math.min:(FF)F
+        94: fstore        8
+        96: fload         9
+        98: fload         14
+       100: invokestatic  #232                // Method java/lang/Math.max:(FF)F
+       103: fstore        9
+       105: fload         10
+       107: fload         15
+       109: invokestatic  #232                // Method java/lang/Math.max:(FF)F
+       112: fstore        10
+       114: fload         11
+       116: fload         16
+       118: invokestatic  #232                // Method java/lang/Math.max:(FF)F
+       121: fstore        11
+       123: iinc          12, 1
+       126: goto          27
+       129: iload         5
+       131: ifeq          302
+       134: aload_0
+       135: getfield      #22                 // Field faceShape:[F
+       138: getstatic     #235                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.WEST:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       141: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       144: fload         6
+       146: fastore
+       147: aload_0
+       148: getfield      #22                 // Field faceShape:[F
+       151: getstatic     #239                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.EAST:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       154: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       157: fload         9
+       159: fastore
+       160: aload_0
+       161: getfield      #22                 // Field faceShape:[F
+       164: getstatic     #242                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.DOWN:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       167: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       170: fload         7
+       172: fastore
+       173: aload_0
+       174: getfield      #22                 // Field faceShape:[F
+       177: getstatic     #245                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.UP:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       180: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       183: fload         10
+       185: fastore
+       186: aload_0
+       187: getfield      #22                 // Field faceShape:[F
+       190: getstatic     #248                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.NORTH:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       193: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       196: fload         8
+       198: fastore
+       199: aload_0
+       200: getfield      #22                 // Field faceShape:[F
+       203: getstatic     #251                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.SOUTH:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       206: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       209: fload         11
+       211: fastore
+       212: aload_0
+       213: getfield      #22                 // Field faceShape:[F
+       216: getstatic     #254                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.FLIP_WEST:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       219: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       222: fconst_1
+       223: fload         6
+       225: fsub
+       226: fastore
+       227: aload_0
+       228: getfield      #22                 // Field faceShape:[F
+       231: getstatic     #257                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.FLIP_EAST:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       234: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       237: fconst_1
+       238: fload         9
+       240: fsub
+       241: fastore
+       242: aload_0
+       243: getfield      #22                 // Field faceShape:[F
+       246: getstatic     #260                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.FLIP_DOWN:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       249: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       252: fconst_1
+       253: fload         7
+       255: fsub
+       256: fastore
+       257: aload_0
+       258: getfield      #22                 // Field faceShape:[F
+       261: getstatic     #263                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.FLIP_UP:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       264: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       267: fconst_1
+       268: fload         10
+       270: fsub
+       271: fastore
+       272: aload_0
+       273: getfield      #22                 // Field faceShape:[F
+       276: getstatic     #266                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.FLIP_NORTH:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       279: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       282: fconst_1
+       283: fload         8
+       285: fsub
+       286: fastore
+       287: aload_0
+       288: getfield      #22                 // Field faceShape:[F
+       291: getstatic     #269                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.FLIP_SOUTH:Lnet/minecraft/client/renderer/block/BlockModelLighter$SizeInfo;
+       294: getfield      #157                // Field net/minecraft/client/renderer/block/BlockModelLighter$SizeInfo.index:I
+       297: fconst_1
+       298: fload         11
+       300: fsub
+       301: fastore
+       302: ldc_w         #272                // float 1.0E-4f
+       305: fstore        12
+       307: ldc_w         #273                // float 0.9999f
+       310: fstore        13
+       312: aload_0
+       313: getstatic     #274                // Field net/minecraft/client/renderer/block/BlockModelLighter$1.$SwitchMap$net$minecraft$core$Direction:[I
+       316: aload         4
+       318: invokevirtual #50                 // Method net/minecraft/client/resources/model/geometry/BakedQuad.direction:()Lnet/minecraft/core/Direction;
+       321: invokevirtual #280                // Method net/minecraft/core/Direction.ordinal:()I
+       324: iaload
+       325: tableswitch   { // 1 to 6
+                       1: 374
+                       2: 374
+                       3: 418
+                       4: 418
+                       5: 462
+                       6: 462
+                 default: 364
+            }
+       364: new           #285                // class java/lang/MatchException
+       367: dup
+       368: aconst_null
+       369: aconst_null
+       370: invokespecial #287                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       373: athrow
+       374: fload         6
+       376: ldc_w         #272                // float 1.0E-4f
+       379: fcmpl
+       380: ifge          410
+       383: fload         8
+       385: ldc_w         #272                // float 1.0E-4f
+       388: fcmpl
+       389: ifge          410
+       392: fload         9
+       394: ldc_w         #273                // float 0.9999f
+       397: fcmpg
+       398: ifle          410
+       401: fload         11
+       403: ldc_w         #273                // float 0.9999f
+       406: fcmpg
+       407: ifgt          414
+       410: iconst_1
+       411: goto          503
+       414: iconst_0
+       415: goto          503
+       418: fload         6
+       420: ldc_w         #272                // float 1.0E-4f
+       423: fcmpl
+       424: ifge          454
+       427: fload         7
+       429: ldc_w         #272                // float 1.0E-4f
+       432: fcmpl
+       433: ifge          454
+       436: fload         9
+       438: ldc_w         #273                // float 0.9999f
+       441: fcmpg
+       442: ifle          454
+       445: fload         10
+       447: ldc_w         #273                // float 0.9999f
+       450: fcmpg
+       451: ifgt          458
+       454: iconst_1
+       455: goto          503
+       458: iconst_0
+       459: goto          503
+       462: fload         7
+       464: ldc_w         #272                // float 1.0E-4f
+       467: fcmpl
+       468: ifge          498
+       471: fload         8
+       473: ldc_w         #272                // float 1.0E-4f
+       476: fcmpl
+       477: ifge          498
+       480: fload         10
+       482: ldc_w         #273                // float 0.9999f
+       485: fcmpg
+       486: ifle          498
+       489: fload         11
+       491: ldc_w         #273                // float 0.9999f
+       494: fcmpg
+       495: ifgt          502
+       498: iconst_1
+       499: goto          503
+       502: iconst_0
+       503: putfield      #113                // Field facePartial:Z
+       506: aload_0
+       507: getstatic     #274                // Field net/minecraft/client/renderer/block/BlockModelLighter$1.$SwitchMap$net$minecraft$core$Direction:[I
+       510: aload         4
+       512: invokevirtual #50                 // Method net/minecraft/client/resources/model/geometry/BakedQuad.direction:()Lnet/minecraft/core/Direction;
+       515: invokevirtual #280                // Method net/minecraft/core/Direction.ordinal:()I
+       518: iaload
+       519: tableswitch   { // 1 to 6
+                       1: 566
+                       2: 600
+                       3: 634
+                       4: 668
+                       5: 702
+                       6: 736
+                 default: 556
+            }
+       556: new           #285                // class java/lang/MatchException
+       559: dup
+       560: aconst_null
+       561: aconst_null
+       562: invokespecial #287                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       565: athrow
+       566: fload         7
+       568: fload         10
+       570: fcmpl
+       571: ifne          596
+       574: fload         7
+       576: ldc_w         #272                // float 1.0E-4f
+       579: fcmpg
+       580: iflt          592
+       583: aload_2
+       584: aload_1
+       585: aload_3
+       586: invokevirtual #290                // Method net/minecraft/world/level/block/state/BlockState.isCollisionShapeFullBlock:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       589: ifeq          596
+       592: iconst_1
+       593: goto          767
+       596: iconst_0
+       597: goto          767
+       600: fload         7
+       602: fload         10
+       604: fcmpl
+       605: ifne          630
+       608: fload         10
+       610: ldc_w         #273                // float 0.9999f
+       613: fcmpl
+       614: ifgt          626
+       617: aload_2
+       618: aload_1
+       619: aload_3
+       620: invokevirtual #290                // Method net/minecraft/world/level/block/state/BlockState.isCollisionShapeFullBlock:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       623: ifeq          630
+       626: iconst_1
+       627: goto          767
+       630: iconst_0
+       631: goto          767
+       634: fload         8
+       636: fload         11
+       638: fcmpl
+       639: ifne          664
+       642: fload         8
+       644: ldc_w         #272                // float 1.0E-4f
+       647: fcmpg
+       648: iflt          660
+       651: aload_2
+       652: aload_1
+       653: aload_3
+       654: invokevirtual #290                // Method net/minecraft/world/level/block/state/BlockState.isCollisionShapeFullBlock:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       657: ifeq          664
+       660: iconst_1
+       661: goto          767
+       664: iconst_0
+       665: goto          767
+       668: fload         8
+       670: fload         11
+       672: fcmpl
+       673: ifne          698
+       676: fload         11
+       678: ldc_w         #273                // float 0.9999f
+       681: fcmpl
+       682: ifgt          694
+       685: aload_2
+       686: aload_1
+       687: aload_3
+       688: invokevirtual #290                // Method net/minecraft/world/level/block/state/BlockState.isCollisionShapeFullBlock:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       691: ifeq          698
+       694: iconst_1
+       695: goto          767
+       698: iconst_0
+       699: goto          767
+       702: fload         6
+       704: fload         9
+       706: fcmpl
+       707: ifne          732
+       710: fload         6
+       712: ldc_w         #272                // float 1.0E-4f
+       715: fcmpg
+       716: iflt          728
+       719: aload_2
+       720: aload_1
+       721: aload_3
+       722: invokevirtual #290                // Method net/minecraft/world/level/block/state/BlockState.isCollisionShapeFullBlock:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       725: ifeq          732
+       728: iconst_1
+       729: goto          767
+       732: iconst_0
+       733: goto          767
+       736: fload         6
+       738: fload         9
+       740: fcmpl
+       741: ifne          766
+       744: fload         9
+       746: ldc_w         #273                // float 0.9999f
+       749: fcmpl
+       750: ifgt          762
+       753: aload_2
+       754: aload_1
+       755: aload_3
+       756: invokevirtual #290                // Method net/minecraft/world/level/block/state/BlockState.isCollisionShapeFullBlock:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+       759: ifeq          766
+       762: iconst_1
+       763: goto          767
+       766: iconst_0
+       767: putfield      #56                 // Field faceCubic:Z
+       770: return
+
+  public static void enableCaching();
+    Code:
+         0: getstatic     #26                 // Field CACHE:Ljava/lang/ThreadLocal;
+         3: invokevirtual #30                 // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+         6: checkcast     #36                 // class net/minecraft/client/renderer/block/BlockModelLighter$Cache
+         9: invokevirtual #293                // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.enable:()V
+        12: return
+
+  public static void clearCache();
+    Code:
+         0: getstatic     #26                 // Field CACHE:Ljava/lang/ThreadLocal;
+         3: invokevirtual #30                 // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+         6: checkcast     #36                 // class net/minecraft/client/renderer/block/BlockModelLighter$Cache
+         9: invokevirtual #296                // Method net/minecraft/client/renderer/block/BlockModelLighter$Cache.disable:()V
+        12: return
+
+  static {};
+    Code:
+         0: invokedynamic #299,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+         5: invokestatic  #302                // Method java/lang/ThreadLocal.withInitial:(Ljava/util/function/Supplier;)Ljava/lang/ThreadLocal;
+         8: putstatic     #26                 // Field CACHE:Ljava/lang/ThreadLocal;
+        11: return
+}

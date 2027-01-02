@@ -1,0 +1,137 @@
+Compiled from "SectionRenderDispatcher.java"
+class net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$ResortTransparencyTask extends net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$CompileTask {
+  private final net.minecraft.client.renderer.chunk.CompiledSectionMesh compiledSectionMesh;
+
+  final net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection this$1;
+
+  public net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$ResortTransparencyTask(net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection, net.minecraft.client.renderer.chunk.CompiledSectionMesh);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: dup
+         3: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         6: pop
+         7: putfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        10: aload_0
+        11: aload_1
+        12: iconst_1
+        13: invokespecial #13                 // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask."<init>":(Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;Z)V
+        16: aload_0
+        17: aload_2
+        18: putfield      #19                 // Field compiledSectionMesh:Lnet/minecraft/client/renderer/chunk/CompiledSectionMesh;
+        21: return
+
+  protected java.lang.String name();
+    Code:
+         0: ldc           #23                 // String rend_chk_sort
+         2: areturn
+
+  public net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult doTask(net.minecraft.client.renderer.SectionBufferBuilderPack);
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field isCancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
+         4: invokevirtual #29                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+         7: ifeq          14
+        10: getstatic     #35                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult.CANCELLED:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult;
+        13: areturn
+        14: aload_0
+        15: getfield      #19                 // Field compiledSectionMesh:Lnet/minecraft/client/renderer/chunk/CompiledSectionMesh;
+        18: invokevirtual #41                 // Method net/minecraft/client/renderer/chunk/CompiledSectionMesh.getTransparencyState:()Lcom/mojang/blaze3d/vertex/MeshData$SortState;
+        21: astore_2
+        22: aload_2
+        23: ifnull        39
+        26: aload_0
+        27: getfield      #19                 // Field compiledSectionMesh:Lnet/minecraft/client/renderer/chunk/CompiledSectionMesh;
+        30: getstatic     #47                 // Field net/minecraft/client/renderer/chunk/ChunkSectionLayer.TRANSLUCENT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        33: invokevirtual #53                 // Method net/minecraft/client/renderer/chunk/CompiledSectionMesh.isEmpty:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Z
+        36: ifeq          43
+        39: getstatic     #35                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult.CANCELLED:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult;
+        42: areturn
+        43: aload_0
+        44: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        47: getfield      #57                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+        50: getfield      #63                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.cameraPosition:Ljava/util/concurrent/atomic/AtomicReference;
+        53: invokevirtual #69                 // Method java/util/concurrent/atomic/AtomicReference.get:()Ljava/lang/Object;
+        56: checkcast     #74                 // class net/minecraft/world/phys/Vec3
+        59: astore_3
+        60: aload_0
+        61: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        64: getfield      #76                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.sectionNode:J
+        67: lstore        4
+        69: aload_0
+        70: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        73: lload         4
+        75: invokestatic  #80                 // Method net/minecraft/core/SectionPos.of:(J)Lnet/minecraft/core/SectionPos;
+        78: aload_3
+        79: invokevirtual #86                 // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.createVertexSorting:(Lnet/minecraft/core/SectionPos;Lnet/minecraft/world/phys/Vec3;)Lcom/mojang/blaze3d/vertex/VertexSorting;
+        82: astore        6
+        84: aload_3
+        85: lload         4
+        87: invokestatic  #90                 // Method net/minecraft/client/renderer/chunk/TranslucencyPointOfView.of:(Lnet/minecraft/world/phys/Vec3;J)Lnet/minecraft/client/renderer/chunk/TranslucencyPointOfView;
+        90: astore        7
+        92: aload_0
+        93: getfield      #19                 // Field compiledSectionMesh:Lnet/minecraft/client/renderer/chunk/CompiledSectionMesh;
+        96: aload         7
+        98: invokevirtual #95                 // Method net/minecraft/client/renderer/chunk/CompiledSectionMesh.isDifferentPointOfView:(Lnet/minecraft/client/renderer/chunk/TranslucencyPointOfView;)Z
+       101: ifne          116
+       104: aload         7
+       106: invokevirtual #99                 // Method net/minecraft/client/renderer/chunk/TranslucencyPointOfView.isAxisAligned:()Z
+       109: ifne          116
+       112: getstatic     #35                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult.CANCELLED:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult;
+       115: areturn
+       116: aload_2
+       117: aload_1
+       118: getstatic     #47                 // Field net/minecraft/client/renderer/chunk/ChunkSectionLayer.TRANSLUCENT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+       121: invokevirtual #102                // Method net/minecraft/client/renderer/SectionBufferBuilderPack.buffer:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+       124: aload         6
+       126: invokevirtual #108                // Method com/mojang/blaze3d/vertex/MeshData$SortState.buildSortedIndexBuffer:(Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder$Result;
+       129: astore        8
+       131: aload         8
+       133: ifnonnull     140
+       136: getstatic     #35                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult.CANCELLED:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult;
+       139: areturn
+       140: iconst_0
+       141: istore        9
+       143: iload         9
+       145: ifne          206
+       148: aload_0
+       149: getfield      #25                 // Field isCancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
+       152: invokevirtual #29                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+       155: ifeq          167
+       158: aload         8
+       160: invokevirtual #114                // Method com/mojang/blaze3d/vertex/ByteBufferBuilder$Result.close:()V
+       163: getstatic     #35                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult.CANCELLED:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult;
+       166: areturn
+       167: aload_0
+       168: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       171: getstatic     #47                 // Field net/minecraft/client/renderer/chunk/ChunkSectionLayer.TRANSLUCENT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+       174: aload_0
+       175: getfield      #19                 // Field compiledSectionMesh:Lnet/minecraft/client/renderer/chunk/CompiledSectionMesh;
+       178: aconst_null
+       179: aload         8
+       181: invokevirtual #120                // Method com/mojang/blaze3d/vertex/ByteBufferBuilder$Result.byteBuffer:()Ljava/nio/ByteBuffer;
+       184: invokevirtual #124                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.addSectionBuffersToUberBuffer:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;Lnet/minecraft/client/renderer/chunk/CompiledSectionMesh;Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)Z
+       187: istore        9
+       189: iload         9
+       191: ifne          143
+       194: invokestatic  #128                // Method com/mojang/blaze3d/systems/RenderSystem.isOnRenderThread:()Z
+       197: ifne          143
+       200: invokestatic  #133                // Method java/lang/Thread.onSpinWait:()V
+       203: goto          143
+       206: aload         8
+       208: invokevirtual #114                // Method com/mojang/blaze3d/vertex/ByteBufferBuilder$Result.close:()V
+       211: aload_0
+       212: getfield      #19                 // Field compiledSectionMesh:Lnet/minecraft/client/renderer/chunk/CompiledSectionMesh;
+       215: aload         7
+       217: invokevirtual #138                // Method net/minecraft/client/renderer/chunk/CompiledSectionMesh.setTranslucencyPointOfView:(Lnet/minecraft/client/renderer/chunk/TranslucencyPointOfView;)V
+       220: getstatic     #142                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult.SUCCESSFUL:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask$SectionTaskResult;
+       223: areturn
+
+  public void cancel();
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field isCancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
+         4: iconst_1
+         5: invokevirtual #145                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+         8: return
+}

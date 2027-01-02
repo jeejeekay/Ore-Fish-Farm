@@ -1,0 +1,69 @@
+Compiled from "TextFeatureRenderer.java"
+public class net.minecraft.client.renderer.feature.TextFeatureRenderer {
+  public net.minecraft.client.renderer.feature.TextFeatureRenderer();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void renderTranslucent(net.minecraft.client.renderer.SubmitNodeCollection, net.minecraft.client.renderer.MultiBufferSource$BufferSource);
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #13                 // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;
+         6: astore_3
+         7: aload_1
+         8: invokevirtual #17                 // Method net/minecraft/client/renderer/SubmitNodeCollection.getTextSubmits:()Ljava/util/List;
+        11: invokeinterface #23,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        16: astore        4
+        18: aload         4
+        20: invokeinterface #29,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        25: ifeq          144
+        28: aload         4
+        30: invokeinterface #35,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        35: checkcast     #39                 // class net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit
+        38: astore        5
+        40: aload         5
+        42: invokevirtual #41                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.outlineColor:()I
+        45: ifne          101
+        48: aload_3
+        49: aload         5
+        51: invokevirtual #45                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.string:()Lnet/minecraft/util/FormattedCharSequence;
+        54: aload         5
+        56: invokevirtual #49                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.x:()F
+        59: aload         5
+        61: invokevirtual #53                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.y:()F
+        64: aload         5
+        66: invokevirtual #56                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.color:()I
+        69: aload         5
+        71: invokevirtual #59                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.dropShadow:()Z
+        74: aload         5
+        76: invokevirtual #62                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.pose:()Lorg/joml/Matrix4fc;
+        79: aload_2
+        80: aload         5
+        82: invokevirtual #66                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.displayMode:()Lnet/minecraft/client/gui/Font$DisplayMode;
+        85: aload         5
+        87: invokevirtual #70                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.backgroundColor:()I
+        90: aload         5
+        92: invokevirtual #73                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.lightCoords:()I
+        95: invokevirtual #76                 // Method net/minecraft/client/gui/Font.drawInBatch:(Lnet/minecraft/util/FormattedCharSequence;FFIZLorg/joml/Matrix4fc;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;II)V
+        98: goto          141
+       101: aload_3
+       102: aload         5
+       104: invokevirtual #45                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.string:()Lnet/minecraft/util/FormattedCharSequence;
+       107: aload         5
+       109: invokevirtual #49                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.x:()F
+       112: aload         5
+       114: invokevirtual #53                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.y:()F
+       117: aload         5
+       119: invokevirtual #56                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.color:()I
+       122: aload         5
+       124: invokevirtual #41                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.outlineColor:()I
+       127: aload         5
+       129: invokevirtual #62                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.pose:()Lorg/joml/Matrix4fc;
+       132: aload_2
+       133: aload         5
+       135: invokevirtual #73                 // Method net/minecraft/client/renderer/SubmitNodeStorage$TextSubmit.lightCoords:()I
+       138: invokevirtual #82                 // Method net/minecraft/client/gui/Font.drawInBatch8xOutline:(Lnet/minecraft/util/FormattedCharSequence;FFIILorg/joml/Matrix4fc;Lnet/minecraft/client/renderer/MultiBufferSource;I)V
+       141: goto          18
+       144: return
+}

@@ -1,0 +1,231 @@
+Compiled from "ParticleFeatureRenderer.java"
+public class net.minecraft.client.renderer.feature.ParticleFeatureRenderer implements java.lang.AutoCloseable {
+  private final java.util.Queue<net.minecraft.client.renderer.feature.ParticleFeatureRenderer$ParticleBufferCache> availableBuffers;
+
+  private final java.util.List<net.minecraft.client.renderer.feature.ParticleFeatureRenderer$ParticleBufferCache> usedBuffers;
+
+  public net.minecraft.client.renderer.feature.ParticleFeatureRenderer();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/ArrayDeque
+         8: dup
+         9: invokespecial #9                  // Method java/util/ArrayDeque."<init>":()V
+        12: putfield      #10                 // Field availableBuffers:Ljava/util/Queue;
+        15: aload_0
+        16: new           #16                 // class java/util/ArrayList
+        19: dup
+        20: invokespecial #18                 // Method java/util/ArrayList."<init>":()V
+        23: putfield      #19                 // Field usedBuffers:Ljava/util/List;
+        26: return
+
+  public void renderSolid(net.minecraft.client.renderer.SubmitNodeCollection);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iconst_0
+         3: invokevirtual #23                 // Method render:(Lnet/minecraft/client/renderer/SubmitNodeCollection;Z)V
+         6: return
+
+  public void renderTranslucent(net.minecraft.client.renderer.SubmitNodeCollection);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iconst_1
+         3: invokevirtual #23                 // Method render:(Lnet/minecraft/client/renderer/SubmitNodeCollection;Z)V
+         6: return
+
+  private void render(net.minecraft.client.renderer.SubmitNodeCollection, boolean);
+    Code:
+         0: aload_1
+         1: invokevirtual #27                 // Method net/minecraft/client/renderer/SubmitNodeCollection.getParticleGroupRenderers:()Ljava/util/List;
+         4: invokeinterface #33,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         9: ifeq          13
+        12: return
+        13: invokestatic  #39                 // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/blaze3d/systems/GpuDevice;
+        16: astore_3
+        17: invokestatic  #45                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        20: astore        4
+        22: aload         4
+        24: invokevirtual #51                 // Method net/minecraft/client/Minecraft.getTextureManager:()Lnet/minecraft/client/renderer/texture/TextureManager;
+        27: astore        5
+        29: aload         4
+        31: invokevirtual #55                 // Method net/minecraft/client/Minecraft.getMainRenderTarget:()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        34: astore        6
+        36: aload         4
+        38: getfield      #59                 // Field net/minecraft/client/Minecraft.levelRenderer:Lnet/minecraft/client/renderer/LevelRenderer;
+        41: invokevirtual #63                 // Method net/minecraft/client/renderer/LevelRenderer.getParticlesTarget:()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        44: astore        7
+        46: aload_1
+        47: invokevirtual #27                 // Method net/minecraft/client/renderer/SubmitNodeCollection.getParticleGroupRenderers:()Ljava/util/List;
+        50: invokeinterface #68,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        55: astore        8
+        57: aload         8
+        59: invokeinterface #72,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        64: ifeq          297
+        67: aload         8
+        69: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        74: checkcast     #81                 // class net/minecraft/client/renderer/SubmitNodeCollector$ParticleGroupRenderer
+        77: astore        9
+        79: aload         9
+        81: invokeinterface #83,  1           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector$ParticleGroupRenderer.isEmpty:()Z
+        86: ifeq          92
+        89: goto          57
+        92: aload_0
+        93: getfield      #10                 // Field availableBuffers:Ljava/util/Queue;
+        96: invokeinterface #84,  1           // InterfaceMethod java/util/Queue.poll:()Ljava/lang/Object;
+       101: checkcast     #89                 // class net/minecraft/client/renderer/feature/ParticleFeatureRenderer$ParticleBufferCache
+       104: astore        10
+       106: aload         10
+       108: ifnonnull     120
+       111: new           #89                 // class net/minecraft/client/renderer/feature/ParticleFeatureRenderer$ParticleBufferCache
+       114: dup
+       115: invokespecial #91                 // Method net/minecraft/client/renderer/feature/ParticleFeatureRenderer$ParticleBufferCache."<init>":()V
+       118: astore        10
+       120: aload_0
+       121: getfield      #19                 // Field usedBuffers:Ljava/util/List;
+       124: aload         10
+       126: invokeinterface #92,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       131: pop
+       132: aload         9
+       134: aload         10
+       136: iload_2
+       137: invokeinterface #96,  3           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector$ParticleGroupRenderer.prepare:(Lnet/minecraft/client/renderer/feature/ParticleFeatureRenderer$ParticleBufferCache;Z)Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState$PreparedBuffers;
+       142: astore        11
+       144: aload         11
+       146: ifnonnull     152
+       149: goto          57
+       152: aload         7
+       154: ifnull        165
+       157: iload_2
+       158: ifeq          165
+       161: iconst_1
+       162: goto          166
+       165: iconst_0
+       166: istore        12
+       168: iload         12
+       170: ifeq          181
+       173: aload         7
+       175: invokevirtual #100                // Method com/mojang/blaze3d/pipeline/RenderTarget.getColorTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+       178: goto          186
+       181: aload         6
+       183: invokevirtual #100                // Method com/mojang/blaze3d/pipeline/RenderTarget.getColorTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+       186: astore        13
+       188: iload         12
+       190: ifeq          201
+       193: aload         7
+       195: invokevirtual #106                // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+       198: goto          206
+       201: aload         6
+       203: invokevirtual #106                // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+       206: astore        14
+       208: aload_3
+       209: invokevirtual #109                // Method com/mojang/blaze3d/systems/GpuDevice.createCommandEncoder:()Lcom/mojang/blaze3d/systems/CommandEncoder;
+       212: iload_2
+       213: invokedynamic #115,  0            // InvokeDynamic #0:get:(Z)Ljava/util/function/Supplier;
+       218: aload         13
+       220: invokestatic  #119                // Method java/util/OptionalInt.empty:()Ljava/util/OptionalInt;
+       223: aload         14
+       225: invokestatic  #125                // Method java/util/OptionalDouble.empty:()Ljava/util/OptionalDouble;
+       228: invokevirtual #130                // Method com/mojang/blaze3d/systems/CommandEncoder.createRenderPass:(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalInt;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalDouble;)Lcom/mojang/blaze3d/systems/RenderPass;
+       231: astore        15
+       233: aload_0
+       234: aload         15
+       236: invokevirtual #136                // Method prepareRenderPass:(Lcom/mojang/blaze3d/systems/RenderPass;)V
+       239: aload         9
+       241: aload         11
+       243: aload         10
+       245: aload         15
+       247: aload         5
+       249: invokeinterface #140,  5          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector$ParticleGroupRenderer.render:(Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState$PreparedBuffers;Lnet/minecraft/client/renderer/feature/ParticleFeatureRenderer$ParticleBufferCache;Lcom/mojang/blaze3d/systems/RenderPass;Lnet/minecraft/client/renderer/texture/TextureManager;)V
+       254: aload         15
+       256: ifnull        294
+       259: aload         15
+       261: invokevirtual #143                // Method com/mojang/blaze3d/systems/RenderPass.close:()V
+       264: goto          294
+       267: astore        16
+       269: aload         15
+       271: ifnull        291
+       274: aload         15
+       276: invokevirtual #143                // Method com/mojang/blaze3d/systems/RenderPass.close:()V
+       279: goto          291
+       282: astore        17
+       284: aload         16
+       286: aload         17
+       288: invokevirtual #150                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       291: aload         16
+       293: athrow
+       294: goto          57
+       297: return
+      Exception table:
+         from    to  target type
+           233   254   267   Class java/lang/Throwable
+           274   279   282   Class java/lang/Throwable
+
+  public void endFrame();
+    Code:
+         0: aload_0
+         1: getfield      #19                 // Field usedBuffers:Ljava/util/List;
+         4: invokeinterface #68,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_1
+        10: aload_1
+        11: invokeinterface #72,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          36
+        19: aload_1
+        20: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #89                 // class net/minecraft/client/renderer/feature/ParticleFeatureRenderer$ParticleBufferCache
+        28: astore_2
+        29: aload_2
+        30: invokevirtual #154                // Method net/minecraft/client/renderer/feature/ParticleFeatureRenderer$ParticleBufferCache.rotate:()V
+        33: goto          10
+        36: aload_0
+        37: getfield      #10                 // Field availableBuffers:Ljava/util/Queue;
+        40: aload_0
+        41: getfield      #19                 // Field usedBuffers:Ljava/util/List;
+        44: invokeinterface #157,  2          // InterfaceMethod java/util/Queue.addAll:(Ljava/util/Collection;)Z
+        49: pop
+        50: aload_0
+        51: getfield      #19                 // Field usedBuffers:Ljava/util/List;
+        54: invokeinterface #161,  1          // InterfaceMethod java/util/List.clear:()V
+        59: return
+
+  private void prepareRenderPass(com.mojang.blaze3d.systems.RenderPass);
+    Code:
+         0: aload_1
+         1: ldc           #164                // String Projection
+         3: invokestatic  #166                // Method com/mojang/blaze3d/systems/RenderSystem.getProjectionMatrixBuffer:()Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+         6: invokevirtual #170                // Method com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V
+         9: aload_1
+        10: ldc           #174                // String Fog
+        12: invokestatic  #176                // Method com/mojang/blaze3d/systems/RenderSystem.getShaderFog:()Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+        15: invokevirtual #170                // Method com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V
+        18: aload_1
+        19: ldc           #179                // String Sampler2
+        21: invokestatic  #45                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        24: getfield      #181                // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+        27: invokevirtual #185                // Method net/minecraft/client/renderer/GameRenderer.lightmap:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+        30: invokestatic  #190                // Method com/mojang/blaze3d/systems/RenderSystem.getSamplerCache:()Lcom/mojang/blaze3d/systems/SamplerCache;
+        33: getstatic     #194                // Field com/mojang/blaze3d/textures/FilterMode.LINEAR:Lcom/mojang/blaze3d/textures/FilterMode;
+        36: invokevirtual #200                // Method com/mojang/blaze3d/systems/SamplerCache.getClampToEdge:(Lcom/mojang/blaze3d/textures/FilterMode;)Lcom/mojang/blaze3d/textures/GpuSampler;
+        39: invokevirtual #206                // Method com/mojang/blaze3d/systems/RenderPass.bindTexture:(Ljava/lang/String;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;)V
+        42: return
+
+  public void close();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field availableBuffers:Ljava/util/Queue;
+         4: invokedynamic #210,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+         9: invokeinterface #214,  2          // InterfaceMethod java/util/Queue.forEach:(Ljava/util/function/Consumer;)V
+        14: return
+
+  private static java.lang.String lambda$render$0(boolean);
+    Code:
+         0: iload_0
+         1: ifeq          9
+         4: ldc           #218                // String Translucent
+         6: goto          11
+         9: ldc           #220                // String Solid
+        11: invokedynamic #222,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        16: areturn
+}

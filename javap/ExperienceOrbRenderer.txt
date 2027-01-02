@@ -1,0 +1,309 @@
+Compiled from "ExperienceOrbRenderer.java"
+public class net.minecraft.client.renderer.entity.ExperienceOrbRenderer extends net.minecraft.client.renderer.entity.EntityRenderer<net.minecraft.world.entity.ExperienceOrb, net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState> {
+  private static final net.minecraft.resources.Identifier EXPERIENCE_ORB_LOCATION;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType RENDER_TYPE;
+
+  public net.minecraft.client.renderer.entity.ExperienceOrbRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/client/renderer/entity/EntityRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V
+         5: aload_0
+         6: ldc           #7                  // float 0.15f
+         8: putfield      #8                  // Field shadowRadius:F
+        11: aload_0
+        12: ldc           #14                 // float 0.75f
+        14: putfield      #15                 // Field shadowStrength:F
+        17: return
+
+  protected int getBlockLightLevel(net.minecraft.world.entity.ExperienceOrb, net.minecraft.core.BlockPos);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #18                 // Method net/minecraft/client/renderer/entity/EntityRenderer.getBlockLightLevel:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;)I
+         6: bipush        7
+         8: iadd
+         9: iconst_0
+        10: bipush        15
+        12: invokestatic  #24                 // Method net/minecraft/util/Mth.clamp:(III)I
+        15: ireturn
+
+  public void submit(net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_2
+         1: invokevirtual #30                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+         4: aload_1
+         5: getfield      #36                 // Field net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState.icon:I
+         8: istore        5
+        10: iload         5
+        12: iconst_4
+        13: irem
+        14: bipush        16
+        16: imul
+        17: iconst_0
+        18: iadd
+        19: i2f
+        20: ldc           #42                 // float 64.0f
+        22: fdiv
+        23: fstore        6
+        25: iload         5
+        27: iconst_4
+        28: irem
+        29: bipush        16
+        31: imul
+        32: bipush        16
+        34: iadd
+        35: i2f
+        36: ldc           #42                 // float 64.0f
+        38: fdiv
+        39: fstore        7
+        41: iload         5
+        43: iconst_4
+        44: idiv
+        45: bipush        16
+        47: imul
+        48: iconst_0
+        49: iadd
+        50: i2f
+        51: ldc           #42                 // float 64.0f
+        53: fdiv
+        54: fstore        8
+        56: iload         5
+        58: iconst_4
+        59: idiv
+        60: bipush        16
+        62: imul
+        63: bipush        16
+        65: iadd
+        66: i2f
+        67: ldc           #42                 // float 64.0f
+        69: fdiv
+        70: fstore        9
+        72: fconst_1
+        73: fstore        10
+        75: ldc           #43                 // float 0.5f
+        77: fstore        11
+        79: ldc           #44                 // float 0.25f
+        81: fstore        12
+        83: ldc           #45                 // float 255.0f
+        85: fstore        13
+        87: aload_1
+        88: getfield      #46                 // Field net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState.ageInTicks:F
+        91: fconst_2
+        92: fdiv
+        93: fstore        14
+        95: fload         14
+        97: fconst_0
+        98: fadd
+        99: f2d
+       100: invokestatic  #49                 // Method net/minecraft/util/Mth.sin:(D)F
+       103: fconst_1
+       104: fadd
+       105: ldc           #43                 // float 0.5f
+       107: fmul
+       108: ldc           #45                 // float 255.0f
+       110: fmul
+       111: f2i
+       112: istore        15
+       114: sipush        255
+       117: istore        16
+       119: fload         14
+       121: ldc           #53                 // float 4.1887903f
+       123: fadd
+       124: f2d
+       125: invokestatic  #49                 // Method net/minecraft/util/Mth.sin:(D)F
+       128: fconst_1
+       129: fadd
+       130: ldc           #54                 // float 0.1f
+       132: fmul
+       133: ldc           #45                 // float 255.0f
+       135: fmul
+       136: f2i
+       137: istore        17
+       139: aload_2
+       140: fconst_0
+       141: ldc           #54                 // float 0.1f
+       143: fconst_0
+       144: invokevirtual #55                 // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       147: aload_2
+       148: aload         4
+       150: getfield      #59                 // Field net/minecraft/client/renderer/state/level/CameraRenderState.orientation:Lorg/joml/Quaternionf;
+       153: invokevirtual #65                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       156: ldc           #69                 // float 0.3f
+       158: fstore        18
+       160: aload_2
+       161: ldc           #69                 // float 0.3f
+       163: ldc           #69                 // float 0.3f
+       165: ldc           #69                 // float 0.3f
+       167: invokevirtual #70                 // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       170: aload_3
+       171: aload_2
+       172: getstatic     #73                 // Field RENDER_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       175: iload         15
+       177: iload         17
+       179: fload         6
+       181: fload         9
+       183: aload_1
+       184: fload         7
+       186: fload         8
+       188: invokedynamic #77,  0             // InvokeDynamic #0:render:(IIFFLnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;FF)Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;
+       193: invokeinterface #81,  4           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitCustomGeometry:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;)V
+       198: aload_2
+       199: invokevirtual #87                 // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       202: aload_0
+       203: aload_1
+       204: aload_2
+       205: aload_3
+       206: aload         4
+       208: invokespecial #90                 // Method net/minecraft/client/renderer/entity/EntityRenderer.submit:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+       211: return
+
+  private static void vertex(com.mojang.blaze3d.vertex.VertexConsumer, com.mojang.blaze3d.vertex.PoseStack$Pose, float, float, int, int, int, float, float, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: fload_2
+         3: fload_3
+         4: fconst_0
+         5: invokeinterface #94,  5           // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        10: iload         4
+        12: iload         5
+        14: iload         6
+        16: sipush        128
+        19: invokeinterface #100,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(IIII)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        24: fload         7
+        26: fload         8
+        28: invokeinterface #104,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        33: getstatic     #108                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+        36: invokeinterface #113,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setOverlay:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        41: iload         9
+        43: invokeinterface #117,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        48: aload_1
+        49: fconst_0
+        50: fconst_1
+        51: fconst_0
+        52: invokeinterface #120,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setNormal:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        57: pop
+        58: return
+
+  public net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState createRenderState();
+    Code:
+         0: new           #37                 // class net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState
+         3: dup
+         4: invokespecial #123                // Method net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState."<init>":()V
+         7: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.ExperienceOrb, net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: fload_3
+         4: invokespecial #125                // Method net/minecraft/client/renderer/entity/EntityRenderer.extractRenderState:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;F)V
+         7: aload_2
+         8: aload_1
+         9: invokevirtual #129                // Method net/minecraft/world/entity/ExperienceOrb.getIcon:()I
+        12: putfield      #36                 // Field net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState.icon:I
+        15: return
+
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #130                // class net/minecraft/world/entity/ExperienceOrb
+         5: aload_2
+         6: checkcast     #37                 // class net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState
+         9: fload_3
+        10: invokevirtual #135                // Method extractRenderState:(Lnet/minecraft/world/entity/ExperienceOrb;Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;F)V
+        13: return
+
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+    Code:
+         0: aload_0
+         1: invokevirtual #138                // Method createRenderState:()Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;
+         4: areturn
+
+  public void submit(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #37                 // class net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState
+         5: aload_2
+         6: aload_3
+         7: aload         4
+         9: invokevirtual #142                // Method submit:(Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        12: return
+
+  protected int getBlockLightLevel(net.minecraft.world.entity.Entity, net.minecraft.core.BlockPos);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #130                // class net/minecraft/world/entity/ExperienceOrb
+         5: aload_2
+         6: invokevirtual #145                // Method getBlockLightLevel:(Lnet/minecraft/world/entity/ExperienceOrb;Lnet/minecraft/core/BlockPos;)I
+         9: ireturn
+
+  private static void lambda$submit$0(int, int, float, float, net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState, float, float, com.mojang.blaze3d.vertex.PoseStack$Pose, com.mojang.blaze3d.vertex.VertexConsumer);
+    Code:
+         0: aload         8
+         2: aload         7
+         4: ldc           #148                // float -0.5f
+         6: ldc           #149                // float -0.25f
+         8: iload_0
+         9: sipush        255
+        12: iload_1
+        13: fload_2
+        14: fload_3
+        15: aload         4
+        17: getfield      #150                // Field net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState.lightCoords:I
+        20: invokestatic  #153                // Method vertex:(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFIIIFFI)V
+        23: aload         8
+        25: aload         7
+        27: ldc           #43                 // float 0.5f
+        29: ldc           #149                // float -0.25f
+        31: iload_0
+        32: sipush        255
+        35: iload_1
+        36: fload         5
+        38: fload_3
+        39: aload         4
+        41: getfield      #150                // Field net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState.lightCoords:I
+        44: invokestatic  #153                // Method vertex:(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFIIIFFI)V
+        47: aload         8
+        49: aload         7
+        51: ldc           #43                 // float 0.5f
+        53: ldc           #14                 // float 0.75f
+        55: iload_0
+        56: sipush        255
+        59: iload_1
+        60: fload         5
+        62: fload         6
+        64: aload         4
+        66: getfield      #150                // Field net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState.lightCoords:I
+        69: invokestatic  #153                // Method vertex:(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFIIIFFI)V
+        72: aload         8
+        74: aload         7
+        76: ldc           #148                // float -0.5f
+        78: ldc           #14                 // float 0.75f
+        80: iload_0
+        81: sipush        255
+        84: iload_1
+        85: fload_2
+        86: fload         6
+        88: aload         4
+        90: getfield      #150                // Field net/minecraft/client/renderer/entity/state/ExperienceOrbRenderState.lightCoords:I
+        93: invokestatic  #153                // Method vertex:(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFIIIFFI)V
+        96: return
+
+  static {};
+    Code:
+         0: ldc           #157                // String textures/entity/experience/experience_orb.png
+         2: invokestatic  #159                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #165                // Field EXPERIENCE_ORB_LOCATION:Lnet/minecraft/resources/Identifier;
+         8: getstatic     #165                // Field EXPERIENCE_ORB_LOCATION:Lnet/minecraft/resources/Identifier;
+        11: invokestatic  #169                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityTranslucentCullItemTarget:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        14: putstatic     #73                 // Field RENDER_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        17: return
+}

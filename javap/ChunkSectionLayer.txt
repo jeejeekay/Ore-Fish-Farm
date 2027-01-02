@@ -1,0 +1,153 @@
+Compiled from "ChunkSectionLayer.java"
+public final class net.minecraft.client.renderer.chunk.ChunkSectionLayer extends java.lang.Enum<net.minecraft.client.renderer.chunk.ChunkSectionLayer> {
+  public static final net.minecraft.client.renderer.chunk.ChunkSectionLayer SOLID;
+
+  public static final net.minecraft.client.renderer.chunk.ChunkSectionLayer CUTOUT;
+
+  public static final net.minecraft.client.renderer.chunk.ChunkSectionLayer TRANSLUCENT;
+
+  private final com.mojang.blaze3d.pipeline.RenderPipeline pipeline;
+
+  private final int bufferSize;
+
+  private final boolean translucent;
+
+  private final java.lang.String label;
+
+  private static final net.minecraft.client.renderer.chunk.ChunkSectionLayer[] $VALUES;
+
+  public static net.minecraft.client.renderer.chunk.ChunkSectionLayer[] values();
+    Code:
+         0: getstatic     #13                 // Field $VALUES:[Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+         3: invokevirtual #17                 // Method "[Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;".clone:()Ljava/lang/Object;
+         6: checkcast     #18                 // class "[Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;"
+         9: areturn
+
+  public static net.minecraft.client.renderer.chunk.ChunkSectionLayer valueOf(java.lang.String);
+    Code:
+         0: ldc           #1                  // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+         2: aload_0
+         3: invokestatic  #22                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+         6: checkcast     #1                  // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+         9: areturn
+
+  private net.minecraft.client.renderer.chunk.ChunkSectionLayer(com.mojang.blaze3d.pipeline.RenderPipeline, int, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #28                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+         6: aload_0
+         7: aload_3
+         8: putfield      #32                 // Field pipeline:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        11: aload_0
+        12: iload         4
+        14: putfield      #36                 // Field bufferSize:I
+        17: aload_0
+        18: iload         5
+        20: putfield      #40                 // Field translucent:Z
+        23: aload_0
+        24: aload_0
+        25: invokevirtual #44                 // Method toString:()Ljava/lang/String;
+        28: getstatic     #48                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+        31: invokevirtual #54                 // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+        34: putfield      #60                 // Field label:Ljava/lang/String;
+        37: return
+
+  public static net.minecraft.client.renderer.chunk.ChunkSectionLayer byTransparency(com.mojang.blaze3d.platform.Transparency);
+    Code:
+         0: aload_0
+         1: invokevirtual #64                 // Method com/mojang/blaze3d/platform/Transparency.hasTranslucent:()Z
+         4: ifeq          11
+         7: getstatic     #10                 // Field TRANSLUCENT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        10: areturn
+        11: aload_0
+        12: invokevirtual #70                 // Method com/mojang/blaze3d/platform/Transparency.hasTransparent:()Z
+        15: ifeq          22
+        18: getstatic     #7                  // Field CUTOUT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        21: areturn
+        22: getstatic     #3                  // Field SOLID:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        25: areturn
+
+  public com.mojang.blaze3d.pipeline.RenderPipeline pipeline();
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field pipeline:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+         4: areturn
+
+  public int bufferSize();
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field bufferSize:I
+         4: ireturn
+
+  public java.lang.String label();
+    Code:
+         0: aload_0
+         1: getfield      #60                 // Field label:Ljava/lang/String;
+         4: areturn
+
+  public boolean translucent();
+    Code:
+         0: aload_0
+         1: getfield      #40                 // Field translucent:Z
+         4: ireturn
+
+  public com.mojang.blaze3d.vertex.VertexFormat vertexFormat();
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field pipeline:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+         4: invokevirtual #73                 // Method com/mojang/blaze3d/pipeline/RenderPipeline.getVertexFormat:()Lcom/mojang/blaze3d/vertex/VertexFormat;
+         7: areturn
+
+  private static net.minecraft.client.renderer.chunk.ChunkSectionLayer[] $values();
+    Code:
+         0: iconst_3
+         1: anewarray     #1                  // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+         4: dup
+         5: iconst_0
+         6: getstatic     #3                  // Field SOLID:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+         9: aastore
+        10: dup
+        11: iconst_1
+        12: getstatic     #7                  // Field CUTOUT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        15: aastore
+        16: dup
+        17: iconst_2
+        18: getstatic     #10                 // Field TRANSLUCENT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        21: aastore
+        22: areturn
+
+  static {};
+    Code:
+         0: new           #1                  // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+         3: dup
+         4: ldc           #79                 // String SOLID
+         6: iconst_0
+         7: getstatic     #80                 // Field net/minecraft/client/renderer/RenderPipelines.SOLID_TERRAIN:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        10: ldc           #87                 // int 4194304
+        12: iconst_0
+        13: invokespecial #88                 // Method "<init>":(Ljava/lang/String;ILcom/mojang/blaze3d/pipeline/RenderPipeline;IZ)V
+        16: putstatic     #3                  // Field SOLID:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        19: new           #1                  // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+        22: dup
+        23: ldc           #91                 // String CUTOUT
+        25: iconst_1
+        26: getstatic     #92                 // Field net/minecraft/client/renderer/RenderPipelines.CUTOUT_TERRAIN:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        29: ldc           #87                 // int 4194304
+        31: iconst_0
+        32: invokespecial #88                 // Method "<init>":(Ljava/lang/String;ILcom/mojang/blaze3d/pipeline/RenderPipeline;IZ)V
+        35: putstatic     #7                  // Field CUTOUT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        38: new           #1                  // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+        41: dup
+        42: ldc           #95                 // String TRANSLUCENT
+        44: iconst_2
+        45: getstatic     #96                 // Field net/minecraft/client/renderer/RenderPipelines.TRANSLUCENT_TERRAIN:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        48: ldc           #99                 // int 786432
+        50: iconst_1
+        51: invokespecial #88                 // Method "<init>":(Ljava/lang/String;ILcom/mojang/blaze3d/pipeline/RenderPipeline;IZ)V
+        54: putstatic     #10                 // Field TRANSLUCENT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        57: invokestatic  #100                // Method $values:()[Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        60: putstatic     #13                 // Field $VALUES:[Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        63: return
+}

@@ -1,0 +1,162 @@
+Compiled from "RenderBuffers.java"
+public class net.minecraft.client.renderer.RenderBuffers {
+  private final net.minecraft.client.renderer.SectionBufferBuilderPack fixedBufferPack;
+
+  private final net.minecraft.client.renderer.SectionBufferBuilderPool sectionBufferPool;
+
+  private final net.minecraft.client.renderer.MultiBufferSource$BufferSource bufferSource;
+
+  private final net.minecraft.client.renderer.MultiBufferSource$BufferSource crumblingBufferSource;
+
+  private final net.minecraft.client.renderer.OutlineBufferSource outlineBufferSource;
+
+  public net.minecraft.client.renderer.RenderBuffers(int);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class net/minecraft/client/renderer/SectionBufferBuilderPack
+         8: dup
+         9: invokespecial #9                  // Method net/minecraft/client/renderer/SectionBufferBuilderPack."<init>":()V
+        12: putfield      #10                 // Field fixedBufferPack:Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+        15: aload_0
+        16: iload_1
+        17: invokestatic  #16                 // Method net/minecraft/client/renderer/SectionBufferBuilderPool.allocate:(I)Lnet/minecraft/client/renderer/SectionBufferBuilderPool;
+        20: putfield      #22                 // Field sectionBufferPool:Lnet/minecraft/client/renderer/SectionBufferBuilderPool;
+        23: new           #26                 // class it/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap
+        26: dup
+        27: invokespecial #28                 // Method it/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap."<init>":()V
+        30: aload_0
+        31: invokedynamic #29,  0             // InvokeDynamic #0:accept:(Lnet/minecraft/client/renderer/RenderBuffers;)Ljava/util/function/Consumer;
+        36: invokestatic  #33                 // Method net/minecraft/util/Util.make:(Ljava/lang/Object;Ljava/util/function/Consumer;)Ljava/lang/Object;
+        39: checkcast     #39                 // class java/util/SequencedMap
+        42: astore_2
+        43: aload_0
+        44: aload_2
+        45: new           #41                 // class com/mojang/blaze3d/vertex/ByteBufferBuilder
+        48: dup
+        49: ldc           #45                 // int 786432
+        51: invokespecial #46                 // Method com/mojang/blaze3d/vertex/ByteBufferBuilder."<init>":(I)V
+        54: invokestatic  #49                 // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.immediateWithBuffers:(Ljava/util/SequencedMap;Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;)Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+        57: putfield      #55                 // Field bufferSource:Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+        60: aload_0
+        61: new           #59                 // class net/minecraft/client/renderer/OutlineBufferSource
+        64: dup
+        65: invokespecial #61                 // Method net/minecraft/client/renderer/OutlineBufferSource."<init>":()V
+        68: putfield      #62                 // Field outlineBufferSource:Lnet/minecraft/client/renderer/OutlineBufferSource;
+        71: new           #26                 // class it/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap
+        74: dup
+        75: invokespecial #28                 // Method it/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap."<init>":()V
+        78: invokedynamic #66,  0             // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+        83: invokestatic  #33                 // Method net/minecraft/util/Util.make:(Ljava/lang/Object;Ljava/util/function/Consumer;)Ljava/lang/Object;
+        86: checkcast     #39                 // class java/util/SequencedMap
+        89: astore_3
+        90: aload_0
+        91: aload_3
+        92: new           #41                 // class com/mojang/blaze3d/vertex/ByteBufferBuilder
+        95: dup
+        96: iconst_0
+        97: invokespecial #46                 // Method com/mojang/blaze3d/vertex/ByteBufferBuilder."<init>":(I)V
+       100: invokestatic  #49                 // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.immediateWithBuffers:(Ljava/util/SequencedMap;Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;)Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+       103: putfield      #69                 // Field crumblingBufferSource:Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+       106: return
+
+  private static void put(it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap<net.minecraft.client.renderer.rendertype.RenderType, com.mojang.blaze3d.vertex.ByteBufferBuilder>, net.minecraft.client.renderer.rendertype.RenderType);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #41                 // class com/mojang/blaze3d/vertex/ByteBufferBuilder
+         5: dup
+         6: aload_1
+         7: invokevirtual #72                 // Method net/minecraft/client/renderer/rendertype/RenderType.bufferSize:()I
+        10: invokespecial #46                 // Method com/mojang/blaze3d/vertex/ByteBufferBuilder."<init>":(I)V
+        13: invokevirtual #76                 // Method it/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        16: pop
+        17: return
+
+  public net.minecraft.client.renderer.SectionBufferBuilderPack fixedBufferPack();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field fixedBufferPack:Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+         4: areturn
+
+  public net.minecraft.client.renderer.SectionBufferBuilderPool sectionBufferPool();
+    Code:
+         0: aload_0
+         1: getfield      #22                 // Field sectionBufferPool:Lnet/minecraft/client/renderer/SectionBufferBuilderPool;
+         4: areturn
+
+  public net.minecraft.client.renderer.MultiBufferSource$BufferSource bufferSource();
+    Code:
+         0: aload_0
+         1: getfield      #55                 // Field bufferSource:Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+         4: areturn
+
+  public net.minecraft.client.renderer.MultiBufferSource$BufferSource crumblingBufferSource();
+    Code:
+         0: aload_0
+         1: getfield      #69                 // Field crumblingBufferSource:Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+         4: areturn
+
+  public net.minecraft.client.renderer.OutlineBufferSource outlineBufferSource();
+    Code:
+         0: aload_0
+         1: getfield      #62                 // Field outlineBufferSource:Lnet/minecraft/client/renderer/OutlineBufferSource;
+         4: areturn
+
+  private static void lambda$new$1(it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap);
+    Code:
+         0: getstatic     #80                 // Field net/minecraft/client/resources/model/ModelBakery.DESTROY_TYPES:Ljava/util/List;
+         3: aload_0
+         4: invokedynamic #86,  0             // InvokeDynamic #2:accept:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;)Ljava/util/function/Consumer;
+         9: invokeinterface #89,  2           // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        14: return
+
+  private static void lambda$new$2(it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap, net.minecraft.client.renderer.rendertype.RenderType);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #95                 // Method put:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;Lnet/minecraft/client/renderer/rendertype/RenderType;)V
+         5: return
+
+  private void lambda$new$0(it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap);
+    Code:
+         0: aload_1
+         1: invokestatic  #98                 // Method net/minecraft/client/renderer/Sheets.cutoutBlockItemSheet:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+         4: aload_0
+         5: getfield      #10                 // Field fixedBufferPack:Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+         8: getstatic     #104                // Field net/minecraft/client/renderer/chunk/ChunkSectionLayer.CUTOUT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        11: invokevirtual #110                // Method net/minecraft/client/renderer/SectionBufferBuilderPack.buffer:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+        14: invokevirtual #76                 // Method it/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        17: pop
+        18: aload_1
+        19: invokestatic  #114                // Method net/minecraft/client/renderer/Sheets.translucentBlockItemSheet:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        22: aload_0
+        23: getfield      #10                 // Field fixedBufferPack:Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+        26: getstatic     #117                // Field net/minecraft/client/renderer/chunk/ChunkSectionLayer.TRANSLUCENT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        29: invokevirtual #110                // Method net/minecraft/client/renderer/SectionBufferBuilderPack.buffer:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+        32: invokevirtual #76                 // Method it/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        35: pop
+        36: aload_1
+        37: invokestatic  #120                // Method net/minecraft/client/renderer/Sheets.cutoutItemSheet:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        40: invokestatic  #95                 // Method put:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;Lnet/minecraft/client/renderer/rendertype/RenderType;)V
+        43: aload_1
+        44: invokestatic  #123                // Method net/minecraft/client/renderer/Sheets.translucentItemSheet:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        47: invokestatic  #95                 // Method put:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;Lnet/minecraft/client/renderer/rendertype/RenderType;)V
+        50: aload_1
+        51: invokestatic  #126                // Method net/minecraft/client/renderer/rendertype/RenderTypes.armorEntityGlint:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        54: invokestatic  #95                 // Method put:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;Lnet/minecraft/client/renderer/rendertype/RenderType;)V
+        57: aload_1
+        58: invokestatic  #131                // Method net/minecraft/client/renderer/rendertype/RenderTypes.glint:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        61: invokestatic  #95                 // Method put:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;Lnet/minecraft/client/renderer/rendertype/RenderType;)V
+        64: aload_1
+        65: invokestatic  #134                // Method net/minecraft/client/renderer/rendertype/RenderTypes.glintTranslucent:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        68: invokestatic  #95                 // Method put:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;Lnet/minecraft/client/renderer/rendertype/RenderType;)V
+        71: aload_1
+        72: invokestatic  #137                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityGlint:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        75: invokestatic  #95                 // Method put:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;Lnet/minecraft/client/renderer/rendertype/RenderType;)V
+        78: aload_1
+        79: invokestatic  #140                // Method net/minecraft/client/renderer/rendertype/RenderTypes.waterMask:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        82: invokestatic  #95                 // Method put:(Lit/unimi/dsi/fastutil/objects/Object2ObjectLinkedOpenHashMap;Lnet/minecraft/client/renderer/rendertype/RenderType;)V
+        85: return
+}

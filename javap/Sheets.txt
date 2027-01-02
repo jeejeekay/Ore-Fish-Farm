@@ -1,0 +1,630 @@
+Compiled from "Sheets.java"
+public class net.minecraft.client.renderer.Sheets {
+  public static final net.minecraft.resources.Identifier SHULKER_SHEET;
+
+  public static final net.minecraft.resources.Identifier BED_SHEET;
+
+  public static final net.minecraft.resources.Identifier BANNER_SHEET;
+
+  public static final net.minecraft.resources.Identifier SHIELD_SHEET;
+
+  public static final net.minecraft.resources.Identifier SIGN_SHEET;
+
+  public static final net.minecraft.resources.Identifier CHEST_SHEET;
+
+  public static final net.minecraft.resources.Identifier ARMOR_TRIMS_SHEET;
+
+  public static final net.minecraft.resources.Identifier DECORATED_POT_SHEET;
+
+  public static final net.minecraft.resources.Identifier GUI_SHEET;
+
+  public static final net.minecraft.resources.Identifier MAP_DECORATIONS_SHEET;
+
+  public static final net.minecraft.resources.Identifier PAINTINGS_SHEET;
+
+  public static final net.minecraft.resources.Identifier CELESTIAL_SHEET;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType ARMOR_TRIMS_SHEET_TYPE;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType ARMOR_TRIMS_DECAL_SHEET_TYPE;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType CUTOUT_BLOCK_SHEET;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType TRANSLUCENT_BLOCK_SHEET;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType CUTOUT_BLOCK_ITEM_SHEET;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType TRANSLUCENT_BLOCK_ITEM_SHEET;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType CUTOUT_ITEM_SHEET;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType TRANSLUCENT_ITEM_SHEET;
+
+  public static final net.minecraft.client.renderer.SpriteMapper ITEMS_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper BLOCKS_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper BLOCK_ENTITIES_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper BANNER_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper SHIELD_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper CHEST_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper DECORATED_POT_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper BED_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper SHULKER_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper SIGN_MAPPER;
+
+  public static final net.minecraft.client.renderer.SpriteMapper HANGING_SIGN_MAPPER;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId DEFAULT_SHULKER_TEXTURE_LOCATION;
+
+  public static final java.util.List<net.minecraft.client.resources.model.sprite.SpriteId> SHULKER_TEXTURE_LOCATION;
+
+  public static final java.util.Map<net.minecraft.world.level.block.state.properties.WoodType, net.minecraft.client.resources.model.sprite.SpriteId> SIGN_SPRITES;
+
+  public static final java.util.Map<net.minecraft.world.level.block.state.properties.WoodType, net.minecraft.client.resources.model.sprite.SpriteId> HANGING_SIGN_SPRITES;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId BANNER_BASE;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId SHIELD_BASE;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId SHIELD_BASE_NO_PATTERN;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId BANNER_PATTERN_BASE;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId SHIELD_PATTERN_BASE;
+
+  private static final java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.resources.model.sprite.SpriteId> BANNER_SPRITES;
+
+  private static final java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.resources.model.sprite.SpriteId> SHIELD_SPRITES;
+
+  public static final java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.entity.DecoratedPotPattern>, net.minecraft.client.resources.model.sprite.SpriteId> DECORATED_POT_SPRITES;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId DECORATED_POT_BASE;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId DECORATED_POT_SIDE;
+
+  private static final net.minecraft.client.resources.model.sprite.SpriteId[] BED_TEXTURES;
+
+  public static final net.minecraft.client.resources.model.sprite.SpriteId ENDER_CHEST_LOCATION;
+
+  public static final net.minecraft.client.renderer.MultiblockChestResources<net.minecraft.client.resources.model.sprite.SpriteId> CHEST_REGULAR;
+
+  public static final net.minecraft.client.renderer.MultiblockChestResources<net.minecraft.client.resources.model.sprite.SpriteId> CHEST_TRAPPED;
+
+  public static final net.minecraft.client.renderer.MultiblockChestResources<net.minecraft.client.resources.model.sprite.SpriteId> CHEST_CHRISTMAS;
+
+  public static final net.minecraft.client.renderer.MultiblockChestResources<net.minecraft.client.resources.model.sprite.SpriteId> CHEST_COPPER_UNAFFECTED;
+
+  public static final net.minecraft.client.renderer.MultiblockChestResources<net.minecraft.client.resources.model.sprite.SpriteId> CHEST_COPPER_EXPOSED;
+
+  public static final net.minecraft.client.renderer.MultiblockChestResources<net.minecraft.client.resources.model.sprite.SpriteId> CHEST_COPPER_WEATHERED;
+
+  public static final net.minecraft.client.renderer.MultiblockChestResources<net.minecraft.client.resources.model.sprite.SpriteId> CHEST_COPPER_OXIDIZED;
+
+  public net.minecraft.client.renderer.Sheets();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static net.minecraft.client.renderer.rendertype.RenderType armorTrimsSheet(boolean);
+    Code:
+         0: iload_0
+         1: ifeq          10
+         4: getstatic     #7                  // Field ARMOR_TRIMS_DECAL_SHEET_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         7: goto          13
+        10: getstatic     #13                 // Field ARMOR_TRIMS_SHEET_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        13: areturn
+
+  public static net.minecraft.client.renderer.rendertype.RenderType cutoutBlockSheet();
+    Code:
+         0: getstatic     #16                 // Field CUTOUT_BLOCK_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         3: areturn
+
+  public static net.minecraft.client.renderer.rendertype.RenderType translucentBlockSheet();
+    Code:
+         0: getstatic     #19                 // Field TRANSLUCENT_BLOCK_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         3: areturn
+
+  public static net.minecraft.client.renderer.rendertype.RenderType cutoutBlockItemSheet();
+    Code:
+         0: getstatic     #22                 // Field CUTOUT_BLOCK_ITEM_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         3: areturn
+
+  public static net.minecraft.client.renderer.rendertype.RenderType cutoutItemSheet();
+    Code:
+         0: getstatic     #25                 // Field CUTOUT_ITEM_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         3: areturn
+
+  public static net.minecraft.client.renderer.rendertype.RenderType translucentItemSheet();
+    Code:
+         0: getstatic     #28                 // Field TRANSLUCENT_ITEM_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         3: areturn
+
+  public static net.minecraft.client.renderer.rendertype.RenderType translucentBlockItemSheet();
+    Code:
+         0: getstatic     #31                 // Field TRANSLUCENT_BLOCK_ITEM_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         3: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId getBedSprite(net.minecraft.world.item.DyeColor);
+    Code:
+         0: getstatic     #34                 // Field BED_TEXTURES:[Lnet/minecraft/client/resources/model/sprite/SpriteId;
+         3: aload_0
+         4: invokevirtual #38                 // Method net/minecraft/world/item/DyeColor.getId:()I
+         7: aaload
+         8: areturn
+
+  public static net.minecraft.resources.Identifier colorToResourceSprite(net.minecraft.world.item.DyeColor);
+    Code:
+         0: aload_0
+         1: invokevirtual #44                 // Method net/minecraft/world/item/DyeColor.getName:()Ljava/lang/String;
+         4: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         7: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId createBedSprite(net.minecraft.world.item.DyeColor);
+    Code:
+         0: getstatic     #54                 // Field BED_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+         3: aload_0
+         4: invokestatic  #58                 // Method colorToResourceSprite:(Lnet/minecraft/world/item/DyeColor;)Lnet/minecraft/resources/Identifier;
+         7: invokevirtual #62                 // Method net/minecraft/client/renderer/SpriteMapper.apply:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        10: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId getShulkerBoxSprite(net.minecraft.world.item.DyeColor);
+    Code:
+         0: getstatic     #68                 // Field SHULKER_TEXTURE_LOCATION:Ljava/util/List;
+         3: aload_0
+         4: invokevirtual #38                 // Method net/minecraft/world/item/DyeColor.getId:()I
+         7: invokeinterface #72,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        12: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+        15: areturn
+
+  public static net.minecraft.resources.Identifier colorToShulkerSprite(net.minecraft.world.item.DyeColor);
+    Code:
+         0: aload_0
+         1: invokevirtual #44                 // Method net/minecraft/world/item/DyeColor.getName:()Ljava/lang/String;
+         4: invokedynamic #80,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+         9: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        12: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId createShulkerSprite(net.minecraft.world.item.DyeColor);
+    Code:
+         0: getstatic     #84                 // Field SHULKER_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+         3: aload_0
+         4: invokestatic  #87                 // Method colorToShulkerSprite:(Lnet/minecraft/world/item/DyeColor;)Lnet/minecraft/resources/Identifier;
+         7: invokevirtual #62                 // Method net/minecraft/client/renderer/SpriteMapper.apply:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        10: areturn
+
+  private static net.minecraft.client.resources.model.sprite.SpriteId createSignSprite(net.minecraft.world.level.block.state.properties.WoodType);
+    Code:
+         0: getstatic     #90                 // Field SIGN_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+         3: aload_0
+         4: invokevirtual #93                 // Method net/minecraft/world/level/block/state/properties/WoodType.name:()Ljava/lang/String;
+         7: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        10: areturn
+
+  private static net.minecraft.client.resources.model.sprite.SpriteId createHangingSignSprite(net.minecraft.world.level.block.state.properties.WoodType);
+    Code:
+         0: getstatic     #102                // Field HANGING_SIGN_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+         3: aload_0
+         4: invokevirtual #93                 // Method net/minecraft/world/level/block/state/properties/WoodType.name:()Ljava/lang/String;
+         7: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        10: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId getSignSprite(net.minecraft.world.level.block.state.properties.WoodType);
+    Code:
+         0: getstatic     #105                // Field SIGN_SPRITES:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #109,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+        12: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId getHangingSignSprite(net.minecraft.world.level.block.state.properties.WoodType);
+    Code:
+         0: getstatic     #114                // Field HANGING_SIGN_SPRITES:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #109,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+        12: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId getBannerSprite(net.minecraft.core.Holder<net.minecraft.world.level.block.entity.BannerPattern>);
+    Code:
+         0: getstatic     #117                // Field BANNER_SPRITES:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #120,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+         9: checkcast     #126                // class net/minecraft/world/level/block/entity/BannerPattern
+        12: invokevirtual #128                // Method net/minecraft/world/level/block/entity/BannerPattern.assetId:()Lnet/minecraft/resources/Identifier;
+        15: getstatic     #132                // Field BANNER_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+        18: dup
+        19: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        22: pop
+        23: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+        28: invokeinterface #143,  3          // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+        33: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+        36: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId getShieldSprite(net.minecraft.core.Holder<net.minecraft.world.level.block.entity.BannerPattern>);
+    Code:
+         0: getstatic     #147                // Field SHIELD_SPRITES:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #120,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+         9: checkcast     #126                // class net/minecraft/world/level/block/entity/BannerPattern
+        12: invokevirtual #128                // Method net/minecraft/world/level/block/entity/BannerPattern.assetId:()Lnet/minecraft/resources/Identifier;
+        15: getstatic     #150                // Field SHIELD_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+        18: dup
+        19: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        22: pop
+        23: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+        28: invokeinterface #143,  3          // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+        33: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+        36: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId getDecoratedPotSprite(net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.entity.DecoratedPotPattern>);
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: getstatic     #153                // Field DECORATED_POT_SPRITES:Ljava/util/Map;
+         9: aload_0
+        10: invokeinterface #109,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        15: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+        18: areturn
+
+  public static net.minecraft.client.resources.model.sprite.SpriteId chooseSprite(net.minecraft.client.renderer.blockentity.state.ChestRenderState$ChestMaterialType, net.minecraft.world.level.block.state.properties.ChestType);
+    Code:
+         0: getstatic     #156                // Field net/minecraft/client/renderer/Sheets$1.$SwitchMap$net$minecraft$client$renderer$blockentity$state$ChestRenderState$ChestMaterialType:[I
+         3: aload_0
+         4: invokevirtual #162                // Method net/minecraft/client/renderer/blockentity/state/ChestRenderState$ChestMaterialType.ordinal:()I
+         7: iaload
+         8: tableswitch   { // 1 to 8
+                       1: 66
+                       2: 72
+                       3: 85
+                       4: 98
+                       5: 111
+                       6: 124
+                       7: 137
+                       8: 150
+                 default: 56
+            }
+        56: new           #167                // class java/lang/MatchException
+        59: dup
+        60: aconst_null
+        61: aconst_null
+        62: invokespecial #169                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        65: athrow
+        66: getstatic     #172                // Field ENDER_CHEST_LOCATION:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        69: goto          160
+        72: getstatic     #176                // Field CHEST_REGULAR:Lnet/minecraft/client/renderer/MultiblockChestResources;
+        75: aload_1
+        76: invokevirtual #180                // Method net/minecraft/client/renderer/MultiblockChestResources.select:(Lnet/minecraft/world/level/block/state/properties/ChestType;)Ljava/lang/Object;
+        79: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+        82: goto          160
+        85: getstatic     #186                // Field CHEST_CHRISTMAS:Lnet/minecraft/client/renderer/MultiblockChestResources;
+        88: aload_1
+        89: invokevirtual #180                // Method net/minecraft/client/renderer/MultiblockChestResources.select:(Lnet/minecraft/world/level/block/state/properties/ChestType;)Ljava/lang/Object;
+        92: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+        95: goto          160
+        98: getstatic     #189                // Field CHEST_TRAPPED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       101: aload_1
+       102: invokevirtual #180                // Method net/minecraft/client/renderer/MultiblockChestResources.select:(Lnet/minecraft/world/level/block/state/properties/ChestType;)Ljava/lang/Object;
+       105: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+       108: goto          160
+       111: getstatic     #192                // Field CHEST_COPPER_UNAFFECTED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       114: aload_1
+       115: invokevirtual #180                // Method net/minecraft/client/renderer/MultiblockChestResources.select:(Lnet/minecraft/world/level/block/state/properties/ChestType;)Ljava/lang/Object;
+       118: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+       121: goto          160
+       124: getstatic     #195                // Field CHEST_COPPER_EXPOSED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       127: aload_1
+       128: invokevirtual #180                // Method net/minecraft/client/renderer/MultiblockChestResources.select:(Lnet/minecraft/world/level/block/state/properties/ChestType;)Ljava/lang/Object;
+       131: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+       134: goto          160
+       137: getstatic     #198                // Field CHEST_COPPER_WEATHERED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       140: aload_1
+       141: invokevirtual #180                // Method net/minecraft/client/renderer/MultiblockChestResources.select:(Lnet/minecraft/world/level/block/state/properties/ChestType;)Ljava/lang/Object;
+       144: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+       147: goto          160
+       150: getstatic     #201                // Field CHEST_COPPER_OXIDIZED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       153: aload_1
+       154: invokevirtual #180                // Method net/minecraft/client/renderer/MultiblockChestResources.select:(Lnet/minecraft/world/level/block/state/properties/ChestType;)Ljava/lang/Object;
+       157: checkcast     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+       160: areturn
+
+  private static net.minecraft.client.resources.model.sprite.SpriteId[] lambda$BED_TEXTURES$0(int);
+    Code:
+         0: iload_0
+         1: anewarray     #78                 // class net/minecraft/client/resources/model/sprite/SpriteId
+         4: areturn
+
+  private static net.minecraft.client.resources.model.sprite.SpriteId lambda$static$0(net.minecraft.core.Holder$Reference);
+    Code:
+         0: getstatic     #204                // Field DECORATED_POT_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+         3: aload_0
+         4: invokevirtual #207                // Method net/minecraft/core/Holder$Reference.value:()Ljava/lang/Object;
+         7: checkcast     #210                // class net/minecraft/world/level/block/entity/DecoratedPotPattern
+        10: invokevirtual #212                // Method net/minecraft/world/level/block/entity/DecoratedPotPattern.assetId:()Lnet/minecraft/resources/Identifier;
+        13: invokevirtual #62                 // Method net/minecraft/client/renderer/SpriteMapper.apply:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        16: areturn
+
+  static {};
+    Code:
+         0: ldc           #213                // String textures/atlas/shulker_boxes.png
+         2: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #215                // Field SHULKER_SHEET:Lnet/minecraft/resources/Identifier;
+         8: ldc           #219                // String textures/atlas/beds.png
+        10: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        13: putstatic     #221                // Field BED_SHEET:Lnet/minecraft/resources/Identifier;
+        16: ldc           #224                // String textures/atlas/banner_patterns.png
+        18: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        21: putstatic     #226                // Field BANNER_SHEET:Lnet/minecraft/resources/Identifier;
+        24: ldc           #229                // String textures/atlas/shield_patterns.png
+        26: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        29: putstatic     #231                // Field SHIELD_SHEET:Lnet/minecraft/resources/Identifier;
+        32: ldc           #234                // String textures/atlas/signs.png
+        34: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        37: putstatic     #236                // Field SIGN_SHEET:Lnet/minecraft/resources/Identifier;
+        40: ldc           #239                // String textures/atlas/chest.png
+        42: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        45: putstatic     #241                // Field CHEST_SHEET:Lnet/minecraft/resources/Identifier;
+        48: ldc           #244                // String textures/atlas/armor_trims.png
+        50: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        53: putstatic     #246                // Field ARMOR_TRIMS_SHEET:Lnet/minecraft/resources/Identifier;
+        56: ldc           #249                // String textures/atlas/decorated_pot.png
+        58: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        61: putstatic     #251                // Field DECORATED_POT_SHEET:Lnet/minecraft/resources/Identifier;
+        64: ldc           #254                // String textures/atlas/gui.png
+        66: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        69: putstatic     #256                // Field GUI_SHEET:Lnet/minecraft/resources/Identifier;
+        72: ldc_w         #259                // String textures/atlas/map_decorations.png
+        75: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        78: putstatic     #261                // Field MAP_DECORATIONS_SHEET:Lnet/minecraft/resources/Identifier;
+        81: ldc_w         #264                // String textures/atlas/paintings.png
+        84: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        87: putstatic     #266                // Field PAINTINGS_SHEET:Lnet/minecraft/resources/Identifier;
+        90: ldc_w         #269                // String textures/atlas/celestials.png
+        93: invokestatic  #48                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        96: putstatic     #271                // Field CELESTIAL_SHEET:Lnet/minecraft/resources/Identifier;
+        99: getstatic     #246                // Field ARMOR_TRIMS_SHEET:Lnet/minecraft/resources/Identifier;
+       102: invokestatic  #274                // Method net/minecraft/client/renderer/rendertype/RenderTypes.armorCutoutNoCull:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       105: putstatic     #13                 // Field ARMOR_TRIMS_SHEET_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       108: getstatic     #246                // Field ARMOR_TRIMS_SHEET:Lnet/minecraft/resources/Identifier;
+       111: invokestatic  #280                // Method net/minecraft/client/renderer/rendertype/RenderTypes.createArmorDecalCutoutNoCull:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       114: putstatic     #7                  // Field ARMOR_TRIMS_DECAL_SHEET_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       117: getstatic     #283                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+       120: invokestatic  #288                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityCutoutCull:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       123: putstatic     #16                 // Field CUTOUT_BLOCK_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       126: getstatic     #283                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+       129: invokestatic  #291                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityTranslucentCullItemTarget:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       132: putstatic     #19                 // Field TRANSLUCENT_BLOCK_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       135: getstatic     #283                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+       138: invokestatic  #294                // Method net/minecraft/client/renderer/rendertype/RenderTypes.itemCutout:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       141: putstatic     #22                 // Field CUTOUT_BLOCK_ITEM_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       144: getstatic     #283                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+       147: invokestatic  #297                // Method net/minecraft/client/renderer/rendertype/RenderTypes.itemTranslucent:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       150: putstatic     #31                 // Field TRANSLUCENT_BLOCK_ITEM_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       153: getstatic     #300                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_ITEMS:Lnet/minecraft/resources/Identifier;
+       156: invokestatic  #294                // Method net/minecraft/client/renderer/rendertype/RenderTypes.itemCutout:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       159: putstatic     #25                 // Field CUTOUT_ITEM_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       162: getstatic     #300                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_ITEMS:Lnet/minecraft/resources/Identifier;
+       165: invokestatic  #297                // Method net/minecraft/client/renderer/rendertype/RenderTypes.itemTranslucent:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       168: putstatic     #28                 // Field TRANSLUCENT_ITEM_SHEET:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       171: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       174: dup
+       175: getstatic     #300                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_ITEMS:Lnet/minecraft/resources/Identifier;
+       178: ldc_w         #303                // String item
+       181: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       184: putstatic     #308                // Field ITEMS_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       187: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       190: dup
+       191: getstatic     #283                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+       194: ldc_w         #311                // String block
+       197: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       200: putstatic     #313                // Field BLOCKS_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       203: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       206: dup
+       207: getstatic     #283                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+       210: ldc_w         #316                // String entity
+       213: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       216: putstatic     #318                // Field BLOCK_ENTITIES_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       219: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       222: dup
+       223: getstatic     #226                // Field BANNER_SHEET:Lnet/minecraft/resources/Identifier;
+       226: ldc_w         #321                // String entity/banner
+       229: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       232: putstatic     #132                // Field BANNER_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       235: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       238: dup
+       239: getstatic     #231                // Field SHIELD_SHEET:Lnet/minecraft/resources/Identifier;
+       242: ldc_w         #323                // String entity/shield
+       245: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       248: putstatic     #150                // Field SHIELD_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       251: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       254: dup
+       255: getstatic     #241                // Field CHEST_SHEET:Lnet/minecraft/resources/Identifier;
+       258: ldc_w         #325                // String entity/chest
+       261: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       264: putstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       267: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       270: dup
+       271: getstatic     #251                // Field DECORATED_POT_SHEET:Lnet/minecraft/resources/Identifier;
+       274: ldc_w         #330                // String entity/decorated_pot
+       277: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       280: putstatic     #204                // Field DECORATED_POT_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       283: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       286: dup
+       287: getstatic     #221                // Field BED_SHEET:Lnet/minecraft/resources/Identifier;
+       290: ldc_w         #332                // String entity/bed
+       293: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       296: putstatic     #54                 // Field BED_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       299: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       302: dup
+       303: getstatic     #215                // Field SHULKER_SHEET:Lnet/minecraft/resources/Identifier;
+       306: ldc_w         #334                // String entity/shulker
+       309: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       312: putstatic     #84                 // Field SHULKER_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       315: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       318: dup
+       319: getstatic     #236                // Field SIGN_SHEET:Lnet/minecraft/resources/Identifier;
+       322: ldc_w         #336                // String entity/signs
+       325: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       328: putstatic     #90                 // Field SIGN_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       331: new           #63                 // class net/minecraft/client/renderer/SpriteMapper
+       334: dup
+       335: getstatic     #236                // Field SIGN_SHEET:Lnet/minecraft/resources/Identifier;
+       338: ldc_w         #338                // String entity/signs/hanging
+       341: invokespecial #305                // Method net/minecraft/client/renderer/SpriteMapper."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+       344: putstatic     #102                // Field HANGING_SIGN_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       347: getstatic     #84                 // Field SHULKER_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       350: ldc_w         #340                // String shulker
+       353: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       356: putstatic     #342                // Field DEFAULT_SHULKER_TEXTURE_LOCATION:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       359: invokestatic  #345                // Method net/minecraft/world/item/DyeColor.values:()[Lnet/minecraft/world/item/DyeColor;
+       362: invokestatic  #349                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+       365: invokedynamic #355,  0            // InvokeDynamic #2:applyAsInt:()Ljava/util/function/ToIntFunction;
+       370: invokestatic  #359                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+       373: invokeinterface #365,  2          // InterfaceMethod java/util/stream/Stream.sorted:(Ljava/util/Comparator;)Ljava/util/stream/Stream;
+       378: invokedynamic #371,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+       383: invokeinterface #374,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       388: invokestatic  #378                // Method com/google/common/collect/ImmutableList.toImmutableList:()Ljava/util/stream/Collector;
+       391: invokeinterface #384,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       396: checkcast     #73                 // class java/util/List
+       399: putstatic     #68                 // Field SHULKER_TEXTURE_LOCATION:Ljava/util/List;
+       402: invokestatic  #388                // Method net/minecraft/world/level/block/state/properties/WoodType.values:()Ljava/util/stream/Stream;
+       405: invokestatic  #391                // InterfaceMethod java/util/function/Function.identity:()Ljava/util/function/Function;
+       408: invokedynamic #396,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+       413: invokestatic  #397                // Method java/util/stream/Collectors.toMap:(Ljava/util/function/Function;Ljava/util/function/Function;)Ljava/util/stream/Collector;
+       416: invokeinterface #384,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       421: checkcast     #110                // class java/util/Map
+       424: putstatic     #105                // Field SIGN_SPRITES:Ljava/util/Map;
+       427: invokestatic  #388                // Method net/minecraft/world/level/block/state/properties/WoodType.values:()Ljava/util/stream/Stream;
+       430: invokestatic  #391                // InterfaceMethod java/util/function/Function.identity:()Ljava/util/function/Function;
+       433: invokedynamic #403,  0            // InvokeDynamic #5:apply:()Ljava/util/function/Function;
+       438: invokestatic  #397                // Method java/util/stream/Collectors.toMap:(Ljava/util/function/Function;Ljava/util/function/Function;)Ljava/util/stream/Collector;
+       441: invokeinterface #384,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       446: checkcast     #110                // class java/util/Map
+       449: putstatic     #114                // Field HANGING_SIGN_SPRITES:Ljava/util/Map;
+       452: getstatic     #132                // Field BANNER_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       455: ldc_w         #404                // String banner_base
+       458: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       461: putstatic     #406                // Field BANNER_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       464: getstatic     #150                // Field SHIELD_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       467: ldc_w         #409                // String shield_base
+       470: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       473: putstatic     #411                // Field SHIELD_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       476: getstatic     #150                // Field SHIELD_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       479: ldc_w         #414                // String shield_base_nopattern
+       482: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       485: putstatic     #416                // Field SHIELD_BASE_NO_PATTERN:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       488: getstatic     #132                // Field BANNER_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       491: ldc_w         #419                // String base
+       494: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       497: putstatic     #421                // Field BANNER_PATTERN_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       500: getstatic     #150                // Field SHIELD_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       503: ldc_w         #419                // String base
+       506: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       509: putstatic     #424                // Field SHIELD_PATTERN_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       512: new           #427                // class java/util/HashMap
+       515: dup
+       516: invokespecial #429                // Method java/util/HashMap."<init>":()V
+       519: putstatic     #117                // Field BANNER_SPRITES:Ljava/util/Map;
+       522: new           #427                // class java/util/HashMap
+       525: dup
+       526: invokespecial #429                // Method java/util/HashMap."<init>":()V
+       529: putstatic     #147                // Field SHIELD_SPRITES:Ljava/util/Map;
+       532: getstatic     #430                // Field net/minecraft/core/registries/BuiltInRegistries.DECORATED_POT_PATTERN:Lnet/minecraft/core/Registry;
+       535: invokeinterface #436,  1          // InterfaceMethod net/minecraft/core/Registry.listElements:()Ljava/util/stream/Stream;
+       540: invokedynamic #441,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+       545: invokedynamic #442,  0            // InvokeDynamic #7:apply:()Ljava/util/function/Function;
+       550: invokestatic  #397                // Method java/util/stream/Collectors.toMap:(Ljava/util/function/Function;Ljava/util/function/Function;)Ljava/util/stream/Collector;
+       553: invokeinterface #384,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       558: checkcast     #110                // class java/util/Map
+       561: putstatic     #153                // Field DECORATED_POT_SPRITES:Ljava/util/Map;
+       564: getstatic     #204                // Field DECORATED_POT_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       567: ldc_w         #443                // String decorated_pot_base
+       570: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       573: putstatic     #445                // Field DECORATED_POT_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       576: getstatic     #204                // Field DECORATED_POT_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       579: ldc_w         #448                // String decorated_pot_side
+       582: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       585: putstatic     #450                // Field DECORATED_POT_SIDE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       588: invokestatic  #345                // Method net/minecraft/world/item/DyeColor.values:()[Lnet/minecraft/world/item/DyeColor;
+       591: invokestatic  #349                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+       594: invokedynamic #355,  0            // InvokeDynamic #2:applyAsInt:()Ljava/util/function/ToIntFunction;
+       599: invokestatic  #359                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+       602: invokeinterface #365,  2          // InterfaceMethod java/util/stream/Stream.sorted:(Ljava/util/Comparator;)Ljava/util/stream/Stream;
+       607: invokedynamic #453,  0            // InvokeDynamic #8:apply:()Ljava/util/function/Function;
+       612: invokeinterface #374,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       617: invokedynamic #454,  0            // InvokeDynamic #9:apply:()Ljava/util/function/IntFunction;
+       622: invokeinterface #457,  2          // InterfaceMethod java/util/stream/Stream.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+       627: checkcast     #461                // class "[Lnet/minecraft/client/resources/model/sprite/SpriteId;"
+       630: putstatic     #34                 // Field BED_TEXTURES:[Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       633: getstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       636: ldc_w         #462                // String ender
+       639: invokevirtual #98                 // Method net/minecraft/client/renderer/SpriteMapper.defaultNamespaceApply:(Ljava/lang/String;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       642: putstatic     #172                // Field ENDER_CHEST_LOCATION:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+       645: getstatic     #464                // Field net/minecraft/client/renderer/special/ChestSpecialRenderer.REGULAR:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       648: getstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       651: dup
+       652: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       655: pop
+       656: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+       661: invokevirtual #469                // Method net/minecraft/client/renderer/MultiblockChestResources.map:(Ljava/util/function/Function;)Lnet/minecraft/client/renderer/MultiblockChestResources;
+       664: putstatic     #176                // Field CHEST_REGULAR:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       667: getstatic     #472                // Field net/minecraft/client/renderer/special/ChestSpecialRenderer.TRAPPED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       670: getstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       673: dup
+       674: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       677: pop
+       678: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+       683: invokevirtual #469                // Method net/minecraft/client/renderer/MultiblockChestResources.map:(Ljava/util/function/Function;)Lnet/minecraft/client/renderer/MultiblockChestResources;
+       686: putstatic     #189                // Field CHEST_TRAPPED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       689: getstatic     #475                // Field net/minecraft/client/renderer/special/ChestSpecialRenderer.CHRISTMAS:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       692: getstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       695: dup
+       696: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       699: pop
+       700: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+       705: invokevirtual #469                // Method net/minecraft/client/renderer/MultiblockChestResources.map:(Ljava/util/function/Function;)Lnet/minecraft/client/renderer/MultiblockChestResources;
+       708: putstatic     #186                // Field CHEST_CHRISTMAS:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       711: getstatic     #478                // Field net/minecraft/client/renderer/special/ChestSpecialRenderer.COPPER_UNAFFECTED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       714: getstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       717: dup
+       718: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       721: pop
+       722: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+       727: invokevirtual #469                // Method net/minecraft/client/renderer/MultiblockChestResources.map:(Ljava/util/function/Function;)Lnet/minecraft/client/renderer/MultiblockChestResources;
+       730: putstatic     #192                // Field CHEST_COPPER_UNAFFECTED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       733: getstatic     #481                // Field net/minecraft/client/renderer/special/ChestSpecialRenderer.COPPER_EXPOSED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       736: getstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       739: dup
+       740: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       743: pop
+       744: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+       749: invokevirtual #469                // Method net/minecraft/client/renderer/MultiblockChestResources.map:(Ljava/util/function/Function;)Lnet/minecraft/client/renderer/MultiblockChestResources;
+       752: putstatic     #195                // Field CHEST_COPPER_EXPOSED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       755: getstatic     #484                // Field net/minecraft/client/renderer/special/ChestSpecialRenderer.COPPER_WEATHERED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       758: getstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       761: dup
+       762: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       765: pop
+       766: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+       771: invokevirtual #469                // Method net/minecraft/client/renderer/MultiblockChestResources.map:(Ljava/util/function/Function;)Lnet/minecraft/client/renderer/MultiblockChestResources;
+       774: putstatic     #198                // Field CHEST_COPPER_WEATHERED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       777: getstatic     #487                // Field net/minecraft/client/renderer/special/ChestSpecialRenderer.COPPER_OXIDIZED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       780: getstatic     #327                // Field CHEST_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+       783: dup
+       784: invokestatic  #135                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       787: pop
+       788: invokedynamic #140,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/renderer/SpriteMapper;)Ljava/util/function/Function;
+       793: invokevirtual #469                // Method net/minecraft/client/renderer/MultiblockChestResources.map:(Ljava/util/function/Function;)Lnet/minecraft/client/renderer/MultiblockChestResources;
+       796: putstatic     #201                // Field CHEST_COPPER_OXIDIZED:Lnet/minecraft/client/renderer/MultiblockChestResources;
+       799: return
+}

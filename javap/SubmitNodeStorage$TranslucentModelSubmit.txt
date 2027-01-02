@@ -1,0 +1,60 @@
+Compiled from "SubmitNodeStorage.java"
+public final class net.minecraft.client.renderer.SubmitNodeStorage$TranslucentModelSubmit<S> extends java.lang.Record {
+  private final net.minecraft.client.renderer.SubmitNodeStorage$ModelSubmit<S> modelSubmit;
+
+  private final net.minecraft.client.renderer.rendertype.RenderType renderType;
+
+  private final org.joml.Vector3f position;
+
+  public net.minecraft.client.renderer.SubmitNodeStorage$TranslucentModelSubmit(net.minecraft.client.renderer.SubmitNodeStorage$ModelSubmit<S>, net.minecraft.client.renderer.rendertype.RenderType, org.joml.Vector3f);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field modelSubmit:Lnet/minecraft/client/renderer/SubmitNodeStorage$ModelSubmit;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        14: aload_0
+        15: aload_3
+        16: putfield      #17                 // Field position:Lorg/joml/Vector3f;
+        19: return
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #21,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/SubmitNodeStorage$TranslucentModelSubmit;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #25,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/SubmitNodeStorage$TranslucentModelSubmit;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #29,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/SubmitNodeStorage$TranslucentModelSubmit;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public net.minecraft.client.renderer.SubmitNodeStorage$ModelSubmit<S> modelSubmit();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field modelSubmit:Lnet/minecraft/client/renderer/SubmitNodeStorage$ModelSubmit;
+         4: areturn
+
+  public net.minecraft.client.renderer.rendertype.RenderType renderType();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         4: areturn
+
+  public org.joml.Vector3f position();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field position:Lorg/joml/Vector3f;
+         4: areturn
+}

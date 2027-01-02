@@ -1,0 +1,361 @@
+Compiled from "ArmorStandRenderer.java"
+public class net.minecraft.client.renderer.entity.ArmorStandRenderer extends net.minecraft.client.renderer.entity.LivingEntityRenderer<net.minecraft.world.entity.decoration.ArmorStand, net.minecraft.client.renderer.entity.state.ArmorStandRenderState, net.minecraft.client.model.object.armorstand.ArmorStandArmorModel> {
+  public static final net.minecraft.resources.Identifier DEFAULT_SKIN_LOCATION;
+
+  private final net.minecraft.client.model.object.armorstand.ArmorStandArmorModel bigModel;
+
+  private final net.minecraft.client.model.object.armorstand.ArmorStandArmorModel smallModel;
+
+  public net.minecraft.client.renderer.entity.ArmorStandRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #1                  // class net/minecraft/client/model/object/armorstand/ArmorStandModel
+         5: dup
+         6: aload_1
+         7: getstatic     #3                  // Field net/minecraft/client/model/geom/ModelLayers.ARMOR_STAND:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        10: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        13: invokespecial #15                 // Method net/minecraft/client/model/object/armorstand/ArmorStandModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        16: fconst_0
+        17: invokespecial #19                 // Method net/minecraft/client/renderer/entity/LivingEntityRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;F)V
+        20: aload_0
+        21: aload_0
+        22: invokevirtual #24                 // Method getModel:()Lnet/minecraft/client/model/EntityModel;
+        25: checkcast     #30                 // class net/minecraft/client/model/object/armorstand/ArmorStandArmorModel
+        28: putfield      #32                 // Field bigModel:Lnet/minecraft/client/model/object/armorstand/ArmorStandArmorModel;
+        31: aload_0
+        32: new           #1                  // class net/minecraft/client/model/object/armorstand/ArmorStandModel
+        35: dup
+        36: aload_1
+        37: getstatic     #36                 // Field net/minecraft/client/model/geom/ModelLayers.ARMOR_STAND_SMALL:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        40: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        43: invokespecial #15                 // Method net/minecraft/client/model/object/armorstand/ArmorStandModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        46: putfield      #39                 // Field smallModel:Lnet/minecraft/client/model/object/armorstand/ArmorStandArmorModel;
+        49: aload_0
+        50: new           #42                 // class net/minecraft/client/renderer/entity/layers/HumanoidArmorLayer
+        53: dup
+        54: aload_0
+        55: getstatic     #44                 // Field net/minecraft/client/model/geom/ModelLayers.ARMOR_STAND_ARMOR:Lnet/minecraft/client/renderer/entity/ArmorModelSet;
+        58: aload_1
+        59: invokevirtual #48                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getModelSet:()Lnet/minecraft/client/model/geom/EntityModelSet;
+        62: invokedynamic #52,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        67: invokestatic  #56                 // Method net/minecraft/client/renderer/entity/ArmorModelSet.bake:(Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/model/geom/EntityModelSet;Ljava/util/function/Function;)Lnet/minecraft/client/renderer/entity/ArmorModelSet;
+        70: getstatic     #62                 // Field net/minecraft/client/model/geom/ModelLayers.ARMOR_STAND_SMALL_ARMOR:Lnet/minecraft/client/renderer/entity/ArmorModelSet;
+        73: aload_1
+        74: invokevirtual #48                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getModelSet:()Lnet/minecraft/client/model/geom/EntityModelSet;
+        77: invokedynamic #52,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        82: invokestatic  #56                 // Method net/minecraft/client/renderer/entity/ArmorModelSet.bake:(Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/model/geom/EntityModelSet;Ljava/util/function/Function;)Lnet/minecraft/client/renderer/entity/ArmorModelSet;
+        85: aload_1
+        86: invokevirtual #65                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getEquipmentRenderer:()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        89: invokespecial #69                 // Method net/minecraft/client/renderer/entity/layers/HumanoidArmorLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;)V
+        92: invokevirtual #72                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+        95: pop
+        96: aload_0
+        97: new           #76                 // class net/minecraft/client/renderer/entity/layers/ItemInHandLayer
+       100: dup
+       101: aload_0
+       102: invokespecial #78                 // Method net/minecraft/client/renderer/entity/layers/ItemInHandLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+       105: invokevirtual #72                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+       108: pop
+       109: aload_0
+       110: new           #81                 // class net/minecraft/client/renderer/entity/layers/WingsLayer
+       113: dup
+       114: aload_0
+       115: aload_1
+       116: invokevirtual #48                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getModelSet:()Lnet/minecraft/client/model/geom/EntityModelSet;
+       119: aload_1
+       120: invokevirtual #65                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getEquipmentRenderer:()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+       123: invokespecial #83                 // Method net/minecraft/client/renderer/entity/layers/WingsLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;)V
+       126: invokevirtual #72                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+       129: pop
+       130: aload_0
+       131: new           #86                 // class net/minecraft/client/renderer/entity/layers/CustomHeadLayer
+       134: dup
+       135: aload_0
+       136: aload_1
+       137: invokevirtual #48                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getModelSet:()Lnet/minecraft/client/model/geom/EntityModelSet;
+       140: aload_1
+       141: invokevirtual #88                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getPlayerSkinRenderCache:()Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+       144: invokespecial #92                 // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/renderer/PlayerSkinRenderCache;)V
+       147: invokevirtual #72                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+       150: pop
+       151: return
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.ArmorStandRenderState);
+    Code:
+         0: getstatic     #95                 // Field DEFAULT_SKIN_LOCATION:Lnet/minecraft/resources/Identifier;
+         3: areturn
+
+  public net.minecraft.client.renderer.entity.state.ArmorStandRenderState createRenderState();
+    Code:
+         0: new           #99                 // class net/minecraft/client/renderer/entity/state/ArmorStandRenderState
+         3: dup
+         4: invokespecial #101                // Method net/minecraft/client/renderer/entity/state/ArmorStandRenderState."<init>":()V
+         7: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.decoration.ArmorStand, net.minecraft.client.renderer.entity.state.ArmorStandRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: fload_3
+         4: invokespecial #104                // Method net/minecraft/client/renderer/entity/LivingEntityRenderer.extractRenderState:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V
+         7: aload_1
+         8: aload_2
+         9: fload_3
+        10: aload_0
+        11: getfield      #108                // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        14: invokestatic  #112                // Method net/minecraft/client/renderer/entity/HumanoidMobRenderer.extractHumanoidRenderState:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;FLnet/minecraft/client/renderer/item/ItemModelResolver;)V
+        17: aload_2
+        18: fload_3
+        19: aload_1
+        20: getfield      #118                // Field net/minecraft/world/entity/decoration/ArmorStand.yRotO:F
+        23: aload_1
+        24: invokevirtual #124                // Method net/minecraft/world/entity/decoration/ArmorStand.getYRot:()F
+        27: invokestatic  #128                // Method net/minecraft/util/Mth.rotLerp:(FFF)F
+        30: putfield      #134                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.yRot:F
+        33: aload_2
+        34: aload_1
+        35: invokevirtual #137                // Method net/minecraft/world/entity/decoration/ArmorStand.isMarker:()Z
+        38: putfield      #141                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.isMarker:Z
+        41: aload_2
+        42: aload_1
+        43: invokevirtual #144                // Method net/minecraft/world/entity/decoration/ArmorStand.isSmall:()Z
+        46: putfield      #147                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.isSmall:Z
+        49: aload_2
+        50: aload_1
+        51: invokevirtual #149                // Method net/minecraft/world/entity/decoration/ArmorStand.showArms:()Z
+        54: putfield      #152                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.showArms:Z
+        57: aload_2
+        58: aload_1
+        59: invokevirtual #154                // Method net/minecraft/world/entity/decoration/ArmorStand.showBasePlate:()Z
+        62: putfield      #157                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.showBasePlate:Z
+        65: aload_2
+        66: aload_1
+        67: invokevirtual #159                // Method net/minecraft/world/entity/decoration/ArmorStand.getBodyPose:()Lnet/minecraft/core/Rotations;
+        70: putfield      #163                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.bodyPose:Lnet/minecraft/core/Rotations;
+        73: aload_2
+        74: aload_1
+        75: invokevirtual #167                // Method net/minecraft/world/entity/decoration/ArmorStand.getHeadPose:()Lnet/minecraft/core/Rotations;
+        78: putfield      #170                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.headPose:Lnet/minecraft/core/Rotations;
+        81: aload_2
+        82: aload_1
+        83: invokevirtual #173                // Method net/minecraft/world/entity/decoration/ArmorStand.getLeftArmPose:()Lnet/minecraft/core/Rotations;
+        86: putfield      #176                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.leftArmPose:Lnet/minecraft/core/Rotations;
+        89: aload_2
+        90: aload_1
+        91: invokevirtual #179                // Method net/minecraft/world/entity/decoration/ArmorStand.getRightArmPose:()Lnet/minecraft/core/Rotations;
+        94: putfield      #182                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.rightArmPose:Lnet/minecraft/core/Rotations;
+        97: aload_2
+        98: aload_1
+        99: invokevirtual #185                // Method net/minecraft/world/entity/decoration/ArmorStand.getLeftLegPose:()Lnet/minecraft/core/Rotations;
+       102: putfield      #188                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.leftLegPose:Lnet/minecraft/core/Rotations;
+       105: aload_2
+       106: aload_1
+       107: invokevirtual #191                // Method net/minecraft/world/entity/decoration/ArmorStand.getRightLegPose:()Lnet/minecraft/core/Rotations;
+       110: putfield      #194                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.rightLegPose:Lnet/minecraft/core/Rotations;
+       113: aload_2
+       114: aload_1
+       115: invokevirtual #197                // Method net/minecraft/world/entity/decoration/ArmorStand.level:()Lnet/minecraft/world/level/Level;
+       118: invokevirtual #201                // Method net/minecraft/world/level/Level.getGameTime:()J
+       121: aload_1
+       122: getfield      #207                // Field net/minecraft/world/entity/decoration/ArmorStand.lastHit:J
+       125: lsub
+       126: l2f
+       127: fload_3
+       128: fadd
+       129: putfield      #211                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.wiggle:F
+       132: return
+
+  public void submit(net.minecraft.client.renderer.entity.state.ArmorStandRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getfield      #147                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.isSmall:Z
+         5: ifeq          15
+         8: aload_0
+         9: getfield      #39                 // Field smallModel:Lnet/minecraft/client/model/object/armorstand/ArmorStandArmorModel;
+        12: goto          19
+        15: aload_0
+        16: getfield      #32                 // Field bigModel:Lnet/minecraft/client/model/object/armorstand/ArmorStandArmorModel;
+        19: putfield      #214                // Field model:Lnet/minecraft/client/model/EntityModel;
+        22: aload_0
+        23: aload_1
+        24: aload_2
+        25: aload_3
+        26: aload         4
+        28: invokespecial #218                // Method net/minecraft/client/renderer/entity/LivingEntityRenderer.submit:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        31: return
+
+  protected void setupRotations(net.minecraft.client.renderer.entity.state.ArmorStandRenderState, com.mojang.blaze3d.vertex.PoseStack, float, float);
+    Code:
+         0: aload_2
+         1: getstatic     #222                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+         4: ldc           #228                // float 180.0f
+         6: fload_3
+         7: fsub
+         8: invokeinterface #229,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        13: invokevirtual #233                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        16: aload_1
+        17: getfield      #211                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.wiggle:F
+        20: ldc           #239                // float 5.0f
+        22: fcmpg
+        23: ifge          55
+        26: aload_2
+        27: getstatic     #222                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+        30: aload_1
+        31: getfield      #211                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.wiggle:F
+        34: ldc           #240                // float 1.5f
+        36: fdiv
+        37: ldc           #241                // float 3.1415927f
+        39: fmul
+        40: f2d
+        41: invokestatic  #242                // Method net/minecraft/util/Mth.sin:(D)F
+        44: ldc           #246                // float 3.0f
+        46: fmul
+        47: invokeinterface #229,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        52: invokevirtual #233                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        55: return
+
+  protected boolean shouldShowName(net.minecraft.world.entity.decoration.ArmorStand, double);
+    Code:
+         0: aload_1
+         1: invokevirtual #247                // Method net/minecraft/world/entity/decoration/ArmorStand.isCustomNameVisible:()Z
+         4: ireturn
+
+  protected net.minecraft.client.renderer.rendertype.RenderType getRenderType(net.minecraft.client.renderer.entity.state.ArmorStandRenderState, boolean, boolean, boolean);
+    Code:
+         0: aload_1
+         1: getfield      #141                // Field net/minecraft/client/renderer/entity/state/ArmorStandRenderState.isMarker:Z
+         4: ifne          17
+         7: aload_0
+         8: aload_1
+         9: iload_2
+        10: iload_3
+        11: iload         4
+        13: invokespecial #250                // Method net/minecraft/client/renderer/entity/LivingEntityRenderer.getRenderType:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;ZZZ)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        16: areturn
+        17: aload_0
+        18: aload_1
+        19: invokevirtual #254                // Method getTextureLocation:(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;)Lnet/minecraft/resources/Identifier;
+        22: astore        5
+        24: iload_3
+        25: ifeq          35
+        28: aload         5
+        30: iconst_0
+        31: invokestatic  #258                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityTranslucent:(Lnet/minecraft/resources/Identifier;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        34: areturn
+        35: iload_2
+        36: ifeq          46
+        39: aload         5
+        41: iconst_0
+        42: invokestatic  #264                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityCutout:(Lnet/minecraft/resources/Identifier;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        45: areturn
+        46: aconst_null
+        47: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.LivingEntity, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #119                // class net/minecraft/world/entity/decoration/ArmorStand
+         5: aload_2
+         6: checkcast     #99                 // class net/minecraft/client/renderer/entity/state/ArmorStandRenderState
+         9: fload_3
+        10: invokevirtual #267                // Method extractRenderState:(Lnet/minecraft/world/entity/decoration/ArmorStand;Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;F)V
+        13: return
+
+  protected boolean shouldShowName(net.minecraft.world.entity.LivingEntity, double);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #119                // class net/minecraft/world/entity/decoration/ArmorStand
+         5: dload_2
+         6: invokevirtual #270                // Method shouldShowName:(Lnet/minecraft/world/entity/decoration/ArmorStand;D)Z
+         9: ireturn
+
+  protected void setupRotations(net.minecraft.client.renderer.entity.state.LivingEntityRenderState, com.mojang.blaze3d.vertex.PoseStack, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #99                 // class net/minecraft/client/renderer/entity/state/ArmorStandRenderState
+         5: aload_2
+         6: fload_3
+         7: fload         4
+         9: invokevirtual #274                // Method setupRotations:(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V
+        12: return
+
+  protected net.minecraft.client.renderer.rendertype.RenderType getRenderType(net.minecraft.client.renderer.entity.state.LivingEntityRenderState, boolean, boolean, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #99                 // class net/minecraft/client/renderer/entity/state/ArmorStandRenderState
+         5: iload_2
+         6: iload_3
+         7: iload         4
+         9: invokevirtual #278                // Method getRenderType:(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;ZZZ)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        12: areturn
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.LivingEntityRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #99                 // class net/minecraft/client/renderer/entity/state/ArmorStandRenderState
+         5: invokevirtual #254                // Method getTextureLocation:(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;)Lnet/minecraft/resources/Identifier;
+         8: areturn
+
+  public void submit(net.minecraft.client.renderer.entity.state.LivingEntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #99                 // class net/minecraft/client/renderer/entity/state/ArmorStandRenderState
+         5: aload_2
+         6: aload_3
+         7: aload         4
+         9: invokevirtual #281                // Method submit:(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        12: return
+
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #119                // class net/minecraft/world/entity/decoration/ArmorStand
+         5: aload_2
+         6: checkcast     #99                 // class net/minecraft/client/renderer/entity/state/ArmorStandRenderState
+         9: fload_3
+        10: invokevirtual #267                // Method extractRenderState:(Lnet/minecraft/world/entity/decoration/ArmorStand;Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;F)V
+        13: return
+
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+    Code:
+         0: aload_0
+         1: invokevirtual #284                // Method createRenderState:()Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;
+         4: areturn
+
+  protected boolean shouldShowName(net.minecraft.world.entity.Entity, double);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #119                // class net/minecraft/world/entity/decoration/ArmorStand
+         5: dload_2
+         6: invokevirtual #270                // Method shouldShowName:(Lnet/minecraft/world/entity/decoration/ArmorStand;D)Z
+         9: ireturn
+
+  public void submit(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #99                 // class net/minecraft/client/renderer/entity/state/ArmorStandRenderState
+         5: aload_2
+         6: aload_3
+         7: aload         4
+         9: invokevirtual #281                // Method submit:(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        12: return
+
+  static {};
+    Code:
+         0: ldc_w         #288                // String textures/entity/armorstand/armorstand.png
+         3: invokestatic  #290                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         6: putstatic     #95                 // Field DEFAULT_SKIN_LOCATION:Lnet/minecraft/resources/Identifier;
+         9: return
+}

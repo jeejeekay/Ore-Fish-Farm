@@ -1,0 +1,257 @@
+Compiled from "SubmitNodeStorage.java"
+public class net.minecraft.client.renderer.SubmitNodeStorage implements net.minecraft.client.renderer.SubmitNodeCollector {
+  private final it.unimi.dsi.fastutil.ints.Int2ObjectAVLTreeMap<net.minecraft.client.renderer.SubmitNodeCollection> submitsPerOrder;
+
+  public net.minecraft.client.renderer.SubmitNodeStorage();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap
+         8: dup
+         9: invokespecial #9                  // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap."<init>":()V
+        12: putfield      #10                 // Field submitsPerOrder:Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        15: return
+
+  public net.minecraft.client.renderer.SubmitNodeCollection order(int);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field submitsPerOrder:Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+         4: iload_1
+         5: aload_0
+         6: invokedynamic #16,  0             // InvokeDynamic #0:get:(Lnet/minecraft/client/renderer/SubmitNodeStorage;)Lit/unimi/dsi/fastutil/ints/Int2ObjectFunction;
+        11: invokevirtual #20                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.computeIfAbsent:(ILit/unimi/dsi/fastutil/ints/Int2ObjectFunction;)Ljava/lang/Object;
+        14: checkcast     #24                 // class net/minecraft/client/renderer/SubmitNodeCollection
+        17: areturn
+
+  public void submitShadow(com.mojang.blaze3d.vertex.PoseStack, float, java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState$ShadowPiece>);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: fload_2
+         7: aload_3
+         8: invokevirtual #30                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitShadow:(Lcom/mojang/blaze3d/vertex/PoseStack;FLjava/util/List;)V
+        11: return
+
+  public void submitNameTag(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.phys.Vec3, int, net.minecraft.network.chat.Component, boolean, int, double, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: iload_3
+         8: aload         4
+        10: iload         5
+        12: iload         6
+        14: dload         7
+        16: aload         9
+        18: invokevirtual #34                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitNameTag:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/Vec3;ILnet/minecraft/network/chat/Component;ZIDLnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        21: return
+
+  public void submitText(com.mojang.blaze3d.vertex.PoseStack, float, float, net.minecraft.util.FormattedCharSequence, boolean, net.minecraft.client.gui.Font$DisplayMode, int, int, int, int);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: fload_2
+         7: fload_3
+         8: aload         4
+        10: iload         5
+        12: aload         6
+        14: iload         7
+        16: iload         8
+        18: iload         9
+        20: iload         10
+        22: invokevirtual #38                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitText:(Lcom/mojang/blaze3d/vertex/PoseStack;FFLnet/minecraft/util/FormattedCharSequence;ZLnet/minecraft/client/gui/Font$DisplayMode;IIII)V
+        25: return
+
+  public void submitFlame(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.entity.state.EntityRenderState, org.joml.Quaternionf);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: aload_3
+         8: invokevirtual #42                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitFlame:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lorg/joml/Quaternionf;)V
+        11: return
+
+  public void submitLeash(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.entity.state.EntityRenderState$LeashState);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: invokevirtual #46                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitLeash:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState$LeashState;)V
+        10: return
+
+  public <S> void submitModel(net.minecraft.client.model.Model<? super S>, S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, int, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: aload_3
+         8: aload         4
+        10: iload         5
+        12: iload         6
+        14: iload         7
+        16: aload         8
+        18: iload         9
+        20: aload         10
+        22: invokevirtual #50                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V
+        25: return
+
+  public void submitModelPart(net.minecraft.client.model.geom.ModelPart, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, boolean, boolean, int, net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay, int);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: aload_3
+         8: iload         4
+        10: iload         5
+        12: aload         6
+        14: iload         7
+        16: iload         8
+        18: iload         9
+        20: aload         10
+        22: iload         11
+        24: invokevirtual #54                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitModelPart:(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ZZILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;I)V
+        27: return
+
+  public void submitMovingBlock(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.block.MovingBlockRenderState);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: invokevirtual #58                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitMovingBlock:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/block/MovingBlockRenderState;)V
+        10: return
+
+  public void submitBlockModel(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>, int[], int, int, int);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: aload_3
+         8: aload         4
+        10: iload         5
+        12: iload         6
+        14: iload         7
+        16: invokevirtual #62                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitBlockModel:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Ljava/util/List;[IIII)V
+        19: return
+
+  public void submitBreakingBlockModel(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.block.dispatch.BlockStateModel, long, int);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: lload_3
+         8: iload         5
+        10: invokevirtual #66                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitBreakingBlockModel:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;JI)V
+        13: return
+
+  public void submitItem(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.item.ItemDisplayContext, int, int, int, int[], java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad>, net.minecraft.client.renderer.item.ItemStackRenderState$FoilType);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: iload_3
+         8: iload         4
+        10: iload         5
+        12: aload         6
+        14: aload         7
+        16: aload         8
+        18: invokevirtual #70                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitItem:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V
+        21: return
+
+  public void submitCustomGeometry(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, net.minecraft.client.renderer.SubmitNodeCollector$CustomGeometryRenderer);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: aload_2
+         7: aload_3
+         8: invokevirtual #74                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitCustomGeometry:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;)V
+        11: return
+
+  public void submitParticleGroup(net.minecraft.client.renderer.SubmitNodeCollector$ParticleGroupRenderer);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: aload_1
+         6: invokevirtual #78                 // Method net/minecraft/client/renderer/SubmitNodeCollection.submitParticleGroup:(Lnet/minecraft/client/renderer/SubmitNodeCollector$ParticleGroupRenderer;)V
+         9: return
+
+  public void clear();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field submitsPerOrder:Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+         4: invokevirtual #82                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+         7: invokedynamic #86,  0             // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+        12: invokeinterface #90,  2           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.forEach:(Ljava/util/function/Consumer;)V
+        17: return
+
+  public void endFrame();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field submitsPerOrder:Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+         4: invokevirtual #82                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+         7: invokedynamic #96,  0             // InvokeDynamic #2:test:()Ljava/util/function/Predicate;
+        12: invokeinterface #100,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.removeIf:(Ljava/util/function/Predicate;)Z
+        17: pop
+        18: aload_0
+        19: getfield      #10                 // Field submitsPerOrder:Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+        22: invokevirtual #82                 // Method it/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        25: invokedynamic #104,  0            // InvokeDynamic #3:accept:()Ljava/util/function/Consumer;
+        30: invokeinterface #90,  2           // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.forEach:(Ljava/util/function/Consumer;)V
+        35: return
+
+  public it.unimi.dsi.fastutil.ints.Int2ObjectAVLTreeMap<net.minecraft.client.renderer.SubmitNodeCollection> getSubmitsPerOrder();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field submitsPerOrder:Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;
+         4: areturn
+
+  public net.minecraft.client.renderer.OrderedSubmitNodeCollector order(int);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokevirtual #26                 // Method order:(I)Lnet/minecraft/client/renderer/SubmitNodeCollection;
+         5: areturn
+
+  private static boolean lambda$endFrame$0(net.minecraft.client.renderer.SubmitNodeCollection);
+    Code:
+         0: aload_0
+         1: invokevirtual #105                // Method net/minecraft/client/renderer/SubmitNodeCollection.wasUsed:()Z
+         4: ifne          11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  private net.minecraft.client.renderer.SubmitNodeCollection lambda$order$0(int);
+    Code:
+         0: new           #24                 // class net/minecraft/client/renderer/SubmitNodeCollection
+         3: dup
+         4: aload_0
+         5: invokespecial #109                // Method net/minecraft/client/renderer/SubmitNodeCollection."<init>":(Lnet/minecraft/client/renderer/SubmitNodeStorage;)V
+         8: areturn
+}

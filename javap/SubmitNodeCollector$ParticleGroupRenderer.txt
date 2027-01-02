@@ -1,0 +1,8 @@
+Compiled from "SubmitNodeCollector.java"
+public interface net.minecraft.client.renderer.SubmitNodeCollector$ParticleGroupRenderer {
+  public abstract boolean isEmpty();
+
+  public abstract net.minecraft.client.renderer.state.level.QuadParticleRenderState$PreparedBuffers prepare(net.minecraft.client.renderer.feature.ParticleFeatureRenderer$ParticleBufferCache, boolean);
+
+  public abstract void render(net.minecraft.client.renderer.state.level.QuadParticleRenderState$PreparedBuffers, net.minecraft.client.renderer.feature.ParticleFeatureRenderer$ParticleBufferCache, com.mojang.blaze3d.systems.RenderPass, net.minecraft.client.renderer.texture.TextureManager);
+}

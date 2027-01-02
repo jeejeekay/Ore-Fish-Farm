@@ -1,0 +1,1141 @@
+Compiled from "WeatherEffectRenderer.java"
+public class net.minecraft.client.renderer.WeatherEffectRenderer {
+  private static final float RAIN_PARTICLES_PER_BLOCK = 0.225f;
+
+  private static final int RAIN_RADIUS = 10;
+
+  private static final net.minecraft.resources.Identifier RAIN_LOCATION;
+
+  private static final net.minecraft.resources.Identifier SNOW_LOCATION;
+
+  private static final int RAIN_TABLE_SIZE = 32;
+
+  private static final int HALF_RAIN_TABLE_SIZE = 16;
+
+  private static final int INDICES_PER_COLUMN = 6;
+
+  private int rainSoundTime;
+
+  private final float[] columnSizeX;
+
+  private final float[] columnSizeZ;
+
+  public net.minecraft.client.renderer.WeatherEffectRenderer();
+    Code:
+         0: aload_0
+         1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: sipush        1024
+         8: newarray       float
+        10: putfield      #9                  // Field columnSizeX:[F
+        13: aload_0
+        14: sipush        1024
+        17: newarray       float
+        19: putfield      #13                 // Field columnSizeZ:[F
+        22: iconst_0
+        23: istore_1
+        24: iload_1
+        25: bipush        32
+        27: if_icmpge     103
+        30: iconst_0
+        31: istore_2
+        32: iload_2
+        33: bipush        32
+        35: if_icmpge     97
+        38: iload_2
+        39: bipush        16
+        41: isub
+        42: i2f
+        43: fstore_3
+        44: iload_1
+        45: bipush        16
+        47: isub
+        48: i2f
+        49: fstore        4
+        51: fload_3
+        52: fload         4
+        54: invokestatic  #16                 // Method net/minecraft/util/Mth.length:(FF)F
+        57: fstore        5
+        59: aload_0
+        60: getfield      #9                  // Field columnSizeX:[F
+        63: iload_1
+        64: bipush        32
+        66: imul
+        67: iload_2
+        68: iadd
+        69: fload         4
+        71: fneg
+        72: fload         5
+        74: fdiv
+        75: fastore
+        76: aload_0
+        77: getfield      #13                 // Field columnSizeZ:[F
+        80: iload_1
+        81: bipush        32
+        83: imul
+        84: iload_2
+        85: iadd
+        86: fload_3
+        87: fload         5
+        89: fdiv
+        90: fastore
+        91: iinc          2, 1
+        94: goto          32
+        97: iinc          1, 1
+       100: goto          24
+       103: return
+
+  public void extractRenderState(net.minecraft.world.level.Level, int, float, net.minecraft.world.phys.Vec3, net.minecraft.client.renderer.state.level.WeatherRenderState);
+    Code:
+         0: aload         5
+         2: aload_1
+         3: fload_3
+         4: invokevirtual #22                 // Method net/minecraft/world/level/Level.getRainLevel:(F)F
+         7: putfield      #28                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.intensity:F
+        10: aload         5
+        12: getfield      #28                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.intensity:F
+        15: fconst_0
+        16: fcmpg
+        17: ifgt          21
+        20: return
+        21: aload         5
+        23: invokestatic  #34                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        26: getfield      #40                 // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        29: invokevirtual #44                 // Method net/minecraft/client/Options.weatherRadius:()Lnet/minecraft/client/OptionInstance;
+        32: invokevirtual #50                 // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+        35: checkcast     #56                 // class java/lang/Integer
+        38: invokevirtual #58                 // Method java/lang/Integer.intValue:()I
+        41: putfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+        44: aload         4
+        46: getfield      #66                 // Field net/minecraft/world/phys/Vec3.x:D
+        49: invokestatic  #72                 // Method net/minecraft/util/Mth.floor:(D)I
+        52: istore        6
+        54: aload         4
+        56: getfield      #76                 // Field net/minecraft/world/phys/Vec3.y:D
+        59: invokestatic  #72                 // Method net/minecraft/util/Mth.floor:(D)I
+        62: istore        7
+        64: aload         4
+        66: getfield      #79                 // Field net/minecraft/world/phys/Vec3.z:D
+        69: invokestatic  #72                 // Method net/minecraft/util/Mth.floor:(D)I
+        72: istore        8
+        74: new           #82                 // class net/minecraft/core/BlockPos$MutableBlockPos
+        77: dup
+        78: invokespecial #84                 // Method net/minecraft/core/BlockPos$MutableBlockPos."<init>":()V
+        81: astore        9
+        83: invokestatic  #85                 // InterfaceMethod net/minecraft/util/RandomSource.createThreadLocalInstance:()Lnet/minecraft/util/RandomSource;
+        86: astore        10
+        88: iload         8
+        90: aload         5
+        92: getfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+        95: isub
+        96: istore        11
+        98: iload         11
+       100: iload         8
+       102: aload         5
+       104: getfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+       107: iadd
+       108: if_icmpgt     375
+       111: iload         6
+       113: aload         5
+       115: getfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+       118: isub
+       119: istore        12
+       121: iload         12
+       123: iload         6
+       125: aload         5
+       127: getfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+       130: iadd
+       131: if_icmpgt     369
+       134: aload_1
+       135: getstatic     #91                 // Field net/minecraft/world/level/levelgen/Heightmap$Types.MOTION_BLOCKING:Lnet/minecraft/world/level/levelgen/Heightmap$Types;
+       138: iload         12
+       140: iload         11
+       142: invokevirtual #97                 // Method net/minecraft/world/level/Level.getHeight:(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I
+       145: istore        13
+       147: iload         7
+       149: aload         5
+       151: getfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+       154: isub
+       155: iload         13
+       157: invokestatic  #101                // Method java/lang/Math.max:(II)I
+       160: istore        14
+       162: iload         7
+       164: aload         5
+       166: getfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+       169: iadd
+       170: iload         13
+       172: invokestatic  #101                // Method java/lang/Math.max:(II)I
+       175: istore        15
+       177: iload         15
+       179: iload         14
+       181: isub
+       182: ifne          188
+       185: goto          363
+       188: aload_0
+       189: aload_1
+       190: aload         9
+       192: iload         12
+       194: iload         7
+       196: iload         11
+       198: invokevirtual #107                // Method net/minecraft/core/BlockPos$MutableBlockPos.set:(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       201: invokevirtual #111                // Method getPrecipitationAt:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;
+       204: astore        16
+       206: aload         16
+       208: getstatic     #115                // Field net/minecraft/world/level/biome/Biome$Precipitation.NONE:Lnet/minecraft/world/level/biome/Biome$Precipitation;
+       211: if_acmpne     217
+       214: goto          363
+       217: iload         12
+       219: iload         12
+       221: imul
+       222: sipush        3121
+       225: imul
+       226: iload         12
+       228: ldc           #121                // int 45238971
+       230: imul
+       231: iadd
+       232: iload         11
+       234: iload         11
+       236: imul
+       237: ldc           #122                // int 418711
+       239: imul
+       240: iload         11
+       242: sipush        13761
+       245: imul
+       246: iadd
+       247: ixor
+       248: istore        17
+       250: aload         10
+       252: iload         17
+       254: i2l
+       255: invokeinterface #123,  3          // InterfaceMethod net/minecraft/util/RandomSource.setSeed:(J)V
+       260: iload         7
+       262: iload         13
+       264: invokestatic  #101                // Method java/lang/Math.max:(II)I
+       267: istore        18
+       269: aload_1
+       270: aload         9
+       272: iload         12
+       274: iload         18
+       276: iload         11
+       278: invokevirtual #107                // Method net/minecraft/core/BlockPos$MutableBlockPos.set:(III)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       281: invokestatic  #127                // Method net/minecraft/client/renderer/LevelRenderer.getLightCoords:(Lnet/minecraft/world/level/BlockAndLightGetter;Lnet/minecraft/core/BlockPos;)I
+       284: istore        19
+       286: aload         16
+       288: getstatic     #133                // Field net/minecraft/world/level/biome/Biome$Precipitation.RAIN:Lnet/minecraft/world/level/biome/Biome$Precipitation;
+       291: if_acmpne     326
+       294: aload         5
+       296: getfield      #136                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.rainColumns:Ljava/util/List;
+       299: aload_0
+       300: aload         10
+       302: iload_2
+       303: iload         12
+       305: iload         14
+       307: iload         15
+       309: iload         11
+       311: iload         19
+       313: fload_3
+       314: invokevirtual #140                // Method createRainColumnInstance:(Lnet/minecraft/util/RandomSource;IIIIIIF)Lnet/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance;
+       317: invokeinterface #144,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       322: pop
+       323: goto          363
+       326: aload         16
+       328: getstatic     #150                // Field net/minecraft/world/level/biome/Biome$Precipitation.SNOW:Lnet/minecraft/world/level/biome/Biome$Precipitation;
+       331: if_acmpne     363
+       334: aload         5
+       336: getfield      #153                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.snowColumns:Ljava/util/List;
+       339: aload_0
+       340: aload         10
+       342: iload_2
+       343: iload         12
+       345: iload         14
+       347: iload         15
+       349: iload         11
+       351: iload         19
+       353: fload_3
+       354: invokevirtual #156                // Method createSnowColumnInstance:(Lnet/minecraft/util/RandomSource;IIIIIIF)Lnet/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance;
+       357: invokeinterface #144,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       362: pop
+       363: iinc          12, 1
+       366: goto          121
+       369: iinc          11, 1
+       372: goto          98
+       375: return
+
+  private void renderWeather(com.mojang.blaze3d.systems.RenderPass, net.minecraft.client.renderer.texture.AbstractTexture, int, int);
+    Code:
+         0: aload_1
+         1: ldc           #159                // String Sampler0
+         3: aload_2
+         4: invokevirtual #161                // Method net/minecraft/client/renderer/texture/AbstractTexture.getTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+         7: aload_2
+         8: invokevirtual #167                // Method net/minecraft/client/renderer/texture/AbstractTexture.getSampler:()Lcom/mojang/blaze3d/textures/GpuSampler;
+        11: invokevirtual #171                // Method com/mojang/blaze3d/systems/RenderPass.bindTexture:(Ljava/lang/String;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;)V
+        14: aload_1
+        15: iconst_0
+        16: iload_3
+        17: bipush        6
+        19: imul
+        20: iload         4
+        22: bipush        6
+        24: imul
+        25: iconst_1
+        26: invokevirtual #177                // Method com/mojang/blaze3d/systems/RenderPass.drawIndexed:(IIII)V
+        29: return
+
+  public void render(net.minecraft.world.phys.Vec3, net.minecraft.client.renderer.state.level.WeatherRenderState);
+    Code:
+         0: aload_2
+         1: getfield      #136                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.rainColumns:Ljava/util/List;
+         4: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+         9: aload_2
+        10: getfield      #153                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.snowColumns:Ljava/util/List;
+        13: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+        18: iadd
+        19: istore_3
+        20: iload_3
+        21: ifne          25
+        24: return
+        25: invokestatic  #34                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        28: invokevirtual #184                // Method net/minecraft/client/Minecraft.getTextureManager:()Lnet/minecraft/client/renderer/texture/TextureManager;
+        31: astore        4
+        33: aload         4
+        35: getstatic     #188                // Field RAIN_LOCATION:Lnet/minecraft/resources/Identifier;
+        38: invokevirtual #192                // Method net/minecraft/client/renderer/texture/TextureManager.getTexture:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/texture/AbstractTexture;
+        41: astore        5
+        43: aload         4
+        45: getstatic     #198                // Field SNOW_LOCATION:Lnet/minecraft/resources/Identifier;
+        48: invokevirtual #192                // Method net/minecraft/client/renderer/texture/TextureManager.getTexture:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/texture/AbstractTexture;
+        51: astore        6
+        53: getstatic     #201                // Field net/minecraft/client/renderer/rendertype/OutputTarget.WEATHER_TARGET:Lnet/minecraft/client/renderer/rendertype/OutputTarget;
+        56: invokevirtual #207                // Method net/minecraft/client/renderer/rendertype/OutputTarget.getRenderTarget:()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        59: astore        7
+        61: aload         7
+        63: invokevirtual #211                // Method com/mojang/blaze3d/pipeline/RenderTarget.getColorTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+        66: astore        8
+        68: aload         7
+        70: invokevirtual #216                // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+        73: astore        9
+        75: invokestatic  #219                // Method net/minecraft/client/Minecraft.useShaderTransparency:()Z
+        78: ifeq          87
+        81: getstatic     #223                // Field net/minecraft/client/renderer/RenderPipelines.WEATHER_DEPTH_WRITE:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        84: goto          90
+        87: getstatic     #229                // Field net/minecraft/client/renderer/RenderPipelines.WEATHER_NO_DEPTH_WRITE:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        90: astore        10
+        92: iload_3
+        93: getstatic     #232                // Field com/mojang/blaze3d/vertex/DefaultVertexFormat.PARTICLE:Lcom/mojang/blaze3d/vertex/VertexFormat;
+        96: invokevirtual #238                // Method com/mojang/blaze3d/vertex/VertexFormat.getVertexSize:()I
+        99: imul
+       100: iconst_4
+       101: imul
+       102: invokestatic  #243                // Method com/mojang/blaze3d/vertex/ByteBufferBuilder.exactlySized:(I)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+       105: astore        14
+       107: new           #249                // class com/mojang/blaze3d/vertex/BufferBuilder
+       110: dup
+       111: aload         14
+       113: getstatic     #251                // Field com/mojang/blaze3d/vertex/VertexFormat$Mode.QUADS:Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;
+       116: getstatic     #232                // Field com/mojang/blaze3d/vertex/DefaultVertexFormat.PARTICLE:Lcom/mojang/blaze3d/vertex/VertexFormat;
+       119: invokespecial #257                // Method com/mojang/blaze3d/vertex/BufferBuilder."<init>":(Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;Lcom/mojang/blaze3d/vertex/VertexFormat;)V
+       122: astore        15
+       124: aload_0
+       125: aload         15
+       127: aload_2
+       128: getfield      #136                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.rainColumns:Ljava/util/List;
+       131: aload_1
+       132: fconst_1
+       133: aload_2
+       134: getfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+       137: aload_2
+       138: getfield      #28                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.intensity:F
+       141: invokevirtual #260                // Method renderInstances:(Lcom/mojang/blaze3d/vertex/VertexConsumer;Ljava/util/List;Lnet/minecraft/world/phys/Vec3;FIF)V
+       144: aload_0
+       145: aload         15
+       147: aload_2
+       148: getfield      #153                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.snowColumns:Ljava/util/List;
+       151: aload_1
+       152: ldc_w         #264                // float 0.8f
+       155: aload_2
+       156: getfield      #62                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.radius:I
+       159: aload_2
+       160: getfield      #28                 // Field net/minecraft/client/renderer/state/level/WeatherRenderState.intensity:F
+       163: invokevirtual #260                // Method renderInstances:(Lcom/mojang/blaze3d/vertex/VertexConsumer;Ljava/util/List;Lnet/minecraft/world/phys/Vec3;FIF)V
+       166: aload         15
+       168: invokevirtual #265                // Method com/mojang/blaze3d/vertex/BufferBuilder.buildOrThrow:()Lcom/mojang/blaze3d/vertex/MeshData;
+       171: astore        16
+       173: aload         10
+       175: invokevirtual #269                // Method com/mojang/blaze3d/pipeline/RenderPipeline.getVertexFormat:()Lcom/mojang/blaze3d/vertex/VertexFormat;
+       178: aload         16
+       180: invokevirtual #275                // Method com/mojang/blaze3d/vertex/MeshData.vertexBuffer:()Ljava/nio/ByteBuffer;
+       183: invokevirtual #281                // Method com/mojang/blaze3d/vertex/VertexFormat.uploadImmediateVertexBuffer:(Ljava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/GpuBuffer;
+       186: astore        11
+       188: aload         16
+       190: invokevirtual #285                // Method com/mojang/blaze3d/vertex/MeshData.drawState:()Lcom/mojang/blaze3d/vertex/MeshData$DrawState;
+       193: invokevirtual #289                // Method com/mojang/blaze3d/vertex/MeshData$DrawState.mode:()Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;
+       196: invokestatic  #295                // Method com/mojang/blaze3d/systems/RenderSystem.getSequentialBuffer:(Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;)Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer;
+       199: astore        17
+       201: aload         17
+       203: aload         16
+       205: invokevirtual #285                // Method com/mojang/blaze3d/vertex/MeshData.drawState:()Lcom/mojang/blaze3d/vertex/MeshData$DrawState;
+       208: invokevirtual #301                // Method com/mojang/blaze3d/vertex/MeshData$DrawState.indexCount:()I
+       211: invokevirtual #304                // Method com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer.getBuffer:(I)Lcom/mojang/blaze3d/buffers/GpuBuffer;
+       214: astore        12
+       216: aload         17
+       218: invokevirtual #310                // Method com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer.type:()Lcom/mojang/blaze3d/vertex/VertexFormat$IndexType;
+       221: astore        13
+       223: aload         16
+       225: ifnull        263
+       228: aload         16
+       230: invokevirtual #314                // Method com/mojang/blaze3d/vertex/MeshData.close:()V
+       233: goto          263
+       236: astore        17
+       238: aload         16
+       240: ifnull        260
+       243: aload         16
+       245: invokevirtual #314                // Method com/mojang/blaze3d/vertex/MeshData.close:()V
+       248: goto          260
+       251: astore        18
+       253: aload         17
+       255: aload         18
+       257: invokevirtual #319                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       260: aload         17
+       262: athrow
+       263: aload         14
+       265: ifnull        303
+       268: aload         14
+       270: invokevirtual #323                // Method com/mojang/blaze3d/vertex/ByteBufferBuilder.close:()V
+       273: goto          303
+       276: astore        15
+       278: aload         14
+       280: ifnull        300
+       283: aload         14
+       285: invokevirtual #323                // Method com/mojang/blaze3d/vertex/ByteBufferBuilder.close:()V
+       288: goto          300
+       291: astore        16
+       293: aload         15
+       295: aload         16
+       297: invokevirtual #319                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       300: aload         15
+       302: athrow
+       303: invokestatic  #324                // Method com/mojang/blaze3d/systems/RenderSystem.getDynamicUniforms:()Lnet/minecraft/client/renderer/DynamicUniforms;
+       306: invokestatic  #328                // Method com/mojang/blaze3d/systems/RenderSystem.getModelViewMatrix:()Lorg/joml/Matrix4f;
+       309: new           #332                // class org/joml/Vector4f
+       312: dup
+       313: fconst_1
+       314: fconst_1
+       315: fconst_1
+       316: fconst_1
+       317: invokespecial #334                // Method org/joml/Vector4f."<init>":(FFFF)V
+       320: new           #337                // class org/joml/Vector3f
+       323: dup
+       324: invokespecial #339                // Method org/joml/Vector3f."<init>":()V
+       327: new           #340                // class org/joml/Matrix4f
+       330: dup
+       331: invokespecial #342                // Method org/joml/Matrix4f."<init>":()V
+       334: invokevirtual #343                // Method net/minecraft/client/renderer/DynamicUniforms.writeTransform:(Lorg/joml/Matrix4fc;Lorg/joml/Vector4fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4fc;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       337: astore        14
+       339: invokestatic  #349                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/blaze3d/systems/GpuDevice;
+       342: invokevirtual #353                // Method com/mojang/blaze3d/systems/GpuDevice.createCommandEncoder:()Lcom/mojang/blaze3d/systems/CommandEncoder;
+       345: invokedynamic #359,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+       350: aload         8
+       352: invokestatic  #362                // Method java/util/OptionalInt.empty:()Ljava/util/OptionalInt;
+       355: aload         9
+       357: invokestatic  #368                // Method java/util/OptionalDouble.empty:()Ljava/util/OptionalDouble;
+       360: invokevirtual #373                // Method com/mojang/blaze3d/systems/CommandEncoder.createRenderPass:(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalInt;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalDouble;)Lcom/mojang/blaze3d/systems/RenderPass;
+       363: astore        15
+       365: aload         15
+       367: aload         10
+       369: invokevirtual #379                // Method com/mojang/blaze3d/systems/RenderPass.setPipeline:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V
+       372: aload         15
+       374: invokestatic  #383                // Method com/mojang/blaze3d/systems/RenderSystem.bindDefaultUniforms:(Lcom/mojang/blaze3d/systems/RenderPass;)V
+       377: aload         15
+       379: ldc_w         #387                // String DynamicTransforms
+       382: aload         14
+       384: invokevirtual #389                // Method com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V
+       387: aload         15
+       389: ldc_w         #393                // String Sampler2
+       392: invokestatic  #34                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       395: getfield      #395                // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+       398: invokevirtual #399                // Method net/minecraft/client/renderer/GameRenderer.lightmap:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+       401: invokestatic  #404                // Method com/mojang/blaze3d/systems/RenderSystem.getSamplerCache:()Lcom/mojang/blaze3d/systems/SamplerCache;
+       404: getstatic     #408                // Field com/mojang/blaze3d/textures/FilterMode.LINEAR:Lcom/mojang/blaze3d/textures/FilterMode;
+       407: invokevirtual #414                // Method com/mojang/blaze3d/systems/SamplerCache.getClampToEdge:(Lcom/mojang/blaze3d/textures/FilterMode;)Lcom/mojang/blaze3d/textures/GpuSampler;
+       410: invokevirtual #171                // Method com/mojang/blaze3d/systems/RenderPass.bindTexture:(Ljava/lang/String;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;)V
+       413: aload         15
+       415: aload         12
+       417: aload         13
+       419: invokevirtual #420                // Method com/mojang/blaze3d/systems/RenderPass.setIndexBuffer:(Lcom/mojang/blaze3d/buffers/GpuBuffer;Lcom/mojang/blaze3d/vertex/VertexFormat$IndexType;)V
+       422: aload         15
+       424: iconst_0
+       425: aload         11
+       427: invokevirtual #424                // Method com/mojang/blaze3d/systems/RenderPass.setVertexBuffer:(ILcom/mojang/blaze3d/buffers/GpuBuffer;)V
+       430: aload_0
+       431: aload         15
+       433: aload         5
+       435: iconst_0
+       436: aload_2
+       437: getfield      #136                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.rainColumns:Ljava/util/List;
+       440: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       445: invokevirtual #428                // Method renderWeather:(Lcom/mojang/blaze3d/systems/RenderPass;Lnet/minecraft/client/renderer/texture/AbstractTexture;II)V
+       448: aload_0
+       449: aload         15
+       451: aload         6
+       453: aload_2
+       454: getfield      #136                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.rainColumns:Ljava/util/List;
+       457: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       462: aload_2
+       463: getfield      #153                // Field net/minecraft/client/renderer/state/level/WeatherRenderState.snowColumns:Ljava/util/List;
+       466: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       471: invokevirtual #428                // Method renderWeather:(Lcom/mojang/blaze3d/systems/RenderPass;Lnet/minecraft/client/renderer/texture/AbstractTexture;II)V
+       474: aload         15
+       476: ifnull        514
+       479: aload         15
+       481: invokevirtual #432                // Method com/mojang/blaze3d/systems/RenderPass.close:()V
+       484: goto          514
+       487: astore        16
+       489: aload         15
+       491: ifnull        511
+       494: aload         15
+       496: invokevirtual #432                // Method com/mojang/blaze3d/systems/RenderPass.close:()V
+       499: goto          511
+       502: astore        17
+       504: aload         16
+       506: aload         17
+       508: invokevirtual #319                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       511: aload         16
+       513: athrow
+       514: return
+      Exception table:
+         from    to  target type
+           173   223   236   Class java/lang/Throwable
+           243   248   251   Class java/lang/Throwable
+           107   263   276   Class java/lang/Throwable
+           283   288   291   Class java/lang/Throwable
+           365   474   487   Class java/lang/Throwable
+           494   499   502   Class java/lang/Throwable
+
+  private net.minecraft.client.renderer.WeatherEffectRenderer$ColumnInstance createRainColumnInstance(net.minecraft.util.RandomSource, int, int, int, int, int, int, float);
+    Code:
+         0: iload_2
+         1: ldc_w         #433                // int 131071
+         4: iand
+         5: istore        9
+         7: iload_3
+         8: iload_3
+         9: imul
+        10: sipush        3121
+        13: imul
+        14: iload_3
+        15: ldc           #121                // int 45238971
+        17: imul
+        18: iadd
+        19: iload         6
+        21: iload         6
+        23: imul
+        24: ldc           #122                // int 418711
+        26: imul
+        27: iadd
+        28: iload         6
+        30: sipush        13761
+        33: imul
+        34: iadd
+        35: sipush        255
+        38: iand
+        39: istore        10
+        41: ldc_w         #434                // float 3.0f
+        44: aload_1
+        45: invokeinterface #435,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        50: fadd
+        51: fstore        11
+        53: iload         9
+        55: iload         10
+        57: iadd
+        58: i2f
+        59: fload         8
+        61: fadd
+        62: fneg
+        63: ldc_w         #439                // float 32.0f
+        66: fdiv
+        67: fload         11
+        69: fmul
+        70: fstore        12
+        72: fload         12
+        74: ldc_w         #439                // float 32.0f
+        77: frem
+        78: fstore        13
+        80: new           #440                // class net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance
+        83: dup
+        84: iload_3
+        85: iload         6
+        87: iload         4
+        89: iload         5
+        91: fconst_0
+        92: fload         13
+        94: iload         7
+        96: invokespecial #442                // Method net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance."<init>":(IIIIFFI)V
+        99: areturn
+
+  private net.minecraft.client.renderer.WeatherEffectRenderer$ColumnInstance createSnowColumnInstance(net.minecraft.util.RandomSource, int, int, int, int, int, int, float);
+    Code:
+         0: iload_2
+         1: i2f
+         2: fload         8
+         4: fadd
+         5: fstore        9
+         7: aload_1
+         8: invokeinterface #445,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextDouble:()D
+        13: fload         9
+        15: ldc_w         #449                // float 0.01f
+        18: fmul
+        19: aload_1
+        20: invokeinterface #450,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextGaussian:()D
+        25: d2f
+        26: fmul
+        27: f2d
+        28: dadd
+        29: d2f
+        30: fstore        10
+        32: aload_1
+        33: invokeinterface #445,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextDouble:()D
+        38: fload         9
+        40: aload_1
+        41: invokeinterface #450,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextGaussian:()D
+        46: d2f
+        47: fmul
+        48: ldc_w         #453                // float 0.001f
+        51: fmul
+        52: f2d
+        53: dadd
+        54: d2f
+        55: fstore        11
+        57: iload_2
+        58: sipush        511
+        61: iand
+        62: i2f
+        63: fload         8
+        65: fadd
+        66: fneg
+        67: ldc_w         #454                // float 512.0f
+        70: fdiv
+        71: fstore        12
+        73: iload         7
+        75: invokestatic  #455                // Method net/minecraft/util/LightCoordsUtil.block:(I)I
+        78: iconst_3
+        79: imul
+        80: bipush        15
+        82: iadd
+        83: iconst_4
+        84: idiv
+        85: iload         7
+        87: invokestatic  #461                // Method net/minecraft/util/LightCoordsUtil.sky:(I)I
+        90: iconst_3
+        91: imul
+        92: bipush        15
+        94: iadd
+        95: iconst_4
+        96: idiv
+        97: invokestatic  #464                // Method net/minecraft/util/LightCoordsUtil.pack:(II)I
+       100: istore        13
+       102: new           #440                // class net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance
+       105: dup
+       106: iload_3
+       107: iload         6
+       109: iload         4
+       111: iload         5
+       113: fload         10
+       115: fload         12
+       117: fload         11
+       119: fadd
+       120: iload         13
+       122: invokespecial #442                // Method net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance."<init>":(IIIIFFI)V
+       125: areturn
+
+  private void renderInstances(com.mojang.blaze3d.vertex.VertexConsumer, java.util.List<net.minecraft.client.renderer.WeatherEffectRenderer$ColumnInstance>, net.minecraft.world.phys.Vec3, float, int, float);
+    Code:
+         0: aload_2
+         1: invokeinterface #467,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifeq          10
+         9: return
+        10: iload         5
+        12: iload         5
+        14: imul
+        15: i2f
+        16: fstore        7
+        18: aload_2
+        19: invokeinterface #470,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        24: astore        8
+        26: aload         8
+        28: invokeinterface #474,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        33: ifeq          454
+        36: aload         8
+        38: invokeinterface #479,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        43: checkcast     #440                // class net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance
+        46: astore        9
+        48: aload         9
+        50: getfield      #482                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.x:I
+        53: i2d
+        54: ldc2_w        #484                // double 0.5d
+        57: dadd
+        58: aload_3
+        59: getfield      #66                 // Field net/minecraft/world/phys/Vec3.x:D
+        62: dsub
+        63: d2f
+        64: fstore        10
+        66: aload         9
+        68: getfield      #486                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.z:I
+        71: i2d
+        72: ldc2_w        #484                // double 0.5d
+        75: dadd
+        76: aload_3
+        77: getfield      #79                 // Field net/minecraft/world/phys/Vec3.z:D
+        80: dsub
+        81: d2f
+        82: fstore        11
+        84: fload         10
+        86: f2d
+        87: fload         11
+        89: f2d
+        90: invokestatic  #488                // Method net/minecraft/util/Mth.lengthSquared:(DD)D
+        93: d2f
+        94: fstore        12
+        96: fload         12
+        98: fload         7
+       100: fdiv
+       101: fconst_1
+       102: invokestatic  #492                // Method java/lang/Math.min:(FF)F
+       105: fload         4
+       107: ldc_w         #495                // float 0.5f
+       110: invokestatic  #496                // Method net/minecraft/util/Mth.lerp:(FFF)F
+       113: fload         6
+       115: fmul
+       116: fstore        13
+       118: fload         13
+       120: invokestatic  #500                // Method net/minecraft/util/ARGB.white:(F)I
+       123: istore        14
+       125: aload         9
+       127: getfield      #486                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.z:I
+       130: aload_3
+       131: getfield      #79                 // Field net/minecraft/world/phys/Vec3.z:D
+       134: invokestatic  #72                 // Method net/minecraft/util/Mth.floor:(D)I
+       137: isub
+       138: bipush        16
+       140: iadd
+       141: bipush        32
+       143: imul
+       144: aload         9
+       146: getfield      #482                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.x:I
+       149: iadd
+       150: aload_3
+       151: getfield      #66                 // Field net/minecraft/world/phys/Vec3.x:D
+       154: invokestatic  #72                 // Method net/minecraft/util/Mth.floor:(D)I
+       157: isub
+       158: bipush        16
+       160: iadd
+       161: istore        15
+       163: aload_0
+       164: getfield      #9                  // Field columnSizeX:[F
+       167: iload         15
+       169: faload
+       170: fconst_2
+       171: fdiv
+       172: fstore        16
+       174: aload_0
+       175: getfield      #13                 // Field columnSizeZ:[F
+       178: iload         15
+       180: faload
+       181: fconst_2
+       182: fdiv
+       183: fstore        17
+       185: fload         10
+       187: fload         16
+       189: fsub
+       190: fstore        18
+       192: fload         10
+       194: fload         16
+       196: fadd
+       197: fstore        19
+       199: aload         9
+       201: getfield      #506                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.topY:I
+       204: i2d
+       205: aload_3
+       206: getfield      #76                 // Field net/minecraft/world/phys/Vec3.y:D
+       209: dsub
+       210: d2f
+       211: fstore        20
+       213: aload         9
+       215: getfield      #509                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.bottomY:I
+       218: i2d
+       219: aload_3
+       220: getfield      #76                 // Field net/minecraft/world/phys/Vec3.y:D
+       223: dsub
+       224: d2f
+       225: fstore        21
+       227: fload         11
+       229: fload         17
+       231: fsub
+       232: fstore        22
+       234: fload         11
+       236: fload         17
+       238: fadd
+       239: fstore        23
+       241: aload         9
+       243: getfield      #512                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.uOffset:F
+       246: fconst_0
+       247: fadd
+       248: fstore        24
+       250: aload         9
+       252: getfield      #512                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.uOffset:F
+       255: fconst_1
+       256: fadd
+       257: fstore        25
+       259: aload         9
+       261: getfield      #509                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.bottomY:I
+       264: i2f
+       265: ldc_w         #515                // float 0.25f
+       268: fmul
+       269: aload         9
+       271: getfield      #516                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.vOffset:F
+       274: fadd
+       275: fstore        26
+       277: aload         9
+       279: getfield      #506                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.topY:I
+       282: i2f
+       283: ldc_w         #515                // float 0.25f
+       286: fmul
+       287: aload         9
+       289: getfield      #516                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.vOffset:F
+       292: fadd
+       293: fstore        27
+       295: aload_1
+       296: fload         18
+       298: fload         20
+       300: fload         22
+       302: invokeinterface #519,  4          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       307: fload         24
+       309: fload         26
+       311: invokeinterface #525,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       316: iload         14
+       318: invokeinterface #529,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       323: aload         9
+       325: getfield      #533                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.lightCoords:I
+       328: invokeinterface #536,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       333: pop
+       334: aload_1
+       335: fload         19
+       337: fload         20
+       339: fload         23
+       341: invokeinterface #519,  4          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       346: fload         25
+       348: fload         26
+       350: invokeinterface #525,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       355: iload         14
+       357: invokeinterface #529,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       362: aload         9
+       364: getfield      #533                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.lightCoords:I
+       367: invokeinterface #536,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       372: pop
+       373: aload_1
+       374: fload         19
+       376: fload         21
+       378: fload         23
+       380: invokeinterface #519,  4          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       385: fload         25
+       387: fload         27
+       389: invokeinterface #525,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       394: iload         14
+       396: invokeinterface #529,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       401: aload         9
+       403: getfield      #533                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.lightCoords:I
+       406: invokeinterface #536,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       411: pop
+       412: aload_1
+       413: fload         18
+       415: fload         21
+       417: fload         22
+       419: invokeinterface #519,  4          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       424: fload         24
+       426: fload         27
+       428: invokeinterface #525,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       433: iload         14
+       435: invokeinterface #529,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       440: aload         9
+       442: getfield      #533                // Field net/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance.lightCoords:I
+       445: invokeinterface #536,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       450: pop
+       451: goto          26
+       454: return
+
+  public void tickRainParticles(net.minecraft.client.multiplayer.ClientLevel, net.minecraft.client.Camera, int, net.minecraft.server.level.ParticleStatus, int);
+    Code:
+         0: aload_1
+         1: fconst_1
+         2: invokevirtual #539                // Method net/minecraft/client/multiplayer/ClientLevel.getRainLevel:(F)F
+         5: fstore        6
+         7: fload         6
+         9: fconst_0
+        10: fcmpg
+        11: ifgt          15
+        14: return
+        15: iload_3
+        16: i2l
+        17: ldc2_w        #542                // long 312987231l
+        20: lmul
+        21: invokestatic  #544                // InterfaceMethod net/minecraft/util/RandomSource.createThreadLocalInstance:(J)Lnet/minecraft/util/RandomSource;
+        24: astore        7
+        26: aload_2
+        27: invokevirtual #547                // Method net/minecraft/client/Camera.position:()Lnet/minecraft/world/phys/Vec3;
+        30: invokestatic  #553                // Method net/minecraft/core/BlockPos.containing:(Lnet/minecraft/core/Position;)Lnet/minecraft/core/BlockPos;
+        33: astore        8
+        35: aconst_null
+        36: astore        9
+        38: iconst_2
+        39: iload         5
+        41: imul
+        42: iconst_1
+        43: iadd
+        44: istore        10
+        46: iload         10
+        48: iload         10
+        50: imul
+        51: istore        11
+        53: ldc_w         #559                // float 0.225f
+        56: iload         11
+        58: i2f
+        59: fmul
+        60: fload         6
+        62: fmul
+        63: fload         6
+        65: fmul
+        66: f2i
+        67: aload         4
+        69: getstatic     #560                // Field net/minecraft/server/level/ParticleStatus.DECREASED:Lnet/minecraft/server/level/ParticleStatus;
+        72: if_acmpne     79
+        75: iconst_2
+        76: goto          80
+        79: iconst_1
+        80: idiv
+        81: istore        12
+        83: iconst_0
+        84: istore        13
+        86: iload         13
+        88: iload         12
+        90: if_icmpge     379
+        93: aload         7
+        95: iload         10
+        97: invokeinterface #566,  2          // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+       102: iload         5
+       104: isub
+       105: istore        14
+       107: aload         7
+       109: iload         10
+       111: invokeinterface #566,  2          // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+       116: iload         5
+       118: isub
+       119: istore        15
+       121: aload_1
+       122: getstatic     #91                 // Field net/minecraft/world/level/levelgen/Heightmap$Types.MOTION_BLOCKING:Lnet/minecraft/world/level/levelgen/Heightmap$Types;
+       125: aload         8
+       127: iload         14
+       129: iconst_0
+       130: iload         15
+       132: invokevirtual #569                // Method net/minecraft/core/BlockPos.offset:(III)Lnet/minecraft/core/BlockPos;
+       135: invokevirtual #573                // Method net/minecraft/client/multiplayer/ClientLevel.getHeightmapPos:(Lnet/minecraft/world/level/levelgen/Heightmap$Types;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;
+       138: astore        16
+       140: aload         16
+       142: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       145: aload_1
+       146: invokevirtual #580                // Method net/minecraft/client/multiplayer/ClientLevel.getMinY:()I
+       149: if_icmple     373
+       152: aload         16
+       154: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       157: aload         8
+       159: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       162: bipush        10
+       164: iadd
+       165: if_icmpgt     373
+       168: aload         16
+       170: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       173: aload         8
+       175: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       178: bipush        10
+       180: isub
+       181: if_icmpge     187
+       184: goto          373
+       187: aload_0
+       188: aload_1
+       189: aload         16
+       191: invokevirtual #111                // Method getPrecipitationAt:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;
+       194: getstatic     #133                // Field net/minecraft/world/level/biome/Biome$Precipitation.RAIN:Lnet/minecraft/world/level/biome/Biome$Precipitation;
+       197: if_acmpne     373
+       200: aload         16
+       202: invokevirtual #583                // Method net/minecraft/core/BlockPos.below:()Lnet/minecraft/core/BlockPos;
+       205: astore        9
+       207: aload         4
+       209: getstatic     #587                // Field net/minecraft/server/level/ParticleStatus.MINIMAL:Lnet/minecraft/server/level/ParticleStatus;
+       212: if_acmpne     218
+       215: goto          379
+       218: aload         7
+       220: invokeinterface #445,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextDouble:()D
+       225: dstore        17
+       227: aload         7
+       229: invokeinterface #445,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextDouble:()D
+       234: dstore        19
+       236: aload_1
+       237: aload         9
+       239: invokevirtual #590                // Method net/minecraft/client/multiplayer/ClientLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       242: astore        21
+       244: aload_1
+       245: aload         9
+       247: invokevirtual #594                // Method net/minecraft/client/multiplayer/ClientLevel.getFluidState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
+       250: astore        22
+       252: aload         21
+       254: aload_1
+       255: aload         9
+       257: invokevirtual #598                // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+       260: astore        23
+       262: aload         23
+       264: getstatic     #604                // Field net/minecraft/core/Direction$Axis.Y:Lnet/minecraft/core/Direction$Axis;
+       267: dload         17
+       269: dload         19
+       271: invokevirtual #610                // Method net/minecraft/world/phys/shapes/VoxelShape.max:(Lnet/minecraft/core/Direction$Axis;DD)D
+       274: dstore        24
+       276: aload         22
+       278: aload_1
+       279: aload         9
+       281: invokevirtual #615                // Method net/minecraft/world/level/material/FluidState.getHeight:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F
+       284: f2d
+       285: dstore        26
+       287: dload         24
+       289: dload         26
+       291: invokestatic  #620                // Method java/lang/Math.max:(DD)D
+       294: dstore        28
+       296: aload         22
+       298: getstatic     #622                // Field net/minecraft/tags/FluidTags.LAVA:Lnet/minecraft/tags/TagKey;
+       301: invokevirtual #628                // Method net/minecraft/world/level/material/FluidState.is:(Lnet/minecraft/tags/TagKey;)Z
+       304: ifne          326
+       307: aload         21
+       309: getstatic     #632                // Field net/minecraft/world/level/block/Blocks.MAGMA_BLOCK:Lnet/minecraft/world/level/block/Block;
+       312: invokevirtual #638                // Method net/minecraft/world/level/block/state/BlockState.is:(Ljava/lang/Object;)Z
+       315: ifne          326
+       318: aload         21
+       320: invokestatic  #640                // Method net/minecraft/world/level/block/CampfireBlock.isLitCampfire:(Lnet/minecraft/world/level/block/state/BlockState;)Z
+       323: ifeq          332
+       326: getstatic     #646                // Field net/minecraft/core/particles/ParticleTypes.SMOKE:Lnet/minecraft/core/particles/SimpleParticleType;
+       329: goto          335
+       332: getstatic     #652                // Field net/minecraft/core/particles/ParticleTypes.RAIN:Lnet/minecraft/core/particles/SimpleParticleType;
+       335: astore        30
+       337: aload_1
+       338: aload         30
+       340: aload         9
+       342: invokevirtual #654                // Method net/minecraft/core/BlockPos.getX:()I
+       345: i2d
+       346: dload         17
+       348: dadd
+       349: aload         9
+       351: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       354: i2d
+       355: dload         28
+       357: dadd
+       358: aload         9
+       360: invokevirtual #657                // Method net/minecraft/core/BlockPos.getZ:()I
+       363: i2d
+       364: dload         19
+       366: dadd
+       367: dconst_0
+       368: dconst_0
+       369: dconst_0
+       370: invokevirtual #660                // Method net/minecraft/client/multiplayer/ClientLevel.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+       373: iinc          13, 1
+       376: goto          86
+       379: aload         9
+       381: ifnull        489
+       384: aload         7
+       386: iconst_3
+       387: invokeinterface #566,  2          // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+       392: aload_0
+       393: dup
+       394: getfield      #664                // Field rainSoundTime:I
+       397: dup_x1
+       398: iconst_1
+       399: iadd
+       400: putfield      #664                // Field rainSoundTime:I
+       403: if_icmpge     489
+       406: aload_0
+       407: iconst_0
+       408: putfield      #664                // Field rainSoundTime:I
+       411: aload         9
+       413: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       416: aload         8
+       418: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       421: iconst_1
+       422: iadd
+       423: if_icmple     472
+       426: aload_1
+       427: getstatic     #91                 // Field net/minecraft/world/level/levelgen/Heightmap$Types.MOTION_BLOCKING:Lnet/minecraft/world/level/levelgen/Heightmap$Types;
+       430: aload         8
+       432: invokevirtual #573                // Method net/minecraft/client/multiplayer/ClientLevel.getHeightmapPos:(Lnet/minecraft/world/level/levelgen/Heightmap$Types;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;
+       435: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       438: aload         8
+       440: invokevirtual #577                // Method net/minecraft/core/BlockPos.getY:()I
+       443: i2f
+       444: invokestatic  #667                // Method net/minecraft/util/Mth.floor:(F)I
+       447: if_icmple     472
+       450: aload_1
+       451: aload         9
+       453: getstatic     #669                // Field net/minecraft/sounds/SoundEvents.WEATHER_RAIN_ABOVE:Lnet/minecraft/sounds/SoundEvent;
+       456: getstatic     #675                // Field net/minecraft/sounds/SoundSource.WEATHER:Lnet/minecraft/sounds/SoundSource;
+       459: ldc_w         #681                // float 0.1f
+       462: ldc_w         #495                // float 0.5f
+       465: iconst_0
+       466: invokevirtual #682                // Method net/minecraft/client/multiplayer/ClientLevel.playLocalSound:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+       469: goto          489
+       472: aload_1
+       473: aload         9
+       475: getstatic     #686                // Field net/minecraft/sounds/SoundEvents.WEATHER_RAIN:Lnet/minecraft/sounds/SoundEvent;
+       478: getstatic     #675                // Field net/minecraft/sounds/SoundSource.WEATHER:Lnet/minecraft/sounds/SoundSource;
+       481: ldc_w         #689                // float 0.2f
+       484: fconst_1
+       485: iconst_0
+       486: invokevirtual #682                // Method net/minecraft/client/multiplayer/ClientLevel.playLocalSound:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+       489: return
+
+  private net.minecraft.world.level.biome.Biome$Precipitation getPrecipitationAt(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+    Code:
+         0: aload_1
+         1: invokevirtual #690                // Method net/minecraft/world/level/Level.getChunkSource:()Lnet/minecraft/world/level/chunk/ChunkSource;
+         4: aload_2
+         5: invokevirtual #654                // Method net/minecraft/core/BlockPos.getX:()I
+         8: invokestatic  #694                // Method net/minecraft/core/SectionPos.blockToSectionCoord:(I)I
+        11: aload_2
+        12: invokevirtual #657                // Method net/minecraft/core/BlockPos.getZ:()I
+        15: invokestatic  #694                // Method net/minecraft/core/SectionPos.blockToSectionCoord:(I)I
+        18: invokevirtual #699                // Method net/minecraft/world/level/chunk/ChunkSource.hasChunk:(II)Z
+        21: ifne          28
+        24: getstatic     #115                // Field net/minecraft/world/level/biome/Biome$Precipitation.NONE:Lnet/minecraft/world/level/biome/Biome$Precipitation;
+        27: areturn
+        28: aload_1
+        29: aload_2
+        30: invokevirtual #705                // Method net/minecraft/world/level/Level.getBiome:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Holder;
+        33: invokeinterface #709,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+        38: checkcast     #714                // class net/minecraft/world/level/biome/Biome
+        41: astore_3
+        42: aload_3
+        43: aload_2
+        44: aload_1
+        45: invokevirtual #716                // Method net/minecraft/world/level/Level.getSeaLevel:()I
+        48: invokevirtual #719                // Method net/minecraft/world/level/biome/Biome.getPrecipitationAt:(Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/biome/Biome$Precipitation;
+        51: areturn
+
+  private static java.lang.String lambda$render$0();
+    Code:
+         0: ldc_w         #722                // String Weather Effect
+         3: areturn
+
+  static {};
+    Code:
+         0: ldc_w         #724                // String textures/environment/rain.png
+         3: invokestatic  #726                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         6: putstatic     #188                // Field RAIN_LOCATION:Lnet/minecraft/resources/Identifier;
+         9: ldc_w         #732                // String textures/environment/snow.png
+        12: invokestatic  #726                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        15: putstatic     #198                // Field SNOW_LOCATION:Lnet/minecraft/resources/Identifier;
+        18: return
+}
