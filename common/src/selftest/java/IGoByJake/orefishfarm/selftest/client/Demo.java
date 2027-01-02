@@ -230,8 +230,37 @@ public final class Demo {
             case 895 -> mouseOn(mc, mc.player.containerMenu.slots.get(0));
             case 866 -> LINES.add((mc.player.containerMenu instanceof PipeMenu m && m.endpoints.size() == 2 && m.commands.size() == 1 ? "PASS" : "FAIL") + " the pipe screen's lists are there soon after it opens");
             case 905 -> shot(mc, "22_pipe_fish_tooltip_screen");
-            case 945 -> finish(mc);
-            default -> {}
+            case 940 -> mc.player.closeContainer();
+            // a stepped tank (a tower of 3 beside one of 2), and a row across a chunk section's edge, filled again and again by hand
+            case 941 -> run.accept((l, p) -> {
+                for (int y = 0; y < 3; y++) l.setBlockAndUpdate(new BlockPos(4, FAR + y, 10), Registry.FISH_TANK.get().defaultBlockState());
+                for (int y = 0; y < 2; y++) l.setBlockAndUpdate(new BlockPos(4, FAR + y, 11), Registry.FISH_TANK.get().defaultBlockState());
+                for (int x = 14; x <= 16; x++) l.setBlockAndUpdate(new BlockPos(x, FAR, 10), Registry.FISH_TANK.get().defaultBlockState());
+                p.teleportTo(l, 3.2, FAR + 0.4, 13.2, java.util.Set.of(), -165F, 10F, true);
+            });
+            case 965 -> shot(mc, "23_stepped_tank_0");
+            case 966 -> run.accept((l, p) -> p.teleportTo(l, 3.4, FAR + 1.2, 7.8, java.util.Set.of(), -14F, 24F, true));
+            case 980 -> shot(mc, "23_stepped_tank_1");
+            case 981 -> run.accept((l, p) -> p.teleportTo(l, 5.9, FAR + 0.6, 13.4, java.util.Set.of(), 158F, 14F, true));
+            case 995 -> shot(mc, "23_stepped_tank_2");
+            case 996 -> run.accept((l, p) -> p.teleportTo(l, 15.5, FAR + 0.1, 7.2, java.util.Set.of(), 0F, 22F, true));
+            default -> {
+                int k = (t - 1020) / 30, at = (t - 1020) % 30;
+                if (t < 1020) return;
+                if (k >= 8) {
+                    finish(mc);
+                    return;
+                }
+                BlockPos hit = new BlockPos(14 + k * 2 % 3, FAR, 10);
+                if (at == 0) run.accept((l, p) -> p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(k % 2 == 0 ? Registry.VOID_BUCKET.get() : Items.WATER_BUCKET)));
+                if (at == 6) mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(hit), net.minecraft.core.Direction.NORTH, hit, false));
+                if (at == 26) {
+                    StringBuilder s = new StringBuilder();
+                    for (int x = 14; x <= 16; x++) s.append(mc.level.getBlockState(new BlockPos(x, FAR, 10)).getValue(IGoByJake.orefishfarm.block.TankBlock.LOOK)).append(' ');
+                    LINES.add("note: after fill " + k + " at x " + hit.getX() + " the client has " + s);
+                    shot(mc, "24_refill_" + k);
+                }
+            }
         }
     }
 
@@ -271,7 +300,7 @@ public final class Demo {
         }
     }
 
-    private static final int HIGH = Y + 20;
+    private static final int HIGH = Y + 20, FAR = Y + 30;
     private static boolean bubble;
     private static double rodX, rodY;
 
