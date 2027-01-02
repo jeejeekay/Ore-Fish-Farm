@@ -74,7 +74,7 @@ public class FabricLayerModel extends net.minecraft.client.resources.model.Deleg
     @Override
     public void emitBlockQuads(QuadEmitter out, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> random, java.util.function.Predicate<@org.jetbrains.annotations.Nullable Direction> culled) {
         RenderMaterial m = material(this.layer);
-        for (Direction d : Direction.values()) for (BakedQuad q : this.parent.getQuads(state, d, random.get())) out.fromVanilla(q, m, d).emit();
-        for (BakedQuad q : this.parent.getQuads(state, null, random.get())) out.fromVanilla(q, m, null).emit();
+        for (Direction d : Direction.values()) for (BakedQuad q : this.parent.getQuads(state, d, random.get())) out.fromVanilla(IGoByJake.orefishfarm.client.TankExtrasModel.pipeWater(q), m, d).emit();
+        for (BakedQuad q : this.parent.getQuads(state, null, random.get())) out.fromVanilla(IGoByJake.orefishfarm.client.TankExtrasModel.pipeWater(q), m, null).emit();
     }
 }

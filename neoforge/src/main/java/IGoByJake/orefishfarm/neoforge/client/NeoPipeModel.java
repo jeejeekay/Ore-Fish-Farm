@@ -3,6 +3,7 @@ package IGoByJake.orefishfarm.neoforge.client;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.client.GlassMode;
 import IGoByJake.orefishfarm.client.GlassOnWater;
+import IGoByJake.orefishfarm.client.TankExtrasModel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Pipe Tank's block model for renderer mods (see {@link GlassMode}; plain Minecraft uses the parts as they are):
+ * The Pipe Tank's block model, its water as see-through as the tanks'. For renderer mods (see {@link GlassMode}) also in this order:
  * rims and caps cut out, then the water, then the glass over it, on the translucent layer.
  */
 public class NeoPipeModel extends net.minecraft.client.resources.model.DelegateBakedModel {
@@ -31,9 +32,8 @@ public class NeoPipeModel extends net.minecraft.client.resources.model.DelegateB
         super(base);
     }
 
-    /** Wraps every pipe state's model, if a renderer mod needs it. */
+    /** Wraps every pipe state's model. */
     public static void wrap(ModelEvent.ModifyBakingResult event) {
-        if (GlassMode.NOW == GlassMode.OWN_LAYER) return;
         var models = event.getBakingResult().blockStateModels();
         for (BlockState state : Registry.PIPE_TANK.get().getStateDefinition().getPossibleStates()) {
             var key = BlockModelShaper.stateToModelLocation(state);
@@ -55,7 +55,7 @@ public class NeoPipeModel extends net.minecraft.client.resources.model.DelegateB
                 (sprite.startsWith("block/pipe_glass") ? glass : sprite.equals("block/water_still") ? water : p[k]).add(q);
             }
         }
-        p[7] = new ArrayList<>(water);
+        p[7] = new ArrayList<>(water.stream().map(TankExtrasModel::pipeWater).toList());
         if (GlassMode.NOW == GlassMode.ON_WATER) p[7].addAll(GlassOnWater.glass(glass, water));
         else p[7].addAll(glass);
         return this.parts = p;
@@ -64,6 +64,7 @@ public class NeoPipeModel extends net.minecraft.client.resources.model.DelegateB
     @Override
     public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand,
                                              @NotNull ModelData data, @Nullable RenderType renderType) {
+        if (GlassMode.NOW == GlassMode.OWN_LAYER) return this.parent.getQuads(state, side, rand, data, renderType).stream().map(TankExtrasModel::pipeWater).toList();
         if (state == null || renderType == null) return super.getQuads(state, side, rand, data, renderType);
         if (renderType == RenderType.cutout()) return parts(state)[side == null ? 6 : side.ordinal()];
         return renderType == RenderType.translucent() && side == null ? parts(state)[7] : List.of();
@@ -71,6 +72,7 @@ public class NeoPipeModel extends net.minecraft.client.resources.model.DelegateB
 
     @Override
     public @NotNull ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data) {
+        if (GlassMode.NOW == GlassMode.OWN_LAYER) return this.parent.getRenderTypes(state, rand, data);
         return ChunkRenderTypeSet.of(RenderType.cutout(), RenderType.translucent());
     }
 }

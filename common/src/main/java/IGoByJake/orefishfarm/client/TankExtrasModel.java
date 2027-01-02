@@ -42,6 +42,8 @@ public final class TankExtrasModel {
 
     /** How solid a tank's lava is, 0 to 255: about 40%, so its fish can be seen (it was 70%, 0xB4). */
     private static final int LAVA = 0x68;
+    /** How much of its own strength the water of tanks and pipes is drawn with, 0 to 255 (the game's picture of it is see-through already). */
+    private static final int WATER = 0x8C;
 
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
     public static final ResourceLocation COIL = ResourceLocation.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
@@ -53,6 +55,7 @@ public final class TankExtrasModel {
 
     public static void clearCache() {
         CACHE.clear();
+        PIPE_WATER.clear();
     }
 
     /**
@@ -123,11 +126,11 @@ public final class TankExtrasModel {
                 List<BakedQuad> to = out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()];
                 int first = to.size();
                 cut(f, faces, uv, sp, dir, cull, tint, shade, to);
-                if (!f.glass && look == TankLook.LAVA) for (int n = first; n < to.size(); n++) to.set(n, withAlpha(to.get(n), LAVA));
+                if (!f.glass && look != TankLook.VOID) for (int n = first; n < to.size(); n++) to.set(n, withAlpha(to.get(n), look == TankLook.LAVA ? LAVA : WATER));
                 continue;
             }
             BakedQuad q = quad(f.from, f.to, uv, sp, dir, cull, tint, shade);
-            if (!f.glass && look == TankLook.LAVA) q = withAlpha(q, LAVA);
+            if (!f.glass && look != TankLook.VOID) q = withAlpha(q, look == TankLook.LAVA ? LAVA : WATER);
             out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()].add(q);
             if (!f.glass) liquids.add(q);
         }
@@ -198,6 +201,13 @@ public final class TankExtrasModel {
     private static BakedQuad quad(float[] from, float[] to, float[] uv, TextureAtlasSprite sp, Direction dir, @org.jetbrains.annotations.Nullable Direction cull, int tint, boolean shade) {
         BlockElementFace face = new BlockElementFace(cull, tint, "", new BlockFaceUV(uv, 0));
         return FaceBakery.bakeQuad(new Vector3f(from[0], from[1], from[2]), new Vector3f(to[0], to[1], to[2]), face, sp, dir, BlockModelRotation.X0_Y0, null, shade, 0);
+    }
+
+    private static final Map<BakedQuad, BakedQuad> PIPE_WATER = new ConcurrentHashMap<>();
+
+    /** A quad of a pipe's model as it is drawn: its water as see-through as the tanks', the rest as it is. */
+    public static BakedQuad pipeWater(BakedQuad q) {
+        return q.getSprite().contents().name().getPath().equals("block/water_still") ? PIPE_WATER.computeIfAbsent(q, k -> withAlpha(k, WATER)) : q;
     }
 
     /** A quad made see-through. */
