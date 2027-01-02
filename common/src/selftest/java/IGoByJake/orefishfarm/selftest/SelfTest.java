@@ -484,6 +484,34 @@ public final class SelfTest {
                 }
                 check("nothing left on the hauler", (int) get(f, "amount") == 0, "");
             }
+            // three fish with work from the same spot: half a second apart; one on its own goes on without a wait
+            ((net.minecraft.world.Container) level.getBlockEntity(a.east(2).above())).setItem(5, new ItemStack(Registry.FISH_FOOD.get(), 64));
+            for (int i = 1; i <= 2; i++) call(net, "setFish", level, i, adult.copy());
+            Object c = ((java.util.List<?>) get(net, "commands")).get(0);
+            set(c, "filter", new ItemStack(Registry.FISH_FOOD.get()));
+            set(c, "from", ids.get(a.east(2).above()));
+            set(c, "to", ids.get(a));
+            java.util.List<Object> crew = new java.util.ArrayList<>();
+            for (int i = 0; i < 3; i++) {
+                Object f = java.lang.reflect.Array.get(get(net, "fish"), i);
+                set(f, "at", a.east(1).asLong());
+                set(f, "inside", Long.MIN_VALUE);
+                crew.add(f);
+            }
+            long now = level.getGameTime();
+            call(net, "scan", level, now);
+            java.util.List<Long> left = new java.util.ArrayList<>();
+            for (Object f : crew) left.add((int) get(f, "amount") > 0 ? (long) get(f, "legStart") - now : -1);
+            java.util.Collections.sort(left);
+            check("three fish leave half a second apart", left.equals(List.of(0L, 10L, 20L)), left.toString());
+            Object first = crew.get(0);
+            for (Object f : crew) if ((long) get(f, "legStart") == now) first = f;
+            call(net, "arrive", level, first, now + 15);
+            check("it swims on with its load at once", (long) get(first, "legStart") == now + 15 && (int) get(first, "amount") > 0, get(first, "legStart") + " at " + now);
+            call(net, "arrive", level, first, now + 40);
+            boolean done = (int) get(first, "amount") == 0;
+            call(net, "scan", level, now + 40);
+            check("and straight to its next job", done && (int) get(first, "amount") > 0 && (long) get(first, "legStart") == now + 40, done + ", " + get(first, "legStart") + " at " + now);
         } catch (ReflectiveOperationException e) {
             check("pipe steps", false, e + " " + e.getCause());
         } finally {
