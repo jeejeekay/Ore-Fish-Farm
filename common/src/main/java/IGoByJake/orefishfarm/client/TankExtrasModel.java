@@ -35,8 +35,8 @@ public final class TankExtrasModel {
 
     private TankExtrasModel() {}
 
-    /** How solid a tank's lava is, 0 to 255: about 40%, so its fish can be seen (it was 70%, 0xB4). */
-    private static final int LAVA = 0x68;
+    /** How much of its own strength each liquid is drawn with, 0 to 255: about a third, so the fish in it can be seen. */
+    static final int WATER = 0x59, LAVA = 0x59, VOID = 0x59;
 
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
     public static final Identifier COIL = Identifier.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
@@ -170,9 +170,10 @@ public final class TankExtrasModel {
                 new BakedQuad.MaterialInfo(sprite, net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRANSLUCENT, net.minecraft.client.renderer.Sheets.translucentBlockItemSheet(), tint, shade, 0));
     }
 
-    /** The colour each loader draws a tank's quad with: lava is see-through ({@link #LAVA}), the rest as it is. */
+    /** The colour each loader draws a quad of a tank with: liquids are more see-through than their pictures. */
     public static int color(BakedQuad q) {
-        return q.materialInfo().sprite().contents().name().getPath().equals("block/lava_still") ? LAVA << 24 | 0xFFFFFF : 0xFFFFFFFF;
+        String picture = q.materialInfo().sprite().contents().name().getPath();
+        return (picture.equals("block/lava_still") ? LAVA : picture.equals("block/water_still") ? WATER : picture.equals("block/tank_void") ? VOID : 0xFF) << 24 | 0xFFFFFF;
     }
 
     /** Minecraft's own uv for a face of a box (what a JSON model gets when it gives none). */
