@@ -1,0 +1,150 @@
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1260)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:983)
+	at knot//net.minecraft.client.main.Main.main(Main.java:290)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[02:42:36] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[02:42:36] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[02:42:36] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[02:42:36] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[02:42:36] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[02:42:36] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[02:42:36] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[02:42:37] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[02:42:37] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[02:42:37] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[02:42:37] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[02:42:37] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[02:42:38] [Worker-Main-2/INFO] (Minecraft) Loaded 1919 advancements
+[02:42:38] [Render thread/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[02:42:38] [Render thread/INFO] (FishData) Ore Fish Farm: 2 breeding recipes
+[02:42:38] [Render thread/INFO] (FishData) Ore Fish Farm: 16 fish
+[02:42:39] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.023 ms
+[02:42:39] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.4.1
+[02:42:39] [Server thread/INFO] (Minecraft) Loading 81 persistent chunks...
+[02:42:39] [Server thread/INFO] (Minecraft) Preparing spawn area: 7%
+[02:42:39] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:42:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:42:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:42:40] [Server thread/WARN] (TranslationConventionLogWarnings) 
+	Dev warning - Untranslated Item Tags detected. Please translate your item tags so other mods such as recipe viewers can properly display your tag's name.
+	The format desired is tag.item.<namespace>.<path> for the translation key with slashes in path turned into periods.
+	To disable this message, set this system property in your runs: `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=SILENCED`.
+	To see individual untranslated item tags found, set the system property to `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE`.
+	Default is `SHORT`.
+
+[02:42:40] [Server thread/INFO] (Minecraft) Loading 13 chunks for player spawn...
+[02:42:40] [Server thread/INFO] (Minecraft) Preparing spawn area: 65%
+[02:42:40] [Server thread/INFO] (Minecraft) Preparing spawn area: 65%
+[02:42:41] [Server thread/INFO] (Minecraft) Preparing spawn area: 65%
+[02:42:41] [Server thread/INFO] (Minecraft) Time elapsed: 1940 ms
+[02:42:41] [Server thread/INFO] (Minecraft) Player7[local:E:5edb5f56] logged in with entity id 6 at (-3.5, -60.0, -9.5)
+[02:42:41] [Server thread/INFO] (Minecraft) System chat: Player7 joined the game
+[02:42:42] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[02:42:42] [Server thread/INFO] (Minecraft) Changing view distance to 4, from 10
+[02:42:42] [Server thread/INFO] (Minecraft) Changing simulation distance to 5, from 0
+[02:42:42] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to 6000 tick(s)
+[02:42:42] [Server thread/INFO] (Minecraft) System chat: Set the weather to clear
+[02:42:42] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[02:42:42] [Render thread/INFO] (LoggedTimer) Starting JEI...
+[02:42:42] [Render thread/INFO] (PluginCaller) Configuring JEI...
+[02:42:42] [Render thread/INFO] (PluginCaller) Configuring JEI took 867.1 microseconds
+[02:42:42] [Render thread/INFO] (PluginCaller) Registering item subtypes...
+[02:42:42] [Render thread/INFO] (PluginCaller) Registering item subtypes took 3.992 milliseconds
+[02:42:42] [Render thread/INFO] (PluginCaller) Registering fluid subtypes...
+[02:42:42] [Render thread/INFO] (PluginCaller) Registering fluid subtypes took 2.996 milliseconds
+[02:42:42] [Render thread/INFO] (PluginCaller) Registering ingredients...
+[02:42:43] [Render thread/INFO] (PluginCallerTimerRunnable) Registering ingredients: jei:minecraft took 163.0 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering ingredients took 164.9 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering extra ingredients...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering extra ingredients took 276.9 microseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering search ingredient aliases...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering search ingredient aliases took 236.8 microseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering slot display interpreters...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering slot display interpreters took 2.955 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering Mod Info...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering Mod Info took 434.7 microseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering advanced search...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering advanced search took 239.5 microseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering categories...
+[02:42:43] [Render thread/INFO] (PluginCallerTimerRunnable) Registering categories: jei:minecraft took 15.41 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering categories took 22.00 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering vanilla category extensions...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering vanilla category extensions took 2.044 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering recipe catalysts...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering recipe catalysts took 1.393 milliseconds
+[02:42:43] [Render thread/INFO] (LoggedTimer) Building recipe registry...
+[02:42:43] [Render thread/INFO] (LoggedTimer) Building recipe registry took 10.62 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering advanced plugins...
+[02:42:43] [Render thread/INFO] (AdvancedRegistration) Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+[02:42:43] [Render thread/INFO] (PluginCallerTimerRunnable) Registering advanced plugins: jei:minecraft took 13.00 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering advanced plugins took 13.38 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering recipes...
+[02:42:43] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:minecraft took 446.6 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:internal took 69.96 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering recipes took 525.3 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering recipes transfer handlers...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering recipes transfer handlers took 2.235 milliseconds
+[02:42:43] [Render thread/INFO] (LoggedTimer) Building runtime...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering gui handlers...
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering gui handlers took 3.606 milliseconds
+[02:42:43] [Render thread/INFO] (PluginCaller) Registering Runtime...
+[02:42:43] [Render thread/INFO] (JeiGuiStarter) Starting JEI GUI
+[02:42:43] [Render thread/INFO] (LoggedTimer) Building ingredient list...
+[02:42:43] [Render thread/INFO] (LoggedTimer) Building ingredient list took 26.58 milliseconds
+[02:42:43] [Render thread/INFO] (LoggedTimer) Building ingredient filter...
+[02:42:43] [Render thread/INFO] (IngredientFilter) Adding 2115 ingredients
+Jan 02, 2027 2:42:43 AM mezz.jei.modshade.org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+WARNING: Java vector incubator module is not readable. For optimal vector performance, pass '--add-modules jdk.incubator.vector' to enable Vector API.
+[02:42:44] [Render thread/INFO] (IngredientFilter) Added 2115 ingredients
+[02:42:44] [Render thread/INFO] (LoggedTimer) Building ingredient filter took 422.0 milliseconds
+[02:42:44] [Render thread/INFO] (PluginCallerTimerRunnable) Registering Runtime: jei:fabric_gui took 550.0 milliseconds
+[02:42:44] [Render thread/INFO] (PluginCaller) Registering Runtime took 551.8 milliseconds
+[02:42:44] [Render thread/INFO] (LoggedTimer) Building runtime took 558.9 milliseconds
+[02:42:44] [Render thread/INFO] (PluginCaller) Sending Runtime...
+[02:42:44] [Render thread/INFO] (PluginCaller) Sending Runtime took 989.8 microseconds
+[02:42:44] [Render thread/INFO] (LoggedTimer) Starting JEI took 1.362 seconds
+[02:42:44] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[02:42:44] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[02:42:44] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[02:42:45] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[02:42:45] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[02:42:45] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[02:42:45] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[02:42:46] [Render thread/INFO] (Minecraft) Loaded 3 advancements
+[02:43:23] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[02:43:23] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[02:43:36] [Render thread/INFO] (Minecraft) Loaded 4 advancements
+[02:43:46] [Render thread/INFO] (Minecraft) Stopping!
+[02:43:46] [Server thread/INFO] (Minecraft) Stopping server
+[02:43:46] [Server thread/INFO] (Minecraft) Saving players
+[02:43:46] [Server thread/INFO] (Minecraft) Player7 lost connection: Disconnected
+[02:43:46] [Server thread/INFO] (Minecraft) System chat: Player7 left the game
+[02:43:46] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[02:43:46] [Server thread/INFO] (Minecraft) Saving worlds
+[02:43:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:43:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:43:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:43:47] [Render thread/INFO] (ClientLifecycleHandler) Stopping JEI
+[02:43:47] [Render thread/INFO] (JeiStarter) Stopping JEI
+[02:43:47] [Render thread/INFO] (PluginCaller) Sending Runtime Unavailable...
+[02:43:47] [Render thread/INFO] (FabricGuiPlugin) Stopping JEI GUI
+[02:43:47] [Render thread/INFO] (PluginCaller) Sending Runtime Unavailable took 644.3 microseconds
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798857726533.json
+
+BUILD SUCCESSFUL in 1m 41s
+9 actionable tasks: 2 executed, 7 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.0/userguide/configuration_cache_enabling.html
