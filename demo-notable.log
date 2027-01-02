@@ -1,0 +1,32 @@
+78:	- jei 31.25.0.136
+82:	- orefishfarm 1.12.0
+83:	- orefishfarm_selftest 1.0.0
+85:[02:23:49] [main/WARN] (FabricLoader/Mixin) Reference map 'orefishfarm-fabric-refmap.json' for orefishfarm.mixins.json could not be read. If this is a development environment you can ignore this message
+86:[02:23:50] [main/WARN] (FabricLoader/Mixin) Error loading class: de/siphalor/amecs/key_modifiers/impl/AmecsKeyModifiersEarlyInit (java.lang.ClassNotFoundException: de/siphalor/amecs/key_modifiers/impl/AmecsKeyModifiersEarlyInit)
+109:[02:24:03] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+110:[02:24:04] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+112:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+123:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+126:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/main:/home/runner/.gr
+140:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/bui
+144:[02:24:04] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative
+164:[02:24:07] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+166:java.lang.IllegalStateException: Failed to open OpenAL device
+201:[02:24:10] [Render thread/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+228:[02:24:14] [Render thread/INFO] (LoggedTimer) Starting JEI...
+229:[02:24:14] [Render thread/INFO] (PluginCaller) Configuring JEI...
+230:[02:24:14] [Render thread/INFO] (PluginCaller) Configuring JEI took 3.687 milliseconds
+238:[02:24:14] [Render thread/INFO] (PluginCallerTimerRunnable) Registering ingredients: jei:minecraft took 215.1 milliseconds
+251:[02:24:15] [Render thread/INFO] (PluginCallerTimerRunnable) Registering categories: jei:minecraft took 22.24 milliseconds
+260:[02:24:15] [Render thread/INFO] (AdvancedRegistration) Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+261:[02:24:15] [Render thread/INFO] (PluginCallerTimerRunnable) Registering advanced plugins: jei:minecraft took 36.60 milliseconds
+264:[02:24:16] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:minecraft took 889.6 milliseconds
+265:[02:24:16] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: orefishfarm:tanks took 11.56 milliseconds
+266:[02:24:16] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:internal took 111.7 milliseconds
+274:[02:24:16] [Render thread/INFO] (JeiGuiStarter) Starting JEI GUI
+279:Jan 02, 2027 2:24:16 AM mezz.jei.modshade.org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+283:[02:24:17] [Render thread/INFO] (PluginCallerTimerRunnable) Registering Runtime: jei:fabric_gui took 834.0 milliseconds
+288:[02:24:17] [Render thread/INFO] (LoggedTimer) Starting JEI took 2.348 seconds
+311:[02:27:13] [Render thread/INFO] (ClientLifecycleHandler) Stopping JEI
+312:[02:27:13] [Render thread/INFO] (JeiStarter) Stopping JEI
+314:[02:27:13] [Render thread/INFO] (FabricGuiPlugin) Stopping JEI GUI
