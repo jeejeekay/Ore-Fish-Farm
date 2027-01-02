@@ -176,25 +176,45 @@ public final class FishRender {
             pose.popPose();
             return;
         }
+        if (!hasGlass(fish)) {
+            pieces(fish, pose, buffers, light, tailDeg, cull, null);
+            return;
+        }
+        // What is inside the glass first (the Pearl-eye's eyes in its dome): the glass hides whatever is drawn after it.
+        pieces(fish, pose, buffers, light, tailDeg, cull, false);
+        pieces(fish, pose, buffers, light, tailDeg, cull, true);
+    }
+
+    private static boolean hasGlass(Fish fish) {
+        for (FishMesh mesh : new FishMesh[]{fish.body, fish.tail, fish.front}) if (mesh != null)
+            for (FishMesh.Part part : mesh.parts) if (part.glass()) return true;
+        return false;
+    }
+
+    /**
+     * The whole fish, its pieces posed. {@code glass}: only its see-through faces (true), only its solid ones (false)
+     * or all of them (null).
+     */
+    private static void pieces(Fish fish, PoseStack pose, Brush buffers, int light, float tailDeg, boolean cull, @org.jetbrains.annotations.Nullable Boolean glass) {
         pose.pushPose();
         pose.translate(-0.5F, -0.5F, -0.5F);
         float tailOwn = tailDeg;
         if (fish.front != null) {
             // Salmon-style: the front holds still, the body swings from the front's back edge, the tail follows.
-            draw(fish.front, pose, buffers, light, cull);
+            draw(fish.front, pose, buffers, light, cull, glass);
             pose.pushPose();
             pose.translate(fish.bodyJoint, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(tailDeg * BODY_SWING));
             pose.translate(-fish.bodyJoint, -0.5F, -0.5F);
             tailOwn = tailDeg * TAIL_SWING;
         }
-        draw(fish.body, pose, buffers, light, cull);
+        draw(fish.body, pose, buffers, light, cull, glass);
         if (fish.tail != null) {
             pose.pushPose();
             pose.translate(fish.jointX, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(tailOwn));
             pose.translate(-fish.jointX, -0.5F, -0.5F);
-            draw(fish.tail, pose, buffers, light, cull);
+            draw(fish.tail, pose, buffers, light, cull, glass);
             pose.popPose();
         }
         if (fish.front != null) pose.popPose();
@@ -202,8 +222,13 @@ public final class FishRender {
     }
 
     /** One piece, drawn with its own texture file. */
-    private static void draw(FishMesh mesh, PoseStack pose, Brush buffers, int light, boolean cull) {
-        for (FishMesh.Part part : mesh.parts)
-            buffers.out().submitCustomGeometry(pose, cull ? RenderTypes.entityTranslucentCullItemTarget(part.texture()) : RenderTypes.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
+    private static void draw(FishMesh mesh, PoseStack pose, Brush buffers, int light, boolean cull, @org.jetbrains.annotations.Nullable Boolean glass) {
+        for (FishMesh.Part part : mesh.parts) {
+            if (glass != null && glass != part.glass()) continue;
+            if (glass != null && !glass)
+                buffers.out().order(-1).submitCustomGeometry(pose, cull ? RenderTypes.entityCutoutCull(part.texture()) : RenderTypes.entityCutout(part.texture()), (at, out) -> part.draw(at, out, light));
+            else
+                buffers.out().submitCustomGeometry(pose, cull ? RenderTypes.entityTranslucentCullItemTarget(part.texture()) : RenderTypes.entityTranslucent(part.texture()), (at, out) -> part.draw(at, out, light));
+        }
     }
 }
