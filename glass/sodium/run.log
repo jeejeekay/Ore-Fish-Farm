@@ -1,0 +1,120 @@
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) [minecraft-merged-404f1fa14e-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) [minecraft-merged-404f1fa14e-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) [minecraft-merged-404f1fa14e-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) [minecraft-merged-404f1fa14e-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.Minecraft.runTick(Minecraft.java:1240) [minecraft-merged-404f1fa14e-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.Minecraft.run(Minecraft.java:882) [minecraft-merged-404f1fa14e-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:256) [minecraft-merged-404f1fa14e-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[02:41:09] [Render thread/WARN] (Minecraft) Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[02:41:09] [Render thread/INFO] (Minecraft) Created: 256x256x0 jei:textures/atlas/gui.png-atlas
+[02:41:09] [Render thread/INFO] (orefishfarm) Ore Fish Farming and Pipes: 372 block model parts on their own layers, renderer net.caffeinemc.mods.sodium.client.render.frapi.SodiumRenderer
+[02:41:10] [Render thread/INFO] (Minecraft) Loaded 1334 recipes
+[02:41:10] [Render thread/INFO] (Minecraft) Loaded 1399 advancements
+[02:41:10] [Render thread/INFO] (FishData) Ore Fish Farm: 16 fish
+[02:41:10] [Render thread/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[02:41:10] [Render thread/INFO] (FishData) Ore Fish Farm: 2 breeding recipes
+[02:41:12] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.168 ms
+[02:41:12] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 1.21.1
+[02:41:12] [Server thread/INFO] (Minecraft) Generating keypair
+[02:41:12] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[02:41:13] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[02:41:13] [Server thread/WARN] (TranslationConventionLogWarnings) 
+	Dev warning - Untranslated Item Tags detected. Please translate your item tags so other mods such as recipe viewers can properly display your tag's name.
+	The format desired is tag.item.<namespace>.<path> for the translation key with slashes in path turned into periods.
+	To disable this message, set this system property in your runs: `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=SILENCED`.
+	To see individual untranslated item tags found, set the system property to `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE`.
+	Default is `SHORT`.
+
+[02:41:13] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[02:41:13] [Render thread/INFO] (Minecraft) Time elapsed: 506 ms
+[02:41:13] [Server thread/INFO] (Minecraft) Changing view distance to 3, from 10
+[02:41:13] [Server thread/INFO] (Minecraft) Changing simulation distance to 5, from 0
+[02:41:14] [Server thread/INFO] (Minecraft) Player590[local:E:0a8b538e] logged in with entity id 6 at (10.5, -60.0, 7.5)
+[02:41:14] [Server thread/INFO] (Minecraft) Player590 joined the game
+[02:41:14] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[02:41:14] [Render thread/INFO] (LoggedTimer) Starting JEI...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering item subtypes...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering item subtypes took 5.603 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering fluid subtypes...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering fluid subtypes took 1.650 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering ingredients...
+[02:41:14] [Render thread/INFO] (PluginCallerTimerRunnable) Registering ingredients: jei:minecraft took 80.14 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering ingredients took 82.48 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering extra ingredients...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering extra ingredients took 459.2 microseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering search ingredient aliases...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering search ingredient aliases took 1.085 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering Mod Info...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering Mod Info took 235.0 microseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering categories...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering categories took 16.35 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering vanilla category extensions...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering vanilla category extensions took 1.394 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering recipe catalysts...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering recipe catalysts took 541.9 microseconds
+[02:41:14] [Render thread/INFO] (LoggedTimer) Building recipe registry...
+[02:41:14] [Render thread/INFO] (LoggedTimer) Building recipe registry took 12.29 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering advanced plugins...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering advanced plugins took 445.0 microseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering recipes...
+[02:41:14] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:minecraft took 166.9 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:internal took 27.97 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering recipes took 203.0 milliseconds
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering recipes transfer handlers...
+[02:41:14] [Render thread/INFO] (PluginCaller) Registering recipes transfer handlers took 1.680 milliseconds
+[02:41:14] [Render thread/INFO] (LoggedTimer) Building runtime...
+[02:41:15] [Render thread/INFO] (PluginCaller) Registering gui handlers...
+[02:41:15] [Render thread/INFO] (PluginCaller) Registering gui handlers took 7.054 milliseconds
+[02:41:15] [Render thread/INFO] (PluginCaller) Registering Runtime...
+[02:41:15] [Render thread/INFO] (JeiGuiStarter) Starting JEI GUI
+[02:41:15] [Render thread/INFO] (LoggedTimer) Building ingredient list...
+[02:41:15] [Render thread/INFO] (LoggedTimer) Building ingredient list took 36.01 milliseconds
+[02:41:15] [Render thread/INFO] (LoggedTimer) Building ingredient filter...
+[02:41:15] [Render thread/INFO] (IngredientFilter) Adding 1755 ingredients
+[02:41:15] [Render thread/INFO] (IngredientFilter) Added 1755 ingredients
+[02:41:15] [Render thread/INFO] (LoggedTimer) Building ingredient filter took 213.3 milliseconds
+[02:41:15] [Render thread/INFO] (PluginCallerTimerRunnable) Registering Runtime: jei:fabric_gui took 286.7 milliseconds
+[02:41:15] [Render thread/INFO] (PluginCaller) Registering Runtime took 287.6 milliseconds
+[02:41:15] [Render thread/INFO] (LoggedTimer) Building runtime took 315.1 milliseconds
+[02:41:15] [Render thread/INFO] (PluginCaller) Sending Runtime...
+[02:41:15] [Render thread/INFO] (PluginCaller) Sending Runtime took 242.6 microseconds
+[02:41:15] [Render thread/INFO] (LoggedTimer) Starting JEI took 704.8 milliseconds
+[02:41:15] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[02:42:03] [Render thread/INFO] (Minecraft) Stopping!
+[02:42:03] [Server thread/INFO] (Minecraft) Player590 lost connection: Disconnected
+[02:42:03] [Server thread/INFO] (Minecraft) Player590 left the game
+[02:42:03] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[02:42:03] [Server thread/INFO] (Minecraft) Stopping server
+[02:42:03] [Server thread/INFO] (Minecraft) Saving players
+[02:42:03] [Server thread/INFO] (Minecraft) Saving worlds
+[02:42:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:42:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:42:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:42:03] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (demo): All chunks are saved
+[02:42:03] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02:42:03] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02:42:03] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[02:42:03] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1798857654161.json
+
+BUILD SUCCESSFUL in 1m 10s
+10 actionable tasks: 3 executed, 7 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.4.1/userguide/configuration_cache_enabling.html
