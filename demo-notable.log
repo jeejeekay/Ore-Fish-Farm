@@ -1,0 +1,36 @@
+78:	- jei 32.5.0.18
+82:	- orefishfarm 1.12.0
+83:	- orefishfarm_selftest 1.0.0
+85:[04:57:42] [main/WARN] (FabricLoader/Mixin) Reference map 'orefishfarm-fabric-refmap.json' for orefishfarm.mixins.json could not be read. If this is a development environment you can ignore this message
+86:[04:57:42] [main/WARN] (FabricLoader/Mixin) Error loading class: de/siphalor/amecs/key_modifiers/impl/AmecsKeyModifiersEarlyInit (java.lang.ClassNotFoundException: de/siphalor/amecs/key_modifiers/impl/AmecsKeyModifiersEarlyInit)
+103:[04:57:52] [Render thread/ERROR] (Minecraft) Failed to create backend Vulkan
+105:com.mojang.renderpearl.api.device.BackendCreationException: No Vulkan capable devices
+121:[04:57:54] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+122:[04:57:54] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+124:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+135:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+138:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/main:/home/runner/.gr
+152:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/bui
+156:[04:57:54] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative
+162:java.util.concurrent.CompletionException: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+163:	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+175:Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+195:[04:57:57] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+197:java.lang.IllegalStateException: Failed to open OpenAL device
+232:[04:57:59] [Render thread/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+260:[04:58:03] [Render thread/INFO] (LoggedTimer) Starting JEI...
+261:[04:58:03] [Render thread/INFO] (PluginCaller) Configuring JEI...
+262:[04:58:03] [Render thread/INFO] (PluginCaller) Configuring JEI took 2.366 milliseconds
+268:[04:58:03] [Render thread/INFO] (PluginCallerTimerRunnable) Registering ingredients: jei:minecraft took 265.1 milliseconds
+281:[04:58:03] [Render thread/INFO] (PluginCallerTimerRunnable) Registering categories: jei:minecraft took 55.91 milliseconds
+290:[04:58:03] [Render thread/INFO] (AdvancedRegistration) Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+291:[04:58:03] [Render thread/INFO] (PluginCallerTimerRunnable) Registering advanced plugins: jei:minecraft took 15.20 milliseconds
+294:[04:58:04] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:minecraft took 473.2 milliseconds
+295:[04:58:04] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:internal took 83.09 milliseconds
+303:[04:58:04] [Render thread/INFO] (JeiGuiStarter) Starting JEI GUI
+308:Jan 02, 2027 4:58:04 AM mezz.jei.modshade.org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+312:[04:58:04] [Render thread/INFO] (PluginCallerTimerRunnable) Registering Runtime: jei:fabric_gui took 582.5 milliseconds
+317:[04:58:04] [Render thread/INFO] (LoggedTimer) Starting JEI took 1.661 seconds
+343:[04:59:10] [Render thread/INFO] (ClientLifecycleHandler) Stopping JEI
+344:[04:59:10] [Render thread/INFO] (JeiStarter) Stopping JEI
+346:[04:59:10] [Render thread/INFO] (FabricGuiPlugin) Stopping JEI GUI
