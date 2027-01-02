@@ -85,8 +85,8 @@ public class FabricLayerModel extends ForwardingBakedModel {
             return;
         }
         QuadEmitter out = context.getEmitter();
-        for (Direction d : Direction.values()) for (BakedQuad q : this.wrapped.getQuads(state, d, random.get())) out.fromVanilla(glass(q), m, d).emit();
-        for (BakedQuad q : this.wrapped.getQuads(state, null, random.get())) out.fromVanilla(glass(q), m, null).emit();
+        for (Direction d : Direction.values()) for (BakedQuad q : this.wrapped.getQuads(state, d, random.get())) out.fromVanilla(IGoByJake.orefishfarm.client.TankExtrasModel.pipeWater(glass(q)), m, d).emit();
+        for (BakedQuad q : this.wrapped.getQuads(state, null, random.get())) out.fromVanilla(IGoByJake.orefishfarm.client.TankExtrasModel.pipeWater(glass(q)), m, null).emit();
     }
 
     private BakedQuad glass(BakedQuad q) {
@@ -96,7 +96,7 @@ public class FabricLayerModel extends ForwardingBakedModel {
     /** Asked for only by Sodium 0.5 without Indium (no Fabric renderer). */
     @Override
     public java.util.List<BakedQuad> getQuads(@org.jetbrains.annotations.Nullable BlockState state, @org.jetbrains.annotations.Nullable Direction side, RandomSource random) {
-        java.util.List<BakedQuad> quads = super.getQuads(state, side, random);
+        java.util.List<BakedQuad> quads = super.getQuads(state, side, random).stream().map(IGoByJake.orefishfarm.client.TankExtrasModel::pipeWater).toList();
         return GlassMode.NOW == GlassMode.LAST && this.layer.equals("orefishfarm:glass") ? quads.stream().map(GlassMode::glass).toList() : quads;
     }
 }
