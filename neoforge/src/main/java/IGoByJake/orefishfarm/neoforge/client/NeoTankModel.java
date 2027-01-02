@@ -84,18 +84,21 @@ public class NeoTankModel extends DelegateBlockStateModel implements DynamicBloc
         parts.add(new Layer(baked[0], IGoByJake.orefishfarm.client.GlassMode.NOW == IGoByJake.orefishfarm.client.GlassMode.OWN_LAYER ? ChunkSectionLayer.TRIPWIRE : ChunkSectionLayer.TRANSLUCENT, particle));
     }
 
+    /** The quad as see-through as {@link TankExtrasModel#color} says. */
+    static BakedQuad clear(BakedQuad q) {
+        int c = TankExtrasModel.color(q);
+        return c == -1 ? q : new BakedQuad(q.position0(), q.position1(), q.position2(), q.position3(), q.packedUV0(), q.packedUV1(), q.packedUV2(), q.packedUV3(),
+                q.tintIndex(), q.direction(), q.sprite(), q.shade(), q.lightEmission(), q.bakedNormals(), net.neoforged.neoforge.client.model.quad.BakedColors.of(c), q.hasAmbientOcclusion());
+    }
+
     private static final java.util.Map<List<BakedQuad>[], List<BakedQuad>[]> TINTED = new java.util.WeakHashMap<>();
 
-    /** The same quads with lava see-through ({@link TankExtrasModel#color}). */
+    /** The same quads with the liquid see-through ({@link TankExtrasModel#color}). */
     @SuppressWarnings("unchecked")
     private static synchronized List<BakedQuad>[] tinted(List<BakedQuad>[] sides) {
         return TINTED.computeIfAbsent(sides, k -> {
             List<BakedQuad>[] out = new List[7];
-            for (int i = 0; i < 7; i++) out[i] = k[i].stream().map(q -> {
-                int c = TankExtrasModel.color(q);
-                return c == -1 ? q : new BakedQuad(q.position0(), q.position1(), q.position2(), q.position3(), q.packedUV0(), q.packedUV1(), q.packedUV2(), q.packedUV3(),
-                        q.tintIndex(), q.direction(), q.sprite(), q.shade(), q.lightEmission(), q.bakedNormals(), net.neoforged.neoforge.client.model.quad.BakedColors.of(c), q.hasAmbientOcclusion());
-            }).toList();
+            for (int i = 0; i < 7; i++) out[i] = k[i].stream().map(NeoTankModel::clear).toList();
             return out;
         });
     }
