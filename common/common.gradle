@@ -16,6 +16,8 @@ def fishModelsOut = layout.buildDirectory.dir('generated/fishmodels')
 tasks.register('splitFishModels') {
     def srcDir = new File(commonDir, 'fishmodels')
     inputs.dir(srcDir)
+    def textures = new File(commonDir, 'resources/assets/orefishfarm/textures')
+    inputs.dir(new File(textures, 'item/fish'))
     def neoForge = projectDir.name == 'neoforge'
     inputs.property('neoForge', neoForge)
     outputs.dir(fishModelsOut)
@@ -23,6 +25,35 @@ tasks.register('splitFishModels') {
         def out = fishModelsOut.get().asFile
         project.delete(out)
         def joints = new TreeMap()
+        // A fish with see-through boxes (the Pearl-eye's dome, the Glass Eel): its see-through faces get "tintindex": 1, and
+        // the game draws them after the solid ones (FishRender), or the glass would hide what is inside it from some sides.
+        def markGlass = { m, elements ->
+            def images = [:]
+            def clear = { face ->
+                def ref = face.texture
+                while (ref?.startsWith('#')) ref = m.textures[ref.substring(1)]
+                def img = images.computeIfAbsent(ref) {
+                    def png = new File(textures, "${it.substring(it.indexOf(':') + 1)}.png")
+                    png.exists() ? javax.imageio.ImageIO.read(png) : null
+                }
+                if (img == null || !face.uv) return false
+                def px = { a, b -> [Math.round((Math.min(a, b) as double) * img.width / 16) as int, Math.round((Math.max(a, b) as double) * img.width / 16) as int] }
+                def (x0, x1) = px(face.uv[0], face.uv[2])
+                def (y0, y1) = px(face.uv[1], face.uv[3])
+                for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) {
+                    int a = img.getRGB(x, y) >>> 24
+                    if (a > 25 && a < 250) return true
+                }
+                return false
+            }
+            def found = []
+            def boxes = false
+            elements.each { e -> e.faces.each { side, face -> if (clear(face)) {
+                found << face
+                if ((0..2).every { e.from[it] != e.to[it] }) boxes = true
+            } } }
+            if (boxes) found.each { it.tintindex = 1 } // flat fins alone hide nothing
+        }
         def collect
         collect = { children, list -> children.each { c -> if (c instanceof Number) list << c.intValue() else if (c instanceof Map) collect(c.children ?: [], list) } }
         srcDir.eachDir { folder ->
@@ -30,6 +61,7 @@ tasks.register('splitFishModels') {
                 def m = new groovy.json.JsonSlurper().parse(f)
                 def shape = f.name - '.json'
                 def elements = m.elements ?: []
+                markGlass(m, elements)
                 def used = [] as Set
                 def groups = (m.groups ?: []).findAll { it instanceof Map }
                 def pieces = new LinkedHashMap()

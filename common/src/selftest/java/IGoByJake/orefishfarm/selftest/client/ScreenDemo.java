@@ -223,6 +223,12 @@ public final class ScreenDemo {
             STEPS.add(() -> {});
             STEPS.add(() -> Screenshot.grab(mc.gameDirectory, "12_void_fish_" + n + ".png", mc.getMainRenderTarget(), c -> {}));
         }
+        for (int i = 0; i < 8; i++) { // from above: the eyes show through the Pearl-eye's dome, the spine through the Glass Eel
+            final int n = i;
+            server((l, p) -> p.teleportTo(l, 16.5 + (n % 4 - 1.5) * 0.4, Y - 0.35 + n / 4 * 0.45, n < 4 ? -0.6 : -0.3, (n % 4 - 1.5F) * 22F, n < 4 ? 38F : 62F));
+            STEPS.add(() -> {});
+            STEPS.add(() -> Screenshot.grab(mc.gameDirectory, "15_dome_" + n + ".png", mc.getMainRenderTarget(), c -> {}));
+        }
         for (int i = 0; i < 2; i++) { // a bigger void tank's decor
             final int n = i;
             server((l, p) -> p.teleportTo(l, 38.6 + n * 1.8, Y + 0.6, -2.2, -18F + n * 36F, 32F));
