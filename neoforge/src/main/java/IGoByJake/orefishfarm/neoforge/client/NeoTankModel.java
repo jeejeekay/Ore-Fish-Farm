@@ -95,7 +95,7 @@ public class NeoTankModel extends DelegateBlockStateModel implements DynamicBloc
 
     private static final java.util.Map<List<BakedQuad>[], List<BakedQuad>[]> TINTED = new java.util.WeakHashMap<>();
 
-    /** The same quads with lava see-through ({@link TankExtrasModel#color}). */
+    /** The same quads with the liquid see-through ({@link TankExtrasModel#color}). */
     @SuppressWarnings("unchecked")
     private static synchronized List<BakedQuad>[] tinted(List<BakedQuad>[] sides) {
         return TINTED.computeIfAbsent(sides, k -> {
