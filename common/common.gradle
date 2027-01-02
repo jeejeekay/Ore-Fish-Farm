@@ -37,7 +37,7 @@ tasks.register('splitFishModels') {
                     png.exists() ? javax.imageio.ImageIO.read(png) : null
                 }
                 if (img == null || !face.uv) return false
-                def px = { a, b -> [Math.round((Math.min(a, b) as double) * img.width / 16) as int, Math.round((Math.max(a, b) as double) * img.width / 16) as int] }
+                def px = { a, b -> [a, b].collect { ((it as double) * img.width / 16 + 0.5d) as int }.sort() }
                 def (x0, x1) = px(face.uv[0], face.uv[2])
                 def (y0, y1) = px(face.uv[1], face.uv[3])
                 for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) {
