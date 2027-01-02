@@ -53,6 +53,13 @@ public final class FishLook {
         if (e == null) return null;
         CompoundTag tag = bucket.getTag();
         if (e instanceof Bucketable b && tag != null) b.loadFromBucketTag(tag.copy());
+        // A tropical fish only reads its pattern and colours off the bucket when it is spawned from one.
+        if (e instanceof net.minecraft.world.entity.animal.TropicalFish f && IGoByJake.orefishfarm.data.Variety.has(bucket)) {
+            CompoundTag own = new CompoundTag();
+            f.addAdditionalSaveData(own);
+            own.putInt("Variant", tag.getInt("BucketVariantTag"));
+            f.readAdditionalSaveData(own);
+        }
         // Pufferfish are shown fully puffed (their big model; the hitbox grows with it).
         if (e instanceof net.minecraft.world.entity.animal.Pufferfish p) p.setPuffState(2);
         e.refreshDimensions(); // big species (fish file "scale") are fitted by their scaled hitbox
