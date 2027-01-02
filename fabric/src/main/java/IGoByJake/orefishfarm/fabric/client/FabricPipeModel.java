@@ -29,11 +29,15 @@ public class FabricPipeModel extends WrapperBlockStateModel {
         return sprite.startsWith("block/pipe_glass") ? null : sprite.equals("block/water_still") ? ChunkSectionLayer.TRANSLUCENT : ChunkSectionLayer.CUTOUT;
     }
 
+    private static QuadEmitter color(QuadEmitter out, int c) {
+        return out.color(c, c, c, c);
+    }
+
     @Override
     public void emitQuads(QuadEmitter out, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<@org.jetbrains.annotations.Nullable Direction> culled) {
         for (var part : this.wrapped.collectParts(random)) {
-            for (Direction d : Direction.values()) for (BakedQuad q : part.getQuads(d)) out.fromBakedQuad(q).cullFace(d).renderLayer(layer(q)).emit();
-            for (BakedQuad q : part.getQuads(null)) out.fromBakedQuad(q).cullFace(null).renderLayer(layer(q)).emit();
+            for (Direction d : Direction.values()) for (BakedQuad q : part.getQuads(d)) color(out.fromBakedQuad(q), IGoByJake.orefishfarm.client.TankExtrasModel.color(q)).cullFace(d).renderLayer(layer(q)).emit();
+            for (BakedQuad q : part.getQuads(null)) color(out.fromBakedQuad(q), IGoByJake.orefishfarm.client.TankExtrasModel.color(q)).cullFace(null).renderLayer(layer(q)).emit();
         }
     }
 }
