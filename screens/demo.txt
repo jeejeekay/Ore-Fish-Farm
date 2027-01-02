@@ -1,0 +1,18 @@
+ok 68 fish models looked at
+PASS 6 of 6 tropical fish are drawn as themselves
+PASS tackle clipped on in creative, inventory slot 8
+PASS tackle clipped on in creative, inventory slot 20
+PASS tackle clipped on in creative, inventory slot 40
+PASS the server has it too, inventory slot 8
+PASS the server has it too, inventory slot 20
+PASS the server has it too, inventory slot 40
+ok slot 0 holds 1 dorado
+ok its tooltip names its habitat
+ok picked up 1 fish_bucket
+ok in the hand after putting it back: 1 water_bucket
+ok dead fish in the hand: 1 dorado
+ok hauling cuprum_eel
+ok hauling cod
+ok hauling mudskipper
+ok pipe slot 0 holds 1 cuprum_eel
+RESULT PASS

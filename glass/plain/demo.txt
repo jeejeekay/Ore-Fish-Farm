@@ -1,0 +1,10 @@
+PASS ironpaima into a tank
+PASS dorado into a tank
+PASS cuprum_eel into a tank
+PASS fur_bearing_trout into a tank
+PASS dorado into a tank
+PASS ironpaima into a tank
+PASS debris_snail into a tank
+PASS pearl_eye into a tank
+glass switch OWN_LAYER
+RESULT PASS

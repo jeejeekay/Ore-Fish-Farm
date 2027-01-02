@@ -1,0 +1,40 @@
+6:Cannot remap setShaderTexture because it does not exists in any of the targets [com/mojang/blaze3d/systems/RenderSystem]
+81:	- indium 1.0.36+mc1.20.1
+87:	- sodium 0.5.13+mc1.20.1
+90:[20:56:28] [main/INFO] (Sodium) Loaded configuration file for Sodium: 42 options available, 0 override(s) found
+91:[20:56:28] [main/INFO] (Sodium-GraphicsAdapterProbe) Searching for graphics cards...
+92:[20:56:28] [main/INFO] (Sodium-GraphicsAdapterProbe) Found graphics adapter: LinuxPciAdapterInfo[vendor=UNKNOWN, name=Device 1111, pciVendorId=0x1d0f, pciDeviceId=0x1111]
+93:[20:56:28] [main/WARN] (Sodium-Workarounds) Unable to determine desktop session type because the environment variable XDG_SESSION_TYPE is not set! Your user session may not be configured correctly.
+101:[20:56:33] [Render thread/ERROR] (Minecraft) No data fixer registered for obsidmarlin
+102:[20:56:33] [Render thread/ERROR] (Minecraft) No data fixer registered for ironpaima
+103:[20:56:33] [Render thread/ERROR] (Minecraft) No data fixer registered for dorado
+104:[20:56:33] [Render thread/ERROR] (Minecraft) No data fixer registered for cuprum_eel
+105:[20:56:33] [Render thread/ERROR] (Minecraft) No data fixer registered for data_fish
+112:[20:56:35] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+113:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+124:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+127:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/
+133:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+148:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+163:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/O
+178:[20:56:35] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric (fabric-block-view-api-v2, fabric-networking-v0, sodium, fabric-item-group-api-v1, fabric-particles-v1, fabric-screen-api-v1, fabric-command-api-v1, fabric-dimensions-v1, fabric-api-base, fabric-transfer-api-v
+182:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+183:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+184:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+185:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+186:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+187:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+188:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+189:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+190:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+191:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+192:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+193:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+194:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+195:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+196:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+197:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+198:[20:56:39] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+199:java.lang.IllegalStateException: Failed to open OpenAL device
+230:[20:56:39] [Render thread/WARN] (Minecraft) Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+234:[20:56:39] [Render thread/INFO] (orefishfarm) Ore Fish Farming and Pipes: 372 block model parts on their own layers, renderer link.infra.indium.renderer.IndiumRenderer
