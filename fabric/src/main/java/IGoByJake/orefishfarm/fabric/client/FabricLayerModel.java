@@ -84,7 +84,7 @@ public class FabricLayerModel extends ForwardingBakedModel {
             return;
         }
         QuadEmitter out = context.getEmitter();
-        for (Direction d : Direction.values()) for (BakedQuad q : this.wrapped.getQuads(state, d, random.get())) out.fromVanilla(q, m, d).emit();
-        for (BakedQuad q : this.wrapped.getQuads(state, null, random.get())) out.fromVanilla(q, m, null).emit();
+        for (Direction d : Direction.values()) for (BakedQuad q : this.wrapped.getQuads(state, d, random.get())) out.fromVanilla(IGoByJake.orefishfarm.client.TankExtrasModel.pipeWater(q), m, d).emit();
+        for (BakedQuad q : this.wrapped.getQuads(state, null, random.get())) out.fromVanilla(IGoByJake.orefishfarm.client.TankExtrasModel.pipeWater(q), m, null).emit();
     }
 }
