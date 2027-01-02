@@ -1,0 +1,116 @@
+exit code 0
+===== errors
+===== warnings (first 40)
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:28: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:28: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:28: warning: [removal] <T>create(String,String,Class<? extends T>) in RecipeType has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:29: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:29: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:29: warning: [removal] <T>create(String,String,Class<? extends T>) in RecipeType has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:30: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:30: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:30: warning: [removal] <T>create(String,String,Class<? extends T>) in RecipeType has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:31: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:31: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:31: warning: [removal] <T>create(String,String,Class<? extends T>) in RecipeType has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:86: warning: [removal] addRecipeCatalyst(ItemStack,IRecipeType<?>...) in IRecipeCatalystRegistration has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:87: warning: [removal] addRecipeCatalyst(ItemStack,IRecipeType<?>...) in IRecipeCatalystRegistration has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:88: warning: [removal] addRecipeCatalyst(ItemStack,IRecipeType<?>...) in IRecipeCatalystRegistration has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:89: warning: [removal] addRecipeCatalyst(ItemStack,IRecipeType<?>...) in IRecipeCatalystRegistration has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:90: warning: [removal] addRecipeCatalyst(ItemStack,IRecipeType<?>...) in IRecipeCatalystRegistration has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:91: warning: [removal] addRecipeCatalyst(ItemStack,IRecipeType<?>...) in IRecipeCatalystRegistration has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:111: warning: [removal] <V>createTypedIngredient(IIngredientType<V>,V) in IIngredientManager has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TackleCategory.java:48: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TackleCategory.java:66: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TackleCategory.java:67: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:75: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:82: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:84: warning: [removal] onTooltip(IRecipeSlotView,List<Component>) in IRecipeSlotTooltipCallback has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:84: warning: [removal] addTooltipCallback(IRecipeSlotTooltipCallback) in IRecipeSlotBuilder has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:102: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:109: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:110: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:112: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:128: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:134: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+===== last 80 lines
+           ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/OreFishJei.java:111: warning: [removal] <V>createTypedIngredient(IIngredientType<V>,V) in IIngredientManager has been deprecated and marked for removal
+        lines.forEach((fish, text) -> im.createTypedIngredient(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, new ItemStack(fish))
+                                        ^
+  where V is a type-variable:
+    V extends Object declared in method <V>createTypedIngredient(IIngredientType<V>,V)
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TackleCategory.java:48: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+    @Override public RecipeType<RecipeText.TacklePage> getRecipeType() { return OreFishJei.TACKLE; }
+                     ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TackleCategory.java:66: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+        b.addSlot(RecipeIngredientRole.INPUT, 26, 6).setBackground(this.slot, -1, -1).addItemStack(p.tackle());
+                                                                                     ^
+  where THIS is a type-variable:
+    THIS extends IIngredientAcceptor<THIS> declared in interface IIngredientAcceptor
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TackleCategory.java:67: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+        b.addSlot(RecipeIngredientRole.OUTPUT, 98, 6).setBackground(this.slot, -1, -1).addItemStack(new ItemStack(p.bonus().fish()));
+                                                                                      ^
+  where THIS is a type-variable:
+    THIS extends IIngredientAcceptor<THIS> declared in interface IIngredientAcceptor
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:75: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+        @Override public RecipeType<TankRecipes.Product> getRecipeType() { return OreFishJei.PRODUCT; }
+                         ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:82: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+            b.addSlot(RecipeIngredientRole.INPUT, 28, 8).setBackground(this.slot, -1, -1).addItemStack(r.fish());
+                                                                                         ^
+  where THIS is a type-variable:
+    THIS extends IIngredientAcceptor<THIS> declared in interface IIngredientAcceptor
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:84: warning: [removal] onTooltip(IRecipeSlotView,List<Component>) in IRecipeSlotTooltipCallback has been deprecated and marked for removal
+            if (r.drop() != null && !dropNotes(r).isEmpty()) out.addTooltipCallback((view, tips) -> tips.addAll(dropNotes(r)));
+                                                                                    ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:84: warning: [removal] addTooltipCallback(IRecipeSlotTooltipCallback) in IRecipeSlotBuilder has been deprecated and marked for removal
+            if (r.drop() != null && !dropNotes(r).isEmpty()) out.addTooltipCallback((view, tips) -> tips.addAll(dropNotes(r)));
+                                                                ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:102: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+        @Override public RecipeType<TankRecipes.Breeding> getRecipeType() { return OreFishJei.BREEDING; }
+                         ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:109: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+            b.addSlot(RecipeIngredientRole.INPUT, 8, 8).setBackground(this.slot, -1, -1).addItemStack(r.a());
+                                                                                        ^
+  where THIS is a type-variable:
+    THIS extends IIngredientAcceptor<THIS> declared in interface IIngredientAcceptor
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:110: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+            b.addSlot(RecipeIngredientRole.INPUT, 34, 8).setBackground(this.slot, -1, -1).addItemStack(r.b());
+                                                                                         ^
+  where THIS is a type-variable:
+    THIS extends IIngredientAcceptor<THIS> declared in interface IIngredientAcceptor
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:112: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+                b.addSlot(RecipeIngredientRole.OUTPUT, (r.results().size() == 1 ? 98 : 88) + i * 20, 8).setBackground(this.slot, -1, -1).addItemStack(r.results().get(i));
+                                                                                                                                        ^
+  where THIS is a type-variable:
+    THIS extends IIngredientAcceptor<THIS> declared in interface IIngredientAcceptor
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:128: warning: [removal] RecipeType in mezz.jei.api.recipe has been deprecated and marked for removal
+        @Override public RecipeType<TankRecipes.Power> getRecipeType() { return OreFishJei.POWER; }
+                         ^
+/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/common/src/main/java/IGoByJake/orefishfarm/compat/jei/TankCategories.java:134: warning: [removal] addItemStack(ItemStack) in IIngredientAcceptor has been deprecated and marked for removal
+            b.addSlot(RecipeIngredientRole.INPUT, 28, 8).setBackground(this.slot, -1, -1).addItemStack(r.fish());
+                                                                                         ^
+  where THIS is a type-variable:
+    THIS extends IIngredientAcceptor<THIS> declared in interface IIngredientAcceptor
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+32 warnings
+
+> Task :splitFishModels
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+> Task :compileSelftestJava
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798857166299.json
+
+BUILD SUCCESSFUL in 2m 24s
+6 actionable tasks: 6 executed
