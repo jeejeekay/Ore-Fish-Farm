@@ -35,10 +35,8 @@ public final class TankExtrasModel {
 
     private TankExtrasModel() {}
 
-    /** How solid a tank's lava is, 0 to 255: about 40%, so its fish can be seen (it was 70%, 0xB4). */
-    private static final int LAVA = 0x68;
-    /** How much of its own strength the water of tanks and pipes is drawn with, 0 to 255: three quarters (the game's picture of it is see-through already). */
-    static final int WATER = 0xBF;
+    /** How much of its own strength each liquid is drawn with, 0 to 255: about a third, so the fish in it can be seen. */
+    static final int WATER = 0x59, LAVA = 0x59, VOID = 0x59;
 
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
     public static final Identifier COIL = Identifier.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
@@ -173,10 +171,10 @@ public final class TankExtrasModel {
                         shade ? null : Direction.UP /* lit like a top face: not darkened */, 0));
     }
 
-    /** The colour each loader draws a quad of a tank with: lava and water are more see-through than their pictures ({@link #LAVA}, {@link #WATER}). */
+    /** The colour each loader draws a quad of a tank with: liquids are more see-through than their pictures. */
     public static int color(BakedQuad q) {
         String picture = q.materialInfo().sprite().contents().name().getPath();
-        return (picture.equals("block/lava_still") ? LAVA : picture.equals("block/water_still") ? WATER : 0xFF) << 24 | 0xFFFFFF;
+        return (picture.equals("block/lava_still") ? LAVA : picture.equals("block/water_still") ? WATER : picture.equals("block/tank_void") ? VOID : 0xFF) << 24 | 0xFFFFFF;
     }
 
     /** Minecraft's own uv for a face of a box (what a JSON model gets when it gives none). */
