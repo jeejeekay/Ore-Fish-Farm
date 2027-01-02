@@ -92,7 +92,7 @@ public final class TackleBubble {
     }
 
     /** How long the mouse has to stay on a rod before its bubble opens, so passing over one doesn't. */
-    private static final int HOVER_MS = 230;
+    private static final int HOVER_MS = 330;
     @Nullable private static Slot waitingOn;
     private static long waitingSince;
 
@@ -324,7 +324,7 @@ public final class TackleBubble {
                 if (hoverSlot) {
                     if (!on.isEmpty()) {
                         tip.add(on.getHoverName());
-                        tip.add(Component.translatable("gui.orefishfarm.tackle.uses", on.getMaxDamage() - on.getDamageValue(), on.getMaxDamage())
+                        tip.add(Component.translatable("gui.orefishfarm.tackle.uses", Math.max(0, on.getMaxDamage() - on.getDamageValue()), on.getMaxDamage())
                                 .withStyle(net.minecraft.ChatFormatting.GRAY));
                     }
                     if (carrying) tip.add(Component.translatable(on.isEmpty() ? "gui.orefishfarm.tackle.click_on" : "gui.orefishfarm.tackle.click_swap").withStyle(net.minecraft.ChatFormatting.YELLOW));
