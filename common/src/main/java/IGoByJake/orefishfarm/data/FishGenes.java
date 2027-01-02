@@ -234,6 +234,7 @@ public final class FishGenes {
      */
     public static void ensure(ItemStack stack, RandomSource random, @Nullable String liquid) {
         if (stack.isEmpty()) return;
+        Variety.ensure(stack, random);
         CompoundTag d = data(stack);
         if (d != null) {
             if (!d.contains(LEVELS) && d.contains(OLD_STATS)) {
@@ -359,6 +360,7 @@ public final class FishGenes {
         while (genes.size() > MAX_GENES) genes.remove(0);
         setStats(baby, l, p);
         setGenes(baby, genes);
+        Variety.inherit(baby, a, b, random);
         CompoundTag d = write(baby);
         d.putBoolean("Newborn", true);
         d.putBoolean("Unseen", true);

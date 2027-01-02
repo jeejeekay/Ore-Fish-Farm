@@ -124,8 +124,24 @@ public final class ScreenDemo {
         LINES.add((n > 30 ? "ok " : "FAIL only ") + n + " fish models looked at");
     }
 
+    /** Tropical fish are drawn in their own pattern and colours, and one without any gets some. */
+    private static void varieties() {
+        int right = 0;
+        for (int i = 0; i < 6; i++) {
+            var v = net.minecraft.world.entity.animal.TropicalFish.COMMON_VARIANTS.get(i * 3);
+            ItemStack b = new ItemStack(Items.TROPICAL_FISH_BUCKET);
+            IGoByJake.orefishfarm.data.Variety.set(b, v);
+            FishGenes.ensure(b, net.minecraft.util.RandomSource.create());
+            if (IGoByJake.orefishfarm.client.FishLook.mob(IGoByJake.orefishfarm.data.FishData.loose(b)) instanceof net.minecraft.world.entity.animal.TropicalFish f && f.getBaseColor() == v.baseColor() && f.getPatternColor() == v.patternColor() && f.getVariant() == v.pattern()) right++;
+        }
+        ItemStack plain = new ItemStack(Items.TROPICAL_FISH_BUCKET);
+        FishGenes.ensure(plain, net.minecraft.util.RandomSource.create());
+        LINES.add((right == 6 && IGoByJake.orefishfarm.data.Variety.has(plain) ? "PASS " : "FAIL ") + right + " of 6 tropical fish are drawn as themselves");
+    }
+
     private static void script(Minecraft mc) {
         STEPS.add(() -> models(mc));
+        STEPS.add(() -> varieties());
         server((l, p) -> {
             p.setGameMode(GameType.CREATIVE);
             l.setDayTime(6000);
