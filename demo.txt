@@ -1,0 +1,72 @@
+PASS orefishfarm:ironpaima into the tank
+PASS orefishfarm:dorado into the tank
+PASS orefishfarm:cuprum_eel into the tank
+PASS orefishfarm:fur_bearing_trout into the tank
+PASS orefishfarm:dorado newborn into the tank
+PASS minecraft:cod newborn into the tank
+PASS cod into the pipes
+shot 23_stepped_tank_0 screen none
+shot 23_stepped_tank_1 screen none
+shot 23_stepped_tank_2 screen none
+shot 25_none_00 screen none
+shot 25_none_01 screen none
+shot 25_none_02 screen none
+shot 25_none_03 screen none
+shot 25_none_04 screen none
+shot 25_none_05 screen none
+shot 25_none_06 screen none
+shot 25_none_07 screen none
+shot 25_none_08 screen none
+shot 25_none_09 screen none
+shot 25_none_10 screen none
+shot 25_none_11 screen none
+shot 25_none_12 screen none
+shot 25_none_13 screen none
+shot 25_none_14 screen none
+shot 25_none_15 screen none
+shot 25_none_16 screen none
+shot 25_none_17 screen none
+shot 25_none_18 screen none
+shot 25_none_19 screen none
+shot 25_player_affected_20 screen none
+shot 25_player_affected_21 screen none
+shot 25_player_affected_22 screen none
+shot 25_player_affected_23 screen none
+shot 25_player_affected_24 screen none
+shot 25_player_affected_25 screen none
+shot 25_player_affected_26 screen none
+shot 25_player_affected_27 screen none
+shot 25_player_affected_28 screen none
+shot 25_player_affected_29 screen none
+shot 25_player_affected_30 screen none
+shot 25_player_affected_31 screen none
+shot 25_player_affected_32 screen none
+shot 25_player_affected_33 screen none
+shot 25_player_affected_34 screen none
+shot 25_player_affected_35 screen none
+shot 25_player_affected_36 screen none
+shot 25_player_affected_37 screen none
+shot 25_player_affected_38 screen none
+shot 25_player_affected_39 screen none
+shot 25_nearby_40 screen none
+shot 25_nearby_41 screen none
+shot 25_nearby_42 screen none
+shot 25_nearby_43 screen none
+shot 25_nearby_44 screen none
+shot 25_nearby_45 screen none
+shot 25_nearby_46 screen none
+shot 25_nearby_47 screen none
+shot 25_nearby_48 screen none
+shot 25_nearby_49 screen none
+shot 25_nearby_50 screen none
+shot 25_nearby_51 screen none
+shot 25_nearby_52 screen none
+shot 25_nearby_53 screen none
+shot 25_nearby_54 screen none
+shot 25_nearby_55 screen none
+shot 25_nearby_56 screen none
+shot 25_nearby_57 screen none
+shot 25_nearby_58 screen none
+shot 25_nearby_59 screen none
+PASS the tackle popup waits a third of a second
+RESULT PASS
