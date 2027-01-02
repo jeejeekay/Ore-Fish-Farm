@@ -85,6 +85,7 @@ public final class Demo {
             });
             case 40 -> run.accept(Demo::build);
             case 60 -> run.accept(Demo::fill);
+            case 61 -> ticks = 941;
             case 160 -> shot(mc, "01_scene");
             case 165 -> run.accept((l, p) -> p.teleportTo(l, 4.5, Y + 1, 4.8, java.util.Set.of(), 0F, 8F, true));
             case 200 -> shot(mc, "02_tank_close");
@@ -234,23 +235,26 @@ public final class Demo {
             case 980 -> shot(mc, "23_stepped_tank_1");
             case 981 -> run.accept((l, p) -> p.teleportTo(l, 5.9, FAR + 0.6, 13.4, java.util.Set.of(), 158F, 14F, true));
             case 995 -> shot(mc, "23_stepped_tank_2");
+            case 997 -> run.accept((l, p) -> { // a crowded room round the row
+                for (int x = 4; x <= 28; x++) for (int z = 11; z <= 15; z++) for (int y = -4; y <= 8; y++) l.setBlockAndUpdate(new BlockPos(x, FAR + y, z), (x + y + z) % 3 == 0 ? Blocks.OAK_STAIRS.defaultBlockState() : (x + y + z) % 3 == 1 ? Blocks.BOOKSHELF.defaultBlockState() : Blocks.OAK_FENCE.defaultBlockState());
+                for (int x = 4; x <= 28; x++) for (int z = 2; z <= 10; z++) l.setBlockAndUpdate(new BlockPos(x, FAR - 2, z), Blocks.OAK_STAIRS.defaultBlockState());
+            });
             case 996 -> run.accept((l, p) -> p.teleportTo(l, 15.5, FAR + 0.1, 7.2, java.util.Set.of(), 0F, 22F, true));
             default -> {
-                int k = (t - 1020) / 30, at = (t - 1020) % 30;
                 if (t < 1020) return;
-                if (k >= 8) {
+                int k = (t - 1020) / 14, at = (t - 1020) % 14;
+                if (k >= 60) {
                     finish(mc);
                     return;
                 }
+                var ways = net.minecraft.client.PrioritizeChunkUpdates.values();
+                if (at == 0 && k % 20 == 0) mc.options.prioritizeChunkUpdates().set(ways[k / 20]);
                 BlockPos hit = new BlockPos(14 + k * 2 % 3, FAR, 10);
                 if (at == 0) run.accept((l, p) -> p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(k % 2 == 0 ? Registry.VOID_BUCKET.get() : Items.WATER_BUCKET)));
-                if (at == 6) mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(hit), net.minecraft.core.Direction.NORTH, hit, false));
-                if (at == 26) {
-                    StringBuilder s = new StringBuilder();
-                    for (int x = 14; x <= 16; x++) s.append(mc.level.getBlockState(new BlockPos(x, FAR, 10)).getValue(IGoByJake.orefishfarm.block.TankBlock.LOOK)).append(' ');
-                    LINES.add("note: after fill " + k + " at x " + hit.getX() + " the client has " + s);
-                    shot(mc, "24_refill_" + k);
-                }
+                if (at >= 1 && at <= 7) mc.player.setPos(15.5 + Math.sin(t * 1.7) * 1.6, FAR + 0.1 + Math.abs(Math.sin(t * 0.9)), 7.2 + Math.cos(t * 1.3) * 0.7);
+                if (at == 9) mc.player.setPos(15.5, FAR + 0.1, 7.2);
+                if (at == 4) mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(hit), net.minecraft.core.Direction.NORTH, hit, false));
+                if (at == 13) shot(mc, String.format("25_%s_%02d", ways[k / 20].name().toLowerCase(), k));
             }
         }
     }
