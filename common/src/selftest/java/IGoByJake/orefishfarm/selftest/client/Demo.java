@@ -121,7 +121,44 @@ public final class Demo {
         });
         if (t == 20) clipInCreative(mc);
         if (t == 35) server.execute(() -> clippedOnServer(server.getPlayerList().getPlayers().get(0)));
-        if (t == 45) finish(mc);
+        if (t >= 45) pipes(mc, t - 45);
+    }
+
+    /** Eye before and after a step inside one block, and where it looks: past a joint of the pipe each time. */
+    private static final double[][] STEPS = {
+            {21.1, 0.5, 9.2, 21.6, 0.5, 9.2, 0, 0}, {21.1, 1.9, 10.5, 21.6, 1.9, 10.5, 0, 90}, {25.5, 1.1, 9.2, 25.5, 1.6, 9.2, 0, 0},
+            {30.1, 1.9, 10.1, 30.6, 1.9, 10.6, 0, 90}, {36.1, -0.9, 10.1, 36.6, -0.9, 10.6, 0, -90}, {41.1, 1.3, 9.1, 41.6, 1.3, 9.1, 0, 38}};
+
+    /** Stand still, step aside without leaving the block, and look: the pipe has to look as it does when it is drawn anew. */
+    private static void pipes(Minecraft mc, int t) {
+        var server = mc.getSingleplayerServer();
+        int k = (t - 20) / 40, at = (t - 20) % 40;
+        if (t == 0) server.execute(() -> {
+            ServerLevel l = server.overworld();
+            var pipe = Registry.PIPE_TANK.get().defaultBlockState();
+            for (int[] b : new int[][]{{20, 0, 10}, {21, 0, 10}, {22, 0, 10}, {25, 0, 10}, {25, 1, 10}, {25, 2, 10}, {30, 0, 10}, {31, 0, 10}, {30, 0, 11}, {35, 0, 10}, {36, 0, 10}, {37, 0, 10}, {36, 0, 9}, {36, 0, 11}, {41, 0, 10}, {42, 0, 10}})
+                l.setBlockAndUpdate(new BlockPos(b[0], FAR + b[1], b[2]), pipe);
+            l.setBlockAndUpdate(new BlockPos(40, FAR, 10), Blocks.BARREL.defaultBlockState());
+            l.setBlockAndUpdate(new BlockPos(43, FAR, 10), Registry.FISH_TANK.get().defaultBlockState());
+            var p = server.getPlayerList().getPlayers().get(0);
+            p.getInventory().clearContent();
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
+        });
+        if (t < 20) return;
+        if (k >= STEPS.length) {
+            finish(mc);
+            return;
+        }
+        double[] s = STEPS[k];
+        int from = at == 0 ? 0 : at == 14 ? 3 : -1;
+        if (from >= 0) server.execute(() -> {
+            var p = server.getPlayerList().getPlayers().get(0);
+            p.teleportTo(server.overworld(), s[from], FAR + s[from + 1] - p.getEyeHeight(), s[from + 2], java.util.Set.of(), (float) s[6], (float) s[7], true);
+        });
+        if (at == 22) shot(mc, "25_pipe_" + k + "_after_a_step");
+        if (at == 24 || at == 26) server.execute(() -> server.overworld().setBlockAndUpdate(new BlockPos((int) s[0], FAR + 7, 15), (at == 24 ? Blocks.STONE : Blocks.AIR).defaultBlockState()));
+        if (at == 36) shot(mc, "25_pipe_" + k + "_drawn_anew");
     }
 
     private static void step(Minecraft mc, int t) {
