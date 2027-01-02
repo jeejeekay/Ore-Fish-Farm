@@ -64,8 +64,13 @@ public final class GlassOrder {
     }
 
     private static boolean near(BlockPos o, Vec3 cam) {
-        double x = cam.x - Mth.clamp(cam.x, o.getX(), o.getX() + 16), y = cam.y - Mth.clamp(cam.y, o.getY(), o.getY() + 16), z = cam.z - Mth.clamp(cam.z, o.getZ(), o.getZ() + 16);
+        double x = off(cam.x, o.getX()), y = off(cam.y, o.getY()), z = off(cam.z, o.getZ());
         return x * x + y * y + z * z < NEAR * NEAR;
+    }
+
+    /** How far outside the section, which starts at {@code from}. */
+    private static double off(double at, double from) {
+        return at < from ? from - at : Math.max(0, at - from - 16);
     }
 
     /** Whether the section can hold a pipe or a tank (a look at the list of blocks it uses, not at every block). */
