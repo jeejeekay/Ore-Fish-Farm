@@ -1,0 +1,76 @@
+[02Jan2027 02:36:02.387] [main/INFO] [net.neoforged.fml.startup.Entrypoint/]: JVM Uptime at startup: 142ms
+[02Jan2027 02:36:02.395] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Starting FancyModLoader version 10.0.36 (DEDICATED_SERVER in DEV)
+[02Jan2027 02:36:02.396] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Game directory: /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/run/selftest
+[02Jan2027 02:36:02.434] [main/INFO] [net.neoforged.fml.loading.EarlyServiceDiscovery/]: Found 2 early service jars (out of 90) in 17ms
+[02Jan2027 02:36:02.435] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Loading FML Early Services:
+[02Jan2027 02:36:02.436] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[02Jan2027 02:36:02.436] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/10.0.36/dbd0e11d545443f602addede111c39d9639708f9/earlydisplay-10.0.36.jar
+[02Jan2027 02:36:02.441] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[02Jan2027 02:36:02.487] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[02Jan2027 02:36:02.574] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.InDevFolderLocator/CORE]: Got mod coordinates orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/selftest from env
+[02Jan2027 02:36:02.687] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[02Jan2027 02:36:02.689] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Minecraft 1.21.11 (minecraft)
+		NeoForge 21.11.48 (neoforge)
+		Ore Fish Farming and Pipes 1.12.0 (orefishfarm)
+[02Jan2027 02:36:02.978] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/80fc3a9f592673cea87f4cd702f87991c6c9fe4d/sponge-mixin-0.16.5+mixin.0.8.7.jar Service=FML Env=SERVER
+[02Jan2027 02:36:03.003] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Loading FML Plugins:
+[02Jan2027 02:36:03.007] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar
+[02Jan2027 02:36:03.124] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Building game content classloader:
+ - minecraft (composite(filtered(jar(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.11.48-client-extra-aka-minecraft-resources.jar)), filtered(jar(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - mixinextras.neoforge (jar(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar))
+ - neoforge (composite(filtered(jar(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - orefishfarm (composite(folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest)))
+[02Jan2027 02:36:03.135] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Built game content classloader in 19ms
+[02Jan2027 02:36:04.107] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[02Jan2027 02:36:09.016] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[02Jan2027 02:36:09.018] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[02Jan2027 02:36:09.024] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[02Jan2027 02:36:09.026] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[02Jan2027 02:36:09.028] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[02Jan2027 02:36:09.030] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [waypoint, modify, waypoint, color, reset] and [waypoint, modify, waypoint, color, color] with inputs: [reset]
+[02Jan2027 02:36:09.106] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.11.48, for MC 1.21.11
+[02Jan2027 02:36:09.123] [modloading-worker-0/INFO] [IGoByJake.orefishfarm.Metals/]: Ore Fish Farm: no mod adds a zinc ingot, so its fish are left out
+[02Jan2027 02:36:09.124] [modloading-worker-0/INFO] [IGoByJake.orefishfarm.Metals/]: Ore Fish Farm: no mod adds a brass ingot, so its fish are left out
+[02Jan2027 02:36:09.124] [modloading-worker-0/INFO] [IGoByJake.orefishfarm.Metals/]: Ore Fish Farm: no mod tags an item as rubber, so the Rubber Snail is left out
+[02Jan2027 02:36:10.821] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[02Jan2027 02:36:12.147] [main/INFO] [net.minecraft.server.Main/]: No existing world data, creating new world
+[02Jan2027 02:36:12.151] [main/ERROR] [net.minecraft.server.dedicated.DedicatedServerProperties/]: No key layers in MapLike[{}]
+[02Jan2027 02:36:13.135] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1514 recipes
+[02Jan2027 02:36:13.147] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1584 advancements
+[02Jan2027 02:36:13.152] [main/INFO] [IGoByJake.orefishfarm.data.FishData/]: Ore Fish Farm: 16 fish
+[02Jan2027 02:36:13.153] [main/WARN] [IGoByJake.orefishfarm.data.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+[02Jan2027 02:36:13.153] [main/INFO] [IGoByJake.orefishfarm.data.FishData/]: Ore Fish Farm: 2 breeding recipes
+[02Jan2027 02:36:13.155] [main/INFO] [net.neoforged.neoforge.common.crafting.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[02Jan2027 02:36:13.317] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.11
+[02Jan2027 02:36:13.317] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[02Jan2027 02:36:13.317] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[02Jan2027 02:36:13.317] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[02Jan2027 02:36:13.403] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on *:25565
+[02Jan2027 02:36:13.476] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[02Jan2027 02:36:13.477] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[02Jan2027 02:36:13.477] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[02Jan2027 02:36:13.477] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[02Jan2027 02:36:13.524] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[02Jan2027 02:36:13.655] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Selecting global world spawn...
+[02Jan2027 02:36:13.986] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[02Jan2027 02:36:13.987] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 100%
+[02Jan2027 02:36:13.988] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 334 ms
+[02Jan2027 02:36:13.988] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (0.492s)! For help, type "help"
+[02Jan2027 02:36:14.034] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[02Jan2027 02:36:15.722] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[02Jan2027 02:36:15.723] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[02Jan2027 02:36:15.723] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[02Jan2027 02:36:16.705] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02Jan2027 02:36:16.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02Jan2027 02:36:16.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02Jan2027 02:36:16.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[02Jan2027 02:36:16.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02Jan2027 02:36:16.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02Jan2027 02:36:16.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[02Jan2027 02:36:16.799] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Closing FML Loader 2ddf6cbd
+[02Jan2027 02:36:16.799] [main/INFO] [net.neoforged.fml.ModLoader/]: Clearing ModLoader

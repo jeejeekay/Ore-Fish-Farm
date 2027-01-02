@@ -1,0 +1,10 @@
+PASS orefishfarm:ironpaima into a tank
+PASS orefishfarm:dorado into a tank
+PASS orefishfarm:cuprum_eel into a tank
+PASS orefishfarm:fur_bearing_trout into a tank
+PASS orefishfarm:dorado into a tank
+PASS orefishfarm:ironpaima into a tank
+PASS orefishfarm:debris_snail into a tank
+PASS orefishfarm:pearl_eye into a tank
+glass switch SORTED
+RESULT PASS

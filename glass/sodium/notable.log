@@ -1,0 +1,41 @@
+23:[02:39:23] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - mods/sodium.jar
+24:[02:39:23] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Running graphics bootstrap plugin sodium
+25:[02:39:23] [main/INFO] [Sodium-GraphicsAdapterProbe/]: Searching for graphics cards...
+26:[02:39:23] [main/WARN] [Sodium-GraphicsAdapterProbe/]: Could not find any graphics adapters! Probably the device is not on a bus we can probe, or there are no devices supporting 3D acceleration.
+27:[02:39:23] [main/WARN] [Sodium-Workarounds/]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+28:[02:39:23] [main/WARN] [Sodium-Workarounds/]: This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
+43:		Sodium 0.8.15+mc1.21.11 (sodium)
+55: - sodium (jar(mods/sodium.jar > net.caffeinemc.sodium-neoforge-0.8.15+mc1.21.11-mod.jar))
+57:[02:39:24] [main/INFO] [Sodium/]: Loaded configuration file for Sodium: 36 options available, 0 override(s) found
+84:[02:39:34] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+85:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+90:	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.<init>(Minecraft.java:666) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:sodium-common.mixins.json:core.MinecraftMixin from mod sodium,APP:
+96:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+99:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/arti
+105:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+114:		at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.<init>(Minecraft.java:666) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:sodium-common.mixins.json:core.MinecraftMixin from mod sodium,AP
+120:	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+129:		at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.<init>(Minecraft.java:666) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:sodium-common.mixins.json:core.MinecraftMixin from mod sodium,AP
+135:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-F
+144:		at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.<init>(Minecraft.java:666) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:sodium-common.mixins.json:core.MinecraftMixin from mod sodium,AP
+150:[02:39:34] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/sodium, mod/orefishfarm, mod/mezz_config, mod/neoforge, mod/jei
+154:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+155:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+156:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+157:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+158:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+159:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+160:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+161:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+162:ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+163:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+164:ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+165:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+166:ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+167:ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+168:ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+169:ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+170:[02:39:37] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+171:java.lang.IllegalStateException: Failed to open OpenAL device
+186:	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.runTick(Minecraft.java:1284) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:sodium-common.mixins.json:core.MinecraftMixin from mod sodium,A
+187:	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.Minecraft.run(Minecraft.java:918) [neoforge-21.11.48-client-extra-aka-minecraft-resources.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:sodium-common.mixins.json:core.MinecraftMixin from mod sodium,APP:so
