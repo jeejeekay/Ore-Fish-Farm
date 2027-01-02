@@ -3,6 +3,7 @@ package IGoByJake.orefishfarm.neoforge.client;
 import IGoByJake.orefishfarm.Registry;
 import IGoByJake.orefishfarm.TooltipEvents;
 import IGoByJake.orefishfarm.client.ClientSetup;
+import IGoByJake.orefishfarm.client.GlassOrder;
 import IGoByJake.orefishfarm.client.PipeClient;
 import IGoByJake.orefishfarm.client.StatBarsTooltip;
 import IGoByJake.orefishfarm.client.TackleBubble;
@@ -63,6 +64,7 @@ public final class NeoClient {
         });
         bus.addListener((net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent e) -> PipeClient.render(e.getPoseStack(), e.getSubmitNodeCollector(), e.getLevelRenderState().cameraRenderState, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
         bus.addListener((net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent e) -> TankOutline.render(e.getPoseStack(), e.getSubmitNodeCollector(), e.getLevelRenderState().cameraRenderState.pos));
+        bus.addListener((net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent e) -> GlassOrder.frame(e.getLevelRenderState().cameraRenderState.pos));
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PipeClient.logout());
         bus.addListener((ScreenEvent.Render.Post e) -> TackleBubble.render(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY()));
         bus.addListener((RenderTooltipEvent.Pre e) -> {
