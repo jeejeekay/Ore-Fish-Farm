@@ -1,0 +1,143 @@
+91:[00:59:06] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest:orefishfarm%%/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/selftest from env
+99:		Ore Fish Farming and Pipes 1.11.0 (orefishfarm)
+108: - orefishfarm (composite(folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main), folder(/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/selftest)))
+110:[00:59:07] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.4).
+126:[00:59:14] [Worker-Main-2/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+131:[00:59:15] [main/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+156:[00:59:16] [Server thread/INFO] [orefishfarm/]: Read this world's pipe networks from ./world/./DIM1/data/orefishfarm_pipes.dat
+157:[selftest] PASS loader neoforge
+158:[selftest] PASS item orefishfarm:ironpaima
+159:[selftest] PASS item orefishfarm:glass_eel
+160:[selftest] PASS item orefishfarm:fish_bucket
+161:[selftest] PASS item orefishfarm:fish_tank
+162:[selftest] PASS item orefishfarm:pipe_tank
+163:[selftest] PASS item orefishfarm:void_bucket
+164:[selftest] PASS no void liquid
+165:[selftest] PASS void bucket holds no liquid
+166:[selftest] PASS creative tab
+167:[selftest] PASS fish files loaded (16 fish)
+168:[selftest] PASS config file
+169:[selftest] PASS pipes of a world from an older Minecraft are read
+170:[selftest] PASS recipe orefishfarm:raw/ironpaima
+171:[selftest] PASS recipe orefishfarm:fish/glass_from_glass_eel_bucket
+172:[selftest] PASS recipe orefishfarm:squid_spinner
+173:[selftest] PASS recipe orefishfarm:iron_ingot_from_nuggets
+174:[selftest] PASS recipe orefishfarm:pipe_tank
+175:[selftest] PASS fish bucket ingredient matches its fish
+176:[selftest] PASS fish bucket ingredient refuses other fish
+177:[selftest] PASS fish mob
+178:[selftest] PASS data fish mob (NeoDataFish)
+179:[selftest] PASS fish tank block entity (NeoTankBlockEntity)
+180:[selftest] PASS fish tank block entity is the loader's
+181:[selftest] PASS fish bucket item is the loader's (NeoFishBucketItem)
+182:[selftest] PASS fish tank inventory (17 slots)
+183:[selftest] PASS fish tank takes a live fish (orefishfarm:slime_snail)
+184:[selftest] PASS tank item capability
+185:[selftest] PASS void habitat's bucket
+186:[selftest] PASS our fish in ordinary fishing (331 in 3000 catches)
+187:[selftest] PASS fish caught alive without a bucket (to fly out as mobs) (2591 marked)
+188:[selftest] PASS ore fish caught alive flies out as the mob (orefishfarm:data_fish)
+189:[selftest] PASS ore fish keeps the stats it was caught with when scooped
+190:[selftest] PASS ore fish lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+191:[selftest] PASS ore fish takes no fall damage (3.0/3.0, fall 0.7599999904632568)
+192:[selftest] PASS caught alive in a water bucket
+193:[selftest] PASS cod caught alive flies out as the mob (minecraft:cod)
+194:[selftest] PASS cod lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+195:[selftest] PASS cod takes no fall damage (3.0/3.0, fall 0.7599999904632568)
+196:[selftest] PASS salmon caught alive flies out as the mob (minecraft:salmon)
+197:[selftest] PASS salmon lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+198:[selftest] PASS salmon takes no fall damage (3.0/3.0, fall 0.7599999904632568)
+199:[selftest] PASS slime snail caught alive flies out as the mob (orefishfarm:data_fish)
+200:[selftest] PASS slime snail lobbed high and comes down where it was going (top +4.0, at x 5.50 y +0.00 after 20 ticks)
+201:[selftest] PASS slime snail takes no fall damage (3.0/3.0, fall 0.7599999904632568)
+202:[selftest] PASS tank placed again for the baby checks
+203:[selftest] PASS changing a fish leaves its copies alone
+204:[selftest] PASS tank refuses a plain fish item from outside
+205:[selftest] PASS newborn fish item sits in the tank
+206:[selftest] PASS newborn out of the tank by click (1 minecraft:cod)
+207:[selftest] PASS newborn out of the tank by shift-click (1 minecraft:cod)
+208:[selftest] PASS newborn out of the tank by number key (1 minecraft:cod)
+209:[selftest] PASS newborn out of the tank by drop (1 minecraft:cod)
+210:[selftest] PASS newborn out of the tank by bucket (1 minecraft:cod_bucket)
+211:[selftest] PASS pipe takes a newborn out alive ({minecraft:custom_data=>{OreFishGenes:{Genes:[],Levels:{charge:5,haul:1,heat:2,satiety:5,yield:3},Newborn:1b,Potential:{charge:7,haul:7,heat:8,satiety:5,yield:7}}}})
+212:[selftest] PASS fish grow 1 level per half hour up to their potential (5 5 6 7/7)
+213:[selftest] PASS bucket of cod filter matches any bucket of cod
+214:[selftest] PASS raw cod filter doesn't match a bucket of cod
+215:[selftest] PASS tank keeps its fish and their stats through a save
+216:[selftest] PASS a fish swims in the tank without its bucket, stats kept ({minecraft:custom_data=>{OreFishGenes:{Genes:[],Levels:{charge:4,haul:4,heat:2,satiety:3,yield:3},Potential:{charge:6,haul:6,heat:9,satiety:7,yield:9}}}})
+217:[selftest] PASS fish out of the tank by click (1 minecraft:cod)
+218:[selftest] PASS fish out of the tank by shift-click (1 minecraft:cod)
+219:[selftest] PASS fish out of the tank by number key (1 minecraft:cod)
+220:[selftest] PASS fish out of the tank by drop (1 minecraft:cod)
+221:[selftest] PASS fish out of the tank by bucket (1 minecraft:cod_bucket)
+222:[selftest] PASS bucket of fish into the tank by click (1 minecraft:water_bucket in hand, 1 in the tank)
+223:[selftest] PASS bucket of fish into the tank by shift-click (1 minecraft:water_bucket in hand, 1 in the tank)
+224:[selftest] PASS bucket of fish into the tank by number key (1 minecraft:water_bucket in hand, 1 in the tank)
+225:[selftest] PASS bucket of fish into the tank by click on a fish (1 minecraft:cod_bucket in hand, 1 in the tank)
+226:[selftest] PASS hopper tries a bucket of fish: nothing changes
+227:[selftest] PASS hopper puts a bucket of fish in
+228:[selftest] PASS one bucket at a time
+229:[selftest] PASS the fish swims, its water bucket is in the output (1 1 minecraft:cod)
+230:[selftest] PASS a 1.10 tank's fish come out of their buckets, stats kept (1 minecraft:cod)
+231:[selftest] PASS and their empty buckets are kept for the player ([{count:1,id:"minecraft:bucket"}])
+232:[selftest] PASS pipe network between two tanks and a chest
+233:[selftest] PASS a hauling fish goes in
+234:[selftest] PASS it swims without its bucket too (1 minecraft:cod)
+235:[selftest] PASS sent to fetch a fish for a tank
+236:[selftest] PASS it carries the fish alive (1 minecraft:cod)
+237:[selftest] PASS into another tank alive, stats kept (1 minecraft:cod)
+238:[selftest] PASS nothing left on the hauler
+239:[selftest] PASS sent to fetch a fish for a chest
+240:[selftest] PASS it carries the fish alive (1 minecraft:cod)
+241:[selftest] PASS into a chest as a plain fish, no bucket (1 plain, 0 other)
+242:[selftest] PASS nothing left on the hauler
+243:[selftest] PASS cod flops out alive when its block is broken (1 mobs, 0 items)
+244:[selftest] PASS cod is unhurt after 115 seconds (3.0 health, air 100)
+245:[selftest] PASS cod goes back into its bucket with its stats (1 minecraft:cod_bucket)
+246:[selftest] PASS left too long it suffocates (0.0)
+247:[selftest] PASS ironpaima flops out alive when its block is broken (1 mobs, 0 items)
+248:[selftest] PASS ironpaima is unhurt after 115 seconds (3.0 health, air 100)
+249:[selftest] PASS ironpaima goes back into its bucket with its stats (1 orefishfarm:fish_bucket)
+250:[selftest] PASS pearl-eye flops out alive when its block is broken (1 mobs, 0 items)
+251:[selftest] PASS pearl-eye is unhurt after 115 seconds (3.0 health, air 100)
+252:[selftest] PASS pearl-eye goes back into its bucket with its stats (1 orefishfarm:fish_bucket)
+253:[selftest] PASS hauling cod flops out alive when its block is broken (1 mobs, 0 items)
+254:[selftest] PASS hauling cod is unhurt after 115 seconds (3.0 health, air 100)
+255:[selftest] PASS hauling cod goes back into its bucket with its stats (1 minecraft:cod_bucket)
+256:[selftest] PASS a tank placed on a void power tank grows it ([BlockPos{x=2, y=56, z=2}, BlockPos{x=3, y=56, z=2}])
+257:[selftest] PASS the grown block is a void power tank too (Block{orefishfarm:fish_tank}[down=false,east=false,look=void,north=false,role=power,south=false,up=false,west=true])
+258:[selftest] PASS the water tank beside it stays water, and grows as water ([BlockPos{x=0, y=56, z=2}, BlockPos{x=1, y=56, z=2}])
+259:[selftest] PASS a tank placed on the ground is a plain one (Block{orefishfarm:fish_tank}[down=false,east=false,look=water,north=false,role=fish,south=false,up=false,west=false])
+260:[selftest] PASS the part with the harvester keeps its power
+261:[selftest] PASS the part cut off from it is a normal tank
+262:[selftest] PASS with its liquid and fish as they were (1 orefishfarm:pearl_eye)
+263:[selftest] PASS splitting drops no harvester (0)
+264:[selftest] PASS two power aquariums joined give one harvester back (5 blocks, 1 dropped)
+265:[selftest] PASS one tank holds the harvester (1)
+266:[selftest] PASS breaking that tank drops it and ends the power (2 dropped)
+267:[selftest] PASS slime_snail is a fish with a file
+268:[selftest] PASS debris_snail is a fish with a file
+269:[selftest] PASS anglowfish is a fish with a file
+270:[selftest] PASS lazulionfish is a fish with a file
+271:[selftest] PASS desh_snapper only with ad_astra
+272:[selftest] PASS oarstrum only with ad_astra
+273:[selftest] PASS calorcanth only with ad_astra
+274:[selftest] PASS shardine only with ad_astra
+275:[selftest] PASS sturganium only with alexscaves
+276:[selftest] PASS debris snail takes 10x as long to drop and breed (4000 ticks, breed 1800.0 / 180.0)
+277:[selftest] PASS snails crawl and feed on the bottom
+278:[selftest] PASS rubber snail only with rubber
+279:[selftest] PASS acid flakes need its mod too
+280:[selftest] PASS the acid tank needs its mod
+281:[selftest] PASS quicreate's acid is this acid
+282:[selftest] PASS snail crawls up a wall (rose 3.012000000000114)
+283:[selftest] PASS snail is at home on land (3.0/3.0)
+284:[selftest] PASS a mutagenic parent's babies vary more (1.5010716172121819 plain, 1.813222269883093 mutagenic)
+285:[selftest] PASS lava tackle casts our bobber (OreFishingHook['Bobber'/33, l='ServerLevel[world]', x=2.50, y=-2.50, z=2.50])
+286:[selftest] PASS something bites in lava (551 ticks)
+287:[selftest] PASS lava catch reaches the angler (in the inventory: true, flying: 0)
+288:[selftest] PASS tackle stays on the rod through a save (1 orefishfarm:squid_spinner)
+289:[selftest] PASS tackle comes off the rod clean ({})
+290:[selftest] PASS config read (400)
+291:[selftest] PASS tank_fish tag
+292:[selftest] RESULT PASS
