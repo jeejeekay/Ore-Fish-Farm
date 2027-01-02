@@ -252,27 +252,48 @@ public final class FishRender {
             pose.popPose();
             return;
         }
-        VertexConsumer vc = buffers.getBuffer(cull ? RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS)
-                : RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
+        RenderType clear = cull ? RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS) : RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS);
+        if (!hasGlass(fish)) {
+            pieces(fish, pose, buffers.getBuffer(clear), light, tailDeg, null);
+            return;
+        }
+        // What is inside the glass first (the Pearl-eye's eyes in its dome): the glass hides whatever is drawn after it.
+        pieces(fish, pose, buffers.getBuffer(cull ? RenderType.entityCutout(InventoryMenu.BLOCK_ATLAS) : RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS)), light, tailDeg, false);
+        pieces(fish, pose, buffers.getBuffer(clear), light, tailDeg, true);
+    }
+
+    /** See-through faces are marked with a tint by the build (splitFishModels), only on fish where they cover something. */
+    private static boolean hasGlass(Fish fish) {
+        RandomSource r = RandomSource.create(0);
+        for (BakedModel part : new BakedModel[]{fish.body, fish.tail, fish.front}) if (part != null)
+            for (BakedQuad q : part.getQuads(null, null, r)) if (q.isTinted()) return true;
+        return false;
+    }
+
+    /**
+     * The whole fish, its pieces posed. {@code glass}: only its see-through faces (true), only its solid ones (false)
+     * or all of them (null).
+     */
+    private static void pieces(Fish fish, PoseStack pose, VertexConsumer vc, int light, float tailDeg, @org.jetbrains.annotations.Nullable Boolean glass) {
         pose.pushPose();
         pose.translate(-0.5F, -0.5F, -0.5F);
         float tailOwn = tailDeg;
         if (fish.front != null) {
             // Salmon-style: the front holds still, the body swings from the front's back edge, the tail follows.
-            quads(fish.front, light, pose, vc);
+            quads(fish.front, light, pose, vc, glass);
             pose.pushPose();
             pose.translate(fish.bodyJoint, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(tailDeg * BODY_SWING));
             pose.translate(-fish.bodyJoint, -0.5F, -0.5F);
             tailOwn = tailDeg * TAIL_SWING;
         }
-        quads(fish.body, light, pose, vc);
+        quads(fish.body, light, pose, vc, glass);
         if (fish.tail != null) {
             pose.pushPose();
             pose.translate(fish.jointX, 0.5F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(tailOwn));
             pose.translate(-fish.jointX, -0.5F, -0.5F);
-            quads(fish.tail, light, pose, vc);
+            quads(fish.tail, light, pose, vc, glass);
             pose.popPose();
         }
         if (fish.front != null) pose.popPose();
@@ -283,12 +304,12 @@ public final class FishRender {
      * One part's faces. Parts marked "shade": false in the fish models are its lights (the Pearl-eye's, the Red
      * Lampfish's, the Anglowfish's lure) and are drawn full bright here, as only Forge reads the light in forge_data.
      */
-    private static void quads(BakedModel part, int light, PoseStack pose, VertexConsumer vc) {
+    private static void quads(BakedModel part, int light, PoseStack pose, VertexConsumer vc, @org.jetbrains.annotations.Nullable Boolean glass) {
         net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create();
         for (int i = 0; i <= 6; i++) {
             random.setSeed(42L);
             for (var q : part.getQuads(null, i == 6 ? null : net.minecraft.core.Direction.values()[i], random))
-                vc.putBulkData(pose.last(), q, 1F, 1F, 1F, 1F, q.isShade() ? light : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                if (glass == null || glass == q.isTinted()) vc.putBulkData(pose.last(), q, 1F, 1F, 1F, 1F, q.isShade() ? light : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
     }
 
