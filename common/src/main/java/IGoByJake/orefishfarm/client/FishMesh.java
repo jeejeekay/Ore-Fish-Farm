@@ -27,8 +27,9 @@ import java.util.Map;
  * baking changes with nearly every version; this doesn't use it.
  */
 public final class FishMesh {
-    /** The quads that share one texture: 4 corners each of x, y, z, u, v (blocks, 0-1), and per quad a normal and a glow (0-15). */
-    public record Part(Identifier texture, float[] corners, float[] normals, int[] glow) {
+    /** The quads that share one texture: 4 corners each of x, y, z, u, v (blocks, 0-1), and per quad a normal and a glow (0-15).
+     * glass: the see-through ones, marked with a tint by the build (splitFishModels) on fish where they cover something. */
+    public record Part(Identifier texture, boolean glass, float[] corners, float[] normals, int[] glow) {
         /** Adds every quad to {@code out}, which draws with this part's texture. */
         public void draw(PoseStack.Pose pose, VertexConsumer out, int light) {
             for (int q = 0; q < this.glow.length; q++) {
@@ -83,10 +84,11 @@ public final class FishMesh {
             at = at.has("parent") ? read(resources, Identifier.parse(at.get("parent").getAsString())) : null;
         }
         if (elements == null) return null;
-        Map<Identifier, Builder> byTexture = new LinkedHashMap<>();
-        for (JsonElement e : elements) box(e.getAsJsonObject(), textures, byTexture);
+        Map<Identifier, Builder> byTexture = new LinkedHashMap<>(), glass = new LinkedHashMap<>();
+        for (JsonElement e : elements) box(e.getAsJsonObject(), textures, byTexture, glass);
         List<Part> parts = new ArrayList<>();
-        byTexture.forEach((texture, b) -> parts.add(b.done(texture)));
+        byTexture.forEach((texture, b) -> parts.add(b.done(texture, false)));
+        glass.forEach((texture, b) -> parts.add(b.done(texture, true)));
         return new FishMesh(List.copyOf(parts));
     }
 
@@ -106,13 +108,13 @@ public final class FishMesh {
         final List<float[]> corners = new ArrayList<>(), normals = new ArrayList<>();
         final List<Integer> glow = new ArrayList<>();
 
-        Part done(Identifier texture) {
+        Part done(Identifier texture, boolean glass) {
             float[] c = new float[this.corners.size() * 20], n = new float[this.corners.size() * 3];
             for (int i = 0; i < this.corners.size(); i++) {
                 System.arraycopy(this.corners.get(i), 0, c, i * 20, 20);
                 System.arraycopy(this.normals.get(i), 0, n, i * 3, 3);
             }
-            return new Part(texture, c, n, this.glow.stream().mapToInt(Integer::intValue).toArray());
+            return new Part(texture, glass, c, n, this.glow.stream().mapToInt(Integer::intValue).toArray());
         }
     }
 
@@ -120,7 +122,7 @@ public final class FishMesh {
         return new Vector3f(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat());
     }
 
-    private static void box(JsonObject e, Map<String, String> textures, Map<Identifier, Builder> out) {
+    private static void box(JsonObject e, Map<String, String> textures, Map<Identifier, Builder> out, Map<Identifier, Builder> glass) {
         Vector3f f = vec(e.getAsJsonArray("from")), t = vec(e.getAsJsonArray("to"));
         int glow = e.has("light_emission") ? e.get("light_emission").getAsInt() : 0;
         // "shade": false marks a fish's lights (the Pearl-eye's, the Red Lampfish's, the Anglowfish's lure): full bright
@@ -150,7 +152,7 @@ public final class FishMesh {
             Vector3f n = d.step();
             if (turn != null) turn.transformDirection(n);
             Direction lit = Direction.getApproximateNearest(n.x, n.y, n.z);
-            Builder b = out.computeIfAbsent(texture, k -> new Builder());
+            Builder b = (face.has("tintindex") ? glass : out).computeIfAbsent(texture, k -> new Builder());
             b.corners.add(c);
             b.normals.add(new float[]{lit.getStepX(), lit.getStepY(), lit.getStepZ()});
             b.glow.add(glow);
