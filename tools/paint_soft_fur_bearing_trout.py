@@ -51,7 +51,7 @@ def fur_bearing_trout(kind=LOOK,show='wool'):
     f.box('body_f',8.0,11.8,6.3,9.9,1.0,'front'); f.box('body_b',4.2,8.0,6.8,9.5,.85,'front'); f.box('stalk',2.4,4.2,7.4,8.8,.5,'tail'); f.fin('tail_fin',-.7,2.7,5.3,10.9,'tail')
     if show!='wool': f.fin('dorsal_fin',6.6,9.2,9.4,11.5,'front'); f.fin('belly_fin',6.6,8.4,5.2,7.0,'front')
     if show!='bare':
-        f.box('coat_f',7.8,12.2,5.8,10.5,1.7,'front'); f.box('coat_b',4.1,7.8,6.2,10.0,1.4,'front'); f.box('puff',7.9,11.5,10.5,11.2,1.15,'front',skip=('down',))
+        f.box('coat_f',7.8,12.2,5.8,10.5,1.7,'front'); f.box('coat_b',4.1,7.8,6.2,10.0,1.4,'front')
         f.sides('fringe_f',7.8,12.2,4.7,5.8,1.68,'front'); f.sides('fringe_b',4.1,7.8,5.1,6.2,1.38,'front')
     if show!='bare': f.sides('pectoral',9.6,11.3,6.4,7.4,1.72,'front',flare=22.5)
     if show!='wool': f.sides('pectoral_bare',9.6,11.3,6.4,7.4,1.0,'front',flare=22.5)
