@@ -365,6 +365,10 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Controller: puts a fish in the first open slot anywhere in the aquarium, out of its bucket if it is in one. */
     public boolean insertFishAnywhere(ItemStack one) {
+        if (FishData.isBucketed(one) && !FishGenes.has(one)) { // straight from the creative menu or a machine: without stats it isn't taken for a live fish
+            one = one.copy();
+            FishGenes.ensure(one, this.level.random);
+        }
         one = FishData.loose(one);
         List<TankBlockEntity> mem = memberBEs();
         if (mem == null) mem = List.of(this);
@@ -425,6 +429,19 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     // ------------------------------------------------------------------ ticking
 
+    /** Tropical fish put in before they were given a pattern and colours get them now. */
+    private void dress() {
+        List<TankBlockEntity> all = memberBEs();
+        if (all == null) return;
+        for (TankBlockEntity t : all) {
+            boolean changed = false;
+            for (int i = 0; i < FISH; i++) changed |= IGoByJake.orefishfarm.data.Variety.ensure(t.fish.getStackInSlot(i), this.level.random);
+            if (!changed) continue;
+            t.setChanged();
+            this.level.sendBlockUpdated(t.worldPosition, t.getBlockState(), t.getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, TankBlockEntity be) {
         if (!be.isController()) return;
         if (be.needsCheck) {
@@ -433,6 +450,7 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
                 Aquarium.rebuild(level, List.of(pos));
                 return;
             }
+            be.dress();
         }
         be.tickController();
     }
