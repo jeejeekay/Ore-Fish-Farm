@@ -36,6 +36,9 @@ public final class TankExtrasModel {
 
     private TankExtrasModel() {}
 
+    /** How solid a tank's lava is, 0 to 255: half, so its fish can be seen (0xB4 up to 1.12.0). */
+    private static final int LAVA = 0x80;
+
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
     public static final Identifier COIL = Identifier.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
 
@@ -172,9 +175,9 @@ public final class TankExtrasModel {
         return new BakedQuad(p[0], p[1], p[2], p[3], at[0], at[1], at[2], at[3], tint, dir, sprite, shade, 0);
     }
 
-    /** The colour each loader draws a tank's quad with: lava is see-through like the tanks always had it, the rest as it is. */
+    /** The colour each loader draws a tank's quad with: lava is see-through ({@link #LAVA}), the rest as it is. */
     public static int color(BakedQuad q) {
-        return q.sprite().contents().name().getPath().equals("block/lava_still") ? 0xB4FFFFFF : 0xFFFFFFFF;
+        return q.sprite().contents().name().getPath().equals("block/lava_still") ? LAVA << 24 | 0xFFFFFF : 0xFFFFFFFF;
     }
 
     /** Minecraft's own uv for a face of a box (what a JSON model gets when it gives none). */
