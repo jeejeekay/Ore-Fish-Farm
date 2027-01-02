@@ -52,6 +52,10 @@ public final class Demo {
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (!ON || mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) return;
+        if (end >= 0) {
+            last(mc, end++);
+            return;
+        }
         int t = ticks++;
         try {
             step(mc, t);
@@ -61,6 +65,63 @@ public final class Demo {
             LINES.add("FAIL step " + t + ": " + w);
             finish(mc);
         }
+    }
+
+    private static final int[] ROD_AT = {8, 20, 40}; // hotbar, rows, off hand
+
+    /** Clips a piece onto a rod in each part of the creative screen's Inventory tab, as a click on the popup's slot does. */
+    private static void clipInCreative(Minecraft mc) {
+        try {
+            for (int at : ROD_AT) {
+                var s = new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), false);
+                mc.setScreen(s);
+                for (var tab : net.minecraft.world.item.CreativeModeTabs.allTabs()) if (tab.getType() == net.minecraft.world.item.CreativeModeTab.Type.INVENTORY) {
+                    var m = s.getClass().getDeclaredMethod("selectTab", net.minecraft.world.item.CreativeModeTab.class);
+                    m.setAccessible(true);
+                    m.invoke(s, tab);
+                }
+                ItemStack rod = mc.player.getInventory().getItem(at);
+                net.minecraft.world.inventory.Slot slot = null;
+                for (var x : s.getMenu().slots) if (x.getItem() == rod && !rod.isEmpty()) slot = x;
+                if (slot == null) {
+                    LINES.add("FAIL no rod in the creative screen for inventory slot " + at);
+                    continue;
+                }
+                s.getMenu().setCarried(new ItemStack(Registry.PUFFLOATER.get()));
+                Object[][] popup = {{"target", slot}, {"screen", s}, {"fadeStart", -1L}, {"bx", 0}, {"by", 0}, {"bw", 100}, {"bh", 100}, {"sx", 10}, {"sy", 10}, {"pages", 1}};
+                for (Object[] f : popup) {
+                    var field = IGoByJake.orefishfarm.client.TackleBubble.class.getDeclaredField((String) f[0]);
+                    field.setAccessible(true);
+                    field.set(null, f[1]);
+                }
+                IGoByJake.orefishfarm.client.TackleBubble.click(s, 15, 15);
+                boolean on = IGoByJake.orefishfarm.tackle.Tackle.get(mc.player.getInventory().getItem(at)).is(Registry.PUFFLOATER.get());
+                LINES.add((on && s.getMenu().getCarried().isEmpty() ? "PASS" : "FAIL") + " tackle clipped on in creative, inventory slot " + at);
+                mc.player.closeContainer();
+            }
+        } catch (ReflectiveOperationException e) {
+            LINES.add("FAIL " + e);
+        }
+    }
+
+    private static void clippedOnServer(net.minecraft.server.level.ServerPlayer p) {
+        for (int at : ROD_AT) LINES.add((IGoByJake.orefishfarm.tackle.Tackle.get(p.getInventory().getItem(at)).is(Registry.PUFFLOATER.get()) ? "PASS" : "FAIL") + " the server has it too, inventory slot " + at);
+    }
+
+    private static int end = -1;
+
+    /** After everything else: tackle in the creative inventory. */
+    private static void last(Minecraft mc, int t) {
+        var server = mc.getSingleplayerServer();
+        if (t == 0) server.execute(() -> {
+            var p = server.getPlayerList().getPlayers().get(0);
+            p.closeContainer();
+            p.setGameMode(GameType.CREATIVE);
+            for (int at : ROD_AT) p.getInventory().setItem(at, new ItemStack(Items.FISHING_ROD));
+        });
+        if (t == 20) clipInCreative(mc);
+        if (t == 35) server.execute(() -> clippedOnServer(server.getPlayerList().getPlayers().get(0)));
+        if (t == 45) finish(mc);
     }
 
     private static void step(Minecraft mc, int t) {
@@ -202,7 +263,7 @@ public final class Demo {
             case 804 -> mouseOn(mc, mc.player.containerMenu.slots.get(0));
             case 775 -> LINES.add((mc.player.containerMenu instanceof PipeMenu m && m.endpoints.size() == 2 && m.commands.size() == 1 ? "PASS" : "FAIL") + " the pipe screen's lists are there soon after it opens");
             case 814 -> shot(mc, "22_pipe_fish_tooltip_screen");
-            case 819 -> finish(mc);
+            case 819 -> end = 0;
             default -> {}
         }
     }
