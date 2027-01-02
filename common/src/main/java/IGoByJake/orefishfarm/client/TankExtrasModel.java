@@ -23,8 +23,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * the floor, its decor), the Charge Harvester's tower in the one block of a power aquarium that holds it
  * ({@link TankBlockEntity#modelCoil}), plus all of the glass and liquid, which {@link TankGeometry} works out from the
  * block's shape ({@link TankBlockEntity#modelShape}). All of it is on the translucent layer (since 26.1 nothing draws
- * after that one), where Minecraft draws the farthest quads first, going by the middle of each quad. So the outer
- * glass is cut along the lines of the liquid right behind it ({@link #cut}): glass and liquid then share their middle,
+ * after that one), where Minecraft draws the farthest quads first, going by the middle of each quad. So the walls'
+ * glass and liquid are cut along the same lines ({@link #cut}): glass and liquid then share their middle,
  * and the glass is always the nearer one. Uncut, the liquid went missing at steep angles. Outer faces are culled
  * against solid neighbours, so nothing ever shares their plane. Baked once per shape and look.
  */
@@ -96,7 +96,7 @@ public final class TankExtrasModel {
             }
             Direction cull = f.cull ? dir : null;
             List<BakedQuad> to = out[cull == null ? 6 : cull.ordinal()];
-            if (f.glass && f.cull) cut(f, faces, uv, sp, dir, to);
+            if (dir.getAxis() != Direction.Axis.Y) cut(f, faces, uv, sp, dir, tint, shade, to);
             else to.add(quad(f.from, f.to, uv, sp, dir, tint, shade));
         }
         for (int k = 0; k < 7; k++) out[k] = List.copyOf(out[k]);
@@ -123,12 +123,16 @@ public final class TankExtrasModel {
         }
     }
 
-    /** An outer glass face, cut where the liquid faces behind it (same direction) begin and end. */
-    private static void cut(TankGeometry.Face f, List<TankGeometry.Face> faces, float[] uv, TextureAtlasSprite sprite, Direction dir, List<BakedQuad> out) {
+    /**
+     * A wall's glass or liquid, cut where any outer glass or liquid on that side of the block begins or ends. All of them
+     * get the same lines: each piece of glass has a piece of liquid of the same size right behind it. (With only the glass
+     * cut, a tower beside a shorter one had uncut liquid behind cut glass, and the liquid went missing from some sides.)
+     */
+    private static void cut(TankGeometry.Face f, List<TankGeometry.Face> faces, float[] uv, TextureAtlasSprite sprite, Direction dir, int tint, boolean shade, List<BakedQuad> out) {
         int flat = dir.getAxis().ordinal(), a = flat == 0 ? 2 : 0, b = 1; // walls only: a = along the wall, b = up
         java.util.TreeSet<Float> as = new java.util.TreeSet<>(List.of(f.from[a], f.to[a])), bs = new java.util.TreeSet<>(List.of(f.from[b], f.to[b]));
         for (TankGeometry.Face w : faces) {
-            if (w.glass || w.dir != f.dir) continue;
+            if (w.glass && !w.cull || DIRS[w.dir].getAxis() != dir.getAxis() || w.from[flat] < 8 != f.from[flat] < 8) continue;
             for (float x : new float[]{w.from[a], w.to[a]}) if (x > f.from[a] && x < f.to[a]) as.add(x);
             for (float x : new float[]{w.from[b], w.to[b]}) if (x > f.from[b] && x < f.to[b]) bs.add(x);
         }
@@ -146,7 +150,7 @@ public final class TankExtrasModel {
                     int x = i & 1;
                     at[i] = uv[x] + (own[i] - whole[x]) / (whole[x + 2] - whole[x]) * (uv[x + 2] - uv[x]);
                 }
-                out.add(quad(from, to, at, sprite, dir, -1, true));
+                out.add(quad(from, to, at, sprite, dir, tint, shade));
             }
         }
     }
