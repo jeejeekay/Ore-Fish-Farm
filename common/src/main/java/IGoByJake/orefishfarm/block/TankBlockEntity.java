@@ -1029,7 +1029,9 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
         if (this.level == null || !this.level.isClientSide) return;
         boolean remodel = before.extras() != this.extras || before.coil() != this.coil;
         if (remodel) remodel();
-        if (!before.habitat().equals(this.habitat) || remodel) this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 8);
+        // Not as an "immediate" redraw (8): the clicked block's change arrives a little before the rest of the aquarium's, and an
+        // immediate redraw of the rest can finish before that first one, whose older picture then lands on top and stays.
+        if (!before.habitat().equals(this.habitat) || remodel) this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 0);
     }
 
     /** Client: the model needs its extras again (Forge: a model data update). */
