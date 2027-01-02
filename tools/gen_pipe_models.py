@@ -92,6 +92,11 @@ def edge_texture(mask, span=SPAN):
                 if mask & bit and dist < len(FADE) and FADE[dist][3] > best[3]:
                     best = FADE[dist]
             im.putpixel((u, v), best)
+    # The rest carries the last texel on. Since 1.21.11 a face can take a pixel from just past its part of the picture, and
+    # where that was empty the glass got a dotted line.
+    for u in range(16):
+        for v in range(16):
+            im.putpixel((u, v), im.getpixel((min(u, span - 1), min(v, span - 1))))
     return im
 
 
