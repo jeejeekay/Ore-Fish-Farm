@@ -40,7 +40,7 @@ public final class Config {
     public static final ConfigSpec.ConfigValue<Boolean> CATCH_ALIVE, PLANET_LIQUIDS;
     public static final ConfigSpec.IntValue STRANDED_SECONDS;
     public static final ConfigSpec.DoubleValue HAUL_BASE, PIPE_SWIM_SPEED, CARGO_NUDGE;
-    public static final ConfigSpec.IntValue PIPE_START_DELAY, PIPE_SCAN_TICKS, PIPE_MAX_SCAN_TICKS, PIPES_PER_FISH_SLOT, INVENTORIES_PER_FISH_SLOT, PIPE_MAX_FISH, PIPE_MAX_NETWORK, PIPE_MAX_COMMANDS;
+    public static final ConfigSpec.IntValue PIPE_LEAVE_GAP, PIPE_SCAN_TICKS, PIPE_IDLE_SCAN_TICKS, PIPES_PER_FISH_SLOT, INVENTORIES_PER_FISH_SLOT, PIPE_MAX_FISH, PIPE_MAX_NETWORK, PIPE_MAX_COMMANDS;
 
     static final java.util.List<Double> DEFAULT_MULTIPLIERS = java.util.List.of(0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 3.0);
     static final java.util.List<Double> DEFAULT_WEIGHTS = java.util.List.of(81.0, 243.0, 729.0, 2187.0, 729.0, 243.0, 81.0, 27.0, 9.0, 3.0, 1.0);
@@ -121,10 +121,10 @@ public final class Config {
         PIPE_SWIM_SPEED = b.comment("How fast hauling fish swim, in blocks per second.").defineInRange("swimSpeed", 4.0, 0.25, 64.0);
         CARGO_NUDGE = b.comment("Where a pipe fish holds its cargo: negative = closer to the fish. Can be changed while the game runs.")
                 .defineInRange("cargoNudge", -0.06, -0.5, 0.5);
-        PIPE_START_DELAY = b.comment("Most ticks a fish waits before setting off, so fish sent out together spread out. 0 = straight away.")
-                .defineInRange("startDelay", 30, 0, 400);
+        PIPE_LEAVE_GAP = b.comment("Ticks between two hauling fish leaving the same spot, so they don't swim on top of each other (20 = a second).",
+                "A fish with nobody just ahead of it leaves at once.").defineInRange("leaveGap", 10, 0, 400);
         PIPE_SCAN_TICKS = b.comment("How often a network looks for work. Lower = quicker to react, more work for the server.").defineInRange("scanTicks", 20, 1, 1200);
-        PIPE_MAX_SCAN_TICKS = b.comment("An idle network slows its looking down to this.").defineInRange("maxScanTicks", 80, 1, 2400);
+        PIPE_IDLE_SCAN_TICKS = b.comment("An idle network slows its looking down to this.").defineInRange("idleScanTicks", 40, 1, 2400);
         PIPES_PER_FISH_SLOT = b.comment("A network gets one more fish slot for every this many pipes...").defineInRange("pipesPerExtraFishSlot", 4, 1, 4096);
         INVENTORIES_PER_FISH_SLOT = b.comment("...and this many connected inventories (it needs both).").defineInRange("inventoriesPerExtraFishSlot", 2, 1, 4096);
         PIPE_MAX_FISH = b.comment("Most fish slots a network can have.").defineInRange("maxFishSlots", 16, 1, 16);
