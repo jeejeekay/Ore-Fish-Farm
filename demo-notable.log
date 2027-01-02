@@ -1,0 +1,31 @@
+53:[02:36:51] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+54:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+82:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+85:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-20.4.253.jar:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/arti
+155:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/resources/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/build/moddev/artifacts/neoforge-20.4.253.jar:/home/runner/work/Ore-Fish-Farm/Ore-F
+187:[02:36:51] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: mod_resources, mod:orefishfarm, mod:neoforge, mod:jei, vanilla
+199:[02:36:57] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+200:[02:36:57] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+201:[02:36:57] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.generic.wind_burst
+218:[02:36:57] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+219:java.lang.IllegalStateException: Failed to open OpenAL device
+272:[02:36:57] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 jei:textures/atlas/gui.png-atlas
+276:[02:36:58] [Render thread/WARN] [IG.or.da.FishData/]: Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+278:[02:36:59] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver received class net.neoforged.neoforge.event.TagsUpdatedEvent too early, ignoring
+281:[02:36:59] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Configuration file /home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/neoforge/run/demo/config/jei-server.toml is not correct. Correcting
+305:[02:37:03] [Server thread/ERROR] [minecraft/PlayerList]: Not a string
+307:[02:37:04] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver received class net.neoforged.neoforge.event.TagsUpdatedEvent
+309:[02:37:04] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver received class net.neoforged.neoforge.client.event.RecipesUpdatedEvent
+310:[02:37:04] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver transitioning state from LISTENING to JEI_STARTED
+311:[02:37:04] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+317:[02:37:04] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 56.12 milliseconds
+322:[02:37:04] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft took 11.79 milliseconds
+333:[02:37:04] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 184.1 milliseconds
+334:[02:37:04] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: orefishfarm:tanks took 19.93 milliseconds
+342:[02:37:04] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+349:[02:37:05] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 384.8 milliseconds
+354:[02:37:05] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 739.6 ms
+358:[02:37:46] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver received class net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+359:[02:37:46] [Render thread/INFO] [me.je.ne.st.StartEventObserver/]: JEI StartEventObserver transitioning state from JEI_STARTED to LISTENING
+360:[02:37:46] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+362:[02:37:46] [Render thread/INFO] [me.je.ne.pl.ne.NeoForgeGuiPlugin/]: Stopping JEI GUI
