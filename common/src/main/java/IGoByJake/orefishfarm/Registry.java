@@ -185,10 +185,10 @@ public final class Registry {
         return tabbed(name, () -> new IGoByJake.orefishfarm.tackle.TackleItem(props().durability(durability)));
     }
 
-    public static final Reg<Item> SQUID_SPINNER = tackle("squid_spinner", 32);
-    public static final Reg<Item> SHELL_SINKER = tackle("shell_sinker", 48);
+    public static final Reg<Item> SQUID_SPINNER = tackle("squid_spinner", 64);
+    public static final Reg<Item> SHELL_SINKER = tackle("shell_sinker", 64);
     public static final Reg<Item> PUFFLOATER = tackle("puffloater", 64);
-    public static final Reg<Item> SKIM_PICKLE = tackle("skim_pickle", 96);
+    public static final Reg<Item> SKIM_PICKLE = tackle("skim_pickle", 64);
     // Environment tackle: in #orefishfarm:lava_tackle / #orefishfarm:void_tackle, so the rod fishes only lava / only the void.
     public static final Reg<Item> OBSIDIAN_SINKER = tabbed("obsidian_sinker",
             () -> new IGoByJake.orefishfarm.tackle.TackleItem(props().durability(64).fireResistant()));
