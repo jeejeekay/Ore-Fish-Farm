@@ -121,7 +121,7 @@ public final class Demo {
         });
         if (t == 20) clipInCreative(mc);
         if (t == 35) server.execute(() -> clippedOnServer(server.getPlayerList().getPlayers().get(0)));
-        if (t >= 45) pipes(mc, t - 45);
+        if (t >= 45) strengths(mc, t - 45);
     }
 
     /** Eye before and after a step inside one block, and where it looks: past a joint of the pipe each time. */
@@ -159,6 +159,42 @@ public final class Demo {
         if (at == 22) shot(mc, "25_pipe_" + k + "_after_a_step");
         if (at == 24 || at == 26) server.execute(() -> server.overworld().setBlockAndUpdate(new BlockPos((int) s[0], FAR + 7, 15), (at == 24 ? Blocks.STONE : Blocks.AIR).defaultBlockState()));
         if (at == 36) shot(mc, "25_pipe_" + k + "_drawn_anew");
+    }
+
+    private static final int[] SOLID = {0, 35, 25};
+    private static final double[][] VIEWS = {{4.5, 1, 4.8, 0, 8}, {11.5, 0.2, 6.6, 0, 22}, {13.5, 0.2, 6.6, 0, 22}, {15.5, 0.2, 6.6, 0, 22}};
+
+    private static void strengths(Minecraft mc, int t) {
+        int k = t / 200, at = t % 200, v = at / 40;
+        if (k >= SOLID.length) {
+            finish(mc);
+            return;
+        }
+        if (at == 0) try {
+            String[] names = {"WATER", "LAVA", "VOID"};
+            int[][] how = {{0xBF, 0x68, 0xFF}, {0x59, 0x59, 0x59}, {0x59, 0x40, 0x59}};
+            for (int n = 0; n < 3; n++) {
+                var f = IGoByJake.orefishfarm.client.TankExtrasModel.class.getDeclaredField(names[n]);
+                f.setAccessible(true);
+                f.setInt(null, how[k][n]);
+            }
+            mc.player.getInventory().clearContent();
+            IGoByJake.orefishfarm.client.TankExtrasModel.clearCache();
+            mc.levelExtractor.allChanged();
+        } catch (ReflectiveOperationException e) {
+            LINES.add("FAIL " + e);
+        }
+        if (v >= VIEWS.length) return;
+        double[] e = VIEWS[v];
+        var server = mc.getSingleplayerServer();
+        if (at % 40 == 2) server.execute(() -> {
+            var p = server.getPlayerList().getPlayers().get(0);
+            p.getInventory().clearContent();
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
+            p.teleportTo(server.overworld(), e[0], e[1] == 1000 ? HIGH + 0.2 : Y + e[1], e[2], java.util.Set.of(), (float) e[3], (float) e[4], true);
+        });
+        if (at % 40 == 38) shot(mc, "30_water_" + SOLID[k] + "_" + v);
     }
 
     private static void step(Minecraft mc, int t) {

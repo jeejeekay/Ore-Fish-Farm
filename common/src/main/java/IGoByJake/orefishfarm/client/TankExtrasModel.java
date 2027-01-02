@@ -36,7 +36,7 @@ public final class TankExtrasModel {
     private TankExtrasModel() {}
 
     /** How much of its own strength each liquid is drawn with, 0 to 255: about a third, so the fish in it can be seen. */
-    static final int WATER = 0x59, LAVA = 0x59, VOID = 0x59;
+    static int WATER = 0x59, LAVA = 0x59, VOID = 0x59;
 
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
     public static final Identifier COIL = Identifier.fromNamespaceAndPath("orefishfarm", "block/tank/power_coil");
