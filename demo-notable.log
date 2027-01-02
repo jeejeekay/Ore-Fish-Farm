@@ -1,0 +1,31 @@
+76:	- jei 29.54.0.123
+80:	- orefishfarm 1.12.0
+81:	- orefishfarm_selftest 1.0.0
+83:[02:42:42] [main/WARN] (FabricLoader/Mixin) Reference map 'orefishfarm-fabric-refmap.json' for orefishfarm.mixins.json could not be read. If this is a development environment you can ignore this message
+84:[02:42:42] [main/WARN] (FabricLoader/Mixin) Error loading class: de/siphalor/amecs/key_modifiers/impl/AmecsKeyModifiersEarlyInit (java.lang.ClassNotFoundException: de/siphalor/amecs/key_modifiers/impl/AmecsKeyModifiersEarlyInit)
+100:[02:42:56] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+101:[02:42:56] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+103:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+114:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+117:Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/main:/home/runner/.gr
+131:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/resources/selftest:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/build/classes/java/main:/home/runner/work/Ore-Fish-Farm/Ore-Fish-Farm/fabric/bui
+135:[02:42:56] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-
+155:[02:42:59] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+157:java.lang.IllegalStateException: Failed to open OpenAL device
+196:[02:43:02] [Render thread/WARN] (FishData) Breeding file orefishfarm:sea_brass names a fish that isn't there; skipped
+228:[02:43:05] [Render thread/INFO] (LoggedTimer) Starting JEI...
+229:[02:43:05] [Render thread/INFO] (PluginCaller) Configuring JEI...
+230:[02:43:05] [Render thread/INFO] (PluginCaller) Configuring JEI took 2.231 milliseconds
+236:[02:43:06] [Render thread/INFO] (PluginCallerTimerRunnable) Registering ingredients: jei:minecraft took 234.7 milliseconds
+249:[02:43:06] [Render thread/INFO] (PluginCallerTimerRunnable) Registering categories: jei:minecraft took 19.90 milliseconds
+258:[02:43:06] [Render thread/INFO] (AdvancedRegistration) Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+259:[02:43:06] [Render thread/INFO] (PluginCallerTimerRunnable) Registering advanced plugins: jei:minecraft took 27.83 milliseconds
+262:[02:43:06] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:minecraft took 552.9 milliseconds
+263:[02:43:06] [Render thread/INFO] (PluginCallerTimerRunnable) Registering recipes: jei:internal took 52.80 milliseconds
+271:[02:43:06] [Render thread/INFO] (JeiGuiStarter) Starting JEI GUI
+276:Jan 02, 2027 2:43:07 AM mezz.jei.modshade.org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+280:[02:43:07] [Render thread/INFO] (PluginCallerTimerRunnable) Registering Runtime: jei:fabric_gui took 791.9 milliseconds
+285:[02:43:07] [Render thread/INFO] (LoggedTimer) Starting JEI took 1.872 seconds
+310:[02:44:11] [Render thread/INFO] (ClientLifecycleHandler) Stopping JEI
+311:[02:44:11] [Render thread/INFO] (JeiStarter) Stopping JEI
+313:[02:44:11] [Render thread/INFO] (FabricGuiPlugin) Stopping JEI GUI
