@@ -42,7 +42,7 @@ public final class FishLook {
     public static Entity mob(ItemStack bucket) {
         var level = Minecraft.getInstance().level;
         if (level == null || bucket.isEmpty()) return null;
-        String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bucket.getItem()) + "|" + IGoByJake.orefishfarm.data.StackData.bucketTag(bucket);
+        String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bucket.getItem()) + "|" + IGoByJake.orefishfarm.data.StackData.bucketTag(bucket) + bucket.getComponentsPatch().hashCode();
         Entity e = CACHE.get(key);
         if (e != null && e.level() == level) return e;
         if (CACHE.size() > 256) CACHE.clear();
@@ -53,6 +53,8 @@ public final class FishLook {
         if (e == null) return null;
         CompoundTag tag = IGoByJake.orefishfarm.data.StackData.bucketTag(bucket);
         if (e instanceof Bucketable b && !tag.isEmpty()) b.loadFromBucketTag(tag);
+        // Since 1.21.5 a tropical fish's pattern and colours, an axolotl's colour and a salmon's size are parts of the bucket of their own.
+        if (!(e instanceof IGoByJake.orefishfarm.entity.OreFish)) e.applyComponentsFromItemStack(bucket);
         // Pufferfish are shown fully puffed (their big model; the hitbox grows with it).
         if (e instanceof net.minecraft.world.entity.animal.Pufferfish p) p.setPuffState(2);
         e.refreshDimensions(); // big species (fish file "scale") are fitted by their scaled hitbox
