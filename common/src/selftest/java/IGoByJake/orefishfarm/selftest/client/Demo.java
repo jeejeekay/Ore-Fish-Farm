@@ -335,7 +335,7 @@ public final class Demo {
         for (int i = 0; i < 4; i++) { // three known kinds, and a bucket that says nothing
             ItemStack b = new ItemStack(Items.TROPICAL_FISH_BUCKET);
             if (i < 3) IGoByJake.orefishfarm.data.Variety.set(b, net.minecraft.world.entity.animal.fish.TropicalFish.COMMON_VARIANTS.get(new int[]{1, 8, 20}[i]));
-            tank(l, water).insertFishAnywhere(b);
+            LINES.add((tank(l, water).insertFishAnywhere(b) ? "PASS" : "FAIL") + " tropical fish into the tank");
         }
         int n = 0;
         for (Item f : new Item[]{Registry.DEBRIS_SNAIL.get(), Registry.SLIME_SNAIL.get(), Registry.ANGLOWFISH.get(), Registry.LAZULIONFISH.get(), Registry.STONEFISH.get(), Registry.RED_LAMPFISH.get(), Registry.DORADO.get()}) {

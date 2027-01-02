@@ -365,6 +365,10 @@ public class TankBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Controller: puts a fish in the first open slot anywhere in the aquarium, out of its bucket if it is in one. */
     public boolean insertFishAnywhere(ItemStack one) {
+        if (FishData.isBucketed(one) && !FishGenes.has(one)) { // straight from the creative menu or a machine: without stats it isn't taken for a live fish
+            one = one.copy();
+            FishGenes.ensure(one, this.level.getRandom());
+        }
         one = FishData.loose(one);
         List<TankBlockEntity> mem = memberBEs();
         if (mem == null) mem = List.of(this);
