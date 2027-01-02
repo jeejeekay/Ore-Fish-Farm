@@ -133,8 +133,11 @@ public final class TankExtrasModel {
                 if (look == TankLook.LAVA) shade = false;
             }
             Direction cull = f.cull ? dir : null;
-            if (f.glass && f.cull && GlassMode.NOW == GlassMode.SORTED) {
-                cut(f, faces, uv, sp, dir, out[0][dir.ordinal()]);
+            if (dir.getAxis() != Direction.Axis.Y && GlassMode.NOW == GlassMode.SORTED) {
+                List<BakedQuad> to = out[f.glass && f.cull ? 0 : 1][cull == null ? 6 : cull.ordinal()];
+                int first = to.size();
+                cut(f, faces, uv, sp, dir, cull, tint, shade, to);
+                if (!f.glass && look == TankLook.LAVA) for (int n = first; n < to.size(); n++) to.set(n, withAlpha(to.get(n), 0xB4));
                 continue;
             }
             BakedQuad q = quad(f.from, f.to, uv, sp, dir, cull, tint, shade);
@@ -177,14 +180,15 @@ public final class TankExtrasModel {
     }
 
     /**
-     * An outer glass face, cut where the liquid faces behind it (same direction) begin and end: sorted by the middle of
-     * each quad, glass and the liquid right behind it need the same middle, or the liquid goes missing at some angles.
+     * A wall's glass or liquid, cut where any outer glass or liquid on that side of the block begins or ends: sorted by the
+     * middle of each quad, each piece of glass needs a piece of liquid of the same size right behind it, or the liquid goes
+     * missing at some angles. (With only the glass cut, that still happened where a tower stands beside a shorter one.)
      */
-    private static void cut(TankGeometry.Face f, List<TankGeometry.Face> faces, float[] uv, TextureAtlasSprite sprite, Direction dir, List<BakedQuad> out) {
+    private static void cut(TankGeometry.Face f, List<TankGeometry.Face> faces, float[] uv, TextureAtlasSprite sprite, Direction dir, @org.jetbrains.annotations.Nullable Direction cull, int tint, boolean shade, List<BakedQuad> out) {
         int flat = dir.getAxis().ordinal(), a = flat == 0 ? 2 : 0, b = 1; // walls only: a = along the wall, b = up
         java.util.TreeSet<Float> as = new java.util.TreeSet<>(List.of(f.from[a], f.to[a])), bs = new java.util.TreeSet<>(List.of(f.from[b], f.to[b]));
         for (TankGeometry.Face w : faces) {
-            if (w.glass || w.dir != f.dir) continue;
+            if (w.glass && !w.cull || DIRS[w.dir].getAxis() != dir.getAxis() || w.from[flat] < 8 != f.from[flat] < 8) continue;
             for (float x : new float[]{w.from[a], w.to[a]}) if (x > f.from[a] && x < f.to[a]) as.add(x);
             for (float x : new float[]{w.from[b], w.to[b]}) if (x > f.from[b] && x < f.to[b]) bs.add(x);
         }
@@ -202,7 +206,7 @@ public final class TankExtrasModel {
                     int x = i & 1;
                     at[i] = uv[x] + (own[i] - whole[x]) / (whole[x + 2] - whole[x]) * (uv[x + 2] - uv[x]);
                 }
-                out.add(quad(from, to, at, sprite, dir, dir, -1, true));
+                out.add(quad(from, to, at, sprite, dir, cull, tint, shade));
             }
         }
     }
