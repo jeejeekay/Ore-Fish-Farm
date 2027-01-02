@@ -1,0 +1,60 @@
+Compiled from "QuadParticleFeatureRenderer.java"
+final class net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer$PreparedGroup extends java.lang.Record {
+  private final java.util.Map<net.minecraft.client.particle.SingleQuadParticle$Layer, net.minecraft.client.renderer.StagedVertexBuffer$Draw> layers;
+
+  private final java.util.Map<net.minecraft.client.particle.SingleQuadParticle$Layer, net.minecraft.client.renderer.texture.TextureHandle> textures;
+
+  private final boolean translucent;
+
+  private net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer$PreparedGroup(java.util.Map<net.minecraft.client.particle.SingleQuadParticle$Layer, net.minecraft.client.renderer.StagedVertexBuffer$Draw>, java.util.Map<net.minecraft.client.particle.SingleQuadParticle$Layer, net.minecraft.client.renderer.texture.TextureHandle>, boolean);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field layers:Ljava/util/Map;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field textures:Ljava/util/Map;
+        14: aload_0
+        15: iload_3
+        16: putfield      #16                 // Field translucent:Z
+        19: return
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #20,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/feature/QuadParticleFeatureRenderer$PreparedGroup;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #24,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/feature/QuadParticleFeatureRenderer$PreparedGroup;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #28,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/feature/QuadParticleFeatureRenderer$PreparedGroup;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public java.util.Map<net.minecraft.client.particle.SingleQuadParticle$Layer, net.minecraft.client.renderer.StagedVertexBuffer$Draw> layers();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field layers:Ljava/util/Map;
+         4: areturn
+
+  public java.util.Map<net.minecraft.client.particle.SingleQuadParticle$Layer, net.minecraft.client.renderer.texture.TextureHandle> textures();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field textures:Ljava/util/Map;
+         4: areturn
+
+  public boolean translucent();
+    Code:
+         0: aload_0
+         1: getfield      #16                 // Field translucent:Z
+         4: ireturn
+}

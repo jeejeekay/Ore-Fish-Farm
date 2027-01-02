@@ -1,0 +1,171 @@
+Compiled from "TerrainRenderPipelineVariant.java"
+public final class net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant extends java.lang.Record implements net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant {
+  private final java.lang.String name;
+
+  private final com.mojang.renderpearl.api.pipeline.ColorTargetState nonOitColorTargetState;
+
+  private final boolean supportsOit;
+
+  private final boolean hasAlphaCutout;
+
+  private final float alphaCutoutThreshold;
+
+  private final int vertexFaceSize;
+
+  private final int vertexBakedFaceSize;
+
+  private static final net.minecraft.client.renderer.pipeline.variant.VariantValuesList<net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant> VALUES;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant SOLID;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant CUTOUT;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant TRANSLUCENT;
+
+  public net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant(java.lang.String, com.mojang.renderpearl.api.pipeline.ColorTargetState, boolean, boolean, float, int, int);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field name:Ljava/lang/String;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field nonOitColorTargetState:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+        14: aload_0
+        15: iload_3
+        16: putfield      #17                 // Field supportsOit:Z
+        19: aload_0
+        20: iload         4
+        22: putfield      #21                 // Field hasAlphaCutout:Z
+        25: aload_0
+        26: fload         5
+        28: putfield      #24                 // Field alphaCutoutThreshold:F
+        31: aload_0
+        32: iload         6
+        34: putfield      #28                 // Field vertexFaceSize:I
+        37: aload_0
+        38: iload         7
+        40: putfield      #32                 // Field vertexBakedFaceSize:I
+        43: return
+
+  public static java.util.List<net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant> values();
+    Code:
+         0: getstatic     #35                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+         3: invokevirtual #39                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.values:()Ljava/util/List;
+         6: areturn
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #45,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #49,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #53,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public java.lang.String name();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field name:Ljava/lang/String;
+         4: areturn
+
+  public com.mojang.renderpearl.api.pipeline.ColorTargetState nonOitColorTargetState();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field nonOitColorTargetState:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+         4: areturn
+
+  public boolean supportsOit();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field supportsOit:Z
+         4: ireturn
+
+  public boolean hasAlphaCutout();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field hasAlphaCutout:Z
+         4: ireturn
+
+  public float alphaCutoutThreshold();
+    Code:
+         0: aload_0
+         1: getfield      #24                 // Field alphaCutoutThreshold:F
+         4: freturn
+
+  public int vertexFaceSize();
+    Code:
+         0: aload_0
+         1: getfield      #28                 // Field vertexFaceSize:I
+         4: ireturn
+
+  public int vertexBakedFaceSize();
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field vertexBakedFaceSize:I
+         4: ireturn
+
+  static {};
+    Code:
+         0: new           #40                 // class net/minecraft/client/renderer/pipeline/variant/VariantValuesList
+         3: dup
+         4: invokespecial #57                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList."<init>":()V
+         7: putstatic     #35                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        10: getstatic     #35                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        13: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant
+        16: dup
+        17: ldc           #58                 // String solid
+        19: getstatic     #60                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+        22: iconst_0
+        23: iconst_0
+        24: fconst_0
+        25: bipush        32
+        27: sipush        128
+        30: invokespecial #67                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;ZZFII)V
+        33: invokevirtual #70                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+        36: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant
+        39: putstatic     #74                 // Field SOLID:Lnet/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant;
+        42: getstatic     #35                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        45: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant
+        48: dup
+        49: ldc           #78                 // String cutout
+        51: getstatic     #60                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+        54: iconst_0
+        55: iconst_1
+        56: ldc           #82                 // float 0.5f
+        58: bipush        32
+        60: sipush        128
+        63: invokespecial #67                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;ZZFII)V
+        66: invokevirtual #70                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+        69: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant
+        72: putstatic     #83                 // Field CUTOUT:Lnet/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant;
+        75: getstatic     #35                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        78: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant
+        81: dup
+        82: ldc           #86                 // String translucent
+        84: new           #61                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+        87: dup
+        88: getstatic     #88                 // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+        91: invokespecial #94                 // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+        94: iconst_1
+        95: iconst_1
+        96: ldc           #97                 // float 0.1f
+        98: bipush        32
+       100: sipush        128
+       103: invokespecial #67                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;ZZFII)V
+       106: invokevirtual #70                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       109: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant
+       112: putstatic     #98                 // Field TRANSLUCENT:Lnet/minecraft/client/renderer/pipeline/variant/TerrainRenderPipelineVariant;
+       115: return
+}

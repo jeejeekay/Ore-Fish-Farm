@@ -1,0 +1,126 @@
+Compiled from "RenderTypeFeatureRenderer.java"
+class net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer$Group {
+  private final net.minecraft.client.renderer.StagedVertexBuffer stagedBuffer;
+
+  private final boolean canReorder;
+
+  private final java.util.List<net.minecraft.client.renderer.StagedVertexBuffer$Draw> draws;
+
+  private final java.util.List<net.minecraft.client.renderer.rendertype.PreparedRenderType> drawRenderTypes;
+
+  private net.minecraft.client.renderer.rendertype.RenderType lastRenderType;
+
+  private net.minecraft.client.renderer.StagedVertexBuffer$Draw lastDraw;
+
+  private net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer$Group(net.minecraft.client.renderer.StagedVertexBuffer, boolean);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #10                 // Field draws:Ljava/util/List;
+        15: aload_0
+        16: new           #7                  // class java/util/ArrayList
+        19: dup
+        20: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+        23: putfield      #16                 // Field drawRenderTypes:Ljava/util/List;
+        26: aload_0
+        27: aload_1
+        28: putfield      #19                 // Field stagedBuffer:Lnet/minecraft/client/renderer/StagedVertexBuffer;
+        31: aload_0
+        32: iload_2
+        33: putfield      #23                 // Field canReorder:Z
+        36: return
+
+  public com.mojang.blaze3d.vertex.VertexConsumer getVertexBuilder(net.minecraft.client.renderer.rendertype.RenderType);
+    Code:
+         0: aload_0
+         1: getfield      #27                 // Field lastDraw:Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;
+         4: ifnull        22
+         7: aload_0
+         8: getfield      #31                 // Field lastRenderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        11: aload_1
+        12: if_acmpne     22
+        15: aload_1
+        16: invokevirtual #35                 // Method net/minecraft/client/renderer/rendertype/RenderType.canConsolidateConsecutiveGeometry:()Z
+        19: ifne          36
+        22: aload_0
+        23: aload_0
+        24: aload_1
+        25: invokevirtual #41                 // Method getOrAddDraw:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;
+        28: putfield      #27                 // Field lastDraw:Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;
+        31: aload_0
+        32: aload_1
+        33: putfield      #31                 // Field lastRenderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        36: aload_0
+        37: getfield      #19                 // Field stagedBuffer:Lnet/minecraft/client/renderer/StagedVertexBuffer;
+        40: aload_0
+        41: getfield      #27                 // Field lastDraw:Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;
+        44: invokevirtual #45                 // Method net/minecraft/client/renderer/StagedVertexBuffer.getVertexBuilder:(Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        47: areturn
+
+  private net.minecraft.client.renderer.StagedVertexBuffer$Draw getOrAddDraw(net.minecraft.client.renderer.rendertype.RenderType);
+    Code:
+         0: aload_1
+         1: invokevirtual #51                 // Method net/minecraft/client/renderer/rendertype/RenderType.prepare:()Lnet/minecraft/client/renderer/rendertype/PreparedRenderType;
+         4: astore_2
+         5: aload_0
+         6: getfield      #23                 // Field canReorder:Z
+         9: ifeq          32
+        12: aload_1
+        13: invokevirtual #35                 // Method net/minecraft/client/renderer/rendertype/RenderType.canConsolidateConsecutiveGeometry:()Z
+        16: ifeq          32
+        19: aload_0
+        20: getfield      #16                 // Field drawRenderTypes:Ljava/util/List;
+        23: aload_2
+        24: invokeinterface #55,  2           // InterfaceMethod java/util/List.indexOf:(Ljava/lang/Object;)I
+        29: goto          33
+        32: iconst_m1
+        33: istore_3
+        34: iload_3
+        35: iconst_m1
+        36: if_icmpeq     53
+        39: aload_0
+        40: getfield      #10                 // Field draws:Ljava/util/List;
+        43: iload_3
+        44: invokeinterface #61,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        49: checkcast     #65                 // class net/minecraft/client/renderer/StagedVertexBuffer$Draw
+        52: areturn
+        53: invokestatic  #67                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        56: getfield      #73                 // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+        59: invokevirtual #77                 // Method net/minecraft/client/renderer/GameRenderer.useImprovedTransparency:()Z
+        62: istore        4
+        64: aload_1
+        65: invokevirtual #82                 // Method net/minecraft/client/renderer/rendertype/RenderType.sortOnUpload:()Z
+        68: ifeq          85
+        71: iload         4
+        73: ifne          85
+        76: invokestatic  #85                 // Method com/mojang/blaze3d/systems/RenderSystem.getProjectionType:()Lcom/mojang/blaze3d/ProjectionType;
+        79: invokevirtual #91                 // Method com/mojang/blaze3d/ProjectionType.vertexSorting:()Lcom/mojang/blaze3d/vertex/VertexSorting;
+        82: goto          86
+        85: aconst_null
+        86: astore        5
+        88: aload_0
+        89: getfield      #19                 // Field stagedBuffer:Lnet/minecraft/client/renderer/StagedVertexBuffer;
+        92: aload_1
+        93: invokevirtual #97                 // Method net/minecraft/client/renderer/rendertype/RenderType.format:()Lcom/mojang/blaze3d/vertex/VertexFormat;
+        96: aload_1
+        97: invokevirtual #101                // Method net/minecraft/client/renderer/rendertype/RenderType.primitiveTopology:()Lcom/mojang/renderpearl/api/pipeline/PrimitiveTopology;
+       100: aload         5
+       102: invokevirtual #105                // Method net/minecraft/client/renderer/StagedVertexBuffer.appendDraw:(Lcom/mojang/blaze3d/vertex/VertexFormat;Lcom/mojang/renderpearl/api/pipeline/PrimitiveTopology;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;
+       105: astore        6
+       107: aload_0
+       108: getfield      #10                 // Field draws:Ljava/util/List;
+       111: aload         6
+       113: invokeinterface #109,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       118: pop
+       119: aload_0
+       120: getfield      #16                 // Field drawRenderTypes:Ljava/util/List;
+       123: aload_2
+       124: invokeinterface #109,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       129: pop
+       130: aload         6
+       132: areturn
+}

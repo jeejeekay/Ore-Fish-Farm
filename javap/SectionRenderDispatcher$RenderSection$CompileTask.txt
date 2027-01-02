@@ -1,0 +1,235 @@
+Compiled from "SectionRenderDispatcher.java"
+class net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$CompileTask extends net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$SectionTask {
+  private final net.minecraft.client.renderer.chunk.RenderSectionRegion region;
+
+  private final long startTimeNs;
+
+  final net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection this$1;
+
+  public net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$CompileTask(net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection, net.minecraft.client.renderer.chunk.RenderSectionRegion, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: dup
+         3: invokestatic  #1                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         6: pop
+         7: putfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        10: aload_0
+        11: aload_1
+        12: iload_3
+        13: invokespecial #13                 // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask."<init>":(Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;Z)V
+        16: aload_0
+        17: aload_2
+        18: putfield      #19                 // Field region:Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;
+        21: aload_0
+        22: invokestatic  #23                 // Method net/minecraft/util/Util.getNanos:()J
+        25: putfield      #29                 // Field startTimeNs:J
+        28: return
+
+  public net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult doTask(net.minecraft.client.renderer.SectionBufferBuilderPack);
+    Code:
+         0: aload_0
+         1: getfield      #33                 // Field isCancelled:Z
+         4: ifeq          11
+         7: getstatic     #37                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult.CANCELLED:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult;
+        10: areturn
+        11: aload_0
+        12: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        15: getfield      #43                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.sectionNode:J
+        18: lstore_2
+        19: lload_2
+        20: invokestatic  #48                 // Method net/minecraft/core/SectionPos.of:(J)Lnet/minecraft/core/SectionPos;
+        23: astore        4
+        25: aload_0
+        26: getfield      #33                 // Field isCancelled:Z
+        29: ifeq          36
+        32: getstatic     #37                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult.CANCELLED:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult;
+        35: areturn
+        36: aload_0
+        37: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        40: getfield      #54                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+        43: getfield      #58                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.cameraPosition:Ljava/util/concurrent/atomic/AtomicReference;
+        46: invokevirtual #64                 // Method java/util/concurrent/atomic/AtomicReference.get:()Ljava/lang/Object;
+        49: checkcast     #70                 // class net/minecraft/world/phys/Vec3
+        52: astore        5
+        54: invokestatic  #72                 // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+        57: ldc           #77                 // String Compile Section
+        59: invokeinterface #79,  2           // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.zone:(Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone;
+        64: astore        7
+        66: aload_0
+        67: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        70: getfield      #54                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+        73: getfield      #85                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.sectionCompiler:Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+        76: aload         4
+        78: aload_0
+        79: getfield      #19                 // Field region:Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;
+        82: aload_0
+        83: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+        86: aload         4
+        88: aload         5
+        90: invokevirtual #89                 // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.createVertexSorting:(Lnet/minecraft/core/SectionPos;Lnet/minecraft/world/phys/Vec3;)Lcom/mojang/blaze3d/vertex/VertexSorting;
+        93: aload_1
+        94: invokevirtual #93                 // Method net/minecraft/client/renderer/chunk/SectionCompiler.compile:(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+        97: astore        6
+        99: aload         7
+       101: ifnull        139
+       104: aload         7
+       106: invokevirtual #99                 // Method net/minecraft/util/profiling/Zone.close:()V
+       109: goto          139
+       112: astore        8
+       114: aload         7
+       116: ifnull        136
+       119: aload         7
+       121: invokevirtual #99                 // Method net/minecraft/util/profiling/Zone.close:()V
+       124: goto          136
+       127: astore        9
+       129: aload         8
+       131: aload         9
+       133: invokevirtual #107                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       136: aload         8
+       138: athrow
+       139: aload         5
+       141: lload_2
+       142: invokestatic  #111                // Method net/minecraft/client/renderer/chunk/TranslucencyPointOfView.of:(Lnet/minecraft/world/phys/Vec3;J)Lnet/minecraft/client/renderer/chunk/TranslucencyPointOfView;
+       145: astore        7
+       147: new           #116                // class net/minecraft/client/renderer/chunk/CompiledSectionMesh
+       150: dup
+       151: aload         7
+       153: aload         6
+       155: aload_0
+       156: getfield      #29                 // Field startTimeNs:J
+       159: invokespecial #118                // Method net/minecraft/client/renderer/chunk/CompiledSectionMesh."<init>":(Lnet/minecraft/client/renderer/chunk/TranslucencyPointOfView;Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;J)V
+       162: astore        8
+       164: aload         6
+       166: getfield      #121                // Field net/minecraft/client/renderer/chunk/SectionCompiler$Results.renderedLayers:Ljava/util/Map;
+       169: invokeinterface #127,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+       174: ifeq          267
+       177: aload_0
+       178: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       181: aload         6
+       183: getfield      #133                // Field net/minecraft/client/renderer/chunk/SectionCompiler$Results.blockEntities:Ljava/util/List;
+       186: invokeinterface #137,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       191: ifeq          200
+       194: getstatic     #140                // Field net/minecraft/client/renderer/chunk/CompiledSectionMesh.EMPTY:Lnet/minecraft/client/renderer/chunk/SectionMesh;
+       197: goto          202
+       200: aload         8
+       202: invokevirtual #144                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.setSectionMesh:(Lnet/minecraft/client/renderer/chunk/SectionMesh;)Lnet/minecraft/client/renderer/chunk/SectionMesh;
+       205: astore        9
+       207: aload_0
+       208: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       211: getfield      #54                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+       214: getfield      #148                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+       217: invokevirtual #152                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+       220: aload_0
+       221: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       224: aload         9
+       226: invokevirtual #157                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.releaseSectionMesh:(Lnet/minecraft/client/renderer/chunk/SectionMesh;)V
+       229: aload_0
+       230: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       233: getfield      #54                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+       236: getfield      #148                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+       239: invokevirtual #161                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+       242: goto          263
+       245: astore        10
+       247: aload_0
+       248: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       251: getfield      #54                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+       254: getfield      #148                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+       257: invokevirtual #161                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+       260: aload         10
+       262: athrow
+       263: getstatic     #164                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult.SUCCESSFUL:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult;
+       266: areturn
+       267: aload         6
+       269: getfield      #121                // Field net/minecraft/client/renderer/chunk/SectionCompiler$Results.renderedLayers:Ljava/util/Map;
+       272: invokeinterface #167,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       277: invokeinterface #171,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       282: astore        9
+       284: aload         9
+       286: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       291: ifeq          454
+       294: aload         9
+       296: invokeinterface #182,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       301: checkcast     #185                // class java/util/Map$Entry
+       304: astore        10
+       306: aload         10
+       308: invokeinterface #187,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       313: checkcast     #190                // class com/mojang/blaze3d/vertex/MeshData
+       316: astore        11
+       318: iconst_0
+       319: istore        12
+       321: iload         12
+       323: ifne          446
+       326: aload_0
+       327: getfield      #33                 // Field isCancelled:Z
+       330: ifeq          398
+       333: aload         6
+       335: invokevirtual #192                // Method net/minecraft/client/renderer/chunk/SectionCompiler$Results.release:()V
+       338: aload_0
+       339: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       342: getfield      #54                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+       345: getfield      #148                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+       348: invokevirtual #152                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+       351: aload_0
+       352: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       355: aload         8
+       357: invokevirtual #157                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.releaseSectionMesh:(Lnet/minecraft/client/renderer/chunk/SectionMesh;)V
+       360: aload_0
+       361: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       364: getfield      #54                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+       367: getfield      #148                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+       370: invokevirtual #161                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+       373: goto          394
+       376: astore        13
+       378: aload_0
+       379: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       382: getfield      #54                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.this$0:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;
+       385: getfield      #148                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher.copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+       388: invokevirtual #161                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+       391: aload         13
+       393: athrow
+       394: getstatic     #37                 // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult.CANCELLED:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult;
+       397: areturn
+       398: aload_0
+       399: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+       402: aload         10
+       404: invokeinterface #195,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       409: checkcast     #198                // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+       412: aload         8
+       414: aload         11
+       416: invokevirtual #200                // Method com/mojang/blaze3d/vertex/MeshData.vertexBuffer:()Ljava/nio/ByteBuffer;
+       419: aload         11
+       421: invokevirtual #204                // Method com/mojang/blaze3d/vertex/MeshData.indexBuffer:()Ljava/nio/ByteBuffer;
+       424: invokevirtual #207                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.addSectionBuffersToUberBuffer:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;Lnet/minecraft/client/renderer/chunk/CompiledSectionMesh;Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)Z
+       427: istore        12
+       429: iload         12
+       431: ifne          321
+       434: invokestatic  #211                // Method com/mojang/blaze3d/systems/RenderSystem.isOnRenderThread:()Z
+       437: ifne          321
+       440: invokestatic  #216                // Method java/lang/Thread.onSpinWait:()V
+       443: goto          321
+       446: aload         11
+       448: invokevirtual #221                // Method com/mojang/blaze3d/vertex/MeshData.close:()V
+       451: goto          284
+       454: getstatic     #164                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult.SUCCESSFUL:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult;
+       457: areturn
+      Exception table:
+         from    to  target type
+            66    99   112   Class java/lang/Throwable
+           119   124   127   Class java/lang/Throwable
+           220   229   245   any
+           245   247   245   any
+           351   360   376   any
+           376   378   376   any
+
+  public void complete();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field this$1:Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection;
+         4: getfield      #222                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection.currentCompileTask:Ljava/util/concurrent/atomic/AtomicReference;
+         7: aload_0
+         8: aconst_null
+         9: invokevirtual #225                // Method java/util/concurrent/atomic/AtomicReference.compareAndSet:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        12: pop
+        13: return
+}

@@ -1,0 +1,117 @@
+Compiled from "BlockOutlineRenderState.java"
+public final class net.minecraft.client.renderer.state.level.BlockOutlineRenderState extends java.lang.Record {
+  private final net.minecraft.core.BlockPos pos;
+
+  private final boolean isTranslucent;
+
+  private final boolean highContrast;
+
+  private final net.minecraft.world.phys.shapes.VoxelShape shape;
+
+  private final net.minecraft.world.phys.shapes.VoxelShape collisionShape;
+
+  private final net.minecraft.world.phys.shapes.VoxelShape occlusionShape;
+
+  private final net.minecraft.world.phys.shapes.VoxelShape interactionShape;
+
+  public net.minecraft.client.renderer.state.level.BlockOutlineRenderState(net.minecraft.core.BlockPos, boolean, boolean, net.minecraft.world.phys.shapes.VoxelShape);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: aload         4
+         6: aconst_null
+         7: aconst_null
+         8: aconst_null
+         9: invokespecial #33                 // Method "<init>":(Lnet/minecraft/core/BlockPos;ZZLnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/VoxelShape;)V
+        12: return
+
+  public net.minecraft.client.renderer.state.level.BlockOutlineRenderState(net.minecraft.core.BlockPos, boolean, boolean, net.minecraft.world.phys.shapes.VoxelShape, net.minecraft.world.phys.shapes.VoxelShape, net.minecraft.world.phys.shapes.VoxelShape, net.minecraft.world.phys.shapes.VoxelShape);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field pos:Lnet/minecraft/core/BlockPos;
+         9: aload_0
+        10: iload_2
+        11: putfield      #13                 // Field isTranslucent:Z
+        14: aload_0
+        15: iload_3
+        16: putfield      #17                 // Field highContrast:Z
+        19: aload_0
+        20: aload         4
+        22: putfield      #20                 // Field shape:Lnet/minecraft/world/phys/shapes/VoxelShape;
+        25: aload_0
+        26: aload         5
+        28: putfield      #24                 // Field collisionShape:Lnet/minecraft/world/phys/shapes/VoxelShape;
+        31: aload_0
+        32: aload         6
+        34: putfield      #27                 // Field occlusionShape:Lnet/minecraft/world/phys/shapes/VoxelShape;
+        37: aload_0
+        38: aload         7
+        40: putfield      #30                 // Field interactionShape:Lnet/minecraft/world/phys/shapes/VoxelShape;
+        43: return
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #36,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/state/level/BlockOutlineRenderState;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #40,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/state/level/BlockOutlineRenderState;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #44,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/state/level/BlockOutlineRenderState;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public net.minecraft.core.BlockPos pos();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field pos:Lnet/minecraft/core/BlockPos;
+         4: areturn
+
+  public boolean isTranslucent();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field isTranslucent:Z
+         4: ireturn
+
+  public boolean highContrast();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field highContrast:Z
+         4: ireturn
+
+  public net.minecraft.world.phys.shapes.VoxelShape shape();
+    Code:
+         0: aload_0
+         1: getfield      #20                 // Field shape:Lnet/minecraft/world/phys/shapes/VoxelShape;
+         4: areturn
+
+  public net.minecraft.world.phys.shapes.VoxelShape collisionShape();
+    Code:
+         0: aload_0
+         1: getfield      #24                 // Field collisionShape:Lnet/minecraft/world/phys/shapes/VoxelShape;
+         4: areturn
+
+  public net.minecraft.world.phys.shapes.VoxelShape occlusionShape();
+    Code:
+         0: aload_0
+         1: getfield      #27                 // Field occlusionShape:Lnet/minecraft/world/phys/shapes/VoxelShape;
+         4: areturn
+
+  public net.minecraft.world.phys.shapes.VoxelShape interactionShape();
+    Code:
+         0: aload_0
+         1: getfield      #30                 // Field interactionShape:Lnet/minecraft/world/phys/shapes/VoxelShape;
+         4: areturn
+}

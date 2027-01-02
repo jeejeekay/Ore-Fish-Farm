@@ -1,0 +1,483 @@
+Compiled from "SectionRenderDispatcher.java"
+public class net.minecraft.client.renderer.chunk.SectionRenderDispatcher {
+  public static final int NEARBY_SECTION_DISTANCE_IN_BLOCKS = 32;
+
+  private final net.minecraft.client.renderer.chunk.SectionTaskDynamicQueue queue;
+
+  private final net.minecraft.client.renderer.SectionBufferBuilderPack fixedBuffers;
+
+  private final net.minecraft.client.renderer.SectionBufferBuilderPool bufferPool;
+
+  private volatile boolean closed;
+
+  private final net.minecraft.TracingExecutor executor;
+
+  private final java.util.function.Consumer<net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection> onSectionMeshUpdate;
+
+  private final java.util.concurrent.atomic.AtomicReference<net.minecraft.world.phys.Vec3> cameraPosition;
+
+  private volatile net.minecraft.client.renderer.chunk.SectionCompiler sectionCompiler;
+
+  private final com.mojang.blaze3d.vertex.StagingBuffer stagingBuffer;
+
+  private final java.util.Map<net.minecraft.client.renderer.chunk.ChunkSectionLayer, net.minecraft.client.renderer.chunk.SectionRenderDispatcher$SectionUberBuffers> chunkUberBuffers;
+
+  private final java.util.concurrent.locks.ReentrantLock copyLock;
+
+  public net.minecraft.client.renderer.chunk.SectionRenderDispatcher(net.minecraft.TracingExecutor, net.minecraft.client.renderer.RenderBuffers, net.minecraft.client.renderer.chunk.SectionCompiler, java.util.function.Consumer<net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection>);
+    Code:
+         0: aload_0
+         1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #9                  // class net/minecraft/client/renderer/chunk/SectionTaskDynamicQueue
+         8: dup
+         9: invokespecial #11                 // Method net/minecraft/client/renderer/chunk/SectionTaskDynamicQueue."<init>":()V
+        12: putfield      #12                 // Field queue:Lnet/minecraft/client/renderer/chunk/SectionTaskDynamicQueue;
+        15: aload_0
+        16: new           #18                 // class java/util/concurrent/atomic/AtomicReference
+        19: dup
+        20: getstatic     #20                 // Field net/minecraft/world/phys/Vec3.ZERO:Lnet/minecraft/world/phys/Vec3;
+        23: invokespecial #26                 // Method java/util/concurrent/atomic/AtomicReference."<init>":(Ljava/lang/Object;)V
+        26: putfield      #29                 // Field cameraPosition:Ljava/util/concurrent/atomic/AtomicReference;
+        29: aload_0
+        30: new           #33                 // class java/util/concurrent/locks/ReentrantLock
+        33: dup
+        34: invokespecial #35                 // Method java/util/concurrent/locks/ReentrantLock."<init>":()V
+        37: putfield      #36                 // Field copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+        40: aload_0
+        41: aload         4
+        43: putfield      #40                 // Field onSectionMeshUpdate:Ljava/util/function/Consumer;
+        46: aload_0
+        47: aload_2
+        48: invokevirtual #44                 // Method net/minecraft/client/renderer/RenderBuffers.fixedBufferPack:()Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+        51: putfield      #50                 // Field fixedBuffers:Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+        54: aload_0
+        55: aload_2
+        56: invokevirtual #54                 // Method net/minecraft/client/renderer/RenderBuffers.sectionBufferPool:()Lnet/minecraft/client/renderer/SectionBufferBuilderPool;
+        59: putfield      #58                 // Field bufferPool:Lnet/minecraft/client/renderer/SectionBufferBuilderPool;
+        62: aload_0
+        63: aload_1
+        64: putfield      #62                 // Field executor:Lnet/minecraft/TracingExecutor;
+        67: aload_0
+        68: aload_3
+        69: putfield      #66                 // Field sectionCompiler:Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+        72: ldc           #70                 // int 67108864
+        74: istore        5
+        76: ldc           #71                 // int 33554432
+        78: istore        6
+        80: ldc           #70                 // int 67108864
+        82: istore        7
+        84: invokestatic  #72                 // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/renderpearl/api/device/GpuDevice;
+        87: astore        8
+        89: aload         8
+        91: invokeinterface #78,  1           // InterfaceMethod com/mojang/renderpearl/api/device/GpuDevice.getDeviceInfo:()Lcom/mojang/renderpearl/api/device/DeviceInfo;
+        96: invokevirtual #84                 // Method com/mojang/renderpearl/api/device/DeviceInfo.limits:()Lcom/mojang/renderpearl/api/device/DeviceLimits;
+        99: astore        9
+       101: getstatic     #90                 // Field net/minecraft/client/renderer/BindGroupLayouts.TERRAIN_VERTEX_TEXEL_FORMAT:Lcom/mojang/renderpearl/api/GpuFormat;
+       104: invokevirtual #96                 // Method com/mojang/renderpearl/api/GpuFormat.blockSize:()I
+       107: istore        10
+       109: aload         9
+       111: invokevirtual #102                // Method com/mojang/renderpearl/api/device/DeviceLimits.maxTexelBufferElements:()I
+       114: i2l
+       115: iload         10
+       117: i2l
+       118: lmul
+       119: lstore        11
+       121: lload         11
+       123: ldc2_w        #109                // long 2147483647l
+       126: invokestatic  #111                // Method java/lang/Long.compareUnsigned:(JJ)I
+       129: iflt          137
+       132: ldc           #117                // int 2147483647
+       134: goto          140
+       137: lload         11
+       139: l2i
+       140: istore        13
+       142: iload         13
+       144: ldc           #70                 // int 67108864
+       146: invokestatic  #118                // Method java/lang/Math.min:(II)I
+       149: istore        14
+       151: iload         13
+       153: ldc           #70                 // int 67108864
+       155: invokestatic  #118                // Method java/lang/Math.min:(II)I
+       158: istore        15
+       160: aload_0
+       161: ldc           #124                // String Chunk
+       163: aload         8
+       165: iload         14
+       167: invokestatic  #126                // Method com/mojang/blaze3d/vertex/StagingBuffer.create:(Ljava/lang/String;Lcom/mojang/renderpearl/api/device/GpuDevice;I)Lcom/mojang/blaze3d/vertex/StagingBuffer;
+       170: putfield      #132                // Field stagingBuffer:Lcom/mojang/blaze3d/vertex/StagingBuffer;
+       173: aload_0
+       174: ldc           #136                // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+       176: aload_0
+       177: iload         10
+       179: iload         15
+       181: invokedynamic #138,  0            // InvokeDynamic #0:apply:(Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;II)Ljava/util/function/Function;
+       186: invokestatic  #142                // Method net/minecraft/util/Util.makeEnumMap:(Ljava/lang/Class;Ljava/util/function/Function;)Ljava/util/Map;
+       189: putfield      #148                // Field chunkUberBuffers:Ljava/util/Map;
+       192: return
+
+  public void setCompiler(net.minecraft.client.renderer.chunk.SectionCompiler);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #66                 // Field sectionCompiler:Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+         5: return
+
+  private void runTask();
+    Code:
+         0: aload_0
+         1: getfield      #152                // Field closed:Z
+         4: ifeq          8
+         7: return
+         8: aload_0
+         9: getfield      #12                 // Field queue:Lnet/minecraft/client/renderer/chunk/SectionTaskDynamicQueue;
+        12: aload_0
+        13: getfield      #29                 // Field cameraPosition:Ljava/util/concurrent/atomic/AtomicReference;
+        16: invokevirtual #156                // Method java/util/concurrent/atomic/AtomicReference.get:()Ljava/lang/Object;
+        19: checkcast     #21                 // class net/minecraft/world/phys/Vec3
+        22: invokevirtual #160                // Method net/minecraft/client/renderer/chunk/SectionTaskDynamicQueue.poll:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask;
+        25: astore_1
+        26: aload_1
+        27: ifnull        44
+        30: aload_1
+        31: getfield      #164                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask.isCompleted:Z
+        34: ifne          44
+        37: aload_1
+        38: getfield      #169                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask.isCancelled:Z
+        41: ifeq          45
+        44: return
+        45: aload_0
+        46: getfield      #58                 // Field bufferPool:Lnet/minecraft/client/renderer/SectionBufferBuilderPool;
+        49: invokevirtual #172                // Method net/minecraft/client/renderer/SectionBufferBuilderPool.acquire:()Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+        52: invokestatic  #177                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        55: checkcast     #183                // class net/minecraft/client/renderer/SectionBufferBuilderPack
+        58: astore_2
+        59: aload_1
+        60: aload_2
+        61: invokevirtual #185                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask.runTask:(Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult;
+        64: invokevirtual #189                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask$SectionTaskResult.ordinal:()I
+        67: lookupswitch  { // 2
+                       0: 92
+                       1: 99
+                 default: 103
+            }
+        92: aload_2
+        93: invokevirtual #194                // Method net/minecraft/client/renderer/SectionBufferBuilderPack.clearAll:()V
+        96: goto          103
+        99: aload_2
+       100: invokevirtual #197                // Method net/minecraft/client/renderer/SectionBufferBuilderPack.discardAll:()V
+       103: aload_0
+       104: getfield      #58                 // Field bufferPool:Lnet/minecraft/client/renderer/SectionBufferBuilderPool;
+       107: aload_2
+       108: invokevirtual #200                // Method net/minecraft/client/renderer/SectionBufferBuilderPool.release:(Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)V
+       111: aload_0
+       112: getfield      #62                 // Field executor:Lnet/minecraft/TracingExecutor;
+       115: aload_0
+       116: invokedynamic #204,  0            // InvokeDynamic #1:run:(Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;)Ljava/lang/Runnable;
+       121: invokevirtual #208                // Method net/minecraft/TracingExecutor.execute:(Ljava/lang/Runnable;)V
+       124: goto          152
+       127: astore_2
+       128: aload_0
+       129: getfield      #12                 // Field queue:Lnet/minecraft/client/renderer/chunk/SectionTaskDynamicQueue;
+       132: aload_1
+       133: invokevirtual #216                // Method net/minecraft/client/renderer/chunk/SectionTaskDynamicQueue.add:(Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask;)V
+       136: goto          152
+       139: astore_2
+       140: invokestatic  #222                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       143: aload_2
+       144: ldc           #228                // String Batching sections
+       146: invokestatic  #230                // Method net/minecraft/CrashReport.forThrowable:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/CrashReport;
+       149: invokevirtual #236                // Method net/minecraft/client/Minecraft.delayCrash:(Lnet/minecraft/CrashReport;)V
+       152: return
+      Exception table:
+         from    to  target type
+            45   124   127   Class java/lang/NullPointerException
+            45   124   139   Class java/lang/Exception
+
+  public void setCameraPosition(net.minecraft.world.phys.Vec3);
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field cameraPosition:Ljava/util/concurrent/atomic/AtomicReference;
+         4: aload_1
+         5: invokevirtual #240                // Method java/util/concurrent/atomic/AtomicReference.set:(Ljava/lang/Object;)V
+         8: return
+
+  public net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSectionBufferSlice getRenderSectionSlice(net.minecraft.client.renderer.chunk.SectionMesh, net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+    Code:
+         0: aload_0
+         1: getfield      #148                // Field chunkUberBuffers:Ljava/util/Map;
+         4: aload_2
+         5: invokeinterface #243,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #247                // class net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers
+        13: astore_3
+        14: aload_3
+        15: getfield      #249                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.vertexBuffer:Lcom/mojang/blaze3d/vertex/UberGpuBuffer;
+        18: aload_1
+        19: invokevirtual #253                // Method com/mojang/blaze3d/vertex/UberGpuBuffer.getAllocation:(Ljava/lang/Object;)Lcom/mojang/blaze3d/vertex/TlsfAllocator$Allocation;
+        22: astore        4
+        24: aload         4
+        26: ifnonnull     31
+        29: aconst_null
+        30: areturn
+        31: aload         4
+        33: invokevirtual #259                // Method com/mojang/blaze3d/vertex/TlsfAllocator$Allocation.getOffsetFromHeap:()J
+        36: lstore        5
+        38: aload_3
+        39: getfield      #265                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.indexBuffer:Lcom/mojang/blaze3d/vertex/UberGpuBuffer;
+        42: aload_1
+        43: invokevirtual #253                // Method com/mojang/blaze3d/vertex/UberGpuBuffer.getAllocation:(Ljava/lang/Object;)Lcom/mojang/blaze3d/vertex/TlsfAllocator$Allocation;
+        46: astore        7
+        48: lconst_0
+        49: lstore        8
+        51: aconst_null
+        52: astore        10
+        54: aload         7
+        56: ifnull        77
+        59: aload         7
+        61: invokevirtual #259                // Method com/mojang/blaze3d/vertex/TlsfAllocator$Allocation.getOffsetFromHeap:()J
+        64: lstore        8
+        66: aload_3
+        67: getfield      #265                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.indexBuffer:Lcom/mojang/blaze3d/vertex/UberGpuBuffer;
+        70: aload         7
+        72: invokevirtual #268                // Method com/mojang/blaze3d/vertex/UberGpuBuffer.getGpuBuffer:(Lcom/mojang/blaze3d/vertex/TlsfAllocator$Allocation;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;
+        75: astore        10
+        77: new           #272                // class net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSectionBufferSlice
+        80: dup
+        81: aload_3
+        82: getfield      #249                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.vertexBuffer:Lcom/mojang/blaze3d/vertex/UberGpuBuffer;
+        85: aload         4
+        87: invokevirtual #268                // Method com/mojang/blaze3d/vertex/UberGpuBuffer.getGpuBuffer:(Lcom/mojang/blaze3d/vertex/TlsfAllocator$Allocation;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;
+        90: lload         5
+        92: aload         10
+        94: lload         8
+        96: invokespecial #274                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSectionBufferSlice."<init>":(Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JLcom/mojang/renderpearl/api/buffers/GpuBuffer;J)V
+        99: areturn
+
+  public void lock();
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+         4: invokevirtual #277                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+         7: return
+
+  public void unlock();
+    Code:
+         0: aload_0
+         1: getfield      #36                 // Field copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+         4: invokevirtual #280                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+         7: return
+
+  public void uploadTerrainBuffersToGpu();
+    Code:
+         0: invokestatic  #72                 // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/renderpearl/api/device/GpuDevice;
+         3: astore_1
+         4: aload_0
+         5: getfield      #132                // Field stagingBuffer:Lcom/mojang/blaze3d/vertex/StagingBuffer;
+         8: aload_1
+         9: invokeinterface #283,  1          // InterfaceMethod com/mojang/renderpearl/api/device/GpuDevice.createCommandEncoder:()Lcom/mojang/renderpearl/api/commands/CommandEncoder;
+        14: invokevirtual #287                // Method com/mojang/blaze3d/vertex/StagingBuffer.startUploading:(Lcom/mojang/renderpearl/api/commands/CommandEncoder;)Lcom/mojang/blaze3d/vertex/StagingBuffer$Uploader;
+        17: astore_2
+        18: aload_0
+        19: getfield      #148                // Field chunkUberBuffers:Ljava/util/Map;
+        22: invokeinterface #291,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        27: invokeinterface #295,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        32: astore_3
+        33: aload_3
+        34: invokeinterface #301,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        39: ifeq          87
+        42: aload_3
+        43: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        48: checkcast     #247                // class net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers
+        51: astore        4
+        53: aload         4
+        55: getfield      #249                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.vertexBuffer:Lcom/mojang/blaze3d/vertex/UberGpuBuffer;
+        58: aload_1
+        59: aload_2
+        60: invokevirtual #310                // Method com/mojang/blaze3d/vertex/UberGpuBuffer.uploadStagedAllocations:(Lcom/mojang/renderpearl/api/device/GpuDevice;Lcom/mojang/blaze3d/vertex/StagingBuffer$Uploader;)Z
+        63: istore        5
+        65: aload         4
+        67: getfield      #265                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.indexBuffer:Lcom/mojang/blaze3d/vertex/UberGpuBuffer;
+        70: aload_1
+        71: aload_2
+        72: invokevirtual #310                // Method com/mojang/blaze3d/vertex/UberGpuBuffer.uploadStagedAllocations:(Lcom/mojang/renderpearl/api/device/GpuDevice;Lcom/mojang/blaze3d/vertex/StagingBuffer$Uploader;)Z
+        75: pop
+        76: iload         5
+        78: ifeq          84
+        81: goto          87
+        84: goto          33
+        87: aload_2
+        88: ifnull        120
+        91: aload_2
+        92: invokevirtual #314                // Method com/mojang/blaze3d/vertex/StagingBuffer$Uploader.close:()V
+        95: goto          120
+        98: astore_3
+        99: aload_2
+       100: ifnull        118
+       103: aload_2
+       104: invokevirtual #314                // Method com/mojang/blaze3d/vertex/StagingBuffer$Uploader.close:()V
+       107: goto          118
+       110: astore        4
+       112: aload_3
+       113: aload         4
+       115: invokevirtual #321                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       118: aload_3
+       119: athrow
+       120: return
+      Exception table:
+         from    to  target type
+            18    87    98   Class java/lang/Throwable
+           103   107   110   Class java/lang/Throwable
+
+  private void schedule(net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$SectionTask);
+    Code:
+         0: aload_0
+         1: getfield      #152                // Field closed:Z
+         4: ifeq          8
+         7: return
+         8: aload_0
+         9: getfield      #12                 // Field queue:Lnet/minecraft/client/renderer/chunk/SectionTaskDynamicQueue;
+        12: aload_1
+        13: invokevirtual #216                // Method net/minecraft/client/renderer/chunk/SectionTaskDynamicQueue.add:(Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$SectionTask;)V
+        16: aload_0
+        17: getfield      #62                 // Field executor:Lnet/minecraft/TracingExecutor;
+        20: aload_0
+        21: invokedynamic #204,  0            // InvokeDynamic #1:run:(Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher;)Ljava/lang/Runnable;
+        26: invokevirtual #208                // Method net/minecraft/TracingExecutor.execute:(Ljava/lang/Runnable;)V
+        29: return
+
+  public void clearCompileQueue();
+    Code:
+         0: aload_0
+         1: getfield      #12                 // Field queue:Lnet/minecraft/client/renderer/chunk/SectionTaskDynamicQueue;
+         4: invokevirtual #325                // Method net/minecraft/client/renderer/chunk/SectionTaskDynamicQueue.clear:()V
+         7: return
+
+  public boolean isQueueEmpty();
+    Code:
+         0: aload_0
+         1: getfield      #12                 // Field queue:Lnet/minecraft/client/renderer/chunk/SectionTaskDynamicQueue;
+         4: invokevirtual #328                // Method net/minecraft/client/renderer/chunk/SectionTaskDynamicQueue.size:()I
+         7: ifne          14
+        10: iconst_1
+        11: goto          15
+        14: iconst_0
+        15: ireturn
+
+  public void dispose();
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: putfield      #152                // Field closed:Z
+         5: aload_0
+         6: invokevirtual #331                // Method clearCompileQueue:()V
+         9: aload_0
+        10: getfield      #36                 // Field copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+        13: invokevirtual #277                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+        16: aload_0
+        17: getfield      #148                // Field chunkUberBuffers:Ljava/util/Map;
+        20: invokeinterface #291,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        25: invokeinterface #295,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        30: astore_1
+        31: aload_1
+        32: invokeinterface #301,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        37: ifeq          67
+        40: aload_1
+        41: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        46: checkcast     #247                // class net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers
+        49: astore_2
+        50: aload_2
+        51: getfield      #249                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.vertexBuffer:Lcom/mojang/blaze3d/vertex/UberGpuBuffer;
+        54: invokevirtual #334                // Method com/mojang/blaze3d/vertex/UberGpuBuffer.close:()V
+        57: aload_2
+        58: getfield      #265                // Field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers.indexBuffer:Lcom/mojang/blaze3d/vertex/UberGpuBuffer;
+        61: invokevirtual #334                // Method com/mojang/blaze3d/vertex/UberGpuBuffer.close:()V
+        64: goto          31
+        67: aload_0
+        68: getfield      #132                // Field stagingBuffer:Lcom/mojang/blaze3d/vertex/StagingBuffer;
+        71: invokevirtual #335                // Method com/mojang/blaze3d/vertex/StagingBuffer.close:()V
+        74: aload_0
+        75: getfield      #36                 // Field copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+        78: invokevirtual #280                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+        81: goto          94
+        84: astore_3
+        85: aload_0
+        86: getfield      #36                 // Field copyLock:Ljava/util/concurrent/locks/ReentrantLock;
+        89: invokevirtual #280                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+        92: aload_3
+        93: athrow
+        94: return
+      Exception table:
+         from    to  target type
+            16    74    84   any
+
+  public int getCompileQueueSize();
+    Code:
+         0: aload_0
+         1: getfield      #12                 // Field queue:Lnet/minecraft/client/renderer/chunk/SectionTaskDynamicQueue;
+         4: invokevirtual #328                // Method net/minecraft/client/renderer/chunk/SectionTaskDynamicQueue.size:()I
+         7: ireturn
+
+  public int getFreeBufferCount();
+    Code:
+         0: aload_0
+         1: getfield      #58                 // Field bufferPool:Lnet/minecraft/client/renderer/SectionBufferBuilderPool;
+         4: invokevirtual #336                // Method net/minecraft/client/renderer/SectionBufferBuilderPool.getFreeBufferCount:()I
+         7: ireturn
+
+  private net.minecraft.client.renderer.chunk.SectionRenderDispatcher$SectionUberBuffers lambda$new$0(int, int, net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+    Code:
+         0: aload_3
+         1: invokevirtual #339                // Method net/minecraft/client/renderer/chunk/ChunkSectionLayer.vertexBufferFaceSize:()I
+         4: iload_1
+         5: irem
+         6: ifeq          27
+         9: new           #342                // class java/lang/IllegalStateException
+        12: dup
+        13: aload_3
+        14: invokestatic  #344                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        17: iload_1
+        18: invokedynamic #350,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+        23: invokespecial #354                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        26: athrow
+        27: aload_3
+        28: invokevirtual #357                // Method net/minecraft/client/renderer/chunk/ChunkSectionLayer.vertexBufferBakedFaceSize:()I
+        31: iload_1
+        32: irem
+        33: ifeq          54
+        36: new           #342                // class java/lang/IllegalStateException
+        39: dup
+        40: aload_3
+        41: invokestatic  #344                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        44: iload_1
+        45: invokedynamic #360,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+        50: invokespecial #354                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        53: athrow
+        54: new           #254                // class com/mojang/blaze3d/vertex/UberGpuBuffer
+        57: dup
+        58: aload_3
+        59: invokevirtual #361                // Method net/minecraft/client/renderer/chunk/ChunkSectionLayer.label:()Ljava/lang/String;
+        62: sipush        256
+        65: iload_2
+        66: iload_1
+        67: aload_0
+        68: getfield      #132                // Field stagingBuffer:Lcom/mojang/blaze3d/vertex/StagingBuffer;
+        71: invokespecial #367                // Method com/mojang/blaze3d/vertex/UberGpuBuffer."<init>":(Ljava/lang/String;IIILcom/mojang/blaze3d/vertex/StagingBuffer;)V
+        74: astore        4
+        76: new           #254                // class com/mojang/blaze3d/vertex/UberGpuBuffer
+        79: dup
+        80: aload_3
+        81: invokevirtual #361                // Method net/minecraft/client/renderer/chunk/ChunkSectionLayer.label:()Ljava/lang/String;
+        84: bipush        64
+        86: ldc           #71                 // int 33554432
+        88: bipush        8
+        90: aload_0
+        91: getfield      #132                // Field stagingBuffer:Lcom/mojang/blaze3d/vertex/StagingBuffer;
+        94: invokespecial #367                // Method com/mojang/blaze3d/vertex/UberGpuBuffer."<init>":(Ljava/lang/String;IIILcom/mojang/blaze3d/vertex/StagingBuffer;)V
+        97: astore        5
+        99: new           #247                // class net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers
+       102: dup
+       103: aload         4
+       105: aload         5
+       107: invokespecial #370                // Method net/minecraft/client/renderer/chunk/SectionRenderDispatcher$SectionUberBuffers."<init>":(Lcom/mojang/blaze3d/vertex/UberGpuBuffer;Lcom/mojang/blaze3d/vertex/UberGpuBuffer;)V
+       110: areturn
+}

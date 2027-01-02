@@ -1,0 +1,191 @@
+Compiled from "ShulkerBulletRenderer.java"
+public class net.minecraft.client.renderer.entity.ShulkerBulletRenderer extends net.minecraft.client.renderer.entity.EntityRenderer<net.minecraft.world.entity.projectile.ShulkerBullet, net.minecraft.client.renderer.entity.state.ShulkerBulletRenderState> {
+  private static final net.minecraft.resources.Identifier TEXTURE_LOCATION;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType RENDER_TYPE;
+
+  private final net.minecraft.client.model.object.projectile.ShulkerBulletModel model;
+
+  public net.minecraft.client.renderer.entity.ShulkerBulletRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/client/renderer/entity/EntityRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V
+         5: aload_0
+         6: new           #7                  // class net/minecraft/client/model/object/projectile/ShulkerBulletModel
+         9: dup
+        10: aload_1
+        11: getstatic     #9                  // Field net/minecraft/client/model/geom/ModelLayers.SHULKER_BULLET:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        14: invokevirtual #15                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        17: invokespecial #21                 // Method net/minecraft/client/model/object/projectile/ShulkerBulletModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        20: putfield      #24                 // Field model:Lnet/minecraft/client/model/object/projectile/ShulkerBulletModel;
+        23: return
+
+  protected int getBlockLightLevel(net.minecraft.world.entity.projectile.ShulkerBullet, net.minecraft.core.BlockPos);
+    Code:
+         0: bipush        15
+         2: ireturn
+
+  public void submit(net.minecraft.client.renderer.entity.state.ShulkerBulletRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_2
+         1: invokevirtual #32                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+         4: aload_1
+         5: getfield      #38                 // Field net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState.ageInTicks:F
+         8: fstore        5
+        10: aload_2
+        11: fconst_0
+        12: ldc           #44                 // float 0.15f
+        14: fconst_0
+        15: invokevirtual #45                 // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        18: aload_2
+        19: getstatic     #49                 // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+        22: fload         5
+        24: ldc           #55                 // float 0.1f
+        26: fmul
+        27: f2d
+        28: invokestatic  #56                 // Method net/minecraft/util/Mth.sin:(D)F
+        31: ldc           #62                 // float 180.0f
+        33: fmul
+        34: invokevirtual #63                 // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        37: aload_2
+        38: getstatic     #67                 // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        41: fload         5
+        43: ldc           #55                 // float 0.1f
+        45: fmul
+        46: f2d
+        47: invokestatic  #70                 // Method net/minecraft/util/Mth.cos:(D)F
+        50: ldc           #62                 // float 180.0f
+        52: fmul
+        53: invokevirtual #63                 // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        56: aload_2
+        57: getstatic     #73                 // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+        60: fload         5
+        62: ldc           #44                 // float 0.15f
+        64: fmul
+        65: f2d
+        66: invokestatic  #56                 // Method net/minecraft/util/Mth.sin:(D)F
+        69: ldc           #76                 // float 360.0f
+        71: fmul
+        72: invokevirtual #63                 // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        75: aload_2
+        76: ldc           #77                 // float -0.5f
+        78: ldc           #77                 // float -0.5f
+        80: ldc           #78                 // float 0.5f
+        82: invokevirtual #79                 // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        85: aload_3
+        86: aload_0
+        87: getfield      #24                 // Field model:Lnet/minecraft/client/model/object/projectile/ShulkerBulletModel;
+        90: aload_1
+        91: aload_2
+        92: getstatic     #82                 // Field TEXTURE_LOCATION:Lnet/minecraft/resources/Identifier;
+        95: aload_1
+        96: getfield      #86                 // Field net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState.lightCoords:I
+        99: getstatic     #90                 // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       102: aload_1
+       103: getfield      #95                 // Field net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState.outlineColor:I
+       106: invokeinterface #98,  8           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;III)V
+       111: aload_2
+       112: ldc           #104                // float 1.5f
+       114: ldc           #104                // float 1.5f
+       116: ldc           #104                // float 1.5f
+       118: invokevirtual #79                 // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       121: aload_3
+       122: iconst_1
+       123: invokeinterface #105,  2          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+       128: aload_0
+       129: getfield      #24                 // Field model:Lnet/minecraft/client/model/object/projectile/ShulkerBulletModel;
+       132: aload_1
+       133: aload_2
+       134: getstatic     #109                // Field RENDER_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       137: aload_1
+       138: getfield      #86                 // Field net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState.lightCoords:I
+       141: getstatic     #90                 // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       144: ldc           #113                // int 654311423
+       146: aconst_null
+       147: aload_1
+       148: getfield      #95                 // Field net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState.outlineColor:I
+       151: invokeinterface #114,  10         // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V
+       156: aload_2
+       157: invokevirtual #119                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       160: aload_0
+       161: aload_1
+       162: aload_2
+       163: aload_3
+       164: aload         4
+       166: invokespecial #122                // Method net/minecraft/client/renderer/entity/EntityRenderer.submit:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+       169: return
+
+  public net.minecraft.client.renderer.entity.state.ShulkerBulletRenderState createRenderState();
+    Code:
+         0: new           #39                 // class net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState
+         3: dup
+         4: invokespecial #126                // Method net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState."<init>":()V
+         7: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.projectile.ShulkerBullet, net.minecraft.client.renderer.entity.state.ShulkerBulletRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: fload_3
+         4: invokespecial #128                // Method net/minecraft/client/renderer/entity/EntityRenderer.extractRenderState:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;F)V
+         7: aload_2
+         8: aload_1
+         9: fload_3
+        10: invokevirtual #132                // Method net/minecraft/world/entity/projectile/ShulkerBullet.getYRot:(F)F
+        13: putfield      #138                // Field net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState.yRot:F
+        16: aload_2
+        17: aload_1
+        18: fload_3
+        19: invokevirtual #141                // Method net/minecraft/world/entity/projectile/ShulkerBullet.getXRot:(F)F
+        22: putfield      #144                // Field net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState.xRot:F
+        25: return
+
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #133                // class net/minecraft/world/entity/projectile/ShulkerBullet
+         5: aload_2
+         6: checkcast     #39                 // class net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState
+         9: fload_3
+        10: invokevirtual #147                // Method extractRenderState:(Lnet/minecraft/world/entity/projectile/ShulkerBullet;Lnet/minecraft/client/renderer/entity/state/ShulkerBulletRenderState;F)V
+        13: return
+
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+    Code:
+         0: aload_0
+         1: invokevirtual #150                // Method createRenderState:()Lnet/minecraft/client/renderer/entity/state/ShulkerBulletRenderState;
+         4: areturn
+
+  public void submit(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #39                 // class net/minecraft/client/renderer/entity/state/ShulkerBulletRenderState
+         5: aload_2
+         6: aload_3
+         7: aload         4
+         9: invokevirtual #154                // Method submit:(Lnet/minecraft/client/renderer/entity/state/ShulkerBulletRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        12: return
+
+  protected int getBlockLightLevel(net.minecraft.world.entity.Entity, net.minecraft.core.BlockPos);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #133                // class net/minecraft/world/entity/projectile/ShulkerBullet
+         5: aload_2
+         6: invokevirtual #157                // Method getBlockLightLevel:(Lnet/minecraft/world/entity/projectile/ShulkerBullet;Lnet/minecraft/core/BlockPos;)I
+         9: ireturn
+
+  static {};
+    Code:
+         0: ldc           #161                // String textures/entity/shulker/spark.png
+         2: invokestatic  #163                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #82                 // Field TEXTURE_LOCATION:Lnet/minecraft/resources/Identifier;
+         8: getstatic     #82                 // Field TEXTURE_LOCATION:Lnet/minecraft/resources/Identifier;
+        11: invokestatic  #169                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityTranslucent:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        14: putstatic     #109                // Field RENDER_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        17: return
+}

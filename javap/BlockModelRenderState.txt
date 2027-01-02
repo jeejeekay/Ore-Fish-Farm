@@ -1,0 +1,307 @@
+Compiled from "BlockModelRenderState.java"
+public class net.minecraft.client.renderer.block.BlockModelRenderState {
+  public static final int[] EMPTY_TINTS;
+
+  private java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> modelParts;
+
+  private org.joml.Matrix4fc transformation;
+
+  private net.minecraft.client.renderer.rendertype.RenderType renderType;
+
+  private net.minecraft.client.renderer.special.SpecialModelRenderer<?> specialRenderer;
+
+  private org.joml.Matrix4fc specialRendererTransformation;
+
+  private it.unimi.dsi.fastutil.ints.IntList tintLayers;
+
+  public int blockLightCoords;
+
+  private net.minecraft.util.RandomSource randomSource;
+
+  public net.minecraft.client.renderer.block.BlockModelRenderState();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void clear();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #7                  // Field modelParts:Ljava/util/List;
+         5: aload_0
+         6: aconst_null
+         7: putfield      #13                 // Field transformation:Lorg/joml/Matrix4fc;
+        10: aload_0
+        11: aconst_null
+        12: putfield      #17                 // Field renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        15: aload_0
+        16: aconst_null
+        17: putfield      #21                 // Field specialRenderer:Lnet/minecraft/client/renderer/special/SpecialModelRenderer;
+        20: aload_0
+        21: aconst_null
+        22: putfield      #25                 // Field specialRendererTransformation:Lorg/joml/Matrix4fc;
+        25: aload_0
+        26: iconst_0
+        27: putfield      #28                 // Field blockLightCoords:I
+        30: aload_0
+        31: getfield      #32                 // Field tintLayers:Lit/unimi/dsi/fastutil/ints/IntList;
+        34: ifnull        46
+        37: aload_0
+        38: getfield      #32                 // Field tintLayers:Lit/unimi/dsi/fastutil/ints/IntList;
+        41: invokeinterface #36,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.clear:()V
+        46: return
+
+  public it.unimi.dsi.fastutil.ints.IntList tintLayers();
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field tintLayers:Lit/unimi/dsi/fastutil/ints/IntList;
+         4: ifnonnull     18
+         7: aload_0
+         8: new           #41                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+        11: dup
+        12: invokespecial #43                 // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":()V
+        15: putfield      #32                 // Field tintLayers:Lit/unimi/dsi/fastutil/ints/IntList;
+        18: aload_0
+        19: getfield      #32                 // Field tintLayers:Lit/unimi/dsi/fastutil/ints/IntList;
+        22: areturn
+
+  public <T> void setupSpecialModel(net.minecraft.client.renderer.special.SpecialModelRenderer<T>, org.joml.Matrix4fc);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #21                 // Field specialRenderer:Lnet/minecraft/client/renderer/special/SpecialModelRenderer;
+         5: aload_0
+         6: aload_2
+         7: invokestatic  #44                 // Method identityToNull:(Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4fc;
+        10: putfield      #25                 // Field specialRendererTransformation:Lorg/joml/Matrix4fc;
+        13: return
+
+  public java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> setupModel(org.joml.Matrix4fc, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #44                 // Method identityToNull:(Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4fc;
+         5: putfield      #13                 // Field transformation:Lorg/joml/Matrix4fc;
+         8: aload_0
+         9: iload_2
+        10: ifeq          19
+        13: invokestatic  #48                 // Method net/minecraft/client/renderer/Sheets.translucentBlockItemSheet:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        16: goto          22
+        19: invokestatic  #54                 // Method net/minecraft/client/renderer/Sheets.cutoutBlockItemSheet:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        22: putfield      #17                 // Field renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        25: aload_0
+        26: getfield      #7                  // Field modelParts:Ljava/util/List;
+        29: ifnonnull     46
+        32: aload_0
+        33: new           #57                 // class it/unimi/dsi/fastutil/objects/ObjectArrayList
+        36: dup
+        37: invokespecial #59                 // Method it/unimi/dsi/fastutil/objects/ObjectArrayList."<init>":()V
+        40: putfield      #7                  // Field modelParts:Ljava/util/List;
+        43: goto          55
+        46: aload_0
+        47: getfield      #7                  // Field modelParts:Ljava/util/List;
+        50: invokeinterface #60,  1           // InterfaceMethod java/util/List.clear:()V
+        55: aload_0
+        56: getfield      #7                  // Field modelParts:Ljava/util/List;
+        59: areturn
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, int, int);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #17                 // Field renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         5: aload_1
+         6: aload_2
+         7: iload_3
+         8: iload         4
+        10: iload         5
+        12: invokevirtual #63                 // Method submitModel:(Lnet/minecraft/client/renderer/rendertype/RenderType;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+        15: aload_0
+        16: getfield      #21                 // Field specialRenderer:Lnet/minecraft/client/renderer/special/SpecialModelRenderer;
+        19: ifnull        88
+        22: iload_3
+        23: aload_0
+        24: getfield      #28                 // Field blockLightCoords:I
+        27: invokestatic  #67                 // Method net/minecraft/util/LightCoordsUtil.max:(II)I
+        30: istore        6
+        32: aload_0
+        33: getfield      #25                 // Field specialRendererTransformation:Lorg/joml/Matrix4fc;
+        36: ifnull        73
+        39: aload_1
+        40: invokevirtual #73                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        43: aload_1
+        44: aload_0
+        45: getfield      #25                 // Field specialRendererTransformation:Lorg/joml/Matrix4fc;
+        48: invokevirtual #78                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Matrix4fc;)V
+        51: aload_0
+        52: getfield      #21                 // Field specialRenderer:Lnet/minecraft/client/renderer/special/SpecialModelRenderer;
+        55: aload_1
+        56: aload_2
+        57: iload         6
+        59: iload         4
+        61: iload         5
+        63: invokestatic  #82                 // Method submitSpecialRenderer:(Lnet/minecraft/client/renderer/special/SpecialModelRenderer;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+        66: aload_1
+        67: invokevirtual #86                 // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+        70: goto          88
+        73: aload_0
+        74: getfield      #21                 // Field specialRenderer:Lnet/minecraft/client/renderer/special/SpecialModelRenderer;
+        77: aload_1
+        78: aload_2
+        79: iload         6
+        81: iload         4
+        83: iload         5
+        85: invokestatic  #82                 // Method submitSpecialRenderer:(Lnet/minecraft/client/renderer/special/SpecialModelRenderer;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+        88: return
+
+  private static org.joml.Matrix4fc identityToNull(org.joml.Matrix4fc);
+    Code:
+         0: aload_0
+         1: iconst_4
+         2: invokestatic  #91                 // Method com/mojang/math/MatrixUtil.checkPropertyRaw:(Lorg/joml/Matrix4fc;I)Z
+         5: ifeq          10
+         8: aconst_null
+         9: areturn
+        10: aload_0
+        11: areturn
+
+  private void submitModel(net.minecraft.client.renderer.rendertype.RenderType, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, int, int);
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field modelParts:Ljava/util/List;
+         4: ifnull        132
+         7: aload_0
+         8: getfield      #7                  // Field modelParts:Ljava/util/List;
+        11: invokeinterface #97,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+        16: ifne          132
+        19: new           #57                 // class it/unimi/dsi/fastutil/objects/ObjectArrayList
+        22: dup
+        23: aload_0
+        24: getfield      #7                  // Field modelParts:Ljava/util/List;
+        27: invokespecial #101                // Method it/unimi/dsi/fastutil/objects/ObjectArrayList."<init>":(Ljava/util/Collection;)V
+        30: astore        7
+        32: aload_0
+        33: getfield      #32                 // Field tintLayers:Lit/unimi/dsi/fastutil/ints/IntList;
+        36: ifnull        54
+        39: aload_0
+        40: getfield      #32                 // Field tintLayers:Lit/unimi/dsi/fastutil/ints/IntList;
+        43: getstatic     #104                // Field EMPTY_TINTS:[I
+        46: invokeinterface #108,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.toArray:([I)[I
+        51: goto          57
+        54: getstatic     #104                // Field EMPTY_TINTS:[I
+        57: astore        8
+        59: iload         4
+        61: aload_0
+        62: getfield      #28                 // Field blockLightCoords:I
+        65: invokestatic  #67                 // Method net/minecraft/util/LightCoordsUtil.max:(II)I
+        68: istore        9
+        70: aload_0
+        71: getfield      #13                 // Field transformation:Lorg/joml/Matrix4fc;
+        74: ifnull        114
+        77: aload_2
+        78: invokevirtual #73                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        81: aload_2
+        82: aload_0
+        83: getfield      #13                 // Field transformation:Lorg/joml/Matrix4fc;
+        86: invokevirtual #78                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Matrix4fc;)V
+        89: aload_3
+        90: aload_2
+        91: aload_1
+        92: aload         7
+        94: aload         8
+        96: iload         9
+        98: iload         5
+       100: iload         6
+       102: invokeinterface #112,  8          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitBlockModel:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Ljava/util/List;[IIII)V
+       107: aload_2
+       108: invokevirtual #86                 // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       111: goto          132
+       114: aload_3
+       115: aload_2
+       116: aload_1
+       117: aload         7
+       119: aload         8
+       121: iload         9
+       123: iload         5
+       125: iload         6
+       127: invokeinterface #112,  8          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitBlockModel:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Ljava/util/List;[IIII)V
+       132: return
+
+  private static void submitSpecialRenderer(net.minecraft.client.renderer.special.SpecialModelRenderer<?>, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, int, int);
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: aload_1
+         3: aload_2
+         4: iload_3
+         5: iload         4
+         7: iconst_0
+         8: iload         5
+        10: invokeinterface #118,  8          // InterfaceMethod net/minecraft/client/renderer/special/SpecialModelRenderer.submit:(Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IIZI)V
+        15: return
+
+  public void submitOnlyOutline(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, int, int);
+    Code:
+         0: aload_0
+         1: getstatic     #124                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+         4: invokestatic  #130                // Method net/minecraft/client/renderer/rendertype/RenderTypes.outline:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+         7: aload_1
+         8: aload_2
+         9: iload_3
+        10: iload         4
+        12: iload         5
+        14: invokevirtual #63                 // Method submitModel:(Lnet/minecraft/client/renderer/rendertype/RenderType;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+        17: return
+
+  public void submitWithZOffset(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, int, int);
+    Code:
+         0: aload_0
+         1: getstatic     #124                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+         4: invokestatic  #136                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entitySolidZOffsetForward:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+         7: aload_1
+         8: aload_2
+         9: iload_3
+        10: iload         4
+        12: iload         5
+        14: invokevirtual #63                 // Method submitModel:(Lnet/minecraft/client/renderer/rendertype/RenderType;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+        17: return
+
+  public boolean isEmpty();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field modelParts:Ljava/util/List;
+         4: ifnonnull     18
+         7: aload_0
+         8: getfield      #21                 // Field specialRenderer:Lnet/minecraft/client/renderer/special/SpecialModelRenderer;
+        11: ifnonnull     18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: ireturn
+
+  public net.minecraft.util.RandomSource scratchRandomSource(long);
+    Code:
+         0: aload_0
+         1: getfield      #139                // Field randomSource:Lnet/minecraft/util/RandomSource;
+         4: ifnonnull     18
+         7: aload_0
+         8: lload_1
+         9: invokestatic  #143                // InterfaceMethod net/minecraft/util/RandomSource.create:(J)Lnet/minecraft/util/RandomSource;
+        12: putfield      #139                // Field randomSource:Lnet/minecraft/util/RandomSource;
+        15: goto          28
+        18: aload_0
+        19: getfield      #139                // Field randomSource:Lnet/minecraft/util/RandomSource;
+        22: lload_1
+        23: invokeinterface #149,  3          // InterfaceMethod net/minecraft/util/RandomSource.setSeed:(J)V
+        28: aload_0
+        29: getfield      #139                // Field randomSource:Lnet/minecraft/util/RandomSource;
+        32: areturn
+
+  static {};
+    Code:
+         0: iconst_0
+         1: newarray       int
+         3: putstatic     #104                // Field EMPTY_TINTS:[I
+         6: return
+}

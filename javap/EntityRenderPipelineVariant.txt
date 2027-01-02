@@ -1,0 +1,600 @@
+Compiled from "EntityRenderPipelineVariant.java"
+public final class net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant extends java.lang.Record implements net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant {
+  private final java.lang.String name;
+
+  private final com.mojang.renderpearl.api.pipeline.ColorTargetState nonOitColorTargetState;
+
+  private final com.mojang.renderpearl.api.pipeline.DepthStencilState nonOitDepthStencilState;
+
+  private final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant$Lighting lighting;
+
+  private final boolean supportsOit;
+
+  private final boolean hasOverlay;
+
+  private final boolean hasAlphaCutout;
+
+  private final boolean hasBackFaceCulling;
+
+  private final boolean hasGlint;
+
+  private final boolean isEmissive;
+
+  private final boolean applyTextureMatrix;
+
+  private final boolean dissolve;
+
+  private final boolean additive;
+
+  private static final net.minecraft.client.renderer.pipeline.variant.VariantValuesList<net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant> VALUES;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant SOLID;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant SOLID_GLINT;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant CUTOUT;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant CUTOUT_CULL;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant CUTOUT_DISSOLVE;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant ARMOR_CUTOUT_NO_CULL;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant ARMOR_CUTOUT_NO_CULL_GLINT;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant ARMOR_DECAL_CUTOUT_NO_CULL;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant WOLF_ARMOR_CRACKS;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant END_CRYSTAL_BEAM;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant BANNER_PATTERN;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant TRANSLUCENT;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant TRANSLUCENT_CULL;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant TRANSLUCENT_EMISSIVE;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant BREEZE_WIND;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant EYES;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant ENERGY_SWIRL;
+
+  public net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant(java.lang.String, com.mojang.renderpearl.api.pipeline.ColorTargetState, com.mojang.renderpearl.api.pipeline.DepthStencilState, net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant$Lighting, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field name:Ljava/lang/String;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field nonOitColorTargetState:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+        14: aload_0
+        15: aload_3
+        16: putfield      #17                 // Field nonOitDepthStencilState:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+        19: aload_0
+        20: aload         4
+        22: putfield      #21                 // Field lighting:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+        25: aload_0
+        26: iload         5
+        28: putfield      #25                 // Field supportsOit:Z
+        31: aload_0
+        32: iload         6
+        34: putfield      #29                 // Field hasOverlay:Z
+        37: aload_0
+        38: iload         7
+        40: putfield      #32                 // Field hasAlphaCutout:Z
+        43: aload_0
+        44: iload         8
+        46: putfield      #35                 // Field hasBackFaceCulling:Z
+        49: aload_0
+        50: iload         9
+        52: putfield      #38                 // Field hasGlint:Z
+        55: aload_0
+        56: iload         10
+        58: putfield      #41                 // Field isEmissive:Z
+        61: aload_0
+        62: iload         11
+        64: putfield      #44                 // Field applyTextureMatrix:Z
+        67: aload_0
+        68: iload         12
+        70: putfield      #47                 // Field dissolve:Z
+        73: aload_0
+        74: iload         13
+        76: putfield      #50                 // Field additive:Z
+        79: return
+
+  public static java.util.List<net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant> values();
+    Code:
+         0: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+         3: invokevirtual #57                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.values:()Ljava/util/List;
+         6: areturn
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #63,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #67,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #71,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public java.lang.String name();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field name:Ljava/lang/String;
+         4: areturn
+
+  public com.mojang.renderpearl.api.pipeline.ColorTargetState nonOitColorTargetState();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field nonOitColorTargetState:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+         4: areturn
+
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState nonOitDepthStencilState();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field nonOitDepthStencilState:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+         4: areturn
+
+  public net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant$Lighting lighting();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field lighting:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+         4: areturn
+
+  public boolean supportsOit();
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field supportsOit:Z
+         4: ireturn
+
+  public boolean hasOverlay();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field hasOverlay:Z
+         4: ireturn
+
+  public boolean hasAlphaCutout();
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field hasAlphaCutout:Z
+         4: ireturn
+
+  public boolean hasBackFaceCulling();
+    Code:
+         0: aload_0
+         1: getfield      #35                 // Field hasBackFaceCulling:Z
+         4: ireturn
+
+  public boolean hasGlint();
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field hasGlint:Z
+         4: ireturn
+
+  public boolean isEmissive();
+    Code:
+         0: aload_0
+         1: getfield      #41                 // Field isEmissive:Z
+         4: ireturn
+
+  public boolean applyTextureMatrix();
+    Code:
+         0: aload_0
+         1: getfield      #44                 // Field applyTextureMatrix:Z
+         4: ireturn
+
+  public boolean dissolve();
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field dissolve:Z
+         4: ireturn
+
+  public boolean additive();
+    Code:
+         0: aload_0
+         1: getfield      #50                 // Field additive:Z
+         4: ireturn
+
+  static {};
+    Code:
+         0: new           #58                 // class net/minecraft/client/renderer/pipeline/variant/VariantValuesList
+         3: dup
+         4: invokespecial #75                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList."<init>":()V
+         7: putstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        10: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        13: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+        16: dup
+        17: ldc           #76                 // String solid
+        19: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+        22: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+        25: getstatic     #87                 // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.DEFAULT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+        28: iconst_0
+        29: iconst_1
+        30: iconst_0
+        31: iconst_1
+        32: iconst_0
+        33: iconst_0
+        34: iconst_0
+        35: iconst_0
+        36: iconst_0
+        37: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+        40: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+        43: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+        46: putstatic     #98                 // Field SOLID:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+        49: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        52: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+        55: dup
+        56: ldc           #102                // String solid_glint
+        58: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+        61: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+        64: getstatic     #87                 // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.DEFAULT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+        67: iconst_0
+        68: iconst_1
+        69: iconst_0
+        70: iconst_1
+        71: iconst_1
+        72: iconst_0
+        73: iconst_0
+        74: iconst_0
+        75: iconst_0
+        76: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+        79: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+        82: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+        85: putstatic     #104                // Field SOLID_GLINT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+        88: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        91: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+        94: dup
+        95: ldc           #107                // String cutout
+        97: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+       100: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       103: getstatic     #109                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.PER_FACE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       106: iconst_0
+       107: iconst_1
+       108: iconst_1
+       109: iconst_0
+       110: iconst_0
+       111: iconst_0
+       112: iconst_0
+       113: iconst_0
+       114: iconst_0
+       115: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       118: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       121: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       124: putstatic     #112                // Field CUTOUT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       127: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       130: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       133: dup
+       134: ldc           #115                // String cutout_cull
+       136: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+       139: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       142: getstatic     #87                 // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.DEFAULT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       145: iconst_0
+       146: iconst_1
+       147: iconst_1
+       148: iconst_1
+       149: iconst_0
+       150: iconst_0
+       151: iconst_0
+       152: iconst_0
+       153: iconst_0
+       154: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       157: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       160: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       163: putstatic     #117                // Field CUTOUT_CULL:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       166: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       169: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       172: dup
+       173: ldc           #120                // String cutout_dissolve
+       175: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+       178: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       181: getstatic     #109                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.PER_FACE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       184: iconst_0
+       185: iconst_1
+       186: iconst_1
+       187: iconst_0
+       188: iconst_0
+       189: iconst_0
+       190: iconst_0
+       191: iconst_1
+       192: iconst_0
+       193: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       196: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       199: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       202: putstatic     #122                // Field CUTOUT_DISSOLVE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       205: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       208: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       211: dup
+       212: ldc           #125                // String armor_cutout_no_cull
+       214: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+       217: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       220: getstatic     #109                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.PER_FACE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       223: iconst_0
+       224: iconst_0
+       225: iconst_1
+       226: iconst_0
+       227: iconst_0
+       228: iconst_0
+       229: iconst_0
+       230: iconst_0
+       231: iconst_0
+       232: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       235: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       238: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       241: putstatic     #127                // Field ARMOR_CUTOUT_NO_CULL:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       244: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       247: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       250: dup
+       251: ldc           #130                // String armor_cutout_no_cull_glint
+       253: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+       256: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       259: getstatic     #109                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.PER_FACE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       262: iconst_0
+       263: iconst_0
+       264: iconst_1
+       265: iconst_0
+       266: iconst_1
+       267: iconst_0
+       268: iconst_0
+       269: iconst_0
+       270: iconst_0
+       271: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       274: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       277: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       280: putstatic     #132                // Field ARMOR_CUTOUT_NO_CULL_GLINT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       283: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       286: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       289: dup
+       290: ldc           #135                // String armor_decal_cutout_no_cull
+       292: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+       295: new           #84                 // class com/mojang/renderpearl/api/pipeline/DepthStencilState
+       298: dup
+       299: getstatic     #137                // Field com/mojang/renderpearl/api/pipeline/CompareOp.EQUAL:Lcom/mojang/renderpearl/api/pipeline/CompareOp;
+       302: iconst_0
+       303: invokespecial #143                // Method com/mojang/renderpearl/api/pipeline/DepthStencilState."<init>":(Lcom/mojang/renderpearl/api/pipeline/CompareOp;Z)V
+       306: getstatic     #109                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.PER_FACE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       309: iconst_0
+       310: iconst_0
+       311: iconst_1
+       312: iconst_0
+       313: iconst_0
+       314: iconst_0
+       315: iconst_0
+       316: iconst_0
+       317: iconst_0
+       318: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       321: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       324: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       327: putstatic     #146                // Field ARMOR_DECAL_CUTOUT_NO_CULL:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       330: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       333: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       336: dup
+       337: ldc           #149                // String wolf_armor_cracks
+       339: new           #79                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+       342: dup
+       343: getstatic     #151                // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+       346: invokespecial #157                // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+       349: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       352: getstatic     #109                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.PER_FACE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       355: iconst_0
+       356: iconst_0
+       357: iconst_1
+       358: iconst_0
+       359: iconst_0
+       360: iconst_0
+       361: iconst_0
+       362: iconst_0
+       363: iconst_0
+       364: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       367: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       370: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       373: putstatic     #160                // Field WOLF_ARMOR_CRACKS:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       376: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       379: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       382: dup
+       383: ldc           #163                // String end_crystal_beam
+       385: getstatic     #78                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+       388: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       391: getstatic     #87                 // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.DEFAULT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       394: iconst_0
+       395: iconst_0
+       396: iconst_1
+       397: iconst_0
+       398: iconst_0
+       399: iconst_0
+       400: iconst_0
+       401: iconst_0
+       402: iconst_0
+       403: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       406: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       409: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       412: putstatic     #165                // Field END_CRYSTAL_BEAM:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       415: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       418: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       421: dup
+       422: ldc           #168                // String banner_pattern
+       424: new           #79                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+       427: dup
+       428: getstatic     #151                // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+       431: invokespecial #157                // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+       434: new           #84                 // class com/mojang/renderpearl/api/pipeline/DepthStencilState
+       437: dup
+       438: getstatic     #170                // Field com/mojang/renderpearl/api/pipeline/CompareOp.GREATER_THAN_OR_EQUAL:Lcom/mojang/renderpearl/api/pipeline/CompareOp;
+       441: iconst_0
+       442: invokespecial #143                // Method com/mojang/renderpearl/api/pipeline/DepthStencilState."<init>":(Lcom/mojang/renderpearl/api/pipeline/CompareOp;Z)V
+       445: getstatic     #87                 // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.DEFAULT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       448: iconst_0
+       449: iconst_0
+       450: iconst_0
+       451: iconst_1
+       452: iconst_0
+       453: iconst_0
+       454: iconst_0
+       455: iconst_0
+       456: iconst_0
+       457: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       460: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       463: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       466: putstatic     #173                // Field BANNER_PATTERN:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       469: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       472: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       475: dup
+       476: ldc           #176                // String translucent
+       478: new           #79                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+       481: dup
+       482: getstatic     #151                // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+       485: invokespecial #157                // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+       488: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       491: getstatic     #109                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.PER_FACE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       494: iconst_1
+       495: iconst_1
+       496: iconst_1
+       497: iconst_0
+       498: iconst_0
+       499: iconst_0
+       500: iconst_0
+       501: iconst_0
+       502: iconst_0
+       503: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       506: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       509: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       512: putstatic     #178                // Field TRANSLUCENT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       515: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       518: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       521: dup
+       522: ldc           #180                // String translucent_cull
+       524: new           #79                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+       527: dup
+       528: getstatic     #151                // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+       531: invokespecial #157                // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+       534: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       537: getstatic     #87                 // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.DEFAULT:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       540: iconst_1
+       541: iconst_1
+       542: iconst_1
+       543: iconst_1
+       544: iconst_0
+       545: iconst_0
+       546: iconst_0
+       547: iconst_0
+       548: iconst_0
+       549: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       552: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       555: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       558: putstatic     #182                // Field TRANSLUCENT_CULL:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       561: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       564: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       567: dup
+       568: ldc           #185                // String translucent_emissive
+       570: new           #79                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+       573: dup
+       574: getstatic     #151                // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+       577: invokespecial #157                // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+       580: new           #84                 // class com/mojang/renderpearl/api/pipeline/DepthStencilState
+       583: dup
+       584: getstatic     #170                // Field com/mojang/renderpearl/api/pipeline/CompareOp.GREATER_THAN_OR_EQUAL:Lcom/mojang/renderpearl/api/pipeline/CompareOp;
+       587: iconst_0
+       588: invokespecial #143                // Method com/mojang/renderpearl/api/pipeline/DepthStencilState."<init>":(Lcom/mojang/renderpearl/api/pipeline/CompareOp;Z)V
+       591: getstatic     #109                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.PER_FACE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       594: iconst_1
+       595: iconst_1
+       596: iconst_1
+       597: iconst_0
+       598: iconst_0
+       599: iconst_1
+       600: iconst_0
+       601: iconst_0
+       602: iconst_0
+       603: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       606: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       609: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       612: putstatic     #187                // Field TRANSLUCENT_EMISSIVE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       615: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       618: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       621: dup
+       622: ldc           #190                // String breeze_wind
+       624: new           #79                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+       627: dup
+       628: getstatic     #151                // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+       631: invokespecial #157                // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+       634: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       637: getstatic     #192                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.NONE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       640: iconst_1
+       641: iconst_0
+       642: iconst_1
+       643: iconst_0
+       644: iconst_0
+       645: iconst_0
+       646: iconst_1
+       647: iconst_0
+       648: iconst_0
+       649: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       652: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       655: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       658: putstatic     #195                // Field BREEZE_WIND:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       661: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       664: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       667: dup
+       668: ldc           #198                // String eyes
+       670: new           #79                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+       673: dup
+       674: getstatic     #151                // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+       677: invokespecial #157                // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+       680: new           #84                 // class com/mojang/renderpearl/api/pipeline/DepthStencilState
+       683: dup
+       684: getstatic     #170                // Field com/mojang/renderpearl/api/pipeline/CompareOp.GREATER_THAN_OR_EQUAL:Lcom/mojang/renderpearl/api/pipeline/CompareOp;
+       687: iconst_0
+       688: invokespecial #143                // Method com/mojang/renderpearl/api/pipeline/DepthStencilState."<init>":(Lcom/mojang/renderpearl/api/pipeline/CompareOp;Z)V
+       691: getstatic     #192                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.NONE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       694: iconst_1
+       695: iconst_0
+       696: iconst_1
+       697: iconst_1
+       698: iconst_0
+       699: iconst_1
+       700: iconst_0
+       701: iconst_0
+       702: iconst_0
+       703: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       706: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       709: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       712: putstatic     #200                // Field EYES:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       715: getstatic     #53                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+       718: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       721: dup
+       722: ldc           #203                // String energy_swirl
+       724: new           #79                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+       727: dup
+       728: getstatic     #205                // Field com/mojang/renderpearl/api/pipeline/BlendFunction.ADDITIVE:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+       731: invokespecial #157                // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+       734: getstatic     #83                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+       737: getstatic     #192                // Field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting.NONE:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;
+       740: iconst_1
+       741: iconst_0
+       742: iconst_1
+       743: iconst_0
+       744: iconst_0
+       745: iconst_1
+       746: iconst_1
+       747: iconst_0
+       748: iconst_1
+       749: invokespecial #91                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant$Lighting;ZZZZZZZZZ)V
+       752: invokevirtual #94                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       755: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant
+       758: putstatic     #208                // Field ENERGY_SWIRL:Lnet/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant;
+       761: return
+}

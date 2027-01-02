@@ -1,0 +1,150 @@
+Compiled from "ParticleRenderPipelineVariant.java"
+public final class net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant extends java.lang.Record implements net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant {
+  private final java.lang.String name;
+
+  private final com.mojang.renderpearl.api.pipeline.ColorTargetState nonOitColorTargetState;
+
+  private final com.mojang.renderpearl.api.pipeline.DepthStencilState nonOitDepthStencilState;
+
+  private final boolean supportsOit;
+
+  private final boolean cull;
+
+  private static final net.minecraft.client.renderer.pipeline.variant.VariantValuesList<net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant> VALUES;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant OPAQUE;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant TRANSLUCENT;
+
+  public static final net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant WEATHER;
+
+  public net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant(java.lang.String, com.mojang.renderpearl.api.pipeline.ColorTargetState, com.mojang.renderpearl.api.pipeline.DepthStencilState, boolean, boolean);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field name:Ljava/lang/String;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field nonOitColorTargetState:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+        14: aload_0
+        15: aload_3
+        16: putfield      #17                 // Field nonOitDepthStencilState:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+        19: aload_0
+        20: iload         4
+        22: putfield      #21                 // Field supportsOit:Z
+        25: aload_0
+        26: iload         5
+        28: putfield      #25                 // Field cull:Z
+        31: return
+
+  public static java.util.List<net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant> values();
+    Code:
+         0: getstatic     #28                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+         3: invokevirtual #32                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.values:()Ljava/util/List;
+         6: areturn
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #38,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #42,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #46,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public java.lang.String name();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field name:Ljava/lang/String;
+         4: areturn
+
+  public com.mojang.renderpearl.api.pipeline.ColorTargetState nonOitColorTargetState();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field nonOitColorTargetState:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+         4: areturn
+
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState nonOitDepthStencilState();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field nonOitDepthStencilState:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+         4: areturn
+
+  public boolean supportsOit();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field supportsOit:Z
+         4: ireturn
+
+  public boolean cull();
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field cull:Z
+         4: ireturn
+
+  static {};
+    Code:
+         0: new           #33                 // class net/minecraft/client/renderer/pipeline/variant/VariantValuesList
+         3: dup
+         4: invokespecial #50                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList."<init>":()V
+         7: putstatic     #28                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        10: getstatic     #28                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        13: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant
+        16: dup
+        17: ldc           #51                 // String opaque
+        19: getstatic     #53                 // Field com/mojang/renderpearl/api/pipeline/ColorTargetState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;
+        22: getstatic     #58                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+        25: iconst_0
+        26: iconst_1
+        27: invokespecial #62                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;ZZ)V
+        30: invokevirtual #65                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+        33: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant
+        36: putstatic     #69                 // Field OPAQUE:Lnet/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant;
+        39: getstatic     #28                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        42: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant
+        45: dup
+        46: ldc           #73                 // String translucent
+        48: new           #54                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+        51: dup
+        52: getstatic     #75                 // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+        55: invokespecial #81                 // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+        58: getstatic     #58                 // Field com/mojang/renderpearl/api/pipeline/DepthStencilState.DEFAULT:Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;
+        61: iconst_1
+        62: iconst_1
+        63: invokespecial #62                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;ZZ)V
+        66: invokevirtual #65                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+        69: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant
+        72: putstatic     #84                 // Field TRANSLUCENT:Lnet/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant;
+        75: getstatic     #28                 // Field VALUES:Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+        78: new           #8                  // class net/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant
+        81: dup
+        82: ldc           #86                 // String weather
+        84: new           #54                 // class com/mojang/renderpearl/api/pipeline/ColorTargetState
+        87: dup
+        88: getstatic     #75                 // Field com/mojang/renderpearl/api/pipeline/BlendFunction.TRANSLUCENT:Lcom/mojang/renderpearl/api/pipeline/BlendFunction;
+        91: invokespecial #81                 // Method com/mojang/renderpearl/api/pipeline/ColorTargetState."<init>":(Lcom/mojang/renderpearl/api/pipeline/BlendFunction;)V
+        94: new           #59                 // class com/mojang/renderpearl/api/pipeline/DepthStencilState
+        97: dup
+        98: getstatic     #88                 // Field com/mojang/renderpearl/api/pipeline/CompareOp.GREATER_THAN_OR_EQUAL:Lcom/mojang/renderpearl/api/pipeline/CompareOp;
+       101: iconst_0
+       102: invokespecial #94                 // Method com/mojang/renderpearl/api/pipeline/DepthStencilState."<init>":(Lcom/mojang/renderpearl/api/pipeline/CompareOp;Z)V
+       105: iconst_1
+       106: iconst_0
+       107: invokespecial #62                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/ColorTargetState;Lcom/mojang/renderpearl/api/pipeline/DepthStencilState;ZZ)V
+       110: invokevirtual #65                 // Method net/minecraft/client/renderer/pipeline/variant/VariantValuesList.add:(Ljava/lang/Object;)Ljava/lang/Object;
+       113: checkcast     #8                  // class net/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant
+       116: putstatic     #97                 // Field WEATHER:Lnet/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant;
+       119: return
+}

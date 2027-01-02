@@ -1,0 +1,145 @@
+Compiled from "ModelFeatureRenderer.java"
+public final class net.minecraft.client.renderer.feature.ModelFeatureRenderer$Submit<S> extends java.lang.Record implements net.minecraft.client.renderer.feature.submit.BatchableSubmit, net.minecraft.client.renderer.feature.submit.TranslucentSubmit {
+  private final net.minecraft.client.renderer.rendertype.RenderType renderType;
+
+  private final com.mojang.blaze3d.vertex.PoseStack$Pose pose;
+
+  private final net.minecraft.client.model.Model<? super S> model;
+
+  private final S state;
+
+  private final int lightCoords;
+
+  private final int overlayCoords;
+
+  private final int tintedColor;
+
+  private final net.minecraft.client.renderer.texture.UvMapping uvMapping;
+
+  private final com.mojang.blaze3d.vertex.PoseStack$Pose sheetedDecalPose;
+
+  public net.minecraft.client.renderer.feature.ModelFeatureRenderer$Submit(net.minecraft.client.renderer.rendertype.RenderType, com.mojang.blaze3d.vertex.PoseStack$Pose, net.minecraft.client.model.Model<? super S>, S, int, int, int, net.minecraft.client.renderer.texture.UvMapping, com.mojang.blaze3d.vertex.PoseStack$Pose);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field pose:Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        14: aload_0
+        15: aload_3
+        16: putfield      #17                 // Field model:Lnet/minecraft/client/model/Model;
+        19: aload_0
+        20: aload         4
+        22: putfield      #21                 // Field state:Ljava/lang/Object;
+        25: aload_0
+        26: iload         5
+        28: putfield      #25                 // Field lightCoords:I
+        31: aload_0
+        32: iload         6
+        34: putfield      #29                 // Field overlayCoords:I
+        37: aload_0
+        38: iload         7
+        40: putfield      #32                 // Field tintedColor:I
+        43: aload_0
+        44: aload         8
+        46: putfield      #35                 // Field uvMapping:Lnet/minecraft/client/renderer/texture/UvMapping;
+        49: aload_0
+        50: aload         9
+        52: putfield      #39                 // Field sheetedDecalPose:Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        55: return
+
+  public java.lang.Object batchKey();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         4: areturn
+
+  public float distanceToCameraSq();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field pose:Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+         4: invokevirtual #42                 // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+         7: invokestatic  #47                 // InterfaceMethod net/minecraft/client/renderer/feature/submit/TranslucentSubmit.computeDistanceToCameraSq:(Lorg/joml/Matrix4fc;)F
+        10: freturn
+
+  public net.minecraft.client.renderer.feature.FeatureRendererType<net.minecraft.client.renderer.feature.ModelFeatureRenderer$Submit<S>> featureType();
+    Code:
+         0: getstatic     #53                 // Field net/minecraft/client/renderer/feature/ModelFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+         3: areturn
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #59,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$Submit;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #63,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$Submit;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #67,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$Submit;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public net.minecraft.client.renderer.rendertype.RenderType renderType();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+         4: areturn
+
+  public com.mojang.blaze3d.vertex.PoseStack$Pose pose();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field pose:Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+         4: areturn
+
+  public net.minecraft.client.model.Model<? super S> model();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field model:Lnet/minecraft/client/model/Model;
+         4: areturn
+
+  public S state();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field state:Ljava/lang/Object;
+         4: areturn
+
+  public int lightCoords();
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field lightCoords:I
+         4: ireturn
+
+  public int overlayCoords();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field overlayCoords:I
+         4: ireturn
+
+  public int tintedColor();
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field tintedColor:I
+         4: ireturn
+
+  public net.minecraft.client.renderer.texture.UvMapping uvMapping();
+    Code:
+         0: aload_0
+         1: getfield      #35                 // Field uvMapping:Lnet/minecraft/client/renderer/texture/UvMapping;
+         4: areturn
+
+  public com.mojang.blaze3d.vertex.PoseStack$Pose sheetedDecalPose();
+    Code:
+         0: aload_0
+         1: getfield      #39                 // Field sheetedDecalPose:Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+         4: areturn
+}

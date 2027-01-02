@@ -1,0 +1,154 @@
+Compiled from "SulfurCubeInnerLayer.java"
+public class net.minecraft.client.renderer.entity.layers.SulfurCubeInnerLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.client.renderer.entity.state.SulfurCubeRenderState, net.minecraft.client.model.monster.slime.SulfurCubeModel> {
+  private static final net.minecraft.resources.Identifier SULFUR_CUBE_INNER_LOCATION;
+
+  private static final net.minecraft.resources.Identifier SULFUR_CUBE_SMALL_INNER_LOCATION;
+
+  private final net.minecraft.client.model.monster.slime.SulfurCubeModel normalModel;
+
+  private final net.minecraft.client.model.monster.slime.SulfurCubeModel smallModel;
+
+  public net.minecraft.client.renderer.entity.layers.SulfurCubeInnerLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.SulfurCubeRenderState, net.minecraft.client.model.monster.slime.SulfurCubeModel>, net.minecraft.client.model.geom.EntityModelSet);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+         5: aload_0
+         6: new           #7                  // class net/minecraft/client/model/monster/slime/SulfurCubeModel
+         9: dup
+        10: aload_2
+        11: getstatic     #9                  // Field net/minecraft/client/model/geom/ModelLayers.SULFUR_CUBE_INNER:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        14: invokevirtual #15                 // Method net/minecraft/client/model/geom/EntityModelSet.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        17: invokespecial #21                 // Method net/minecraft/client/model/monster/slime/SulfurCubeModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        20: putfield      #24                 // Field normalModel:Lnet/minecraft/client/model/monster/slime/SulfurCubeModel;
+        23: aload_0
+        24: new           #7                  // class net/minecraft/client/model/monster/slime/SulfurCubeModel
+        27: dup
+        28: aload_2
+        29: getstatic     #30                 // Field net/minecraft/client/model/geom/ModelLayers.SULFUR_CUBE_SMALL_INNER:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        32: invokevirtual #15                 // Method net/minecraft/client/model/geom/EntityModelSet.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        35: invokespecial #21                 // Method net/minecraft/client/model/monster/slime/SulfurCubeModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        38: putfield      #33                 // Field smallModel:Lnet/minecraft/client/model/monster/slime/SulfurCubeModel;
+        41: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.SulfurCubeRenderState, float, float);
+    Code:
+         0: aload         4
+         2: getfield      #36                 // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.wornHeadType:Lnet/minecraft/world/level/block/SkullBlock$Type;
+         5: ifnull        9
+         8: return
+         9: aload         4
+        11: getfield      #42                 // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.fuseRemainingTicks:F
+        14: fconst_0
+        15: fcmpl
+        16: ifle          42
+        19: aload         4
+        21: getfield      #42                 // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.fuseRemainingTicks:F
+        24: invokestatic  #46                 // Method net/minecraft/client/renderer/entity/TntRenderer.isLit:(F)Z
+        27: ifeq          42
+        30: fconst_1
+        31: invokestatic  #52                 // Method net/minecraft/client/renderer/texture/OverlayTexture.u:(F)I
+        34: bipush        10
+        36: invokestatic  #58                 // Method net/minecraft/client/renderer/texture/OverlayTexture.pack:(II)I
+        39: goto          48
+        42: aload         4
+        44: fconst_0
+        45: invokestatic  #62                 // Method net/minecraft/client/renderer/entity/LivingEntityRenderer.getOverlayCoords:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)I
+        48: istore        7
+        50: aload         4
+        52: getfield      #68                 // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.containedBlock:Lnet/minecraft/client/renderer/block/BlockModelRenderState;
+        55: invokevirtual #72                 // Method net/minecraft/client/renderer/block/BlockModelRenderState.isEmpty:()Z
+        58: ifne          131
+        61: aload_1
+        62: invokevirtual #78                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        65: aload_1
+        66: getstatic     #84                 // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        69: ldc           #90                 // float 180.0f
+        71: invokevirtual #91                 // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        74: aload         4
+        76: getfield      #95                 // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.isBaby:Z
+        79: ifeq          92
+        82: aload_1
+        83: ldc           #99                 // float 0.5f
+        85: ldc           #99                 // float 0.5f
+        87: ldc           #99                 // float 0.5f
+        89: invokevirtual #100                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        92: aload_1
+        93: ldc           #104                // float -0.5f
+        95: ldc           #105                // float -0.518f
+        97: ldc           #104                // float -0.5f
+        99: invokevirtual #106                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       102: aload         4
+       104: getfield      #68                 // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.containedBlock:Lnet/minecraft/client/renderer/block/BlockModelRenderState;
+       107: aload_1
+       108: aload_2
+       109: aload         4
+       111: getfield      #109                // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.lightCoords:I
+       114: iload         7
+       116: aload         4
+       118: getfield      #113                // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.outlineColor:I
+       121: invokevirtual #116                // Method net/minecraft/client/renderer/block/BlockModelRenderState.submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+       124: aload_1
+       125: invokevirtual #120                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       128: goto          215
+       131: aload         4
+       133: getfield      #123                // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.isInvisible:Z
+       136: ifne          215
+       139: aload         4
+       141: getfield      #95                 // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.isBaby:Z
+       144: ifeq          153
+       147: getstatic     #126                // Field SULFUR_CUBE_SMALL_INNER_LOCATION:Lnet/minecraft/resources/Identifier;
+       150: goto          156
+       153: getstatic     #130                // Field SULFUR_CUBE_INNER_LOCATION:Lnet/minecraft/resources/Identifier;
+       156: astore        8
+       158: aload         4
+       160: getfield      #95                 // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.isBaby:Z
+       163: ifeq          173
+       166: aload_0
+       167: getfield      #33                 // Field smallModel:Lnet/minecraft/client/model/monster/slime/SulfurCubeModel;
+       170: goto          177
+       173: aload_0
+       174: getfield      #24                 // Field normalModel:Lnet/minecraft/client/model/monster/slime/SulfurCubeModel;
+       177: astore        9
+       179: aload         8
+       181: invokestatic  #133                // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityTranslucent:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       184: astore        10
+       186: aload_2
+       187: iconst_m1
+       188: invokeinterface #139,  2          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+       193: aload         9
+       195: aload         4
+       197: aload_1
+       198: aload         10
+       200: iload_3
+       201: iload         7
+       203: iconst_m1
+       204: aconst_null
+       205: aload         4
+       207: getfield      #113                // Field net/minecraft/client/renderer/entity/state/SulfurCubeRenderState.outlineColor:I
+       210: invokeinterface #147,  10         // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V
+       215: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: aload         4
+         6: checkcast     #37                 // class net/minecraft/client/renderer/entity/state/SulfurCubeRenderState
+         9: fload         5
+        11: fload         6
+        13: invokevirtual #153                // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/SulfurCubeRenderState;FF)V
+        16: return
+
+  static {};
+    Code:
+         0: ldc           #156                // String textures/entity/sulfur_cube/sulfur_cube_inner.png
+         2: invokestatic  #158                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #130                // Field SULFUR_CUBE_INNER_LOCATION:Lnet/minecraft/resources/Identifier;
+         8: ldc           #164                // String textures/entity/sulfur_cube/sulfur_cube_inner_small.png
+        10: invokestatic  #158                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        13: putstatic     #126                // Field SULFUR_CUBE_SMALL_INNER_LOCATION:Lnet/minecraft/resources/Identifier;
+        16: return
+}

@@ -1,0 +1,83 @@
+Compiled from "TextFeatureRenderer.java"
+public final class net.minecraft.client.renderer.feature.TextFeatureRenderer$Submit extends java.lang.Record implements net.minecraft.client.renderer.feature.submit.TranslucentSubmit {
+  private final org.joml.Matrix4fc pose;
+
+  private final net.minecraft.client.gui.Font$DisplayMode displayMode;
+
+  private final int lightCoords;
+
+  private final net.minecraft.client.renderer.feature.TextFeatureRenderer$Content content;
+
+  public net.minecraft.client.renderer.feature.TextFeatureRenderer$Submit(org.joml.Matrix4fc, net.minecraft.client.gui.Font$DisplayMode, int, net.minecraft.client.renderer.feature.TextFeatureRenderer$Content);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field pose:Lorg/joml/Matrix4fc;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field displayMode:Lnet/minecraft/client/gui/Font$DisplayMode;
+        14: aload_0
+        15: iload_3
+        16: putfield      #17                 // Field lightCoords:I
+        19: aload_0
+        20: aload         4
+        22: putfield      #21                 // Field content:Lnet/minecraft/client/renderer/feature/TextFeatureRenderer$Content;
+        25: return
+
+  public float distanceToCameraSq();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field pose:Lorg/joml/Matrix4fc;
+         4: invokestatic  #25                 // InterfaceMethod net/minecraft/client/renderer/feature/submit/TranslucentSubmit.computeDistanceToCameraSq:(Lorg/joml/Matrix4fc;)F
+         7: freturn
+
+  public net.minecraft.client.renderer.feature.FeatureRendererType<net.minecraft.client.renderer.feature.TextFeatureRenderer$Submit> featureType();
+    Code:
+         0: getstatic     #31                 // Field net/minecraft/client/renderer/feature/TextFeatureRenderer.TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+         3: areturn
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #37,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/feature/TextFeatureRenderer$Submit;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #41,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/feature/TextFeatureRenderer$Submit;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #45,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/feature/TextFeatureRenderer$Submit;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public org.joml.Matrix4fc pose();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field pose:Lorg/joml/Matrix4fc;
+         4: areturn
+
+  public net.minecraft.client.gui.Font$DisplayMode displayMode();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field displayMode:Lnet/minecraft/client/gui/Font$DisplayMode;
+         4: areturn
+
+  public int lightCoords();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field lightCoords:I
+         4: ireturn
+
+  public net.minecraft.client.renderer.feature.TextFeatureRenderer$Content content();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field content:Lnet/minecraft/client/renderer/feature/TextFeatureRenderer$Content;
+         4: areturn
+}

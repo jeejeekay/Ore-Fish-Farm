@@ -1,0 +1,738 @@
+Compiled from "GizmoFeatureRenderer.java"
+public class net.minecraft.client.renderer.feature.GizmoFeatureRenderer extends net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer<net.minecraft.client.renderer.feature.GizmoFeatureRenderer$Submit> {
+  public static final net.minecraft.client.renderer.feature.FeatureRendererType<net.minecraft.client.renderer.feature.GizmoFeatureRenderer$Submit> TYPE;
+
+  private final com.mojang.blaze3d.vertex.PoseStack poseStack;
+
+  public net.minecraft.client.renderer.feature.GizmoFeatureRenderer();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer."<init>":()V
+         4: aload_0
+         5: new           #7                  // class com/mojang/blaze3d/vertex/PoseStack
+         8: dup
+         9: invokespecial #9                  // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+        12: putfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+        15: return
+
+  protected void buildGroup(net.minecraft.client.renderer.feature.FeatureFrameContext, java.util.List<net.minecraft.client.renderer.feature.GizmoFeatureRenderer$Submit>);
+    Code:
+         0: invokestatic  #16                 // Method com/mojang/blaze3d/systems/RenderSystem.getModelViewMatrixCopy:()Lorg/joml/Matrix4f;
+         3: astore_3
+         4: aload_2
+         5: invokeinterface #22,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        10: astore        4
+        12: aload         4
+        14: invokeinterface #28,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        19: ifeq          127
+        22: aload         4
+        24: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        29: checkcast     #38                 // class net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit
+        32: astore        5
+        34: aload         5
+        36: getfield      #40                 // Field net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit.camera:Lnet/minecraft/client/renderer/state/level/CameraRenderState;
+        39: astore        6
+        41: aload_0
+        42: aload         5
+        44: getfield      #44                 // Field net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit.group:Lnet/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group;
+        47: invokevirtual #48                 // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group.quads:()Ljava/util/List;
+        50: aload         6
+        52: invokevirtual #54                 // Method buildQuads:(Ljava/util/List;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        55: aload_0
+        56: aload         5
+        58: getfield      #44                 // Field net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit.group:Lnet/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group;
+        61: invokevirtual #58                 // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group.triangleFans:()Ljava/util/List;
+        64: aload         6
+        66: invokevirtual #61                 // Method buildTriangleFans:(Ljava/util/List;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        69: aload_0
+        70: aload         5
+        72: getfield      #44                 // Field net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit.group:Lnet/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group;
+        75: invokevirtual #64                 // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group.lines:()Ljava/util/List;
+        78: aload         6
+        80: aload_3
+        81: aload         5
+        83: getfield      #44                 // Field net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit.group:Lnet/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group;
+        86: invokevirtual #67                 // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group.opaque:()Z
+        89: invokevirtual #70                 // Method buildLines:(Ljava/util/List;Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lorg/joml/Matrix4fc;Z)V
+        92: aload_0
+        93: aload         5
+        95: getfield      #44                 // Field net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit.group:Lnet/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group;
+        98: invokevirtual #74                 // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group.texts:()Ljava/util/List;
+       101: aload         6
+       103: aload_1
+       104: invokevirtual #77                 // Method net/minecraft/client/renderer/feature/FeatureFrameContext.font:()Lnet/minecraft/client/gui/Font;
+       107: invokevirtual #83                 // Method buildTexts:(Ljava/util/List;Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lnet/minecraft/client/gui/Font;)V
+       110: aload_0
+       111: aload         5
+       113: getfield      #44                 // Field net/minecraft/client/renderer/feature/GizmoFeatureRenderer$Submit.group:Lnet/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group;
+       116: invokevirtual #87                 // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group.points:()Ljava/util/List;
+       119: aload         6
+       121: invokevirtual #90                 // Method buildPoints:(Ljava/util/List;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+       124: goto          12
+       127: return
+
+  private void buildTexts(java.util.List<net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives$Text>, net.minecraft.client.renderer.state.level.CameraRenderState, net.minecraft.client.gui.Font);
+    Code:
+         0: aload_1
+         1: invokeinterface #93,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifne          16
+         9: aload_2
+        10: getfield      #96                 // Field net/minecraft/client/renderer/state/level/CameraRenderState.initialized:Z
+        13: ifne          17
+        16: return
+        17: aload_2
+        18: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        21: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+        24: dstore        4
+        26: aload_2
+        27: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        30: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+        33: dstore        6
+        35: aload_2
+        36: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        39: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+        42: dstore        8
+        44: aload_1
+        45: invokeinterface #22,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        50: astore        10
+        52: aload         10
+        54: invokeinterface #28,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        59: ifeq          281
+        62: aload         10
+        64: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        69: checkcast     #118                // class net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Text
+        72: astore        11
+        74: aload         11
+        76: invokevirtual #120                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Text.style:()Lnet/minecraft/gizmos/TextGizmo$Style;
+        79: astore        12
+        81: aload_0
+        82: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+        85: invokevirtual #124                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        88: aload_0
+        89: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+        92: aload         11
+        94: invokevirtual #127                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Text.pos:()Lnet/minecraft/world/phys/Vec3;
+        97: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+       100: dload         4
+       102: dsub
+       103: d2f
+       104: aload         11
+       106: invokevirtual #127                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Text.pos:()Lnet/minecraft/world/phys/Vec3;
+       109: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       112: dload         6
+       114: dsub
+       115: d2f
+       116: aload         11
+       118: invokevirtual #127                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Text.pos:()Lnet/minecraft/world/phys/Vec3;
+       121: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       124: dload         8
+       126: dsub
+       127: d2f
+       128: invokevirtual #130                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       131: aload_0
+       132: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+       135: aload_2
+       136: getfield      #134                // Field net/minecraft/client/renderer/state/level/CameraRenderState.orientation:Lorg/joml/Quaternionf;
+       139: invokevirtual #138                // Method com/mojang/blaze3d/vertex/PoseStack.rotate:(Lorg/joml/Quaternionfc;)V
+       142: aload_0
+       143: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+       146: aload         12
+       148: invokevirtual #142                // Method net/minecraft/gizmos/TextGizmo$Style.scale:()F
+       151: ldc           #150                // float 16.0f
+       153: fdiv
+       154: aload         12
+       156: invokevirtual #142                // Method net/minecraft/gizmos/TextGizmo$Style.scale:()F
+       159: fneg
+       160: ldc           #150                // float 16.0f
+       162: fdiv
+       163: aload         12
+       165: invokevirtual #142                // Method net/minecraft/gizmos/TextGizmo$Style.scale:()F
+       168: ldc           #150                // float 16.0f
+       170: fdiv
+       171: invokevirtual #151                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       174: aload         12
+       176: invokevirtual #153                // Method net/minecraft/gizmos/TextGizmo$Style.adjustLeft:()Ljava/util/OptionalDouble;
+       179: invokevirtual #157                // Method java/util/OptionalDouble.isEmpty:()Z
+       182: ifeq          203
+       185: aload_3
+       186: aload         11
+       188: invokevirtual #160                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Text.text:()Ljava/lang/String;
+       191: invokevirtual #164                // Method net/minecraft/client/gui/Font.width:(Ljava/lang/String;)I
+       194: ineg
+       195: i2f
+       196: fconst_2
+       197: fdiv
+       198: fstore        13
+       200: goto          221
+       203: aload         12
+       205: invokevirtual #153                // Method net/minecraft/gizmos/TextGizmo$Style.adjustLeft:()Ljava/util/OptionalDouble;
+       208: invokevirtual #170                // Method java/util/OptionalDouble.getAsDouble:()D
+       211: dneg
+       212: d2f
+       213: aload         12
+       215: invokevirtual #142                // Method net/minecraft/gizmos/TextGizmo$Style.scale:()F
+       218: fdiv
+       219: fstore        13
+       221: aload_0
+       222: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+       225: invokevirtual #173                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       228: invokevirtual #177                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+       231: astore        14
+       233: aload_3
+       234: aload         11
+       236: invokevirtual #160                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Text.text:()Ljava/lang/String;
+       239: fload         13
+       241: fconst_0
+       242: aload         12
+       244: invokevirtual #182                // Method net/minecraft/gizmos/TextGizmo$Style.color:()I
+       247: iconst_0
+       248: iconst_0
+       249: invokevirtual #186                // Method net/minecraft/client/gui/Font.prepareText:(Ljava/lang/String;FFIZI)Lnet/minecraft/client/gui/Font$PreparedText;
+       252: astore        15
+       254: aload         15
+       256: new           #190                // class net/minecraft/client/renderer/feature/GizmoFeatureRenderer$1
+       259: dup
+       260: aload_0
+       261: aload         14
+       263: invokespecial #192                // Method net/minecraft/client/renderer/feature/GizmoFeatureRenderer$1."<init>":(Lnet/minecraft/client/renderer/feature/GizmoFeatureRenderer;Lorg/joml/Matrix4f;)V
+       266: invokeinterface #195,  2          // InterfaceMethod net/minecraft/client/gui/Font$PreparedText.visit:(Lnet/minecraft/client/gui/Font$GlyphVisitor;)V
+       271: aload_0
+       272: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+       275: invokevirtual #201                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       278: goto          52
+       281: return
+
+  private void buildLines(java.util.List<net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives$Line>, net.minecraft.client.renderer.state.level.CameraRenderState, org.joml.Matrix4fc, boolean);
+    Code:
+         0: aload_1
+         1: invokeinterface #93,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifeq          10
+         9: return
+        10: aload_0
+        11: iload         4
+        13: ifeq          22
+        16: invokestatic  #204                // Method net/minecraft/client/renderer/rendertype/RenderTypes.lines:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        19: goto          25
+        22: invokestatic  #209                // Method net/minecraft/client/renderer/rendertype/RenderTypes.linesTranslucentNoDepthWrite:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        25: invokevirtual #212                // Method getVertexBuilder:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        28: astore        5
+        30: aload_0
+        31: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+        34: invokevirtual #173                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        37: astore        6
+        39: new           #216                // class org/joml/Vector4f
+        42: dup
+        43: invokespecial #218                // Method org/joml/Vector4f."<init>":()V
+        46: astore        7
+        48: new           #216                // class org/joml/Vector4f
+        51: dup
+        52: invokespecial #218                // Method org/joml/Vector4f."<init>":()V
+        55: astore        8
+        57: new           #216                // class org/joml/Vector4f
+        60: dup
+        61: invokespecial #218                // Method org/joml/Vector4f."<init>":()V
+        64: astore        9
+        66: new           #216                // class org/joml/Vector4f
+        69: dup
+        70: invokespecial #218                // Method org/joml/Vector4f."<init>":()V
+        73: astore        10
+        75: new           #216                // class org/joml/Vector4f
+        78: dup
+        79: invokespecial #218                // Method org/joml/Vector4f."<init>":()V
+        82: astore        11
+        84: aload_2
+        85: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        88: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+        91: dstore        12
+        93: aload_2
+        94: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        97: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       100: dstore        14
+       102: aload_2
+       103: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+       106: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       109: dstore        16
+       111: aload_1
+       112: invokeinterface #22,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       117: astore        18
+       119: aload         18
+       121: invokeinterface #28,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       126: ifeq          552
+       129: aload         18
+       131: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       136: checkcast     #219                // class net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line
+       139: astore        19
+       141: aload         7
+       143: aload         19
+       145: invokevirtual #221                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.start:()Lnet/minecraft/world/phys/Vec3;
+       148: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+       151: dload         12
+       153: dsub
+       154: aload         19
+       156: invokevirtual #221                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.start:()Lnet/minecraft/world/phys/Vec3;
+       159: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       162: dload         14
+       164: dsub
+       165: aload         19
+       167: invokevirtual #221                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.start:()Lnet/minecraft/world/phys/Vec3;
+       170: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       173: dload         16
+       175: dsub
+       176: dconst_1
+       177: invokevirtual #224                // Method org/joml/Vector4f.set:(DDDD)Lorg/joml/Vector4f;
+       180: pop
+       181: aload         8
+       183: aload         19
+       185: invokevirtual #228                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.end:()Lnet/minecraft/world/phys/Vec3;
+       188: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+       191: dload         12
+       193: dsub
+       194: aload         19
+       196: invokevirtual #228                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.end:()Lnet/minecraft/world/phys/Vec3;
+       199: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       202: dload         14
+       204: dsub
+       205: aload         19
+       207: invokevirtual #228                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.end:()Lnet/minecraft/world/phys/Vec3;
+       210: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       213: dload         16
+       215: dsub
+       216: dconst_1
+       217: invokevirtual #224                // Method org/joml/Vector4f.set:(DDDD)Lorg/joml/Vector4f;
+       220: pop
+       221: aload         7
+       223: aload_3
+       224: aload         9
+       226: invokevirtual #231                // Method org/joml/Vector4f.mul:(Lorg/joml/Matrix4fc;Lorg/joml/Vector4f;)Lorg/joml/Vector4f;
+       229: pop
+       230: aload         8
+       232: aload_3
+       233: aload         10
+       235: invokevirtual #231                // Method org/joml/Vector4f.mul:(Lorg/joml/Matrix4fc;Lorg/joml/Vector4f;)Lorg/joml/Vector4f;
+       238: pop
+       239: aload         9
+       241: getfield      #235                // Field org/joml/Vector4f.z:F
+       244: ldc           #240                // float -0.05f
+       246: fcmpl
+       247: ifle          254
+       250: iconst_1
+       251: goto          255
+       254: iconst_0
+       255: istore        20
+       257: aload         10
+       259: getfield      #235                // Field org/joml/Vector4f.z:F
+       262: ldc           #240                // float -0.05f
+       264: fcmpl
+       265: ifle          272
+       268: iconst_1
+       269: goto          273
+       272: iconst_0
+       273: istore        21
+       275: iload         20
+       277: ifeq          288
+       280: iload         21
+       282: ifeq          288
+       285: goto          119
+       288: iload         20
+       290: ifne          298
+       293: iload         21
+       295: ifeq          379
+       298: aload         10
+       300: getfield      #235                // Field org/joml/Vector4f.z:F
+       303: aload         9
+       305: getfield      #235                // Field org/joml/Vector4f.z:F
+       308: fsub
+       309: fstore        22
+       311: fload         22
+       313: invokestatic  #241                // Method java/lang/Math.abs:(F)F
+       316: ldc           #247                // float 1.0E-9f
+       318: fcmpg
+       319: ifge          325
+       322: goto          119
+       325: ldc           #240                // float -0.05f
+       327: aload         9
+       329: getfield      #235                // Field org/joml/Vector4f.z:F
+       332: fsub
+       333: fload         22
+       335: fdiv
+       336: fconst_0
+       337: fconst_1
+       338: invokestatic  #248                // Method java/lang/Math.clamp:(FFF)F
+       341: fstore        23
+       343: aload         7
+       345: aload         8
+       347: fload         23
+       349: aload         11
+       351: invokevirtual #252                // Method org/joml/Vector4f.lerp:(Lorg/joml/Vector4fc;FLorg/joml/Vector4f;)Lorg/joml/Vector4f;
+       354: pop
+       355: iload         20
+       357: ifeq          371
+       360: aload         7
+       362: aload         11
+       364: invokevirtual #256                // Method org/joml/Vector4f.set:(Lorg/joml/Vector4fc;)Lorg/joml/Vector4f;
+       367: pop
+       368: goto          379
+       371: aload         8
+       373: aload         11
+       375: invokevirtual #256                // Method org/joml/Vector4f.set:(Lorg/joml/Vector4fc;)Lorg/joml/Vector4f;
+       378: pop
+       379: aload         5
+       381: aload         6
+       383: aload         7
+       385: getfield      #259                // Field org/joml/Vector4f.x:F
+       388: aload         7
+       390: getfield      #261                // Field org/joml/Vector4f.y:F
+       393: aload         7
+       395: getfield      #235                // Field org/joml/Vector4f.z:F
+       398: invokeinterface #263,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       403: aload         6
+       405: aload         8
+       407: getfield      #259                // Field org/joml/Vector4f.x:F
+       410: aload         7
+       412: getfield      #259                // Field org/joml/Vector4f.x:F
+       415: fsub
+       416: aload         8
+       418: getfield      #261                // Field org/joml/Vector4f.y:F
+       421: aload         7
+       423: getfield      #261                // Field org/joml/Vector4f.y:F
+       426: fsub
+       427: aload         8
+       429: getfield      #235                // Field org/joml/Vector4f.z:F
+       432: aload         7
+       434: getfield      #235                // Field org/joml/Vector4f.z:F
+       437: fsub
+       438: invokeinterface #269,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setNormal:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       443: aload         19
+       445: invokevirtual #272                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.color:()I
+       448: invokeinterface #273,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       453: aload         19
+       455: invokevirtual #277                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.width:()F
+       458: invokeinterface #279,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLineWidth:(F)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       463: pop
+       464: aload         5
+       466: aload         6
+       468: aload         8
+       470: getfield      #259                // Field org/joml/Vector4f.x:F
+       473: aload         8
+       475: getfield      #261                // Field org/joml/Vector4f.y:F
+       478: aload         8
+       480: getfield      #235                // Field org/joml/Vector4f.z:F
+       483: invokeinterface #263,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       488: aload         6
+       490: aload         8
+       492: getfield      #259                // Field org/joml/Vector4f.x:F
+       495: aload         7
+       497: getfield      #259                // Field org/joml/Vector4f.x:F
+       500: fsub
+       501: aload         8
+       503: getfield      #261                // Field org/joml/Vector4f.y:F
+       506: aload         7
+       508: getfield      #261                // Field org/joml/Vector4f.y:F
+       511: fsub
+       512: aload         8
+       514: getfield      #235                // Field org/joml/Vector4f.z:F
+       517: aload         7
+       519: getfield      #235                // Field org/joml/Vector4f.z:F
+       522: fsub
+       523: invokeinterface #269,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setNormal:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       528: aload         19
+       530: invokevirtual #272                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.color:()I
+       533: invokeinterface #273,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       538: aload         19
+       540: invokevirtual #277                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line.width:()F
+       543: invokeinterface #279,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLineWidth:(F)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       548: pop
+       549: goto          119
+       552: return
+
+  private void buildTriangleFans(java.util.List<net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives$TriangleFan>, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_1
+         1: invokeinterface #93,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifeq          10
+         9: return
+        10: aload_0
+        11: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+        14: invokevirtual #173                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        17: astore_3
+        18: aload_2
+        19: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        22: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+        25: dstore        4
+        27: aload_2
+        28: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        31: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+        34: dstore        6
+        36: aload_2
+        37: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        40: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+        43: dstore        8
+        45: aload_1
+        46: invokeinterface #22,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        51: astore        10
+        53: aload         10
+        55: invokeinterface #28,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        60: ifeq          168
+        63: aload         10
+        65: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        70: checkcast     #283                // class net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$TriangleFan
+        73: astore        11
+        75: aload_0
+        76: invokestatic  #285                // Method net/minecraft/client/renderer/rendertype/RenderTypes.debugTriangleFan:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        79: invokevirtual #212                // Method getVertexBuilder:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        82: astore        12
+        84: aload         11
+        86: invokevirtual #288                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$TriangleFan.points:()[Lnet/minecraft/world/phys/Vec3;
+        89: astore        13
+        91: aload         13
+        93: arraylength
+        94: istore        14
+        96: iconst_0
+        97: istore        15
+        99: iload         15
+       101: iload         14
+       103: if_icmpge     165
+       106: aload         13
+       108: iload         15
+       110: aaload
+       111: astore        16
+       113: aload         12
+       115: aload_3
+       116: aload         16
+       118: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+       121: dload         4
+       123: dsub
+       124: d2f
+       125: aload         16
+       127: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       130: dload         6
+       132: dsub
+       133: d2f
+       134: aload         16
+       136: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       139: dload         8
+       141: dsub
+       142: d2f
+       143: invokeinterface #263,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       148: aload         11
+       150: invokevirtual #291                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$TriangleFan.color:()I
+       153: invokeinterface #273,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       158: pop
+       159: iinc          15, 1
+       162: goto          99
+       165: goto          53
+       168: return
+
+  private void buildQuads(java.util.List<net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives$Quad>, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_1
+         1: invokeinterface #93,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifeq          10
+         9: return
+        10: aload_0
+        11: invokestatic  #292                // Method net/minecraft/client/renderer/rendertype/RenderTypes.debugFilledBox:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        14: invokevirtual #212                // Method getVertexBuilder:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        17: astore_3
+        18: aload_0
+        19: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+        22: invokevirtual #173                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        25: astore        4
+        27: aload_2
+        28: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        31: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+        34: dstore        5
+        36: aload_2
+        37: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        40: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+        43: dstore        7
+        45: aload_2
+        46: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        49: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+        52: dstore        9
+        54: aload_1
+        55: invokeinterface #22,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        60: astore        11
+        62: aload         11
+        64: invokeinterface #28,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        69: ifeq          307
+        72: aload         11
+        74: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        79: checkcast     #295                // class net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad
+        82: astore        12
+        84: aload_3
+        85: aload         4
+        87: aload         12
+        89: invokevirtual #297                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.a:()Lnet/minecraft/world/phys/Vec3;
+        92: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+        95: dload         5
+        97: dsub
+        98: d2f
+        99: aload         12
+       101: invokevirtual #297                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.a:()Lnet/minecraft/world/phys/Vec3;
+       104: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       107: dload         7
+       109: dsub
+       110: d2f
+       111: aload         12
+       113: invokevirtual #297                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.a:()Lnet/minecraft/world/phys/Vec3;
+       116: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       119: dload         9
+       121: dsub
+       122: d2f
+       123: invokeinterface #263,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       128: aload         12
+       130: invokevirtual #300                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.color:()I
+       133: invokeinterface #273,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       138: pop
+       139: aload_3
+       140: aload         4
+       142: aload         12
+       144: invokevirtual #301                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.b:()Lnet/minecraft/world/phys/Vec3;
+       147: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+       150: dload         5
+       152: dsub
+       153: d2f
+       154: aload         12
+       156: invokevirtual #301                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.b:()Lnet/minecraft/world/phys/Vec3;
+       159: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       162: dload         7
+       164: dsub
+       165: d2f
+       166: aload         12
+       168: invokevirtual #301                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.b:()Lnet/minecraft/world/phys/Vec3;
+       171: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       174: dload         9
+       176: dsub
+       177: d2f
+       178: invokeinterface #263,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       183: aload         12
+       185: invokevirtual #300                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.color:()I
+       188: invokeinterface #273,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       193: pop
+       194: aload_3
+       195: aload         4
+       197: aload         12
+       199: invokevirtual #304                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.c:()Lnet/minecraft/world/phys/Vec3;
+       202: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+       205: dload         5
+       207: dsub
+       208: d2f
+       209: aload         12
+       211: invokevirtual #304                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.c:()Lnet/minecraft/world/phys/Vec3;
+       214: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       217: dload         7
+       219: dsub
+       220: d2f
+       221: aload         12
+       223: invokevirtual #304                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.c:()Lnet/minecraft/world/phys/Vec3;
+       226: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       229: dload         9
+       231: dsub
+       232: d2f
+       233: invokeinterface #263,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       238: aload         12
+       240: invokevirtual #300                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.color:()I
+       243: invokeinterface #273,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       248: pop
+       249: aload_3
+       250: aload         4
+       252: aload         12
+       254: invokevirtual #307                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.d:()Lnet/minecraft/world/phys/Vec3;
+       257: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+       260: dload         5
+       262: dsub
+       263: d2f
+       264: aload         12
+       266: invokevirtual #307                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.d:()Lnet/minecraft/world/phys/Vec3;
+       269: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       272: dload         7
+       274: dsub
+       275: d2f
+       276: aload         12
+       278: invokevirtual #307                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.d:()Lnet/minecraft/world/phys/Vec3;
+       281: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       284: dload         9
+       286: dsub
+       287: d2f
+       288: invokeinterface #263,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       293: aload         12
+       295: invokevirtual #300                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Quad.color:()I
+       298: invokeinterface #273,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       303: pop
+       304: goto          62
+       307: return
+
+  private void buildPoints(java.util.List<net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives$Point>, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_1
+         1: invokeinterface #93,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifeq          10
+         9: return
+        10: aload_0
+        11: invokestatic  #310                // Method net/minecraft/client/renderer/rendertype/RenderTypes.debugPoint:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+        14: invokevirtual #212                // Method getVertexBuilder:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        17: astore_3
+        18: aload_0
+        19: getfield      #10                 // Field poseStack:Lcom/mojang/blaze3d/vertex/PoseStack;
+        22: invokevirtual #173                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        25: astore        4
+        27: aload_2
+        28: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        31: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+        34: dstore        5
+        36: aload_2
+        37: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        40: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+        43: dstore        7
+        45: aload_2
+        46: getfield      #102                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+        49: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+        52: dstore        9
+        54: aload_1
+        55: invokeinterface #22,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        60: astore        11
+        62: aload         11
+        64: invokeinterface #28,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        69: ifeq          150
+        72: aload         11
+        74: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        79: checkcast     #313                // class net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Point
+        82: astore        12
+        84: aload         12
+        86: invokevirtual #315                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Point.pos:()Lnet/minecraft/world/phys/Vec3;
+        89: astore        13
+        91: aload_3
+        92: aload         4
+        94: aload         13
+        96: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.x:()D
+        99: dload         5
+       101: dsub
+       102: d2f
+       103: aload         13
+       105: invokevirtual #112                // Method net/minecraft/world/phys/Vec3.y:()D
+       108: dload         7
+       110: dsub
+       111: d2f
+       112: aload         13
+       114: invokevirtual #115                // Method net/minecraft/world/phys/Vec3.z:()D
+       117: dload         9
+       119: dsub
+       120: d2f
+       121: invokeinterface #263,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       126: aload         12
+       128: invokevirtual #316                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Point.color:()I
+       131: invokeinterface #273,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       136: aload         12
+       138: invokevirtual #317                // Method net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Point.size:()F
+       141: invokeinterface #279,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLineWidth:(F)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       146: pop
+       147: goto          62
+       150: return
+
+  static {};
+    Code:
+         0: ldc_w         #320                // String Gizmo
+         3: invokestatic  #322                // Method net/minecraft/client/renderer/feature/FeatureRendererType.create:(Ljava/lang/String;)Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+         6: putstatic     #328                // Field TYPE:Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+         9: return
+}

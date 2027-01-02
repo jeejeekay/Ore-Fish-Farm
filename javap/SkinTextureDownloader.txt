@@ -1,0 +1,598 @@
+Compiled from "SkinTextureDownloader.java"
+public class net.minecraft.client.renderer.texture.SkinTextureDownloader implements java.lang.AutoCloseable {
+  private static final org.slf4j.Logger LOGGER;
+
+  private static final int SKIN_WIDTH = 64;
+
+  private static final int SKIN_HEIGHT = 64;
+
+  private static final int LEGACY_SKIN_HEIGHT = 32;
+
+  private final java.net.Proxy proxy;
+
+  private final net.minecraft.client.renderer.texture.TextureManager textureManager;
+
+  private final java.util.concurrent.Executor mainThreadExecutor;
+
+  private final java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureResources> textures;
+
+  public net.minecraft.client.renderer.texture.SkinTextureDownloader(java.net.Proxy, net.minecraft.client.renderer.texture.TextureManager, java.util.concurrent.Executor);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/HashMap
+         8: dup
+         9: invokespecial #9                  // Method java/util/HashMap."<init>":()V
+        12: putfield      #10                 // Field textures:Ljava/util/Map;
+        15: aload_0
+        16: aload_1
+        17: putfield      #16                 // Field proxy:Ljava/net/Proxy;
+        20: aload_0
+        21: aload_2
+        22: putfield      #20                 // Field textureManager:Lnet/minecraft/client/renderer/texture/TextureManager;
+        25: aload_0
+        26: aload_3
+        27: putfield      #24                 // Field mainThreadExecutor:Ljava/util/concurrent/Executor;
+        30: return
+
+  public void close();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field textures:Ljava/util/Map;
+         4: aload_0
+         5: invokedynamic #28,  0             // InvokeDynamic #0:accept:(Lnet/minecraft/client/renderer/texture/SkinTextureDownloader;)Ljava/util/function/BiConsumer;
+        10: invokeinterface #32,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        15: return
+
+  public java.util.concurrent.CompletableFuture<net.minecraft.core.ClientAsset$Texture> downloadAndRegisterSkin(net.minecraft.resources.Identifier, java.nio.file.Path, java.lang.String, boolean);
+    Code:
+         0: new           #38                 // class net/minecraft/core/ClientAsset$DownloadedTexture
+         3: dup
+         4: aload_1
+         5: aload_3
+         6: invokespecial #40                 // Method net/minecraft/core/ClientAsset$DownloadedTexture."<init>":(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V
+         9: astore        5
+        11: aload_0
+        12: aload_2
+        13: aload         5
+        15: iload         4
+        17: invokedynamic #43,  0             // InvokeDynamic #1:get:(Lnet/minecraft/client/renderer/texture/SkinTextureDownloader;Ljava/nio/file/Path;Lnet/minecraft/core/ClientAsset$DownloadedTexture;Z)Ljava/util/function/Supplier;
+        22: invokestatic  #47                 // Method net/minecraft/util/Util.nonCriticalIoPool:()Lnet/minecraft/TracingExecutor;
+        25: ldc           #53                 // String downloadTexture
+        27: invokevirtual #55                 // Method net/minecraft/TracingExecutor.forName:(Ljava/lang/String;)Ljava/util/concurrent/Executor;
+        30: invokestatic  #61                 // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        33: aload_0
+        34: aload         5
+        36: invokedynamic #67,  0             // InvokeDynamic #2:apply:(Lnet/minecraft/client/renderer/texture/SkinTextureDownloader;Lnet/minecraft/core/ClientAsset$DownloadedTexture;)Ljava/util/function/Function;
+        41: invokevirtual #71                 // Method java/util/concurrent/CompletableFuture.thenCompose:(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+        44: areturn
+
+  private com.mojang.blaze3d.platform.NativeImage downloadSkin(java.nio.file.Path, java.lang.String) throws java.io.IOException;
+    Code:
+         0: aload_1
+         1: iconst_0
+         2: anewarray     #75                 // class java/nio/file/LinkOption
+         5: invokestatic  #77                 // Method java/nio/file/Files.isRegularFile:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+         8: ifeq          73
+        11: getstatic     #83                 // Field LOGGER:Lorg/slf4j/Logger;
+        14: ldc           #87                 // String Loading HTTP texture from local cache ({})
+        16: aload_1
+        17: invokeinterface #89,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        22: aload_1
+        23: iconst_0
+        24: anewarray     #95                 // class java/nio/file/OpenOption
+        27: invokestatic  #97                 // Method java/nio/file/Files.newInputStream:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/InputStream;
+        30: astore_3
+        31: aload_3
+        32: invokestatic  #101                // Method com/mojang/blaze3d/platform/NativeImage.read:(Ljava/io/InputStream;)Lcom/mojang/blaze3d/platform/NativeImage;
+        35: astore        4
+        37: aload_3
+        38: ifnull        45
+        41: aload_3
+        42: invokevirtual #107                // Method java/io/InputStream.close:()V
+        45: aload         4
+        47: areturn
+        48: astore        4
+        50: aload_3
+        51: ifnull        70
+        54: aload_3
+        55: invokevirtual #107                // Method java/io/InputStream.close:()V
+        58: goto          70
+        61: astore        5
+        63: aload         4
+        65: aload         5
+        67: invokevirtual #114                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+        70: aload         4
+        72: athrow
+        73: aconst_null
+        74: astore_3
+        75: getstatic     #83                 // Field LOGGER:Lorg/slf4j/Logger;
+        78: ldc           #118                // String Downloading HTTP texture from {} to {}
+        80: aload_2
+        81: aload_1
+        82: invokeinterface #120,  4          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        87: aload_2
+        88: invokestatic  #123                // Method java/net/URI.create:(Ljava/lang/String;)Ljava/net/URI;
+        91: astore        4
+        93: aload         4
+        95: invokevirtual #129                // Method java/net/URI.toURL:()Ljava/net/URL;
+        98: aload_0
+        99: getfield      #16                 // Field proxy:Ljava/net/Proxy;
+       102: invokevirtual #133                // Method java/net/URL.openConnection:(Ljava/net/Proxy;)Ljava/net/URLConnection;
+       105: checkcast     #139                // class java/net/HttpURLConnection
+       108: astore_3
+       109: aload_3
+       110: iconst_1
+       111: invokevirtual #141                // Method java/net/HttpURLConnection.setDoInput:(Z)V
+       114: aload_3
+       115: iconst_0
+       116: invokevirtual #145                // Method java/net/HttpURLConnection.setDoOutput:(Z)V
+       119: aload_3
+       120: invokevirtual #148                // Method java/net/HttpURLConnection.connect:()V
+       123: aload_3
+       124: invokevirtual #151                // Method java/net/HttpURLConnection.getResponseCode:()I
+       127: istore        5
+       129: iload         5
+       131: bipush        100
+       133: idiv
+       134: iconst_2
+       135: if_icmpeq     158
+       138: new           #155                // class java/io/IOException
+       141: dup
+       142: aload         4
+       144: invokestatic  #157                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       147: iload         5
+       149: invokedynamic #163,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+       154: invokespecial #167                // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+       157: athrow
+       158: aload_3
+       159: invokevirtual #170                // Method java/net/HttpURLConnection.getInputStream:()Ljava/io/InputStream;
+       162: invokevirtual #174                // Method java/io/InputStream.readAllBytes:()[B
+       165: astore        6
+       167: aload_1
+       168: invokeinterface #178,  1          // InterfaceMethod java/nio/file/Path.getParent:()Ljava/nio/file/Path;
+       173: invokestatic  #184                // Method net/minecraft/util/FileUtil.createDirectoriesSafe:(Ljava/nio/file/Path;)V
+       176: aload_1
+       177: aload         6
+       179: iconst_0
+       180: anewarray     #95                 // class java/nio/file/OpenOption
+       183: invokestatic  #190                // Method java/nio/file/Files.write:(Ljava/nio/file/Path;[B[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;
+       186: pop
+       187: goto          204
+       190: astore        7
+       192: getstatic     #83                 // Field LOGGER:Lorg/slf4j/Logger;
+       195: ldc           #194                // String Failed to cache texture {} in {}
+       197: aload_2
+       198: aload_1
+       199: invokeinterface #196,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       204: aload         6
+       206: invokestatic  #199                // Method com/mojang/blaze3d/platform/NativeImage.read:([B)Lcom/mojang/blaze3d/platform/NativeImage;
+       209: astore        7
+       211: aload_3
+       212: ifnull        219
+       215: aload_3
+       216: invokevirtual #202                // Method java/net/HttpURLConnection.disconnect:()V
+       219: aload         7
+       221: areturn
+       222: astore        8
+       224: aload_3
+       225: ifnull        232
+       228: aload_3
+       229: invokevirtual #202                // Method java/net/HttpURLConnection.disconnect:()V
+       232: aload         8
+       234: athrow
+      Exception table:
+         from    to  target type
+            31    37    48   Class java/lang/Throwable
+            54    58    61   Class java/lang/Throwable
+           167   187   190   Class java/io/IOException
+            93   211   222   any
+           222   224   222   any
+
+  private java.util.concurrent.CompletableFuture<net.minecraft.core.ClientAsset$Texture> registerTextureInManager(net.minecraft.core.ClientAsset$Texture, com.mojang.blaze3d.platform.NativeImage);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: aload_1
+         3: invokedynamic #205,  0            // InvokeDynamic #4:get:(Lnet/minecraft/client/renderer/texture/SkinTextureDownloader;Lcom/mojang/blaze3d/platform/NativeImage;Lnet/minecraft/core/ClientAsset$Texture;)Ljava/util/function/Supplier;
+         8: aload_0
+         9: getfield      #24                 // Field mainThreadExecutor:Ljava/util/concurrent/Executor;
+        12: invokestatic  #61                 // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        15: areturn
+
+  private static com.mojang.blaze3d.platform.NativeImage processLegacySkin(com.mojang.blaze3d.platform.NativeImage, java.lang.String);
+    Code:
+         0: aload_0
+         1: invokevirtual #208                // Method com/mojang/blaze3d/platform/NativeImage.getHeight:()I
+         4: istore_2
+         5: aload_0
+         6: invokevirtual #211                // Method com/mojang/blaze3d/platform/NativeImage.getWidth:()I
+         9: istore_3
+        10: iload_3
+        11: bipush        64
+        13: if_icmpne     28
+        16: iload_2
+        17: bipush        32
+        19: if_icmpeq     48
+        22: iload_2
+        23: bipush        64
+        25: if_icmpeq     48
+        28: aload_0
+        29: invokevirtual #214                // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+        32: new           #215                // class java/lang/IllegalStateException
+        35: dup
+        36: iload_3
+        37: iload_2
+        38: aload_1
+        39: invokedynamic #217,  0            // InvokeDynamic #5:makeConcatWithConstants:(IILjava/lang/String;)Ljava/lang/String;
+        44: invokespecial #220                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        47: athrow
+        48: iload_2
+        49: bipush        32
+        51: if_icmpne     58
+        54: iconst_1
+        55: goto          59
+        58: iconst_0
+        59: istore        4
+        61: iload         4
+        63: ifeq          301
+        66: new           #102                // class com/mojang/blaze3d/platform/NativeImage
+        69: dup
+        70: bipush        64
+        72: bipush        64
+        74: iconst_1
+        75: invokespecial #221                // Method com/mojang/blaze3d/platform/NativeImage."<init>":(IIZ)V
+        78: astore        5
+        80: aload         5
+        82: aload_0
+        83: invokevirtual #224                // Method com/mojang/blaze3d/platform/NativeImage.copyFrom:(Lcom/mojang/blaze3d/platform/NativeImage;)V
+        86: aload_0
+        87: invokevirtual #214                // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+        90: aload         5
+        92: astore_0
+        93: aload_0
+        94: iconst_0
+        95: bipush        32
+        97: bipush        64
+        99: bipush        32
+       101: iconst_0
+       102: invokevirtual #228                // Method com/mojang/blaze3d/platform/NativeImage.fillRect:(IIIII)V
+       105: aload_0
+       106: iconst_4
+       107: bipush        16
+       109: bipush        16
+       111: bipush        32
+       113: iconst_4
+       114: iconst_4
+       115: iconst_1
+       116: iconst_0
+       117: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       120: aload_0
+       121: bipush        8
+       123: bipush        16
+       125: bipush        16
+       127: bipush        32
+       129: iconst_4
+       130: iconst_4
+       131: iconst_1
+       132: iconst_0
+       133: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       136: aload_0
+       137: iconst_0
+       138: bipush        20
+       140: bipush        24
+       142: bipush        32
+       144: iconst_4
+       145: bipush        12
+       147: iconst_1
+       148: iconst_0
+       149: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       152: aload_0
+       153: iconst_4
+       154: bipush        20
+       156: bipush        16
+       158: bipush        32
+       160: iconst_4
+       161: bipush        12
+       163: iconst_1
+       164: iconst_0
+       165: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       168: aload_0
+       169: bipush        8
+       171: bipush        20
+       173: bipush        8
+       175: bipush        32
+       177: iconst_4
+       178: bipush        12
+       180: iconst_1
+       181: iconst_0
+       182: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       185: aload_0
+       186: bipush        12
+       188: bipush        20
+       190: bipush        16
+       192: bipush        32
+       194: iconst_4
+       195: bipush        12
+       197: iconst_1
+       198: iconst_0
+       199: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       202: aload_0
+       203: bipush        44
+       205: bipush        16
+       207: bipush        -8
+       209: bipush        32
+       211: iconst_4
+       212: iconst_4
+       213: iconst_1
+       214: iconst_0
+       215: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       218: aload_0
+       219: bipush        48
+       221: bipush        16
+       223: bipush        -8
+       225: bipush        32
+       227: iconst_4
+       228: iconst_4
+       229: iconst_1
+       230: iconst_0
+       231: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       234: aload_0
+       235: bipush        40
+       237: bipush        20
+       239: iconst_0
+       240: bipush        32
+       242: iconst_4
+       243: bipush        12
+       245: iconst_1
+       246: iconst_0
+       247: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       250: aload_0
+       251: bipush        44
+       253: bipush        20
+       255: bipush        -8
+       257: bipush        32
+       259: iconst_4
+       260: bipush        12
+       262: iconst_1
+       263: iconst_0
+       264: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       267: aload_0
+       268: bipush        48
+       270: bipush        20
+       272: bipush        -16
+       274: bipush        32
+       276: iconst_4
+       277: bipush        12
+       279: iconst_1
+       280: iconst_0
+       281: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       284: aload_0
+       285: bipush        52
+       287: bipush        20
+       289: bipush        -8
+       291: bipush        32
+       293: iconst_4
+       294: bipush        12
+       296: iconst_1
+       297: iconst_0
+       298: invokevirtual #232                // Method com/mojang/blaze3d/platform/NativeImage.copyRect:(IIIIIIZZ)V
+       301: aload_0
+       302: iconst_0
+       303: iconst_0
+       304: bipush        32
+       306: bipush        16
+       308: invokestatic  #236                // Method setNoAlpha:(Lcom/mojang/blaze3d/platform/NativeImage;IIII)V
+       311: iload         4
+       313: ifeq          327
+       316: aload_0
+       317: bipush        32
+       319: iconst_0
+       320: bipush        64
+       322: bipush        32
+       324: invokestatic  #240                // Method doNotchTransparencyHack:(Lcom/mojang/blaze3d/platform/NativeImage;IIII)V
+       327: aload_0
+       328: iconst_0
+       329: bipush        16
+       331: bipush        64
+       333: bipush        32
+       335: invokestatic  #236                // Method setNoAlpha:(Lcom/mojang/blaze3d/platform/NativeImage;IIII)V
+       338: aload_0
+       339: bipush        16
+       341: bipush        48
+       343: bipush        48
+       345: bipush        64
+       347: invokestatic  #236                // Method setNoAlpha:(Lcom/mojang/blaze3d/platform/NativeImage;IIII)V
+       350: aload_0
+       351: areturn
+
+  private static void doNotchTransparencyHack(com.mojang.blaze3d.platform.NativeImage, int, int, int, int);
+    Code:
+         0: iload_1
+         1: istore        5
+         3: iload         5
+         5: iload_3
+         6: if_icmpge     53
+         9: iload_2
+        10: istore        6
+        12: iload         6
+        14: iload         4
+        16: if_icmpge     47
+        19: aload_0
+        20: iload         5
+        22: iload         6
+        24: invokevirtual #243                // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+        27: istore        7
+        29: iload         7
+        31: invokestatic  #247                // Method net/minecraft/util/ARGB.alpha:(I)I
+        34: sipush        128
+        37: if_icmpge     41
+        40: return
+        41: iinc          6, 1
+        44: goto          12
+        47: iinc          5, 1
+        50: goto          3
+        53: iload_1
+        54: istore        5
+        56: iload         5
+        58: iload_3
+        59: if_icmpge     103
+        62: iload_2
+        63: istore        6
+        65: iload         6
+        67: iload         4
+        69: if_icmpge     97
+        72: aload_0
+        73: iload         5
+        75: iload         6
+        77: aload_0
+        78: iload         5
+        80: iload         6
+        82: invokevirtual #243                // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+        85: ldc           #253                // int 16777215
+        87: iand
+        88: invokevirtual #254                // Method com/mojang/blaze3d/platform/NativeImage.setPixel:(III)V
+        91: iinc          6, 1
+        94: goto          65
+        97: iinc          5, 1
+       100: goto          56
+       103: return
+
+  private static void setNoAlpha(com.mojang.blaze3d.platform.NativeImage, int, int, int, int);
+    Code:
+         0: iload_1
+         1: istore        5
+         3: iload         5
+         5: iload_3
+         6: if_icmpge     50
+         9: iload_2
+        10: istore        6
+        12: iload         6
+        14: iload         4
+        16: if_icmpge     44
+        19: aload_0
+        20: iload         5
+        22: iload         6
+        24: aload_0
+        25: iload         5
+        27: iload         6
+        29: invokevirtual #243                // Method com/mojang/blaze3d/platform/NativeImage.getPixel:(II)I
+        32: invokestatic  #258                // Method net/minecraft/util/ARGB.opaque:(I)I
+        35: invokevirtual #254                // Method com/mojang/blaze3d/platform/NativeImage.setPixel:(III)V
+        38: iinc          6, 1
+        41: goto          12
+        44: iinc          5, 1
+        47: goto          3
+        50: return
+
+  private net.minecraft.core.ClientAsset$Texture lambda$registerTextureInManager$0(com.mojang.blaze3d.platform.NativeImage, net.minecraft.core.ClientAsset$Texture);
+    Code:
+         0: aload_1
+         1: astore_3
+         2: aload_2
+         3: invokeinterface #261,  1          // InterfaceMethod net/minecraft/core/ClientAsset$Texture.texturePath:()Lnet/minecraft/resources/Identifier;
+         8: dup
+         9: invokestatic  #267                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: pop
+        13: invokedynamic #273,  0            // InvokeDynamic #6:get:(Lnet/minecraft/resources/Identifier;)Ljava/util/function/Supplier;
+        18: aload_1
+        19: invokestatic  #276                // Method net/minecraft/client/renderer/texture/TextureResources.from2dImage:(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/platform/NativeImage;)Lnet/minecraft/client/renderer/texture/TextureResources;
+        22: astore        4
+        24: aload_0
+        25: getfield      #20                 // Field textureManager:Lnet/minecraft/client/renderer/texture/TextureManager;
+        28: aload_2
+        29: invokeinterface #261,  1          // InterfaceMethod net/minecraft/core/ClientAsset$Texture.texturePath:()Lnet/minecraft/resources/Identifier;
+        34: new           #282                // class net/minecraft/client/renderer/texture/ExternalTextureProvider
+        37: dup
+        38: aload         4
+        40: invokespecial #284                // Method net/minecraft/client/renderer/texture/ExternalTextureProvider."<init>":(Lnet/minecraft/client/renderer/texture/TextureResources;)V
+        43: invokevirtual #287                // Method net/minecraft/client/renderer/texture/TextureManager.registerProvider:(Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/renderer/texture/TextureProvider;)V
+        46: aload_0
+        47: getfield      #10                 // Field textures:Ljava/util/Map;
+        50: aload_2
+        51: invokeinterface #261,  1          // InterfaceMethod net/minecraft/core/ClientAsset$Texture.texturePath:()Lnet/minecraft/resources/Identifier;
+        56: aload         4
+        58: invokeinterface #293,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        63: checkcast     #277                // class net/minecraft/client/renderer/texture/TextureResources
+        66: astore        5
+        68: aload         5
+        70: ifnull        78
+        73: aload         5
+        75: invokevirtual #297                // Method net/minecraft/client/renderer/texture/TextureResources.close:()V
+        78: aload_3
+        79: ifnull        114
+        82: aload_3
+        83: invokevirtual #214                // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+        86: goto          114
+        89: astore        4
+        91: aload_3
+        92: ifnull        111
+        95: aload_3
+        96: invokevirtual #214                // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+        99: goto          111
+       102: astore        5
+       104: aload         4
+       106: aload         5
+       108: invokevirtual #114                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       111: aload         4
+       113: athrow
+       114: aload_2
+       115: areturn
+      Exception table:
+         from    to  target type
+             2    78    89   Class java/lang/Throwable
+            95    99   102   Class java/lang/Throwable
+
+  private java.util.concurrent.CompletionStage lambda$downloadAndRegisterSkin$1(net.minecraft.core.ClientAsset$DownloadedTexture, com.mojang.blaze3d.platform.NativeImage);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #298                // Method registerTextureInManager:(Lnet/minecraft/core/ClientAsset$Texture;Lcom/mojang/blaze3d/platform/NativeImage;)Ljava/util/concurrent/CompletableFuture;
+         6: areturn
+
+  private com.mojang.blaze3d.platform.NativeImage lambda$downloadAndRegisterSkin$0(java.nio.file.Path, net.minecraft.core.ClientAsset$DownloadedTexture, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #302                // Method net/minecraft/core/ClientAsset$DownloadedTexture.url:()Ljava/lang/String;
+         6: invokevirtual #306                // Method downloadSkin:(Ljava/nio/file/Path;Ljava/lang/String;)Lcom/mojang/blaze3d/platform/NativeImage;
+         9: astore        4
+        11: goto          26
+        14: astore        5
+        16: new           #310                // class java/io/UncheckedIOException
+        19: dup
+        20: aload         5
+        22: invokespecial #312                // Method java/io/UncheckedIOException."<init>":(Ljava/io/IOException;)V
+        25: athrow
+        26: iload_3
+        27: ifeq          42
+        30: aload         4
+        32: aload_2
+        33: invokevirtual #302                // Method net/minecraft/core/ClientAsset$DownloadedTexture.url:()Ljava/lang/String;
+        36: invokestatic  #315                // Method processLegacySkin:(Lcom/mojang/blaze3d/platform/NativeImage;Ljava/lang/String;)Lcom/mojang/blaze3d/platform/NativeImage;
+        39: goto          44
+        42: aload         4
+        44: areturn
+      Exception table:
+         from    to  target type
+             0    11    14   Class java/io/IOException
+
+  private void lambda$close$0(net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureResources);
+    Code:
+         0: aload_0
+         1: getfield      #20                 // Field textureManager:Lnet/minecraft/client/renderer/texture/TextureManager;
+         4: aload_1
+         5: invokevirtual #319                // Method net/minecraft/client/renderer/texture/TextureManager.release:(Lnet/minecraft/resources/Identifier;)V
+         8: aload_2
+         9: invokevirtual #297                // Method net/minecraft/client/renderer/texture/TextureResources.close:()V
+        12: return
+
+  static {};
+    Code:
+         0: invokestatic  #323                // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+         3: putstatic     #83                 // Field LOGGER:Lorg/slf4j/Logger;
+         6: return
+}

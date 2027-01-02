@@ -1,0 +1,2409 @@
+Compiled from "GameRenderer.java"
+public class net.minecraft.client.renderer.GameRenderer implements java.lang.AutoCloseable,net.minecraft.world.waypoints.TrackedWaypoint$Projector,net.minecraft.server.packs.resources.ResourceManagerReloadListener {
+  private static final net.minecraft.resources.Identifier BLUR_POST_CHAIN_ID;
+
+  public static net.minecraft.resources.Identifier END_OF_FRAME_POST_EFFECT;
+
+  public static final int MAX_BLUR_RADIUS = 10;
+
+  private static final org.slf4j.Logger LOGGER;
+
+  private final net.minecraft.client.Minecraft minecraft;
+
+  private final net.minecraft.client.renderer.state.GameRenderState gameRenderState;
+
+  public final net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer firstPersonHandsAndItemsRenderer;
+
+  private final net.minecraft.client.renderer.ScreenEffectRenderer screenEffectRenderer;
+
+  private final net.minecraft.client.renderer.DebugCrosshairRenderer debugCrosshairRenderer;
+
+  private final net.minecraft.client.renderer.RenderBuffers renderBuffers;
+
+  private final com.mojang.blaze3d.pipeline.RenderTarget mainRenderTarget;
+
+  private final com.mojang.blaze3d.pipeline.RenderTarget hud3DTarget;
+
+  private float bossOverlayWorldDarkening;
+
+  private float bossOverlayWorldDarkeningO;
+
+  private boolean renderBlockOutline;
+
+  private long lastScreenshotAttempt;
+
+  private boolean hasWorldScreenshot;
+
+  private final net.minecraft.client.renderer.Lightmap lightmap;
+
+  private final net.minecraft.client.renderer.LightmapRenderStateExtractor lightmapRenderStateExtractor;
+
+  private final net.minecraft.client.renderer.UiLightmap uiLightmap;
+
+  private boolean useUiLightmap;
+
+  private final net.minecraft.client.renderer.texture.OverlayTexture overlayTexture;
+
+  protected final net.minecraft.client.renderer.Panorama panorama;
+
+  private final com.mojang.blaze3d.resource.CrossFrameResourcePool resourcePool;
+
+  private final net.minecraft.client.renderer.fog.FogRenderer fogRenderer;
+
+  private final net.minecraft.client.gui.render.GuiRenderer guiRenderer;
+
+  private final net.minecraft.client.renderer.feature.FeatureRenderDispatcher featureRenderDispatcher;
+
+  private final net.minecraft.client.renderer.SubmitNodeStorage handAndScreenSubmitNodeStorage;
+
+  private net.minecraft.resources.Identifier spectatedEntityPostEffect;
+
+  private boolean spectatedEntityEffectActive;
+
+  private final net.minecraft.client.Camera mainCamera;
+
+  private final net.minecraft.client.renderer.Projection hudProjection;
+
+  private final com.mojang.blaze3d.platform.Lighting lighting;
+
+  private final net.minecraft.client.renderer.GlobalSettingsUniform globalSettingsUniform;
+
+  private final net.minecraft.client.renderer.ProjectionMatrixBuffer levelProjectionMatrixBuffer;
+
+  private final net.minecraft.client.renderer.ProjectionMatrixBuffer hud3dProjectionMatrixBuffer;
+
+  private final java.util.List<net.minecraft.resources.Identifier> requestedPostEffects;
+
+  private final java.util.List<net.minecraft.client.renderer.PostChain> appliedPostEffects;
+
+  private final java.util.List<net.minecraft.resources.Identifier> failedPostEffects;
+
+  private volatile boolean shouldResetFailedPostEffects;
+
+  public net.minecraft.client.renderer.GameRenderer(net.minecraft.client.Minecraft, net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer, net.minecraft.client.resources.model.ModelManager, net.minecraft.client.renderer.item.ItemModelResolver);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class net/minecraft/client/renderer/state/GameRenderState
+         8: dup
+         9: invokespecial #9                  // Method net/minecraft/client/renderer/state/GameRenderState."<init>":()V
+        12: putfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        15: aload_0
+        16: iconst_1
+        17: putfield      #16                 // Field renderBlockOutline:Z
+        20: aload_0
+        21: new           #20                 // class net/minecraft/client/renderer/Lightmap
+        24: dup
+        25: invokespecial #22                 // Method net/minecraft/client/renderer/Lightmap."<init>":()V
+        28: putfield      #23                 // Field lightmap:Lnet/minecraft/client/renderer/Lightmap;
+        31: aload_0
+        32: new           #27                 // class net/minecraft/client/renderer/UiLightmap
+        35: dup
+        36: invokespecial #29                 // Method net/minecraft/client/renderer/UiLightmap."<init>":()V
+        39: putfield      #30                 // Field uiLightmap:Lnet/minecraft/client/renderer/UiLightmap;
+        42: aload_0
+        43: new           #34                 // class net/minecraft/client/renderer/texture/OverlayTexture
+        46: dup
+        47: invokespecial #36                 // Method net/minecraft/client/renderer/texture/OverlayTexture."<init>":()V
+        50: putfield      #37                 // Field overlayTexture:Lnet/minecraft/client/renderer/texture/OverlayTexture;
+        53: aload_0
+        54: new           #41                 // class net/minecraft/client/renderer/Panorama
+        57: dup
+        58: invokespecial #43                 // Method net/minecraft/client/renderer/Panorama."<init>":()V
+        61: putfield      #44                 // Field panorama:Lnet/minecraft/client/renderer/Panorama;
+        64: aload_0
+        65: new           #48                 // class com/mojang/blaze3d/resource/CrossFrameResourcePool
+        68: dup
+        69: iconst_3
+        70: invokespecial #50                 // Method com/mojang/blaze3d/resource/CrossFrameResourcePool."<init>":(I)V
+        73: putfield      #53                 // Field resourcePool:Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;
+        76: aload_0
+        77: new           #57                 // class net/minecraft/client/renderer/fog/FogRenderer
+        80: dup
+        81: invokespecial #59                 // Method net/minecraft/client/renderer/fog/FogRenderer."<init>":()V
+        84: putfield      #60                 // Field fogRenderer:Lnet/minecraft/client/renderer/fog/FogRenderer;
+        87: aload_0
+        88: new           #64                 // class net/minecraft/client/renderer/SubmitNodeStorage
+        91: dup
+        92: invokespecial #66                 // Method net/minecraft/client/renderer/SubmitNodeStorage."<init>":()V
+        95: putfield      #67                 // Field handAndScreenSubmitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+        98: aload_0
+        99: new           #71                 // class net/minecraft/client/Camera
+       102: dup
+       103: invokespecial #73                 // Method net/minecraft/client/Camera."<init>":()V
+       106: putfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+       109: aload_0
+       110: new           #78                 // class net/minecraft/client/renderer/Projection
+       113: dup
+       114: invokespecial #80                 // Method net/minecraft/client/renderer/Projection."<init>":()V
+       117: putfield      #81                 // Field hudProjection:Lnet/minecraft/client/renderer/Projection;
+       120: aload_0
+       121: new           #85                 // class com/mojang/blaze3d/platform/Lighting
+       124: dup
+       125: invokespecial #87                 // Method com/mojang/blaze3d/platform/Lighting."<init>":()V
+       128: putfield      #88                 // Field lighting:Lcom/mojang/blaze3d/platform/Lighting;
+       131: aload_0
+       132: new           #92                 // class net/minecraft/client/renderer/GlobalSettingsUniform
+       135: dup
+       136: invokespecial #94                 // Method net/minecraft/client/renderer/GlobalSettingsUniform."<init>":()V
+       139: putfield      #95                 // Field globalSettingsUniform:Lnet/minecraft/client/renderer/GlobalSettingsUniform;
+       142: aload_0
+       143: new           #99                 // class net/minecraft/client/renderer/ProjectionMatrixBuffer
+       146: dup
+       147: ldc           #101                // String level
+       149: invokespecial #103                // Method net/minecraft/client/renderer/ProjectionMatrixBuffer."<init>":(Ljava/lang/String;)V
+       152: putfield      #106                // Field levelProjectionMatrixBuffer:Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;
+       155: aload_0
+       156: new           #99                 // class net/minecraft/client/renderer/ProjectionMatrixBuffer
+       159: dup
+       160: ldc           #110                // String 3d hud
+       162: invokespecial #103                // Method net/minecraft/client/renderer/ProjectionMatrixBuffer."<init>":(Ljava/lang/String;)V
+       165: putfield      #112                // Field hud3dProjectionMatrixBuffer:Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;
+       168: aload_0
+       169: new           #115                // class java/util/ArrayList
+       172: dup
+       173: invokespecial #117                // Method java/util/ArrayList."<init>":()V
+       176: putfield      #118                // Field requestedPostEffects:Ljava/util/List;
+       179: aload_0
+       180: new           #115                // class java/util/ArrayList
+       183: dup
+       184: invokespecial #117                // Method java/util/ArrayList."<init>":()V
+       187: putfield      #122                // Field appliedPostEffects:Ljava/util/List;
+       190: aload_0
+       191: new           #115                // class java/util/ArrayList
+       194: dup
+       195: invokespecial #117                // Method java/util/ArrayList."<init>":()V
+       198: putfield      #125                // Field failedPostEffects:Ljava/util/List;
+       201: aload_0
+       202: aload_1
+       203: putfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       206: aload_0
+       207: aload_2
+       208: putfield      #132                // Field firstPersonHandsAndItemsRenderer:Lnet/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer;
+       211: aload_0
+       212: new           #136                // class net/minecraft/client/renderer/LightmapRenderStateExtractor
+       215: dup
+       216: aload_0
+       217: aload_1
+       218: invokespecial #138                // Method net/minecraft/client/renderer/LightmapRenderStateExtractor."<init>":(Lnet/minecraft/client/renderer/GameRenderer;Lnet/minecraft/client/Minecraft;)V
+       221: putfield      #141                // Field lightmapRenderStateExtractor:Lnet/minecraft/client/renderer/LightmapRenderStateExtractor;
+       224: invokestatic  #145                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+       227: invokevirtual #151                // Method java/lang/Runtime.availableProcessors:()I
+       230: istore        5
+       232: aload_0
+       233: new           #155                // class net/minecraft/client/renderer/RenderBuffers
+       236: dup
+       237: iload         5
+       239: invokespecial #157                // Method net/minecraft/client/renderer/RenderBuffers."<init>":(I)V
+       242: putfield      #158                // Field renderBuffers:Lnet/minecraft/client/renderer/RenderBuffers;
+       245: goto          276
+       248: astore        5
+       250: getstatic     #164                // Field net/minecraft/util/CommonLinks.GENERAL_HELP:Ljava/net/URI;
+       253: invokestatic  #170                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       256: invokedynamic #176,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       261: invokestatic  #180                // Method com/mojang/blaze3d/platform/MessageBox.error:(Ljava/lang/String;)V
+       264: new           #185                // class net/minecraft/client/main/SilentInitException
+       267: dup
+       268: ldc           #187                // String Unable to allocate render buffers
+       270: aload         5
+       272: invokespecial #189                // Method net/minecraft/client/main/SilentInitException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       275: athrow
+       276: aload_1
+       277: invokevirtual #192                // Method net/minecraft/client/Minecraft.getAtlasManager:()Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+       280: astore        5
+       282: aload_0
+       283: new           #198                // class net/minecraft/client/renderer/feature/FeatureRenderDispatcher
+       286: dup
+       287: aload_0
+       288: getfield      #158                // Field renderBuffers:Lnet/minecraft/client/renderer/RenderBuffers;
+       291: aload_3
+       292: aload         5
+       294: aload_1
+       295: getfield      #200                // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;
+       298: aload_0
+       299: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       302: invokespecial #204                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher."<init>":(Lnet/minecraft/client/renderer/RenderBuffers;Lnet/minecraft/client/resources/model/ModelManager;Lnet/minecraft/client/resources/model/sprite/AtlasManager;Lnet/minecraft/client/gui/Font;Lnet/minecraft/client/renderer/state/GameRenderState;)V
+       305: putfield      #207                // Field featureRenderDispatcher:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+       308: aload_0
+       309: new           #211                // class net/minecraft/client/gui/render/GuiRenderer
+       312: dup
+       313: aload_0
+       314: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       317: getfield      #213                // Field net/minecraft/client/renderer/state/GameRenderState.guiRenderState:Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+       320: aload_0
+       321: getfield      #207                // Field featureRenderDispatcher:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+       324: new           #217                // class net/minecraft/client/gui/render/pip/GuiEntityRenderer
+       327: dup
+       328: aload_1
+       329: invokevirtual #219                // Method net/minecraft/client/Minecraft.getEntityRenderDispatcher:()Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+       332: invokespecial #223                // Method net/minecraft/client/gui/render/pip/GuiEntityRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;)V
+       335: new           #226                // class net/minecraft/client/gui/render/pip/GuiSkinRenderer
+       338: dup
+       339: invokespecial #228                // Method net/minecraft/client/gui/render/pip/GuiSkinRenderer."<init>":()V
+       342: new           #229                // class net/minecraft/client/gui/render/pip/GuiBookModelRenderer
+       345: dup
+       346: invokespecial #231                // Method net/minecraft/client/gui/render/pip/GuiBookModelRenderer."<init>":()V
+       349: new           #232                // class net/minecraft/client/gui/render/pip/GuiBannerResultRenderer
+       352: dup
+       353: aload         5
+       355: invokespecial #234                // Method net/minecraft/client/gui/render/pip/GuiBannerResultRenderer."<init>":(Lnet/minecraft/client/resources/model/sprite/SpriteGetter;)V
+       358: new           #237                // class net/minecraft/client/gui/render/pip/GuiProfilerChartRenderer
+       361: dup
+       362: invokespecial #239                // Method net/minecraft/client/gui/render/pip/GuiProfilerChartRenderer."<init>":()V
+       365: invokestatic  #240                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+       368: invokespecial #246                // Method net/minecraft/client/gui/render/GuiRenderer."<init>":(Lnet/minecraft/client/renderer/state/gui/GuiRenderState;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;Ljava/util/List;)V
+       371: putfield      #249                // Field guiRenderer:Lnet/minecraft/client/gui/render/GuiRenderer;
+       374: aload_0
+       375: new           #253                // class net/minecraft/client/renderer/ScreenEffectRenderer
+       378: dup
+       379: aload_0
+       380: aload         5
+       382: invokespecial #255                // Method net/minecraft/client/renderer/ScreenEffectRenderer."<init>":(Lnet/minecraft/client/renderer/GameRenderer;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;)V
+       385: putfield      #258                // Field screenEffectRenderer:Lnet/minecraft/client/renderer/ScreenEffectRenderer;
+       388: aload_0
+       389: new           #262                // class net/minecraft/client/renderer/DebugCrosshairRenderer
+       392: dup
+       393: invokespecial #264                // Method net/minecraft/client/renderer/DebugCrosshairRenderer."<init>":()V
+       396: putfield      #265                // Field debugCrosshairRenderer:Lnet/minecraft/client/renderer/DebugCrosshairRenderer;
+       399: aload_0
+       400: new           #269                // class com/mojang/blaze3d/pipeline/MainTarget
+       403: dup
+       404: aload_1
+       405: invokevirtual #271                // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+       408: invokevirtual #275                // Method com/mojang/blaze3d/platform/Window.getWidth:()I
+       411: aload_1
+       412: invokevirtual #271                // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+       415: invokevirtual #280                // Method com/mojang/blaze3d/platform/Window.getHeight:()I
+       418: invokespecial #283                // Method com/mojang/blaze3d/pipeline/MainTarget."<init>":(II)V
+       421: putfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       424: aload_0
+       425: new           #290                // class com/mojang/blaze3d/pipeline/TextureTarget
+       428: dup
+       429: ldc_w         #292                // String hud_3d_depth
+       432: aload_1
+       433: invokevirtual #271                // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+       436: invokevirtual #275                // Method com/mojang/blaze3d/platform/Window.getWidth:()I
+       439: aload_1
+       440: invokevirtual #271                // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+       443: invokevirtual #280                // Method com/mojang/blaze3d/platform/Window.getHeight:()I
+       446: aconst_null
+       447: getstatic     #294                // Field com/mojang/renderpearl/api/GpuFormat.D32_FLOAT:Lcom/mojang/renderpearl/api/GpuFormat;
+       450: invokespecial #300                // Method com/mojang/blaze3d/pipeline/TextureTarget."<init>":(Ljava/lang/String;IILcom/mojang/renderpearl/api/GpuFormat;Lcom/mojang/renderpearl/api/GpuFormat;)V
+       453: putfield      #303                // Field hud3DTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       456: return
+      Exception table:
+         from    to  target type
+           224   245   248   Class java/lang/OutOfMemoryError
+
+  public void close();
+    Code:
+         0: aload_0
+         1: getfield      #265                // Field debugCrosshairRenderer:Lnet/minecraft/client/renderer/DebugCrosshairRenderer;
+         4: invokevirtual #306                // Method net/minecraft/client/renderer/DebugCrosshairRenderer.close:()V
+         7: aload_0
+         8: getfield      #95                 // Field globalSettingsUniform:Lnet/minecraft/client/renderer/GlobalSettingsUniform;
+        11: invokevirtual #309                // Method net/minecraft/client/renderer/GlobalSettingsUniform.close:()V
+        14: aload_0
+        15: getfield      #23                 // Field lightmap:Lnet/minecraft/client/renderer/Lightmap;
+        18: invokevirtual #310                // Method net/minecraft/client/renderer/Lightmap.close:()V
+        21: aload_0
+        22: getfield      #37                 // Field overlayTexture:Lnet/minecraft/client/renderer/texture/OverlayTexture;
+        25: invokevirtual #311                // Method net/minecraft/client/renderer/texture/OverlayTexture.close:()V
+        28: aload_0
+        29: getfield      #30                 // Field uiLightmap:Lnet/minecraft/client/renderer/UiLightmap;
+        32: invokevirtual #312                // Method net/minecraft/client/renderer/UiLightmap.close:()V
+        35: aload_0
+        36: getfield      #53                 // Field resourcePool:Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;
+        39: invokevirtual #313                // Method com/mojang/blaze3d/resource/CrossFrameResourcePool.close:()V
+        42: aload_0
+        43: getfield      #249                // Field guiRenderer:Lnet/minecraft/client/gui/render/GuiRenderer;
+        46: invokevirtual #314                // Method net/minecraft/client/gui/render/GuiRenderer.close:()V
+        49: aload_0
+        50: getfield      #106                // Field levelProjectionMatrixBuffer:Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;
+        53: invokevirtual #315                // Method net/minecraft/client/renderer/ProjectionMatrixBuffer.close:()V
+        56: aload_0
+        57: getfield      #112                // Field hud3dProjectionMatrixBuffer:Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;
+        60: invokevirtual #315                // Method net/minecraft/client/renderer/ProjectionMatrixBuffer.close:()V
+        63: aload_0
+        64: getfield      #88                 // Field lighting:Lcom/mojang/blaze3d/platform/Lighting;
+        67: invokevirtual #316                // Method com/mojang/blaze3d/platform/Lighting.close:()V
+        70: aload_0
+        71: getfield      #60                 // Field fogRenderer:Lnet/minecraft/client/renderer/fog/FogRenderer;
+        74: invokevirtual #317                // Method net/minecraft/client/renderer/fog/FogRenderer.close:()V
+        77: aload_0
+        78: getfield      #207                // Field featureRenderDispatcher:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+        81: invokevirtual #318                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher.close:()V
+        84: aload_0
+        85: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        88: invokevirtual #319                // Method com/mojang/blaze3d/pipeline/RenderTarget.destroyBuffers:()V
+        91: aload_0
+        92: getfield      #303                // Field hud3DTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        95: invokevirtual #319                // Method com/mojang/blaze3d/pipeline/RenderTarget.destroyBuffers:()V
+        98: aload_0
+        99: getfield      #158                // Field renderBuffers:Lnet/minecraft/client/renderer/RenderBuffers;
+       102: invokevirtual #324                // Method net/minecraft/client/renderer/RenderBuffers.close:()V
+       105: return
+
+  public net.minecraft.client.renderer.RenderBuffers renderBuffers();
+    Code:
+         0: aload_0
+         1: getfield      #158                // Field renderBuffers:Lnet/minecraft/client/renderer/RenderBuffers;
+         4: areturn
+
+  public net.minecraft.client.renderer.feature.FeatureRenderDispatcher featureRenderDispatcher();
+    Code:
+         0: aload_0
+         1: getfield      #207                // Field featureRenderDispatcher:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+         4: areturn
+
+  public net.minecraft.client.renderer.state.GameRenderState gameRenderState();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+         4: areturn
+
+  public void setRenderBlockOutline(boolean);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: putfield      #16                 // Field renderBlockOutline:Z
+         5: return
+
+  public void clearSpectatedEntityPostEffect();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #325                // Field spectatedEntityPostEffect:Lnet/minecraft/resources/Identifier;
+         5: aload_0
+         6: iconst_0
+         7: putfield      #329                // Field spectatedEntityEffectActive:Z
+        10: return
+
+  public void toggleSpectatorPostEffect();
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #329                // Field spectatedEntityEffectActive:Z
+         5: ifne          12
+         8: iconst_1
+         9: goto          13
+        12: iconst_0
+        13: putfield      #329                // Field spectatedEntityEffectActive:Z
+        16: return
+
+  public void checkEntityPostEffect(net.minecraft.world.entity.Entity);
+    Code:
+         0: aload_1
+         1: astore_2
+         2: iconst_0
+         3: istore_3
+         4: aload_2
+         5: iload_3
+         6: invokedynamic #332,  0            // InvokeDynamic #1:typeSwitch:(Lnet/minecraft/world/entity/Entity;I)I
+        11: tableswitch   { // -1 to 2
+                      -1: 97
+                       0: 40
+                       1: 59
+                       2: 78
+                 default: 97
+            }
+        40: aload_2
+        41: checkcast     #336                // class net/minecraft/world/entity/monster/Creeper
+        44: astore        4
+        46: aload_0
+        47: ldc_w         #338                // String creeper
+        50: invokestatic  #340                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        53: invokevirtual #346                // Method setSpectatedEntityPostEffect:(Lnet/minecraft/resources/Identifier;)V
+        56: goto          101
+        59: aload_2
+        60: checkcast     #350                // class net/minecraft/world/entity/monster/spider/Spider
+        63: astore        5
+        65: aload_0
+        66: ldc_w         #352                // String spider
+        69: invokestatic  #340                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        72: invokevirtual #346                // Method setSpectatedEntityPostEffect:(Lnet/minecraft/resources/Identifier;)V
+        75: goto          101
+        78: aload_2
+        79: checkcast     #354                // class net/minecraft/world/entity/monster/Enderman
+        82: astore        6
+        84: aload_0
+        85: ldc_w         #356                // String invert
+        88: invokestatic  #340                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        91: invokevirtual #346                // Method setSpectatedEntityPostEffect:(Lnet/minecraft/resources/Identifier;)V
+        94: goto          101
+        97: aload_0
+        98: invokevirtual #358                // Method clearSpectatedEntityPostEffect:()V
+       101: return
+
+  private void setSpectatedEntityPostEffect(net.minecraft.resources.Identifier);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #325                // Field spectatedEntityPostEffect:Lnet/minecraft/resources/Identifier;
+         5: aload_0
+         6: iconst_1
+         7: putfield      #329                // Field spectatedEntityEffectActive:Z
+        10: return
+
+  public void processBlurEffect();
+    Code:
+         0: aload_0
+         1: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: invokevirtual #361                // Method net/minecraft/client/Minecraft.getShaderManager:()Lnet/minecraft/client/renderer/ShaderManager;
+         7: getstatic     #365                // Field BLUR_POST_CHAIN_ID:Lnet/minecraft/resources/Identifier;
+        10: getstatic     #368                // Field net/minecraft/client/renderer/LevelTargetBundle.MAIN_TARGETS:Ljava/util/Set;
+        13: invokevirtual #374                // Method net/minecraft/client/renderer/ShaderManager.getPostChain:(Lnet/minecraft/resources/Identifier;Ljava/util/Set;)Lnet/minecraft/client/renderer/PostChain;
+        16: astore_1
+        17: aload_1
+        18: ifnull        33
+        21: aload_1
+        22: aload_0
+        23: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        26: aload_0
+        27: getfield      #53                 // Field resourcePool:Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;
+        30: invokevirtual #380                // Method net/minecraft/client/renderer/PostChain.process:(Lcom/mojang/blaze3d/pipeline/RenderTarget;Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;)V
+        33: return
+
+  public static void preloadUiShader(net.minecraft.server.packs.resources.ResourceManager);
+    Code:
+         0: aload_0
+         1: invokestatic  #386                // Method net/minecraft/client/renderer/ShaderManager.listAllIncludes:(Lnet/minecraft/server/packs/resources/ResourceManager;)Ljava/util/Map;
+         4: astore_1
+         5: new           #390                // class net/minecraft/client/renderer/GameRenderer$1
+         8: dup
+         9: aload_0
+        10: aload_1
+        11: invokespecial #392                // Method net/minecraft/client/renderer/GameRenderer$1."<init>":(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/Map;)V
+        14: astore_2
+        15: new           #395                // class com/mojang/blaze3d/pipeline/PipelineCache
+        18: dup
+        19: invokestatic  #397                // Method com/mojang/blaze3d/systems/RenderSystem.getPipelineBuilder:()Lcom/mojang/blaze3d/pipeline/PipelineBuilder;
+        22: aload_2
+        23: invokespecial #403                // Method com/mojang/blaze3d/pipeline/PipelineCache."<init>":(Lcom/mojang/blaze3d/pipeline/PipelineBuilder;Lcom/mojang/blaze3d/pipeline/ShaderSource;)V
+        26: invokestatic  #406                // Method com/mojang/blaze3d/systems/RenderSystem.setFallbackPipelineCache:(Lcom/mojang/blaze3d/pipeline/PipelineCache;)V
+        29: getstatic     #410                // Field net/minecraft/client/gui/GuiPipeline.DEFAULT:Lnet/minecraft/client/gui/GuiPipeline;
+        32: invokevirtual #416                // Method net/minecraft/client/gui/GuiPipeline.pipeline:()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        35: getstatic     #420                // Field net/minecraft/client/renderer/RenderPassLayouts.COLOR_ONLY:Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;
+        38: iconst_0
+        39: invokevirtual #426                // Method com/mojang/renderpearl/api/pipeline/RenderPassLayout.subpass:(I)Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;
+        42: invokestatic  #432                // Method com/mojang/blaze3d/systems/RenderSystem.getCompiledPipeline:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;
+        45: pop
+        46: getstatic     #436                // Field net/minecraft/client/gui/GuiPipeline.TEXTURED:Lnet/minecraft/client/gui/GuiPipeline;
+        49: invokevirtual #416                // Method net/minecraft/client/gui/GuiPipeline.pipeline:()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        52: getstatic     #420                // Field net/minecraft/client/renderer/RenderPassLayouts.COLOR_ONLY:Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;
+        55: iconst_0
+        56: invokevirtual #426                // Method com/mojang/renderpearl/api/pipeline/RenderPassLayout.subpass:(I)Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;
+        59: invokestatic  #432                // Method com/mojang/blaze3d/systems/RenderSystem.getCompiledPipeline:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;
+        62: pop
+        63: getstatic     #439                // Field net/minecraft/client/gui/GuiPipeline.MOJANG_LOGO:Lnet/minecraft/client/gui/GuiPipeline;
+        66: invokevirtual #416                // Method net/minecraft/client/gui/GuiPipeline.pipeline:()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        69: getstatic     #420                // Field net/minecraft/client/renderer/RenderPassLayouts.COLOR_ONLY:Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;
+        72: iconst_0
+        73: invokevirtual #426                // Method com/mojang/renderpearl/api/pipeline/RenderPassLayout.subpass:(I)Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;
+        76: invokestatic  #432                // Method com/mojang/blaze3d/systems/RenderSystem.getCompiledPipeline:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;
+        79: pop
+        80: invokestatic  #442                // Method com/mojang/jtracy/TracyClient.isAvailable:()Z
+        83: ifeq          100
+        86: getstatic     #448                // Field net/minecraft/client/renderer/pipeline/RenderPipelines.TRACY_BLIT:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        89: getstatic     #420                // Field net/minecraft/client/renderer/RenderPassLayouts.COLOR_ONLY:Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;
+        92: iconst_0
+        93: invokevirtual #426                // Method com/mojang/renderpearl/api/pipeline/RenderPassLayout.subpass:(I)Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;
+        96: invokestatic  #432                // Method com/mojang/blaze3d/systems/RenderSystem.getCompiledPipeline:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;
+        99: pop
+       100: return
+
+  public void tick();
+    Code:
+         0: aload_0
+         1: getfield      #141                // Field lightmapRenderStateExtractor:Lnet/minecraft/client/renderer/LightmapRenderStateExtractor;
+         4: invokevirtual #454                // Method net/minecraft/client/renderer/LightmapRenderStateExtractor.tick:()V
+         7: aload_0
+         8: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        11: getfield      #457                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        14: astore_1
+        15: aload_0
+        16: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        19: invokevirtual #461                // Method net/minecraft/client/Camera.entity:()Lnet/minecraft/world/entity/Entity;
+        22: ifnonnull     33
+        25: aload_0
+        26: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        29: aload_1
+        30: invokevirtual #465                // Method net/minecraft/client/Camera.setEntity:(Lnet/minecraft/world/entity/Entity;)V
+        33: aload_0
+        34: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        37: invokevirtual #469                // Method net/minecraft/client/Camera.tick:()V
+        40: aload_0
+        41: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        44: getfield      #470                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        47: invokevirtual #473                // Method net/minecraft/client/multiplayer/ClientLevel.tickRateManager:()Lnet/minecraft/world/TickRateManager;
+        50: invokevirtual #479                // Method net/minecraft/world/TickRateManager.runsNormally:()Z
+        53: ifne          57
+        56: return
+        57: aload_0
+        58: aload_0
+        59: getfield      #484                // Field bossOverlayWorldDarkening:F
+        62: putfield      #488                // Field bossOverlayWorldDarkeningO:F
+        65: aload_0
+        66: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        69: getfield      #491                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        72: getfield      #495                // Field net/minecraft/client/gui/Gui.hud:Lnet/minecraft/client/gui/Hud;
+        75: invokevirtual #501                // Method net/minecraft/client/gui/Hud.getBossOverlay:()Lnet/minecraft/client/gui/components/BossHealthOverlay;
+        78: invokevirtual #507                // Method net/minecraft/client/gui/components/BossHealthOverlay.shouldDarkenScreen:()Z
+        81: ifeq          113
+        84: aload_0
+        85: dup
+        86: getfield      #484                // Field bossOverlayWorldDarkening:F
+        89: ldc_w         #514                // float 0.05f
+        92: fadd
+        93: putfield      #484                // Field bossOverlayWorldDarkening:F
+        96: aload_0
+        97: getfield      #484                // Field bossOverlayWorldDarkening:F
+       100: fconst_1
+       101: fcmpl
+       102: ifle          134
+       105: aload_0
+       106: fconst_1
+       107: putfield      #484                // Field bossOverlayWorldDarkening:F
+       110: goto          134
+       113: aload_0
+       114: getfield      #484                // Field bossOverlayWorldDarkening:F
+       117: fconst_0
+       118: fcmpl
+       119: ifle          134
+       122: aload_0
+       123: dup
+       124: getfield      #484                // Field bossOverlayWorldDarkening:F
+       127: ldc_w         #515                // float 0.0125f
+       130: fsub
+       131: putfield      #484                // Field bossOverlayWorldDarkening:F
+       134: aload_1
+       135: ifnull        145
+       138: aload_1
+       139: invokevirtual #516                // Method net/minecraft/client/player/LocalPlayer.itemActivation:()Lnet/minecraft/client/player/ItemActivation;
+       142: invokevirtual #522                // Method net/minecraft/client/player/ItemActivation.tick:()V
+       145: return
+
+  public net.minecraft.resources.Identifier spectatedEntityPostEffect();
+    Code:
+         0: aload_0
+         1: getfield      #325                // Field spectatedEntityPostEffect:Lnet/minecraft/resources/Identifier;
+         4: areturn
+
+  public java.util.List<net.minecraft.resources.Identifier> getRequestedPostEffects();
+    Code:
+         0: aload_0
+         1: getfield      #118                // Field requestedPostEffects:Ljava/util/List;
+         4: areturn
+
+  public java.util.List<net.minecraft.resources.Identifier> getAppliedPostEffects();
+    Code:
+         0: aload_0
+         1: getfield      #122                // Field appliedPostEffects:Ljava/util/List;
+         4: invokeinterface #525,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+         9: invokedynamic #529,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+        14: invokeinterface #533,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        19: invokeinterface #539,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+        24: areturn
+
+  public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager);
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: putfield      #543                // Field shouldResetFailedPostEffects:Z
+         5: return
+
+  public void resize(int, int);
+    Code:
+         0: aload_0
+         1: getfield      #53                 // Field resourcePool:Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;
+         4: invokevirtual #546                // Method com/mojang/blaze3d/resource/CrossFrameResourcePool.clear:()V
+         7: aload_0
+         8: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        11: iload_1
+        12: iload_2
+        13: invokevirtual #549                // Method com/mojang/blaze3d/pipeline/RenderTarget.resize:(II)V
+        16: aload_0
+        17: getfield      #303                // Field hud3DTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        20: iload_1
+        21: iload_2
+        22: invokevirtual #549                // Method com/mojang/blaze3d/pipeline/RenderTarget.resize:(II)V
+        25: aload_0
+        26: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        29: getfield      #552                // Field net/minecraft/client/Minecraft.levelRenderer:Lnet/minecraft/client/renderer/LevelRenderer;
+        32: iload_1
+        33: iload_2
+        34: invokevirtual #556                // Method net/minecraft/client/renderer/LevelRenderer.resize:(II)V
+        37: return
+
+  private void bobHurt(net.minecraft.client.renderer.state.level.CameraRenderState, com.mojang.blaze3d.vertex.PoseStack);
+    Code:
+         0: aload_1
+         1: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+         4: getfield      #565                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.isLiving:Z
+         7: ifeq          156
+        10: aload_1
+        11: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+        14: getfield      #570                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.hurtTime:F
+        17: fstore_3
+        18: aload_1
+        19: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+        22: getfield      #573                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.isDeadOrDying:Z
+        25: ifeq          64
+        28: aload_1
+        29: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+        32: getfield      #576                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.deathTime:F
+        35: ldc_w         #581                // float 20.0f
+        38: invokestatic  #582                // Method java/lang/Math.min:(FF)F
+        41: fstore        4
+        43: aload_2
+        44: getstatic     #588                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+        47: ldc_w         #594                // float 40.0f
+        50: ldc_w         #595                // float 8000.0f
+        53: fload         4
+        55: ldc_w         #596                // float 200.0f
+        58: fadd
+        59: fdiv
+        60: fsub
+        61: invokevirtual #597                // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        64: fload_3
+        65: fconst_0
+        66: fcmpg
+        67: ifge          71
+        70: return
+        71: fload_3
+        72: aload_1
+        73: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+        76: getfield      #603                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.hurtDuration:I
+        79: i2f
+        80: fdiv
+        81: fstore_3
+        82: fload_3
+        83: fload_3
+        84: fmul
+        85: fload_3
+        86: fmul
+        87: fload_3
+        88: fmul
+        89: ldc_w         #609                // float 3.1415927f
+        92: fmul
+        93: f2d
+        94: invokestatic  #610                // Method net/minecraft/util/Mth.sin:(D)F
+        97: fstore_3
+        98: aload_1
+        99: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+       102: getfield      #614                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.hurtDir:F
+       105: fstore        4
+       107: aload_2
+       108: getstatic     #617                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       111: fload         4
+       113: fneg
+       114: invokevirtual #597                // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+       117: fload_3
+       118: fneg
+       119: f2d
+       120: ldc2_w        #620                // double 14.0d
+       123: dmul
+       124: aload_0
+       125: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       128: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+       131: getfield      #626                // Field net/minecraft/client/renderer/state/OptionsRenderState.damageTiltStrength:D
+       134: dmul
+       135: d2f
+       136: fstore        5
+       138: aload_2
+       139: getstatic     #588                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       142: fload         5
+       144: invokevirtual #597                // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+       147: aload_2
+       148: getstatic     #617                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       151: fload         4
+       153: invokevirtual #597                // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+       156: return
+
+  private void bobView(net.minecraft.client.renderer.state.level.CameraRenderState, com.mojang.blaze3d.vertex.PoseStack);
+    Code:
+         0: aload_1
+         1: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+         4: getfield      #632                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.isPlayer:Z
+         7: ifne          11
+        10: return
+        11: aload_1
+        12: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+        15: getfield      #635                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.backwardsInterpolatedWalkDistance:F
+        18: fstore_3
+        19: aload_1
+        20: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+        23: getfield      #638                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.bob:F
+        26: fstore        4
+        28: aload_2
+        29: fload_3
+        30: ldc_w         #609                // float 3.1415927f
+        33: fmul
+        34: f2d
+        35: invokestatic  #610                // Method net/minecraft/util/Mth.sin:(D)F
+        38: fload         4
+        40: fmul
+        41: ldc_w         #641                // float 0.5f
+        44: fmul
+        45: fload_3
+        46: ldc_w         #609                // float 3.1415927f
+        49: fmul
+        50: f2d
+        51: invokestatic  #642                // Method net/minecraft/util/Mth.cos:(D)F
+        54: fload         4
+        56: fmul
+        57: invokestatic  #645                // Method java/lang/Math.abs:(F)F
+        60: fneg
+        61: fconst_0
+        62: invokevirtual #649                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        65: aload_2
+        66: getstatic     #588                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+        69: fload_3
+        70: ldc_w         #609                // float 3.1415927f
+        73: fmul
+        74: f2d
+        75: invokestatic  #610                // Method net/minecraft/util/Mth.sin:(D)F
+        78: fload         4
+        80: fmul
+        81: ldc_w         #653                // float 3.0f
+        84: fmul
+        85: invokevirtual #597                // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        88: aload_2
+        89: getstatic     #654                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        92: fload_3
+        93: ldc_w         #609                // float 3.1415927f
+        96: fmul
+        97: ldc_w         #657                // float 0.2f
+       100: fsub
+       101: f2d
+       102: invokestatic  #642                // Method net/minecraft/util/Mth.cos:(D)F
+       105: fload         4
+       107: fmul
+       108: invokestatic  #645                // Method java/lang/Math.abs:(F)F
+       111: ldc_w         #658                // float 5.0f
+       114: fmul
+       115: invokevirtual #597                // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+       118: return
+
+  private void renderItemInHand(net.minecraft.client.renderer.state.level.CameraRenderState, net.minecraft.client.renderer.state.level.PlayerRenderState, com.mojang.renderpearl.api.textures.GpuTextureView);
+    Code:
+         0: aload_1
+         1: getfield      #659                // Field net/minecraft/client/renderer/state/level/CameraRenderState.isPanoramicMode:Z
+         4: ifeq          8
+         7: return
+         8: aload_2
+         9: getfield      #662                // Field net/minecraft/client/renderer/state/level/PlayerRenderState.hasPlayer:Z
+        12: ifeq          70
+        15: aload_0
+        16: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        19: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+        22: getfield      #667                // Field net/minecraft/client/renderer/state/OptionsRenderState.cameraType:Lnet/minecraft/client/CameraType;
+        25: invokevirtual #671                // Method net/minecraft/client/CameraType.isFirstPerson:()Z
+        28: ifeq          70
+        31: aload_1
+        32: getfield      #559                // Field net/minecraft/client/renderer/state/level/CameraRenderState.entityRenderState:Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;
+        35: getfield      #676                // Field net/minecraft/client/renderer/state/level/CameraEntityRenderState.isSleeping:Z
+        38: ifne          70
+        41: aload_0
+        42: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        45: getfield      #213                // Field net/minecraft/client/renderer/state/GameRenderState.guiRenderState:Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+        48: getfield      #679                // Field net/minecraft/client/renderer/state/gui/GuiRenderState.isHudHidden:Z
+        51: ifne          70
+        54: aload_0
+        55: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        58: getfield      #684                // Field net/minecraft/client/Minecraft.gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+        61: invokevirtual #688                // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.getPlayerMode:()Lnet/minecraft/world/level/GameType;
+        64: getstatic     #694                // Field net/minecraft/world/level/GameType.SPECTATOR:Lnet/minecraft/world/level/GameType;
+        67: if_acmpne     71
+        70: return
+        71: new           #598                // class com/mojang/blaze3d/vertex/PoseStack
+        74: dup
+        75: invokespecial #700                // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+        78: astore        4
+        80: aload         4
+        82: invokevirtual #701                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        85: aload         4
+        87: aload_1
+        88: getfield      #704                // Field net/minecraft/client/renderer/state/level/CameraRenderState.viewRotationMatrix:Lorg/joml/Matrix4f;
+        91: new           #708                // class org/joml/Matrix4f
+        94: dup
+        95: invokespecial #710                // Method org/joml/Matrix4f."<init>":()V
+        98: invokevirtual #711                // Method org/joml/Matrix4f.invert:(Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+       101: invokevirtual #714                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Matrix4fc;)V
+       104: invokestatic  #718                // Method com/mojang/blaze3d/systems/RenderSystem.getModelViewStack:()Lorg/joml/Matrix4fStack;
+       107: astore        5
+       109: aload         5
+       111: invokevirtual #722                // Method org/joml/Matrix4fStack.pushMatrix:()Lorg/joml/Matrix4fStack;
+       114: aload_1
+       115: getfield      #704                // Field net/minecraft/client/renderer/state/level/CameraRenderState.viewRotationMatrix:Lorg/joml/Matrix4f;
+       118: invokevirtual #727                // Method org/joml/Matrix4fStack.mul:(Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+       121: pop
+       122: aload_0
+       123: aload_1
+       124: aload         4
+       126: invokevirtual #731                // Method bobHurt:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;)V
+       129: aload_0
+       130: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       133: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+       136: getfield      #735                // Field net/minecraft/client/renderer/state/OptionsRenderState.bobView:Z
+       139: ifeq          149
+       142: aload_0
+       143: aload_1
+       144: aload         4
+       146: invokevirtual #738                // Method bobView:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;)V
+       149: aload_2
+       150: getfield      #740                // Field net/minecraft/client/renderer/state/level/PlayerRenderState.firstPersonHandsAndItems:Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;
+       153: ifnull        178
+       156: aload_0
+       157: getfield      #132                // Field firstPersonHandsAndItemsRenderer:Lnet/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer;
+       160: aload_1
+       161: getfield      #744                // Field net/minecraft/client/renderer/state/level/CameraRenderState.cameraEntityPartialTicks:F
+       164: aload         4
+       166: aload_0
+       167: getfield      #67                 // Field handAndScreenSubmitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+       170: aload_2
+       171: aload_2
+       172: getfield      #740                // Field net/minecraft/client/renderer/state/level/PlayerRenderState.firstPersonHandsAndItems:Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;
+       175: invokevirtual #747                // Method net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer.submitHandsWithItems:(FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;)V
+       178: aload_0
+       179: getfield      #207                // Field featureRenderDispatcher:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+       182: aload_0
+       183: getfield      #67                 // Field handAndScreenSubmitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+       186: invokevirtual #753                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher.prepareFrame:(Lnet/minecraft/client/renderer/SubmitNodeStorage;)Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;
+       189: astore        6
+       191: invokestatic  #757                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/renderpearl/api/device/GpuDevice;
+       194: invokeinterface #761,  1          // InterfaceMethod com/mojang/renderpearl/api/device/GpuDevice.createCommandEncoder:()Lcom/mojang/renderpearl/api/commands/CommandEncoder;
+       199: invokedynamic #767,  0            // InvokeDynamic #3:get:()Ljava/util/function/Supplier;
+       204: getstatic     #771                // Field net/minecraft/client/renderer/RenderPassLayouts.COLOR_DEPTH:Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;
+       207: aload_0
+       208: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       211: invokevirtual #774                // Method com/mojang/blaze3d/pipeline/RenderTarget.getColorTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+       214: iconst_1
+       215: anewarray     #778                // class com/mojang/renderpearl/api/textures/GpuTextureView
+       218: dup
+       219: iconst_0
+       220: aload_3
+       221: aastore
+       222: invokeinterface #780,  5          // InterfaceMethod com/mojang/renderpearl/api/commands/CommandEncoder.createRenderPass:(Ljava/util/function/Supplier;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;Lcom/mojang/renderpearl/api/textures/GpuTextureView;[Lcom/mojang/renderpearl/api/textures/GpuTextureView;)Lcom/mojang/renderpearl/api/commands/RenderPass;
+       227: astore        7
+       229: aload         7
+       231: invokestatic  #786                // Method com/mojang/blaze3d/systems/RenderSystem.bindDefaultUniforms:(Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       234: aload         7
+       236: aload         6
+       238: invokestatic  #790                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher.renderAllFeatures:(Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;)V
+       241: aload         7
+       243: ifnull        285
+       246: aload         7
+       248: invokeinterface #794,  1          // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.close:()V
+       253: goto          285
+       256: astore        8
+       258: aload         7
+       260: ifnull        282
+       263: aload         7
+       265: invokeinterface #794,  1          // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.close:()V
+       270: goto          282
+       273: astore        9
+       275: aload         8
+       277: aload         9
+       279: invokevirtual #799                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       282: aload         8
+       284: athrow
+       285: aload         6
+       287: ifnull        325
+       290: aload         6
+       292: invokevirtual #803                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.close:()V
+       295: goto          325
+       298: astore        7
+       300: aload         6
+       302: ifnull        322
+       305: aload         6
+       307: invokevirtual #803                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.close:()V
+       310: goto          322
+       313: astore        8
+       315: aload         7
+       317: aload         8
+       319: invokevirtual #799                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       322: aload         7
+       324: athrow
+       325: aload         5
+       327: invokevirtual #806                // Method org/joml/Matrix4fStack.popMatrix:()Lorg/joml/Matrix4fStack;
+       330: pop
+       331: aload         4
+       333: invokevirtual #809                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       336: return
+      Exception table:
+         from    to  target type
+           229   241   256   Class java/lang/Throwable
+           263   270   273   Class java/lang/Throwable
+           191   285   298   Class java/lang/Throwable
+           305   310   313   Class java/lang/Throwable
+
+  public static float nightVisionScale(net.minecraft.world.entity.LivingEntity, float);
+    Code:
+         0: aload_0
+         1: getstatic     #812                // Field net/minecraft/world/effect/MobEffects.NIGHT_VISION:Lnet/minecraft/core/Holder;
+         4: invokevirtual #818                // Method net/minecraft/world/entity/LivingEntity.getEffect:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/effect/MobEffectInstance;
+         7: astore_2
+         8: aload_2
+         9: sipush        200
+        12: invokevirtual #822                // Method net/minecraft/world/effect/MobEffectInstance.endsWithin:(I)Z
+        15: ifne          20
+        18: fconst_1
+        19: freturn
+        20: ldc_w         #828                // float 0.7f
+        23: aload_2
+        24: invokevirtual #829                // Method net/minecraft/world/effect/MobEffectInstance.getDuration:()I
+        27: i2f
+        28: fload_1
+        29: fsub
+        30: ldc_w         #609                // float 3.1415927f
+        33: fmul
+        34: ldc_w         #657                // float 0.2f
+        37: fmul
+        38: f2d
+        39: invokestatic  #610                // Method net/minecraft/util/Mth.sin:(D)F
+        42: ldc_w         #832                // float 0.3f
+        45: fmul
+        46: fadd
+        47: freturn
+
+  public void update(net.minecraft.client.DeltaTracker);
+    Code:
+         0: invokestatic  #833                // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+         3: astore_2
+         4: aload_2
+         5: ldc_w         #838                // String camera
+         8: invokeinterface #840,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+        13: aload_0
+        14: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        17: aload_1
+        18: invokevirtual #845                // Method net/minecraft/client/Camera.update:(Lnet/minecraft/client/DeltaTracker;)V
+        21: aload_2
+        22: invokeinterface #849,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+        27: aload_0
+        28: getfield      #118                // Field requestedPostEffects:Ljava/util/List;
+        31: invokeinterface #852,  1          // InterfaceMethod java/util/List.clear:()V
+        36: aload_0
+        37: getfield      #118                // Field requestedPostEffects:Ljava/util/List;
+        40: getstatic     #853                // Field END_OF_FRAME_POST_EFFECT:Lnet/minecraft/resources/Identifier;
+        43: invokeinterface #856,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        48: pop
+        49: aload_0
+        50: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        53: getfield      #457                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        56: ifnull        79
+        59: aload_0
+        60: getfield      #118                // Field requestedPostEffects:Ljava/util/List;
+        63: aload_0
+        64: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        67: getfield      #457                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        70: invokevirtual #860                // Method net/minecraft/client/player/LocalPlayer.getActivePostEffects:()Ljava/util/List;
+        73: invokeinterface #863,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        78: pop
+        79: aload_0
+        80: getfield      #325                // Field spectatedEntityPostEffect:Lnet/minecraft/resources/Identifier;
+        83: ifnull        107
+        86: aload_0
+        87: getfield      #329                // Field spectatedEntityEffectActive:Z
+        90: ifeq          107
+        93: aload_0
+        94: getfield      #118                // Field requestedPostEffects:Ljava/util/List;
+        97: aload_0
+        98: getfield      #325                // Field spectatedEntityPostEffect:Lnet/minecraft/resources/Identifier;
+       101: invokeinterface #856,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       106: pop
+       107: return
+
+  public void extract(net.minecraft.client.DeltaTracker, boolean);
+    Code:
+         0: aload_0
+         1: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: invokevirtual #867                // Method net/minecraft/client/Minecraft.isGameLoadFinished:()Z
+         7: istore_3
+         8: aload_0
+         9: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        12: iload_3
+        13: ifeq          34
+        16: iload_2
+        17: ifeq          34
+        20: aload_0
+        21: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        24: getfield      #470                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        27: ifnull        34
+        30: iconst_1
+        31: goto          35
+        34: iconst_0
+        35: putfield      #870                // Field net/minecraft/client/renderer/state/GameRenderState.shouldRenderLevel:Z
+        38: aload_1
+        39: iconst_0
+        40: invokeinterface #873,  2          // InterfaceMethod net/minecraft/client/DeltaTracker.getGameTimeDeltaPartialTick:(Z)F
+        45: fstore        4
+        47: aload_0
+        48: invokevirtual #879                // Method extractWindow:()V
+        51: aload_0
+        52: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        55: getfield      #882                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        58: aload_0
+        59: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        62: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+        65: invokevirtual #886                // Method net/minecraft/client/Options.extractRenderState:(Lnet/minecraft/client/renderer/state/OptionsRenderState;)V
+        68: aload_0
+        69: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        72: getfield      #870                // Field net/minecraft/client/renderer/state/GameRenderState.shouldRenderLevel:Z
+        75: ifeq          120
+        78: aload_0
+        79: getfield      #141                // Field lightmapRenderStateExtractor:Lnet/minecraft/client/renderer/LightmapRenderStateExtractor;
+        82: aload_0
+        83: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        86: getfield      #892                // Field net/minecraft/client/renderer/state/GameRenderState.lightmapRenderState:Lnet/minecraft/client/renderer/state/LightmapRenderState;
+        89: fconst_1
+        90: invokevirtual #896                // Method net/minecraft/client/renderer/LightmapRenderStateExtractor.extract:(Lnet/minecraft/client/renderer/state/LightmapRenderState;F)V
+        93: aload_0
+        94: aload_1
+        95: fload         4
+        97: invokevirtual #900                // Method extractCamera:(Lnet/minecraft/client/DeltaTracker;F)V
+       100: aload_0
+       101: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       104: getfield      #904                // Field net/minecraft/client/Minecraft.levelExtractor:Lnet/minecraft/client/renderer/extract/LevelExtractor;
+       107: aload_1
+       108: aload_0
+       109: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+       112: fload         4
+       114: invokevirtual #908                // Method net/minecraft/client/renderer/extract/LevelExtractor.extract:(Lnet/minecraft/client/DeltaTracker;Lnet/minecraft/client/Camera;F)V
+       117: goto          133
+       120: aload_0
+       121: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       124: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+       127: getfield      #917                // Field net/minecraft/client/renderer/state/level/LevelRenderState.playerRenderState:Lnet/minecraft/client/renderer/state/level/PlayerRenderState;
+       130: invokevirtual #923                // Method net/minecraft/client/renderer/state/level/PlayerRenderState.reset:()V
+       133: aload_0
+       134: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       137: getfield      #491                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+       140: aload_1
+       141: aload_0
+       142: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       145: getfield      #870                // Field net/minecraft/client/renderer/state/GameRenderState.shouldRenderLevel:Z
+       148: iload_3
+       149: invokevirtual #926                // Method net/minecraft/client/gui/Gui.extractRenderState:(Lnet/minecraft/client/DeltaTracker;ZZ)V
+       152: aload_0
+       153: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       156: getfield      #929                // Field net/minecraft/client/renderer/state/GameRenderState.requestedPostEffects:Ljava/util/List;
+       159: invokeinterface #852,  1          // InterfaceMethod java/util/List.clear:()V
+       164: aload_0
+       165: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       168: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+       171: getfield      #917                // Field net/minecraft/client/renderer/state/level/LevelRenderState.playerRenderState:Lnet/minecraft/client/renderer/state/level/PlayerRenderState;
+       174: getfield      #662                // Field net/minecraft/client/renderer/state/level/PlayerRenderState.hasPlayer:Z
+       177: ifeq          245
+       180: aload_0
+       181: getfield      #118                // Field requestedPostEffects:Ljava/util/List;
+       184: invokeinterface #930,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       189: astore        5
+       191: aload         5
+       193: invokeinterface #934,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       198: ifeq          245
+       201: aload         5
+       203: invokeinterface #939,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       208: checkcast     #341                // class net/minecraft/resources/Identifier
+       211: astore        6
+       213: aload_0
+       214: getfield      #125                // Field failedPostEffects:Ljava/util/List;
+       217: aload         6
+       219: invokeinterface #943,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+       224: ifne          242
+       227: aload_0
+       228: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       231: getfield      #929                // Field net/minecraft/client/renderer/state/GameRenderState.requestedPostEffects:Ljava/util/List;
+       234: aload         6
+       236: invokeinterface #856,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       241: pop
+       242: goto          191
+       245: aload_0
+       246: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       249: invokevirtual #946                // Method net/minecraft/client/Minecraft.getMetricsRecorder:()Lnet/minecraft/util/profiling/metrics/profiling/MetricsRecorder;
+       252: invokeinterface #950,  1          // InterfaceMethod net/minecraft/util/profiling/metrics/profiling/MetricsRecorder.sampleDuringExtract:()V
+       257: return
+
+  public void render();
+    Code:
+         0: invokestatic  #833                // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+         3: astore_1
+         4: aload_1
+         5: ldc_w         #955                // String render
+         8: invokeinterface #840,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+        13: aload_0
+        14: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        17: getfield      #957                // Field net/minecraft/client/renderer/state/GameRenderState.windowRenderState:Lnet/minecraft/client/renderer/state/WindowRenderState;
+        20: astore_2
+        21: aload_2
+        22: getfield      #961                // Field net/minecraft/client/renderer/state/WindowRenderState.width:I
+        25: aload_0
+        26: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        29: getfield      #966                // Field com/mojang/blaze3d/pipeline/RenderTarget.width:I
+        32: if_icmpne     49
+        35: aload_2
+        36: getfield      #967                // Field net/minecraft/client/renderer/state/WindowRenderState.height:I
+        39: aload_0
+        40: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        43: getfield      #970                // Field com/mojang/blaze3d/pipeline/RenderTarget.height:I
+        46: if_icmpeq     61
+        49: aload_0
+        50: aload_2
+        51: getfield      #961                // Field net/minecraft/client/renderer/state/WindowRenderState.width:I
+        54: aload_2
+        55: getfield      #967                // Field net/minecraft/client/renderer/state/WindowRenderState.height:I
+        58: invokevirtual #971                // Method resize:(II)V
+        61: aload_0
+        62: getfield      #95                 // Field globalSettingsUniform:Lnet/minecraft/client/renderer/GlobalSettingsUniform;
+        65: aload_2
+        66: getfield      #961                // Field net/minecraft/client/renderer/state/WindowRenderState.width:I
+        69: aload_2
+        70: getfield      #967                // Field net/minecraft/client/renderer/state/WindowRenderState.height:I
+        73: aload_0
+        74: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        77: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+        80: getfield      #972                // Field net/minecraft/client/renderer/state/OptionsRenderState.glintStrength:D
+        83: aload_0
+        84: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        87: getfield      #870                // Field net/minecraft/client/renderer/state/GameRenderState.shouldRenderLevel:Z
+        90: ifeq          106
+        93: aload_0
+        94: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        97: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+       100: getfield      #975                // Field net/minecraft/client/renderer/state/level/LevelRenderState.gameTime:J
+       103: goto          107
+       106: lconst_0
+       107: aload_0
+       108: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       111: getfield      #870                // Field net/minecraft/client/renderer/state/GameRenderState.shouldRenderLevel:Z
+       114: ifeq          130
+       117: aload_0
+       118: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       121: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+       124: getfield      #979                // Field net/minecraft/client/renderer/state/level/LevelRenderState.worldPartialTicks:F
+       127: goto          131
+       130: fconst_0
+       131: aload_0
+       132: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       135: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+       138: getfield      #982                // Field net/minecraft/client/renderer/state/OptionsRenderState.menuBackgroundBlurriness:I
+       141: aload_0
+       142: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       145: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+       148: getfield      #985                // Field net/minecraft/client/renderer/state/level/LevelRenderState.cameraRenderState:Lnet/minecraft/client/renderer/state/level/CameraRenderState;
+       151: getfield      #989                // Field net/minecraft/client/renderer/state/level/CameraRenderState.pos:Lnet/minecraft/world/phys/Vec3;
+       154: aload_0
+       155: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       158: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+       161: getfield      #993                // Field net/minecraft/client/renderer/state/OptionsRenderState.textureFiltering:Lnet/minecraft/client/TextureFilteringMethod;
+       164: getstatic     #997                // Field net/minecraft/client/TextureFilteringMethod.RGSS:Lnet/minecraft/client/TextureFilteringMethod;
+       167: if_acmpne     174
+       170: iconst_1
+       171: goto          175
+       174: iconst_0
+       175: invokevirtual #1002               // Method net/minecraft/client/renderer/GlobalSettingsUniform.update:(IIDJFILnet/minecraft/world/phys/Vec3;Z)V
+       178: aload_0
+       179: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       182: getfield      #870                // Field net/minecraft/client/renderer/state/GameRenderState.shouldRenderLevel:Z
+       185: ifeq          253
+       188: aload_0
+       189: aload_0
+       190: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       193: getfield      #929                // Field net/minecraft/client/renderer/state/GameRenderState.requestedPostEffects:Ljava/util/List;
+       196: invokevirtual #1005               // Method preparePostEffects:(Ljava/util/List;)V
+       199: aload_0
+       200: getfield      #23                 // Field lightmap:Lnet/minecraft/client/renderer/Lightmap;
+       203: aload_0
+       204: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       207: getfield      #892                // Field net/minecraft/client/renderer/state/GameRenderState.lightmapRenderState:Lnet/minecraft/client/renderer/state/LightmapRenderState;
+       210: invokevirtual #1009               // Method net/minecraft/client/renderer/Lightmap.render:(Lnet/minecraft/client/renderer/state/LightmapRenderState;)V
+       213: aload_1
+       214: ldc_w         #1012               // String world
+       217: invokeinterface #840,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+       222: aload_0
+       223: invokevirtual #1014               // Method renderLevel:()V
+       226: aload_0
+       227: invokevirtual #1017               // Method tryTakeScreenshotIfNeeded:()V
+       230: aload_0
+       231: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       234: getfield      #552                // Field net/minecraft/client/Minecraft.levelRenderer:Lnet/minecraft/client/renderer/LevelRenderer;
+       237: invokevirtual #1020               // Method net/minecraft/client/renderer/LevelRenderer.blitEntityOutline:()V
+       240: aload_0
+       241: invokevirtual #1023               // Method applyPostEffects:()V
+       244: aload_1
+       245: invokeinterface #849,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+       250: goto          298
+       253: invokestatic  #757                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/renderpearl/api/device/GpuDevice;
+       256: invokeinterface #761,  1          // InterfaceMethod com/mojang/renderpearl/api/device/GpuDevice.createCommandEncoder:()Lcom/mojang/renderpearl/api/commands/CommandEncoder;
+       261: aload_0
+       262: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       265: invokevirtual #1026               // Method com/mojang/blaze3d/pipeline/RenderTarget.getColorTexture:()Lcom/mojang/renderpearl/api/textures/GpuTexture;
+       268: aload_0
+       269: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       272: getfield      #213                // Field net/minecraft/client/renderer/state/GameRenderState.guiRenderState:Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+       275: getfield      #1030               // Field net/minecraft/client/renderer/state/gui/GuiRenderState.clearColorOverride:Lorg/joml/Vector4f;
+       278: aload_0
+       279: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       282: invokevirtual #1034               // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTexture:()Lcom/mojang/renderpearl/api/textures/GpuTexture;
+       285: dconst_0
+       286: invokeinterface #1037,  6         // InterfaceMethod com/mojang/renderpearl/api/commands/CommandEncoder.clearColorAndDepthTextures:(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/textures/GpuTexture;D)V
+       291: aload_0
+       292: invokestatic  #1041               // Method java/util/Collections.emptyList:()Ljava/util/List;
+       295: invokevirtual #1005               // Method preparePostEffects:(Ljava/util/List;)V
+       298: aload_0
+       299: getfield      #60                 // Field fogRenderer:Lnet/minecraft/client/renderer/fog/FogRenderer;
+       302: invokevirtual #1046               // Method net/minecraft/client/renderer/fog/FogRenderer.endFrame:()V
+       305: invokestatic  #757                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/renderpearl/api/device/GpuDevice;
+       308: invokeinterface #761,  1          // InterfaceMethod com/mojang/renderpearl/api/device/GpuDevice.createCommandEncoder:()Lcom/mojang/renderpearl/api/commands/CommandEncoder;
+       313: aload_0
+       314: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       317: invokevirtual #1034               // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTexture:()Lcom/mojang/renderpearl/api/textures/GpuTexture;
+       320: dconst_0
+       321: invokeinterface #1049,  4         // InterfaceMethod com/mojang/renderpearl/api/commands/CommandEncoder.clearDepthTexture:(Lcom/mojang/renderpearl/api/textures/GpuTexture;D)V
+       326: aload_0
+       327: invokevirtual #1053               // Method lighting:()Lcom/mojang/blaze3d/platform/Lighting;
+       330: getstatic     #1056               // Field com/mojang/blaze3d/platform/Lighting$Entry.ITEMS_3D:Lcom/mojang/blaze3d/platform/Lighting$Entry;
+       333: invokevirtual #1062               // Method com/mojang/blaze3d/platform/Lighting.setupFor:(Lcom/mojang/blaze3d/platform/Lighting$Entry;)V
+       336: aload_0
+       337: iconst_1
+       338: putfield      #1066               // Field useUiLightmap:Z
+       341: aload_1
+       342: ldc_w         #1069               // String gui
+       345: invokeinterface #840,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+       350: aload_0
+       351: getfield      #249                // Field guiRenderer:Lnet/minecraft/client/gui/render/GuiRenderer;
+       354: invokevirtual #1070               // Method net/minecraft/client/gui/render/GuiRenderer.render:()V
+       357: aload_0
+       358: getfield      #249                // Field guiRenderer:Lnet/minecraft/client/gui/render/GuiRenderer;
+       361: invokevirtual #1072               // Method net/minecraft/client/gui/render/GuiRenderer.endFrame:()V
+       364: aload_1
+       365: invokeinterface #849,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+       370: aload_0
+       371: iconst_0
+       372: putfield      #1066               // Field useUiLightmap:Z
+       375: aload_0
+       376: getfield      #158                // Field renderBuffers:Lnet/minecraft/client/renderer/RenderBuffers;
+       379: invokevirtual #1073               // Method net/minecraft/client/renderer/RenderBuffers.endFrame:()V
+       382: aload_0
+       383: getfield      #53                 // Field resourcePool:Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;
+       386: invokevirtual #1074               // Method com/mojang/blaze3d/resource/CrossFrameResourcePool.endFrame:()V
+       389: aload_1
+       390: invokeinterface #849,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+       395: return
+
+  private void preparePostEffects(java.util.List<net.minecraft.resources.Identifier>);
+    Code:
+         0: new           #1075               // class java/util/HashSet
+         3: dup
+         4: aload_0
+         5: getfield      #122                // Field appliedPostEffects:Ljava/util/List;
+         8: invokespecial #1077               // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+        11: astore_2
+        12: aload_0
+        13: getfield      #122                // Field appliedPostEffects:Ljava/util/List;
+        16: invokeinterface #852,  1          // InterfaceMethod java/util/List.clear:()V
+        21: aload_0
+        22: getfield      #543                // Field shouldResetFailedPostEffects:Z
+        25: ifeq          42
+        28: aload_0
+        29: getfield      #125                // Field failedPostEffects:Ljava/util/List;
+        32: invokeinterface #852,  1          // InterfaceMethod java/util/List.clear:()V
+        37: aload_0
+        38: iconst_0
+        39: putfield      #543                // Field shouldResetFailedPostEffects:Z
+        42: aload_1
+        43: invokeinterface #930,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        48: astore_3
+        49: aload_3
+        50: invokeinterface #934,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        55: ifeq          179
+        58: aload_3
+        59: invokeinterface #939,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        64: checkcast     #341                // class net/minecraft/resources/Identifier
+        67: astore        4
+        69: aload_0
+        70: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        73: invokevirtual #361                // Method net/minecraft/client/Minecraft.getShaderManager:()Lnet/minecraft/client/renderer/ShaderManager;
+        76: astore        5
+        78: aload         5
+        80: aload         4
+        82: getstatic     #368                // Field net/minecraft/client/renderer/LevelTargetBundle.MAIN_TARGETS:Ljava/util/Set;
+        85: invokevirtual #1080               // Method net/minecraft/client/renderer/ShaderManager.isPostEffectValid:(Lnet/minecraft/resources/Identifier;Ljava/util/Set;)Z
+        88: ifne          106
+        91: aload_0
+        92: getfield      #125                // Field failedPostEffects:Ljava/util/List;
+        95: aload         4
+        97: invokeinterface #856,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       102: pop
+       103: goto          49
+       106: aload         5
+       108: aload         4
+       110: getstatic     #368                // Field net/minecraft/client/renderer/LevelTargetBundle.MAIN_TARGETS:Ljava/util/Set;
+       113: invokevirtual #374                // Method net/minecraft/client/renderer/ShaderManager.getPostChain:(Lnet/minecraft/resources/Identifier;Ljava/util/Set;)Lnet/minecraft/client/renderer/PostChain;
+       116: astore        6
+       118: aload         6
+       120: ifnull        144
+       123: aload_0
+       124: getfield      #122                // Field appliedPostEffects:Ljava/util/List;
+       127: aload         6
+       129: invokeinterface #856,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       134: pop
+       135: aload_2
+       136: aload         6
+       138: invokeinterface #1084,  2         // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+       143: pop
+       144: goto          176
+       147: astore        5
+       149: getstatic     #1091               // Field LOGGER:Lorg/slf4j/Logger;
+       152: ldc_w         #1095               // String Failed to load post effect {}
+       155: aload         4
+       157: aload         5
+       159: invokeinterface #1097,  4         // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       164: aload_0
+       165: getfield      #125                // Field failedPostEffects:Ljava/util/List;
+       168: aload         4
+       170: invokeinterface #856,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       175: pop
+       176: goto          49
+       179: aload_2
+       180: invokeinterface #1103,  1         // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       185: astore_3
+       186: aload_3
+       187: invokeinterface #934,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       192: ifeq          214
+       195: aload_3
+       196: invokeinterface #939,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       201: checkcast     #381                // class net/minecraft/client/renderer/PostChain
+       204: astore        4
+       206: aload         4
+       208: invokevirtual #1104               // Method net/minecraft/client/renderer/PostChain.closePersistentTargets:()V
+       211: goto          186
+       214: return
+      Exception table:
+         from    to  target type
+            69   103   147   Class java/lang/RuntimeException
+           106   144   147   Class java/lang/RuntimeException
+
+  private void applyPostEffects();
+    Code:
+         0: aload_0
+         1: getfield      #122                // Field appliedPostEffects:Ljava/util/List;
+         4: invokeinterface #930,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_1
+        10: aload_1
+        11: invokeinterface #934,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          78
+        19: aload_1
+        20: invokeinterface #939,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #381                // class net/minecraft/client/renderer/PostChain
+        28: astore_2
+        29: aload_2
+        30: aload_0
+        31: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        34: aload_0
+        35: getfield      #53                 // Field resourcePool:Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;
+        38: invokevirtual #380                // Method net/minecraft/client/renderer/PostChain.process:(Lcom/mojang/blaze3d/pipeline/RenderTarget;Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;)V
+        41: goto          75
+        44: astore_3
+        45: getstatic     #1091               // Field LOGGER:Lorg/slf4j/Logger;
+        48: ldc_w         #1107               // String Failed to apply post effect {}
+        51: aload_2
+        52: invokevirtual #1109               // Method net/minecraft/client/renderer/PostChain.id:()Lnet/minecraft/resources/Identifier;
+        55: aload_3
+        56: invokeinterface #1097,  4         // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        61: aload_0
+        62: getfield      #125                // Field failedPostEffects:Ljava/util/List;
+        65: aload_2
+        66: invokevirtual #1109               // Method net/minecraft/client/renderer/PostChain.id:()Lnet/minecraft/resources/Identifier;
+        69: invokeinterface #856,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        74: pop
+        75: goto          10
+        78: return
+      Exception table:
+         from    to  target type
+            29    41    44   Class java/lang/RuntimeException
+
+  private void tryTakeScreenshotIfNeeded();
+    Code:
+         0: aload_0
+         1: getfield      #1113               // Field hasWorldScreenshot:Z
+         4: ifne          17
+         7: aload_0
+         8: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        11: invokevirtual #1116               // Method net/minecraft/client/Minecraft.isLocalServer:()Z
+        14: ifne          18
+        17: return
+        18: invokestatic  #1119               // Method net/minecraft/util/Util.getMillis:()J
+        21: lstore_1
+        22: lload_1
+        23: aload_0
+        24: getfield      #1125               // Field lastScreenshotAttempt:J
+        27: lsub
+        28: ldc2_w        #1128               // long 1000l
+        31: lcmp
+        32: ifge          36
+        35: return
+        36: aload_0
+        37: lload_1
+        38: putfield      #1125               // Field lastScreenshotAttempt:J
+        41: aload_0
+        42: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        45: invokevirtual #1130               // Method net/minecraft/client/Minecraft.getSingleplayerServer:()Lnet/minecraft/client/server/IntegratedServer;
+        48: astore_3
+        49: aload_3
+        50: ifnull        60
+        53: aload_3
+        54: invokevirtual #1134               // Method net/minecraft/client/server/IntegratedServer.isStopped:()Z
+        57: ifeq          61
+        60: return
+        61: aload_3
+        62: invokevirtual #1139               // Method net/minecraft/client/server/IntegratedServer.getWorldScreenshotFile:()Ljava/util/Optional;
+        65: aload_0
+        66: invokedynamic #1143,  0           // InvokeDynamic #4:accept:(Lnet/minecraft/client/renderer/GameRenderer;)Ljava/util/function/Consumer;
+        71: invokevirtual #1147               // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        74: return
+
+  private void takeAutoScreenshot(java.nio.file.Path);
+    Code:
+         0: aload_0
+         1: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #904                // Field net/minecraft/client/Minecraft.levelExtractor:Lnet/minecraft/client/renderer/extract/LevelExtractor;
+         7: invokevirtual #1153               // Method net/minecraft/client/renderer/extract/LevelExtractor.countRenderedSections:()I
+        10: bipush        10
+        12: if_icmple     41
+        15: aload_0
+        16: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        19: getfield      #552                // Field net/minecraft/client/Minecraft.levelRenderer:Lnet/minecraft/client/renderer/LevelRenderer;
+        22: invokevirtual #1156               // Method net/minecraft/client/renderer/LevelRenderer.hasRenderedAllSections:()Z
+        25: ifeq          41
+        28: aload_0
+        29: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        32: aload_1
+        33: invokedynamic #1159,  0           // InvokeDynamic #5:accept:(Ljava/nio/file/Path;)Ljava/util/function/Consumer;
+        38: invokestatic  #1162               // Method net/minecraft/client/Screenshot.takeScreenshot:(Lcom/mojang/blaze3d/pipeline/RenderTarget;Ljava/util/function/Consumer;)V
+        41: return
+
+  private boolean shouldRenderBlockOutline();
+    Code:
+         0: aload_0
+         1: getfield      #16                 // Field renderBlockOutline:Z
+         4: ifne          9
+         7: iconst_0
+         8: ireturn
+         9: aload_0
+        10: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        13: invokevirtual #1168               // Method net/minecraft/client/Minecraft.getCameraEntity:()Lnet/minecraft/world/entity/Entity;
+        16: astore_1
+        17: aload_1
+        18: instanceof    #1171               // class net/minecraft/world/entity/player/Player
+        21: ifeq          44
+        24: aload_0
+        25: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        28: getfield      #491                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        31: getfield      #495                // Field net/minecraft/client/gui/Gui.hud:Lnet/minecraft/client/gui/Hud;
+        34: invokevirtual #1173               // Method net/minecraft/client/gui/Hud.isHidden:()Z
+        37: ifne          44
+        40: iconst_1
+        41: goto          45
+        44: iconst_0
+        45: istore_2
+        46: iload_2
+        47: ifeq          210
+        50: aload_1
+        51: checkcast     #1171               // class net/minecraft/world/entity/player/Player
+        54: invokevirtual #1176               // Method net/minecraft/world/entity/player/Player.getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+        57: getfield      #1180               // Field net/minecraft/world/entity/player/Abilities.mayBuild:Z
+        60: ifne          210
+        63: aload_1
+        64: checkcast     #579                // class net/minecraft/world/entity/LivingEntity
+        67: invokevirtual #1185               // Method net/minecraft/world/entity/LivingEntity.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
+        70: astore_3
+        71: aload_0
+        72: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        75: getfield      #1189               // Field net/minecraft/client/Minecraft.hitResult:Lnet/minecraft/world/phys/HitResult;
+        78: astore        4
+        80: aload         4
+        82: ifnull        210
+        85: aload         4
+        87: invokevirtual #1193               // Method net/minecraft/world/phys/HitResult.getType:()Lnet/minecraft/world/phys/HitResult$Type;
+        90: getstatic     #1199               // Field net/minecraft/world/phys/HitResult$Type.BLOCK:Lnet/minecraft/world/phys/HitResult$Type;
+        93: if_acmpne     210
+        96: aload         4
+        98: checkcast     #1205               // class net/minecraft/world/phys/BlockHitResult
+       101: astore        5
+       103: aload         5
+       105: invokevirtual #1207               // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+       108: astore        6
+       110: aload_0
+       111: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       114: getfield      #684                // Field net/minecraft/client/Minecraft.gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       117: invokevirtual #688                // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.getPlayerMode:()Lnet/minecraft/world/level/GameType;
+       120: getstatic     #694                // Field net/minecraft/world/level/GameType.SPECTATOR:Lnet/minecraft/world/level/GameType;
+       123: if_acmpne     160
+       126: aload_0
+       127: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       130: getfield      #470                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       133: aload         6
+       135: invokevirtual #1211               // Method net/minecraft/client/multiplayer/ClientLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       138: astore        7
+       140: aload         7
+       142: aload_0
+       143: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       146: getfield      #470                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       149: aload         6
+       151: aload         5
+       153: invokevirtual #1215               // Method net/minecraft/world/level/block/state/BlockState.showAsInteractableInSpectatorMode:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/BlockHitResult;)Z
+       156: istore_2
+       157: goto          210
+       160: new           #1221               // class net/minecraft/world/level/block/state/pattern/BlockInWorld
+       163: dup
+       164: aload_0
+       165: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       168: getfield      #470                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       171: aload         6
+       173: iconst_0
+       174: invokespecial #1223               // Method net/minecraft/world/level/block/state/pattern/BlockInWorld."<init>":(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Z)V
+       177: astore        7
+       179: aload_3
+       180: invokevirtual #1226               // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       183: ifne          208
+       186: aload_3
+       187: aload         7
+       189: invokevirtual #1231               // Method net/minecraft/world/item/ItemStack.canBreakBlockInAdventureMode:(Lnet/minecraft/world/level/block/state/pattern/BlockInWorld;)Z
+       192: ifne          204
+       195: aload_3
+       196: aload         7
+       198: invokevirtual #1235               // Method net/minecraft/world/item/ItemStack.canPlaceOnBlockInAdventureMode:(Lnet/minecraft/world/level/block/state/pattern/BlockInWorld;)Z
+       201: ifeq          208
+       204: iconst_1
+       205: goto          209
+       208: iconst_0
+       209: istore_2
+       210: iload_2
+       211: ireturn
+
+  public void renderLevel();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+         4: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+         7: getfield      #917                // Field net/minecraft/client/renderer/state/level/LevelRenderState.playerRenderState:Lnet/minecraft/client/renderer/state/level/PlayerRenderState;
+        10: astore_1
+        11: invokestatic  #833                // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+        14: astore_2
+        15: aload_0
+        16: invokevirtual #1238               // Method shouldRenderBlockOutline:()Z
+        19: istore_3
+        20: aload_0
+        21: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        24: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+        27: astore        4
+        29: aload_0
+        30: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        33: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+        36: getfield      #985                // Field net/minecraft/client/renderer/state/level/LevelRenderState.cameraRenderState:Lnet/minecraft/client/renderer/state/level/CameraRenderState;
+        39: astore        5
+        41: aload_2
+        42: ldc_w         #1241               // String matrices
+        45: invokeinterface #840,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+        50: new           #708                // class org/joml/Matrix4f
+        53: dup
+        54: aload         5
+        56: getfield      #1243               // Field net/minecraft/client/renderer/state/level/CameraRenderState.projectionMatrix:Lorg/joml/Matrix4f;
+        59: invokespecial #1246               // Method org/joml/Matrix4f."<init>":(Lorg/joml/Matrix4fc;)V
+        62: astore        6
+        64: new           #598                // class com/mojang/blaze3d/vertex/PoseStack
+        67: dup
+        68: invokespecial #700                // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+        71: astore        7
+        73: aload_0
+        74: aload         5
+        76: aload         7
+        78: invokevirtual #731                // Method bobHurt:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        81: aload         4
+        83: getfield      #735                // Field net/minecraft/client/renderer/state/OptionsRenderState.bobView:Z
+        86: ifeq          97
+        89: aload_0
+        90: aload         5
+        92: aload         7
+        94: invokevirtual #738                // Method bobView:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        97: aload         6
+        99: aload         7
+       101: invokevirtual #1248               // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       104: invokevirtual #1252               // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+       107: invokevirtual #1258               // Method org/joml/Matrix4f.mul:(Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+       110: pop
+       111: aload         4
+       113: getfield      #1259               // Field net/minecraft/client/renderer/state/OptionsRenderState.screenEffectScale:F
+       116: fstore        8
+       118: aload_1
+       119: getfield      #1262               // Field net/minecraft/client/renderer/state/level/PlayerRenderState.portalEffectIntensity:F
+       122: fstore        9
+       124: aload_1
+       125: getfield      #1265               // Field net/minecraft/client/renderer/state/level/PlayerRenderState.nauseaEffectIntensity:F
+       128: fstore        10
+       130: fload         9
+       132: fload         10
+       134: invokestatic  #1268               // Method java/lang/Math.max:(FF)F
+       137: fload         8
+       139: fload         8
+       141: fmul
+       142: fmul
+       143: fstore        11
+       145: fload         11
+       147: fconst_0
+       148: fcmpl
+       149: ifle          244
+       152: ldc_w         #658                // float 5.0f
+       155: fload         11
+       157: fload         11
+       159: fmul
+       160: ldc_w         #658                // float 5.0f
+       163: fadd
+       164: fdiv
+       165: fload         11
+       167: ldc_w         #1271               // float 0.04f
+       170: fmul
+       171: fsub
+       172: fstore        12
+       174: fload         12
+       176: fload         12
+       178: fmul
+       179: fstore        12
+       181: new           #1272               // class org/joml/Vector3f
+       184: dup
+       185: fconst_0
+       186: getstatic     #1274               // Field net/minecraft/util/Mth.SQRT_OF_TWO:F
+       189: fconst_2
+       190: fdiv
+       191: getstatic     #1274               // Field net/minecraft/util/Mth.SQRT_OF_TWO:F
+       194: fconst_2
+       195: fdiv
+       196: invokespecial #1277               // Method org/joml/Vector3f."<init>":(FFF)V
+       199: astore        13
+       201: aload_1
+       202: getfield      #1279               // Field net/minecraft/client/renderer/state/level/PlayerRenderState.spinningEffectAngle:F
+       205: ldc_w         #1282               // float 0.017453292f
+       208: fmul
+       209: fstore        14
+       211: aload         6
+       213: fload         14
+       215: aload         13
+       217: invokevirtual #1283               // Method org/joml/Matrix4f.rotate:(FLorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+       220: pop
+       221: aload         6
+       223: fconst_1
+       224: fload         12
+       226: fdiv
+       227: fconst_1
+       228: fconst_1
+       229: invokevirtual #1287               // Method org/joml/Matrix4f.scale:(FFF)Lorg/joml/Matrix4f;
+       232: pop
+       233: aload         6
+       235: fload         14
+       237: fneg
+       238: aload         13
+       240: invokevirtual #1283               // Method org/joml/Matrix4f.rotate:(FLorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+       243: pop
+       244: aload_0
+       245: getfield      #106                // Field levelProjectionMatrixBuffer:Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;
+       248: aload         6
+       250: invokevirtual #1291               // Method net/minecraft/client/renderer/ProjectionMatrixBuffer.getBuffer:(Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;
+       253: getstatic     #1295               // Field com/mojang/blaze3d/ProjectionType.PERSPECTIVE:Lcom/mojang/blaze3d/ProjectionType;
+       256: invokestatic  #1301               // Method com/mojang/blaze3d/systems/RenderSystem.setProjectionMatrix:(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lcom/mojang/blaze3d/ProjectionType;)V
+       259: aload_2
+       260: ldc_w         #1305               // String fog
+       263: invokeinterface #1307,  2         // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.popPush:(Ljava/lang/String;)V
+       268: aload_0
+       269: getfield      #60                 // Field fogRenderer:Lnet/minecraft/client/renderer/fog/FogRenderer;
+       272: aload         5
+       274: getfield      #1310               // Field net/minecraft/client/renderer/state/level/CameraRenderState.fogData:Lnet/minecraft/client/renderer/fog/FogData;
+       277: invokevirtual #1314               // Method net/minecraft/client/renderer/fog/FogRenderer.updateBuffer:(Lnet/minecraft/client/renderer/fog/FogData;)V
+       280: aload_0
+       281: getfield      #60                 // Field fogRenderer:Lnet/minecraft/client/renderer/fog/FogRenderer;
+       284: getstatic     #1318               // Field net/minecraft/client/renderer/fog/FogRenderer$FogMode.WORLD:Lnet/minecraft/client/renderer/fog/FogRenderer$FogMode;
+       287: invokevirtual #1324               // Method net/minecraft/client/renderer/fog/FogRenderer.getBuffer:(Lnet/minecraft/client/renderer/fog/FogRenderer$FogMode;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;
+       290: astore        12
+       292: aload_2
+       293: ldc           #101                // String level
+       295: invokeinterface #1307,  2         // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.popPush:(Ljava/lang/String;)V
+       300: aload_0
+       301: getfield      #122                // Field appliedPostEffects:Ljava/util/List;
+       304: invokeinterface #1327,  1         // InterfaceMethod java/util/List.isEmpty:()Z
+       309: ifne          316
+       312: iconst_1
+       313: goto          317
+       316: iconst_0
+       317: istore        13
+       319: aload_0
+       320: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       323: getfield      #552                // Field net/minecraft/client/Minecraft.levelRenderer:Lnet/minecraft/client/renderer/LevelRenderer;
+       326: aload_0
+       327: getfield      #53                 // Field resourcePool:Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;
+       330: iload_3
+       331: aload         5
+       333: aload         12
+       335: iload         13
+       337: invokevirtual #1328               // Method net/minecraft/client/renderer/LevelRenderer.render:(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Z)V
+       340: aload_0
+       341: aload         5
+       343: aload_1
+       344: aload         4
+       346: iload         13
+       348: invokevirtual #1331               // Method render3dHud:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lnet/minecraft/client/renderer/state/OptionsRenderState;Z)V
+       351: return
+
+  private void render3dHud(net.minecraft.client.renderer.state.level.CameraRenderState, net.minecraft.client.renderer.state.level.PlayerRenderState, net.minecraft.client.renderer.state.OptionsRenderState, boolean);
+    Code:
+         0: invokestatic  #833                // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+         3: astore        5
+         5: aload         5
+         7: ldc_w         #1335               // String hand
+        10: invokeinterface #1307,  2         // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.popPush:(Ljava/lang/String;)V
+        15: aload_0
+        16: getfield      #81                 // Field hudProjection:Lnet/minecraft/client/renderer/Projection;
+        19: ldc_w         #514                // float 0.05f
+        22: aload_1
+        23: getfield      #1337               // Field net/minecraft/client/renderer/state/level/CameraRenderState.depthFar:F
+        26: aload_1
+        27: getfield      #1340               // Field net/minecraft/client/renderer/state/level/CameraRenderState.hudFov:F
+        30: aload_0
+        31: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        34: getfield      #957                // Field net/minecraft/client/renderer/state/GameRenderState.windowRenderState:Lnet/minecraft/client/renderer/state/WindowRenderState;
+        37: getfield      #961                // Field net/minecraft/client/renderer/state/WindowRenderState.width:I
+        40: i2f
+        41: aload_0
+        42: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        45: getfield      #957                // Field net/minecraft/client/renderer/state/GameRenderState.windowRenderState:Lnet/minecraft/client/renderer/state/WindowRenderState;
+        48: getfield      #967                // Field net/minecraft/client/renderer/state/WindowRenderState.height:I
+        51: i2f
+        52: invokevirtual #1343               // Method net/minecraft/client/renderer/Projection.setupPerspective:(FFFFF)V
+        55: aload_0
+        56: getfield      #112                // Field hud3dProjectionMatrixBuffer:Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;
+        59: aload_0
+        60: getfield      #81                 // Field hudProjection:Lnet/minecraft/client/renderer/Projection;
+        63: invokevirtual #1347               // Method net/minecraft/client/renderer/ProjectionMatrixBuffer.getBuffer:(Lnet/minecraft/client/renderer/Projection;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;
+        66: getstatic     #1295               // Field com/mojang/blaze3d/ProjectionType.PERSPECTIVE:Lcom/mojang/blaze3d/ProjectionType;
+        69: invokestatic  #1301               // Method com/mojang/blaze3d/systems/RenderSystem.setProjectionMatrix:(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lcom/mojang/blaze3d/ProjectionType;)V
+        72: iload         4
+        74: ifeq          87
+        77: aload_0
+        78: getfield      #303                // Field hud3DTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        81: invokevirtual #1034               // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTexture:()Lcom/mojang/renderpearl/api/textures/GpuTexture;
+        84: goto          94
+        87: aload_0
+        88: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        91: invokevirtual #1034               // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTexture:()Lcom/mojang/renderpearl/api/textures/GpuTexture;
+        94: astore        6
+        96: iload         4
+        98: ifeq          111
+       101: aload_0
+       102: getfield      #303                // Field hud3DTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       105: invokevirtual #1350               // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+       108: goto          118
+       111: aload_0
+       112: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       115: invokevirtual #1350               // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+       118: astore        7
+       120: invokestatic  #757                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/renderpearl/api/device/GpuDevice;
+       123: invokeinterface #761,  1          // InterfaceMethod com/mojang/renderpearl/api/device/GpuDevice.createCommandEncoder:()Lcom/mojang/renderpearl/api/commands/CommandEncoder;
+       128: aload         6
+       130: dconst_0
+       131: invokeinterface #1049,  4         // InterfaceMethod com/mojang/renderpearl/api/commands/CommandEncoder.clearDepthTexture:(Lcom/mojang/renderpearl/api/textures/GpuTexture;D)V
+       136: aload_0
+       137: aload_1
+       138: aload_2
+       139: aload         7
+       141: invokevirtual #1353               // Method renderItemInHand:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V
+       144: aload         5
+       146: ldc_w         #1357               // String screenEffects
+       149: invokeinterface #1307,  2         // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.popPush:(Ljava/lang/String;)V
+       154: aload_0
+       155: getfield      #258                // Field screenEffectRenderer:Lnet/minecraft/client/renderer/ScreenEffectRenderer;
+       158: aload_0
+       159: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       162: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+       165: getfield      #979                // Field net/minecraft/client/renderer/state/level/LevelRenderState.worldPartialTicks:F
+       168: aload_0
+       169: getfield      #67                 // Field handAndScreenSubmitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+       172: aload_2
+       173: aload_1
+       174: aload_0
+       175: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       178: getfield      #213                // Field net/minecraft/client/renderer/state/GameRenderState.guiRenderState:Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+       181: getfield      #679                // Field net/minecraft/client/renderer/state/gui/GuiRenderState.isHudHidden:Z
+       184: invokevirtual #1359               // Method net/minecraft/client/renderer/ScreenEffectRenderer.submit:(FLnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lnet/minecraft/client/renderer/state/level/CameraRenderState;Z)V
+       187: aload_0
+       188: getfield      #207                // Field featureRenderDispatcher:Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;
+       191: aload_0
+       192: getfield      #67                 // Field handAndScreenSubmitNodeStorage:Lnet/minecraft/client/renderer/SubmitNodeStorage;
+       195: invokevirtual #753                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher.prepareFrame:(Lnet/minecraft/client/renderer/SubmitNodeStorage;)Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;
+       198: astore        8
+       200: aload         8
+       202: invokevirtual #1363               // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.isEmpty:()Z
+       205: ifne          303
+       208: invokestatic  #757                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/renderpearl/api/device/GpuDevice;
+       211: invokeinterface #761,  1          // InterfaceMethod com/mojang/renderpearl/api/device/GpuDevice.createCommandEncoder:()Lcom/mojang/renderpearl/api/commands/CommandEncoder;
+       216: invokedynamic #1364,  0           // InvokeDynamic #6:get:()Ljava/util/function/Supplier;
+       221: getstatic     #771                // Field net/minecraft/client/renderer/RenderPassLayouts.COLOR_DEPTH:Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;
+       224: aload_0
+       225: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       228: invokevirtual #774                // Method com/mojang/blaze3d/pipeline/RenderTarget.getColorTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+       231: iconst_1
+       232: anewarray     #778                // class com/mojang/renderpearl/api/textures/GpuTextureView
+       235: dup
+       236: iconst_0
+       237: aload         7
+       239: aastore
+       240: invokeinterface #780,  5          // InterfaceMethod com/mojang/renderpearl/api/commands/CommandEncoder.createRenderPass:(Ljava/util/function/Supplier;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;Lcom/mojang/renderpearl/api/textures/GpuTextureView;[Lcom/mojang/renderpearl/api/textures/GpuTextureView;)Lcom/mojang/renderpearl/api/commands/RenderPass;
+       245: astore        9
+       247: aload         9
+       249: invokestatic  #786                // Method com/mojang/blaze3d/systems/RenderSystem.bindDefaultUniforms:(Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+       252: aload         9
+       254: aload         8
+       256: invokestatic  #790                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher.renderAllFeatures:(Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;)V
+       259: aload         9
+       261: ifnull        303
+       264: aload         9
+       266: invokeinterface #794,  1          // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.close:()V
+       271: goto          303
+       274: astore        10
+       276: aload         9
+       278: ifnull        300
+       281: aload         9
+       283: invokeinterface #794,  1          // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.close:()V
+       288: goto          300
+       291: astore        11
+       293: aload         10
+       295: aload         11
+       297: invokevirtual #799                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       300: aload         10
+       302: athrow
+       303: aload         8
+       305: ifnull        343
+       308: aload         8
+       310: invokevirtual #803                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.close:()V
+       313: goto          343
+       316: astore        9
+       318: aload         8
+       320: ifnull        340
+       323: aload         8
+       325: invokevirtual #803                // Method net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.close:()V
+       328: goto          340
+       331: astore        10
+       333: aload         9
+       335: aload         10
+       337: invokevirtual #799                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       340: aload         9
+       342: athrow
+       343: aload         5
+       345: invokeinterface #849,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+       350: aload_0
+       351: getfield      #60                 // Field fogRenderer:Lnet/minecraft/client/renderer/fog/FogRenderer;
+       354: getstatic     #1365               // Field net/minecraft/client/renderer/fog/FogRenderer$FogMode.NONE:Lnet/minecraft/client/renderer/fog/FogRenderer$FogMode;
+       357: invokevirtual #1324               // Method net/minecraft/client/renderer/fog/FogRenderer.getBuffer:(Lnet/minecraft/client/renderer/fog/FogRenderer$FogMode;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;
+       360: invokestatic  #1368               // Method com/mojang/blaze3d/systems/RenderSystem.setShaderFog:(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V
+       363: aload_0
+       364: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       367: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+       370: getfield      #1372               // Field net/minecraft/client/renderer/state/level/LevelRenderState.render3dCrosshair:Z
+       373: ifeq          426
+       376: aload_3
+       377: getfield      #667                // Field net/minecraft/client/renderer/state/OptionsRenderState.cameraType:Lnet/minecraft/client/CameraType;
+       380: invokevirtual #671                // Method net/minecraft/client/CameraType.isFirstPerson:()Z
+       383: ifeq          426
+       386: aload_0
+       387: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       390: getfield      #213                // Field net/minecraft/client/renderer/state/GameRenderState.guiRenderState:Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+       393: getfield      #679                // Field net/minecraft/client/renderer/state/gui/GuiRenderState.isHudHidden:Z
+       396: ifne          426
+       399: aload_0
+       400: getfield      #265                // Field debugCrosshairRenderer:Lnet/minecraft/client/renderer/DebugCrosshairRenderer;
+       403: aload_1
+       404: aload_0
+       405: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+       408: getfield      #957                // Field net/minecraft/client/renderer/state/GameRenderState.windowRenderState:Lnet/minecraft/client/renderer/state/WindowRenderState;
+       411: getfield      #1375               // Field net/minecraft/client/renderer/state/WindowRenderState.guiScale:I
+       414: aload_0
+       415: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+       418: invokevirtual #774                // Method com/mojang/blaze3d/pipeline/RenderTarget.getColorTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+       421: aload         7
+       423: invokevirtual #1378               // Method net/minecraft/client/renderer/DebugCrosshairRenderer.render:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;ILcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V
+       426: iload         4
+       428: ifeq          435
+       431: aload_0
+       432: invokevirtual #1381               // Method integrate3DHudDepth:()V
+       435: return
+      Exception table:
+         from    to  target type
+           247   259   274   Class java/lang/Throwable
+           281   288   291   Class java/lang/Throwable
+           200   303   316   Class java/lang/Throwable
+           323   328   331   Class java/lang/Throwable
+
+  private void integrate3DHudDepth();
+    Code:
+         0: invokestatic  #1384               // Method com/mojang/blaze3d/systems/RenderSystem.getSamplerCache:()Lcom/mojang/blaze3d/systems/SamplerCache;
+         3: getstatic     #1388               // Field com/mojang/renderpearl/api/textures/FilterMode.NEAREST:Lcom/mojang/renderpearl/api/textures/FilterMode;
+         6: invokevirtual #1394               // Method com/mojang/blaze3d/systems/SamplerCache.getClampToEdge:(Lcom/mojang/renderpearl/api/textures/FilterMode;)Lcom/mojang/renderpearl/api/textures/GpuSampler;
+         9: astore_1
+        10: invokestatic  #757                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/renderpearl/api/device/GpuDevice;
+        13: invokeinterface #761,  1          // InterfaceMethod com/mojang/renderpearl/api/device/GpuDevice.createCommandEncoder:()Lcom/mojang/renderpearl/api/commands/CommandEncoder;
+        18: invokedynamic #1400,  0           // InvokeDynamic #7:get:()Ljava/util/function/Supplier;
+        23: getstatic     #1401               // Field net/minecraft/client/renderer/RenderPassLayouts.DEPTH_ONLY:Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;
+        26: aload_0
+        27: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        30: invokevirtual #1350               // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+        33: iconst_0
+        34: anewarray     #778                // class com/mojang/renderpearl/api/textures/GpuTextureView
+        37: invokeinterface #780,  5          // InterfaceMethod com/mojang/renderpearl/api/commands/CommandEncoder.createRenderPass:(Ljava/util/function/Supplier;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout;Lcom/mojang/renderpearl/api/textures/GpuTextureView;[Lcom/mojang/renderpearl/api/textures/GpuTextureView;)Lcom/mojang/renderpearl/api/commands/RenderPass;
+        42: astore_2
+        43: aload_2
+        44: ldc_w         #1404               // String InSampler
+        47: aload_0
+        48: getfield      #303                // Field hud3DTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+        51: invokevirtual #1350               // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+        54: aload_1
+        55: invokeinterface #1406,  4         // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V
+        60: aload_2
+        61: getstatic     #1410               // Field net/minecraft/client/renderer/pipeline/RenderPipelines.INTEGRATE_DEPTH:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        64: aload_2
+        65: invokeinterface #1413,  1         // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.activeSubpass:()Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;
+        70: invokestatic  #432                // Method com/mojang/blaze3d/systems/RenderSystem.getCompiledPipeline:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;
+        73: invokeinterface #1417,  2         // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.setPipeline:(Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;)V
+        78: aload_2
+        79: iconst_3
+        80: iconst_1
+        81: iconst_0
+        82: iconst_0
+        83: invokeinterface #1421,  5         // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.draw:(IIII)V
+        88: aload_2
+        89: ifnull        125
+        92: aload_2
+        93: invokeinterface #794,  1          // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.close:()V
+        98: goto          125
+       101: astore_3
+       102: aload_2
+       103: ifnull        123
+       106: aload_2
+       107: invokeinterface #794,  1          // InterfaceMethod com/mojang/renderpearl/api/commands/RenderPass.close:()V
+       112: goto          123
+       115: astore        4
+       117: aload_3
+       118: aload         4
+       120: invokevirtual #799                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       123: aload_3
+       124: athrow
+       125: return
+      Exception table:
+         from    to  target type
+            43    88   101   Class java/lang/Throwable
+           106   112   115   Class java/lang/Throwable
+
+  private void extractWindow();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+         4: getfield      #957                // Field net/minecraft/client/renderer/state/GameRenderState.windowRenderState:Lnet/minecraft/client/renderer/state/WindowRenderState;
+         7: astore_1
+         8: aload_0
+         9: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        12: invokevirtual #271                // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+        15: astore_2
+        16: aload_1
+        17: aload_2
+        18: invokevirtual #275                // Method com/mojang/blaze3d/platform/Window.getWidth:()I
+        21: putfield      #961                // Field net/minecraft/client/renderer/state/WindowRenderState.width:I
+        24: aload_1
+        25: aload_2
+        26: invokevirtual #280                // Method com/mojang/blaze3d/platform/Window.getHeight:()I
+        29: putfield      #967                // Field net/minecraft/client/renderer/state/WindowRenderState.height:I
+        32: aload_1
+        33: aload_2
+        34: invokevirtual #1425               // Method com/mojang/blaze3d/platform/Window.getGuiScale:()I
+        37: putfield      #1375               // Field net/minecraft/client/renderer/state/WindowRenderState.guiScale:I
+        40: aload_1
+        41: aload_2
+        42: invokevirtual #1428               // Method com/mojang/blaze3d/platform/Window.getAppropriateLineWidth:()F
+        45: putfield      #1432               // Field net/minecraft/client/renderer/state/WindowRenderState.appropriateLineWidth:F
+        48: aload_1
+        49: aload_2
+        50: invokevirtual #1435               // Method com/mojang/blaze3d/platform/Window.isIconified:()Z
+        53: putfield      #1438               // Field net/minecraft/client/renderer/state/WindowRenderState.isMinimized:Z
+        56: return
+
+  private void extractCamera(net.minecraft.client.DeltaTracker, float);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+         4: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+         7: getfield      #985                // Field net/minecraft/client/renderer/state/level/LevelRenderState.cameraRenderState:Lnet/minecraft/client/renderer/state/level/CameraRenderState;
+        10: astore_3
+        11: aload_0
+        12: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        15: aload_3
+        16: aload_1
+        17: invokevirtual #1441               // Method net/minecraft/client/Camera.extractRenderState:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lnet/minecraft/client/DeltaTracker;)V
+        20: aload_3
+        21: aload_0
+        22: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        25: invokevirtual #1444               // Method net/minecraft/client/Camera.getFogType:()Lnet/minecraft/world/level/material/FogType;
+        28: putfield      #1448               // Field net/minecraft/client/renderer/state/level/CameraRenderState.fogType:Lnet/minecraft/world/level/material/FogType;
+        31: aload_0
+        32: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        35: getfield      #491                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        38: getfield      #495                // Field net/minecraft/client/gui/Gui.hud:Lnet/minecraft/client/gui/Hud;
+        41: invokevirtual #501                // Method net/minecraft/client/gui/Hud.getBossOverlay:()Lnet/minecraft/client/gui/components/BossHealthOverlay;
+        44: invokevirtual #1452               // Method net/minecraft/client/gui/components/BossHealthOverlay.shouldCreateWorldFog:()Z
+        47: istore        4
+        49: aload_3
+        50: aload_0
+        51: getfield      #60                 // Field fogRenderer:Lnet/minecraft/client/renderer/fog/FogRenderer;
+        54: aload_0
+        55: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        58: aload_0
+        59: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        62: getfield      #882                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        65: invokevirtual #1455               // Method net/minecraft/client/Options.getEffectiveRenderDistance:()I
+        68: aload_1
+        69: aload_0
+        70: fload_2
+        71: invokevirtual #1458               // Method bossOverlayWorldDarkening:(F)F
+        74: aload_0
+        75: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        78: getfield      #470                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        81: iload         4
+        83: invokevirtual #1460               // Method net/minecraft/client/renderer/fog/FogRenderer.setupFog:(Lnet/minecraft/client/Camera;ILnet/minecraft/client/DeltaTracker;FLnet/minecraft/client/multiplayer/ClientLevel;Z)Lnet/minecraft/client/renderer/fog/FogData;
+        86: putfield      #1310               // Field net/minecraft/client/renderer/state/level/CameraRenderState.fogData:Lnet/minecraft/client/renderer/fog/FogData;
+        89: return
+
+  public void resetData();
+    Code:
+         0: aload_0
+         1: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #457                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+         7: ifnull        20
+        10: aload_0
+        11: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        14: getfield      #457                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        17: invokevirtual #1464               // Method net/minecraft/client/player/LocalPlayer.resetItemActivation:()V
+        20: aload_0
+        21: getfield      #128                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        24: invokevirtual #1467               // Method net/minecraft/client/Minecraft.getMapTextureManager:()Lnet/minecraft/client/resources/MapTextureManager;
+        27: invokevirtual #1471               // Method net/minecraft/client/resources/MapTextureManager.resetData:()V
+        30: aload_0
+        31: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        34: invokevirtual #1476               // Method net/minecraft/client/Camera.reset:()V
+        37: aload_0
+        38: iconst_0
+        39: putfield      #1113               // Field hasWorldScreenshot:Z
+        42: return
+
+  public float bossOverlayWorldDarkening(float);
+    Code:
+         0: fload_1
+         1: aload_0
+         2: getfield      #488                // Field bossOverlayWorldDarkeningO:F
+         5: aload_0
+         6: getfield      #484                // Field bossOverlayWorldDarkening:F
+         9: invokestatic  #1477               // Method net/minecraft/util/Mth.lerp:(FFF)F
+        12: freturn
+
+  public net.minecraft.client.Camera mainCamera();
+    Code:
+         0: aload_0
+         1: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+         4: areturn
+
+  public com.mojang.renderpearl.api.textures.GpuTextureView lightmap();
+    Code:
+         0: aload_0
+         1: getfield      #1066               // Field useUiLightmap:Z
+         4: ifeq          17
+         7: aload_0
+         8: getfield      #30                 // Field uiLightmap:Lnet/minecraft/client/renderer/UiLightmap;
+        11: invokevirtual #1481               // Method net/minecraft/client/renderer/UiLightmap.getTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+        14: goto          24
+        17: aload_0
+        18: getfield      #23                 // Field lightmap:Lnet/minecraft/client/renderer/Lightmap;
+        21: invokevirtual #1484               // Method net/minecraft/client/renderer/Lightmap.getTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+        24: areturn
+
+  public com.mojang.renderpearl.api.textures.GpuTextureView levelLightmap();
+    Code:
+         0: aload_0
+         1: getfield      #23                 // Field lightmap:Lnet/minecraft/client/renderer/Lightmap;
+         4: invokevirtual #1484               // Method net/minecraft/client/renderer/Lightmap.getTextureView:()Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+         7: areturn
+
+  public net.minecraft.client.renderer.texture.OverlayTexture overlayTexture();
+    Code:
+         0: aload_0
+         1: getfield      #37                 // Field overlayTexture:Lnet/minecraft/client/renderer/texture/OverlayTexture;
+         4: areturn
+
+  public com.mojang.blaze3d.pipeline.RenderTarget mainRenderTarget();
+    Code:
+         0: aload_0
+         1: getfield      #286                // Field mainRenderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;
+         4: areturn
+
+  public net.minecraft.world.phys.Vec3 projectPointToScreen(net.minecraft.world.phys.Vec3);
+    Code:
+         0: aload_0
+         1: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+         4: new           #708                // class org/joml/Matrix4f
+         7: dup
+         8: invokespecial #710                // Method org/joml/Matrix4f."<init>":()V
+        11: invokevirtual #1485               // Method net/minecraft/client/Camera.getViewRotationProjectionMatrix:(Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+        14: astore_2
+        15: aload_0
+        16: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        19: invokevirtual #1488               // Method net/minecraft/client/Camera.position:()Lnet/minecraft/world/phys/Vec3;
+        22: astore_3
+        23: aload_1
+        24: aload_3
+        25: invokevirtual #1492               // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+        28: astore        4
+        30: aload_2
+        31: aload         4
+        33: invokevirtual #1498               // Method net/minecraft/world/phys/Vec3.toVector3f:()Lorg/joml/Vector3f;
+        36: invokevirtual #1502               // Method org/joml/Matrix4f.transformProject:(Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+        39: astore        5
+        41: new           #1493               // class net/minecraft/world/phys/Vec3
+        44: dup
+        45: aload         5
+        47: invokespecial #1506               // Method net/minecraft/world/phys/Vec3."<init>":(Lorg/joml/Vector3fc;)V
+        50: areturn
+
+  public double projectHorizonToScreen();
+    Code:
+         0: aload_0
+         1: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+         4: invokevirtual #1509               // Method net/minecraft/client/Camera.xRot:()F
+         7: fstore_1
+         8: fload_1
+         9: ldc_w         #1512               // float -90.0f
+        12: fcmpg
+        13: ifgt          20
+        16: ldc2_w        #1515               // double -Infinityd
+        19: dreturn
+        20: fload_1
+        21: ldc_w         #1517               // float 90.0f
+        24: fcmpl
+        25: iflt          32
+        28: ldc2_w        #1518               // double Infinityd
+        31: dreturn
+        32: aload_0
+        33: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        36: invokevirtual #1520               // Method net/minecraft/client/Camera.getFov:()F
+        39: fstore_2
+        40: fload_1
+        41: ldc_w         #1282               // float 0.017453292f
+        44: fmul
+        45: f2d
+        46: invokestatic  #1523               // Method java/lang/Math.tan:(D)D
+        49: fload_2
+        50: fconst_2
+        51: fdiv
+        52: ldc_w         #1282               // float 0.017453292f
+        55: fmul
+        56: f2d
+        57: invokestatic  #1523               // Method java/lang/Math.tan:(D)D
+        60: ddiv
+        61: dreturn
+
+  public com.mojang.blaze3d.platform.Lighting lighting();
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field lighting:Lcom/mojang/blaze3d/platform/Lighting;
+         4: areturn
+
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+    Code:
+         0: aload_1
+         1: ifnull        18
+         4: aload_0
+         5: getfield      #88                 // Field lighting:Lcom/mojang/blaze3d/platform/Lighting;
+         8: aload_1
+         9: invokevirtual #1527               // Method net/minecraft/client/multiplayer/ClientLevel.dimensionType:()Lnet/minecraft/world/level/dimension/DimensionType;
+        12: invokevirtual #1531               // Method net/minecraft/world/level/dimension/DimensionType.cardinalLightType:()Lnet/minecraft/world/level/CardinalLighting$Type;
+        15: invokevirtual #1537               // Method com/mojang/blaze3d/platform/Lighting.updateLevel:(Lnet/minecraft/world/level/CardinalLighting$Type;)V
+        18: aload_0
+        19: getfield      #74                 // Field mainCamera:Lnet/minecraft/client/Camera;
+        22: aload_1
+        23: invokevirtual #1541               // Method net/minecraft/client/Camera.setLevel:(Lnet/minecraft/client/multiplayer/ClientLevel;)V
+        26: return
+
+  public net.minecraft.client.renderer.Panorama panorama();
+    Code:
+         0: aload_0
+         1: getfield      #44                 // Field panorama:Lnet/minecraft/client/renderer/Panorama;
+         4: areturn
+
+  public void registerPanoramaTextures(net.minecraft.client.renderer.texture.TextureManager);
+    Code:
+         0: aload_0
+         1: getfield      #249                // Field guiRenderer:Lnet/minecraft/client/gui/render/GuiRenderer;
+         4: aload_1
+         5: invokevirtual #1545               // Method net/minecraft/client/gui/render/GuiRenderer.registerPanoramaTextures:(Lnet/minecraft/client/renderer/texture/TextureManager;)V
+         8: return
+
+  public boolean useImprovedTransparency();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+         4: getfield      #622                // Field net/minecraft/client/renderer/state/GameRenderState.optionsRenderState:Lnet/minecraft/client/renderer/state/OptionsRenderState;
+         7: getfield      #1549               // Field net/minecraft/client/renderer/state/OptionsRenderState.improvedTransparency:Z
+        10: ifeq          30
+        13: aload_0
+        14: getfield      #10                 // Field gameRenderState:Lnet/minecraft/client/renderer/state/GameRenderState;
+        17: getfield      #913                // Field net/minecraft/client/renderer/state/GameRenderState.levelRenderState:Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+        20: getfield      #1552               // Field net/minecraft/client/renderer/state/level/LevelRenderState.renderWireframeTerrain:Z
+        23: ifne          30
+        26: iconst_1
+        27: goto          31
+        30: iconst_0
+        31: ireturn
+
+  private static java.lang.String lambda$integrate3DHudDepth$0();
+    Code:
+         0: ldc_w         #1555               // String Integrate 3d hud depth
+         3: areturn
+
+  private static java.lang.String lambda$render3dHud$0();
+    Code:
+         0: ldc_w         #1557               // String Screen effects
+         3: areturn
+
+  private static void lambda$takeAutoScreenshot$0(java.nio.file.Path, com.mojang.blaze3d.platform.NativeImage);
+    Code:
+         0: invokestatic  #1559               // Method net/minecraft/util/Util.ioPool:()Lnet/minecraft/TracingExecutor;
+         3: aload_1
+         4: aload_0
+         5: invokedynamic #1563,  0           // InvokeDynamic #8:run:(Lcom/mojang/blaze3d/platform/NativeImage;Ljava/nio/file/Path;)Ljava/lang/Runnable;
+        10: invokevirtual #1567               // Method net/minecraft/TracingExecutor.execute:(Ljava/lang/Runnable;)V
+        13: return
+
+  private static void lambda$takeAutoScreenshot$1(com.mojang.blaze3d.platform.NativeImage, java.nio.file.Path);
+    Code:
+         0: aload_0
+         1: invokevirtual #1573               // Method com/mojang/blaze3d/platform/NativeImage.getWidth:()I
+         4: istore_2
+         5: aload_0
+         6: invokevirtual #1576               // Method com/mojang/blaze3d/platform/NativeImage.getHeight:()I
+         9: istore_3
+        10: iconst_0
+        11: istore        4
+        13: iconst_0
+        14: istore        5
+        16: iload_2
+        17: iload_3
+        18: if_icmple     33
+        21: iload_2
+        22: iload_3
+        23: isub
+        24: iconst_2
+        25: idiv
+        26: istore        4
+        28: iload_3
+        29: istore_2
+        30: goto          42
+        33: iload_3
+        34: iload_2
+        35: isub
+        36: iconst_2
+        37: idiv
+        38: istore        5
+        40: iload_2
+        41: istore_3
+        42: new           #1574               // class com/mojang/blaze3d/platform/NativeImage
+        45: dup
+        46: bipush        64
+        48: bipush        64
+        50: iconst_0
+        51: invokespecial #1577               // Method com/mojang/blaze3d/platform/NativeImage."<init>":(IIZ)V
+        54: astore        6
+        56: aload_0
+        57: iload         4
+        59: iload         5
+        61: iload_2
+        62: iload_3
+        63: aload         6
+        65: invokevirtual #1580               // Method com/mojang/blaze3d/platform/NativeImage.resizeSubRectTo:(IIIILcom/mojang/blaze3d/platform/NativeImage;)V
+        68: aload         6
+        70: aload_1
+        71: invokevirtual #1584               // Method com/mojang/blaze3d/platform/NativeImage.writeToFile:(Ljava/nio/file/Path;)V
+        74: aload         6
+        76: invokevirtual #1588               // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+        79: goto          104
+        82: astore        7
+        84: aload         6
+        86: invokevirtual #1588               // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+        89: goto          101
+        92: astore        8
+        94: aload         7
+        96: aload         8
+        98: invokevirtual #799                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       101: aload         7
+       103: athrow
+       104: aload_0
+       105: invokevirtual #1588               // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+       108: goto          142
+       111: astore        6
+       113: getstatic     #1091               // Field LOGGER:Lorg/slf4j/Logger;
+       116: ldc_w         #1591               // String Couldn\'t save auto screenshot
+       119: aload         6
+       121: invokeinterface #1593,  3         // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       126: aload_0
+       127: invokevirtual #1588               // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+       130: goto          142
+       133: astore        9
+       135: aload_0
+       136: invokevirtual #1588               // Method com/mojang/blaze3d/platform/NativeImage.close:()V
+       139: aload         9
+       141: athrow
+       142: return
+      Exception table:
+         from    to  target type
+            56    74    82   Class java/lang/Throwable
+            84    89    92   Class java/lang/Throwable
+            42   104   111   Class java/io/IOException
+            42   104   133   any
+           111   126   133   any
+           133   135   133   any
+
+  private void lambda$tryTakeScreenshotIfNeeded$0(java.nio.file.Path);
+    Code:
+         0: aload_1
+         1: iconst_0
+         2: anewarray     #1595               // class java/nio/file/LinkOption
+         5: invokestatic  #1597               // Method java/nio/file/Files.isRegularFile:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+         8: ifeq          19
+        11: aload_0
+        12: iconst_1
+        13: putfield      #1113               // Field hasWorldScreenshot:Z
+        16: goto          24
+        19: aload_0
+        20: aload_1
+        21: invokevirtual #1603               // Method takeAutoScreenshot:(Ljava/nio/file/Path;)V
+        24: return
+
+  private static java.lang.String lambda$renderItemInHand$0();
+    Code:
+         0: ldc_w         #1606               // String Item in hand
+         3: areturn
+
+  static {};
+    Code:
+         0: ldc_w         #1608               // String blur
+         3: invokestatic  #340                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         6: putstatic     #365                // Field BLUR_POST_CHAIN_ID:Lnet/minecraft/resources/Identifier;
+         9: ldc_w         #1610               // String end_of_frame
+        12: invokestatic  #340                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        15: putstatic     #853                // Field END_OF_FRAME_POST_EFFECT:Lnet/minecraft/resources/Identifier;
+        18: invokestatic  #1612               // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+        21: putstatic     #1091               // Field LOGGER:Lorg/slf4j/Logger;
+        24: return
+}

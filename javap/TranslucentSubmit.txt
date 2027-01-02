@@ -1,0 +1,30 @@
+Compiled from "TranslucentSubmit.java"
+public interface net.minecraft.client.renderer.feature.submit.TranslucentSubmit extends net.minecraft.client.renderer.feature.submit.SubmitNode {
+  public abstract float distanceToCameraSq();
+
+  public abstract net.minecraft.client.renderer.feature.FeatureRendererType<? extends net.minecraft.client.renderer.feature.submit.TranslucentSubmit> featureType();
+
+  public static float computeDistanceToCameraSq(org.joml.Matrix4fc);
+    Code:
+         0: aload_0
+         1: invokeinterface #1,  1            // InterfaceMethod org/joml/Matrix4fc.m30:()F
+         6: aload_0
+         7: invokeinterface #7,  1            // InterfaceMethod org/joml/Matrix4fc.m31:()F
+        12: aload_0
+        13: invokeinterface #10,  1           // InterfaceMethod org/joml/Matrix4fc.m32:()F
+        18: invokestatic  #13                 // Method net/minecraft/util/Mth.lengthSquared:(FFF)F
+        21: freturn
+
+  public static float computeDistanceToCameraSq(org.joml.Matrix4fc, float, float, float);
+    Code:
+         0: aload_0
+         1: fload_1
+         2: fload_2
+         3: fload_3
+         4: new           #19                 // class org/joml/Vector3f
+         7: dup
+         8: invokespecial #21                 // Method org/joml/Vector3f."<init>":()V
+        11: invokeinterface #25,  5           // InterfaceMethod org/joml/Matrix4fc.transformPosition:(FFFLorg/joml/Vector3f;)Lorg/joml/Vector3f;
+        16: invokevirtual #29                 // Method org/joml/Vector3f.lengthSquared:()F
+        19: freturn
+}
