@@ -43,8 +43,8 @@ public final class TankExtrasModel {
 
     /** How solid a tank's lava is, 0 to 255: about 40%, so its fish can be seen (it was 70%, 0xB4). */
     private static final int LAVA = 0x68;
-    /** How much of its own strength the water of tanks and pipes is drawn with, 0 to 255 (the game's picture of it is see-through already). */
-    private static final int WATER = 0x8C;
+    /** How much of its own strength the water of tanks and pipes is drawn with, 0 to 255: three quarters (the game's picture of it is see-through already). */
+    private static final int WATER = 0xBF;
 
     /** The Charge Harvester's tower, drawn only in the block that holds it (model data COIL). */
     public static final ResourceLocation COIL = new ResourceLocation("orefishfarm", "block/tank/power_coil");
